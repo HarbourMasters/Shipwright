@@ -773,8 +773,8 @@ bool SpiritCertainAccess(RandomizerRegion region) {
     anyAge is equivalent to a self referencing Here, used for events and any check where that is relevant.
 */
 
-bool SpiritShared(RandomizerRegion region, ConditionFn condition, bool anyAge, RandomizerRegion otherRegion,
-                  ConditionFn otherCondition, RandomizerRegion thirdRegion, ConditionFn thirdCondition) {
+bool SpiritShared(RandomizerRegion region, ConditionFnCap condition, bool anyAge, RandomizerRegion otherRegion,
+                  ConditionFnCap otherCondition, RandomizerRegion thirdRegion, ConditionFnCap thirdCondition) {
     SpiritLogicData& curRegionData = Region::spiritLogicData[region];
     bool result = false;
 

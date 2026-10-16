@@ -4,6 +4,7 @@
 #include <vector>
 #include <list>
 #include <set>
+#include <functional>
 
 #include "soh/Enhancements/randomizer/randomizerTypes.h"
 #include "soh/Enhancements/randomizer/SeedContext.h"
@@ -253,9 +254,9 @@ extern std::array<Region, RR_MAX> areaTable;
 
 bool AnyAgeTime(ConditionFnCap condition);
 bool SpiritShared(
-    RandomizerRegion region, ConditionFn condition, bool anyAge = false, RandomizerRegion otherRegion = RR_NONE,
-    ConditionFn otherCondition = [] { return false; }, RandomizerRegion thirdRegion = RR_NONE,
-    ConditionFn thirdCondition = [] { return false; });
+    RandomizerRegion region, ConditionFnCap condition, bool anyAge = false, RandomizerRegion otherRegion = RR_NONE,
+    ConditionFnCap otherCondition = [] { return false; }, RandomizerRegion thirdRegion = RR_NONE,
+    ConditionFnCap thirdCondition = [] { return false; });
 bool SpiritCertainAccess(RandomizerRegion region);
 bool CanPlantBean(RandomizerGet bean);
 
