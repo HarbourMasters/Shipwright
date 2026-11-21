@@ -20,6 +20,7 @@
 #include "soh/Enhancements/debugger/MessageViewer.h"
 #include "soh/Notification/Notification.h"
 #include "soh/Enhancements/TimeDisplay/TimeDisplay.h"
+#include "soh/Enhancements/GameplayStats/HitsTaken.h"
 #include "soh/Enhancements/mod_menu.h"
 #include "soh/Network/Anchor/Anchor.h"
 #include "soh/Enhancements/audio/AudioEditor.h"
@@ -112,6 +113,7 @@ std::shared_ptr<PlandomizerWindow> mPlandomizerWindow;
 std::shared_ptr<SohModalWindow> mModalWindow;
 std::shared_ptr<Notification::Window> mNotificationWindow;
 std::shared_ptr<TimeDisplayWindow> mTimeDisplayWindow;
+std::shared_ptr<HitsTakenWindow> mHitsTakenWindow;
 std::shared_ptr<AnchorRoomWindow> mAnchorRoomWindow;
 
 UIWidgets::Colors GetMenuThemeColor() {
@@ -154,6 +156,7 @@ std::vector<std::shared_ptr<Ship::GuiWindow>> GetAllGuiWindows() {
         mModalWindow,
         mNotificationWindow,
         mTimeDisplayWindow,
+        mHitsTakenWindow,
         mAnchorRoomWindow,
         // Registered outside SohGui.
         gui->GetGuiWindow("Configure Controller"),
@@ -273,6 +276,8 @@ void SetupGuiElements() {
     mNotificationWindow->Show();
     mTimeDisplayWindow = std::make_shared<TimeDisplayWindow>(CVAR_WINDOW("TimeDisplayEnabled"), "Additional Timers");
     gui->AddGuiWindow(mTimeDisplayWindow);
+    mHitsTakenWindow = std::make_shared<HitsTakenWindow>(CVAR_GAMEPLAY_STATS("ShowIngameHitsTaken"), "Hits Taken");
+    gui->AddGuiWindow(mHitsTakenWindow);
     mAnchorRoomWindow = std::make_shared<AnchorRoomWindow>(CVAR_WINDOW("AnchorRoom"), "Anchor Room");
     gui->AddGuiWindow(mAnchorRoomWindow);
 }
@@ -312,6 +317,7 @@ void Destroy() {
     mTimeSplitSettingsWindow = nullptr;
     mPlandomizerWindow = nullptr;
     mTimeDisplayWindow = nullptr;
+    mHitsTakenWindow = nullptr;
     mAnchorRoomWindow = nullptr;
 }
 

@@ -451,7 +451,7 @@ void HealthMeter_Draw(PlayState* play) {
     for (i = 0; i < totalHeartCount; i++) {
         FrameInterpolation_RecordOpenChild("HealthMeter Heart", i);
 
-        if ((ddHeartCountMinusOne < 0) || (i > ddHeartCountMinusOne)) {
+        if (GameInteractor_Should(VB_DRAW_REGULAR_HEART, (ddHeartCountMinusOne < 0) || (i > ddHeartCountMinusOne), i)) {
             if (i < fullHeartCount) {
                 if (curColorSet != 0) {
                     curColorSet = 0;
@@ -551,7 +551,8 @@ void HealthMeter_Draw(PlayState* play) {
         }
 
         if (i != fullHeartCount) {
-            if ((ddHeartCountMinusOne < 0) || (i > ddHeartCountMinusOne)) {
+            if (GameInteractor_Should(VB_DRAW_REGULAR_HEART, (ddHeartCountMinusOne < 0) || (i > ddHeartCountMinusOne),
+                                      i)) {
                 if (curCombineModeSet != 1) {
                     curCombineModeSet = 1;
                     Gfx_SetupDL_39Overlay(gfxCtx);
@@ -589,7 +590,8 @@ void HealthMeter_Draw(PlayState* play) {
             gSPVertex(OVERLAY_DISP++, sp154, 4, 0);
             gSP1Quadrangle(OVERLAY_DISP++, 0, 2, 3, 1, 0);
         } else {
-            if ((ddHeartCountMinusOne < 0) || (i > ddHeartCountMinusOne)) {
+            if (GameInteractor_Should(VB_DRAW_REGULAR_HEART, (ddHeartCountMinusOne < 0) || (i > ddHeartCountMinusOne),
+                                      i)) {
                 if (curCombineModeSet != 2) {
                     curCombineModeSet = 2;
                     Gfx_SetupDL_42Overlay(gfxCtx);

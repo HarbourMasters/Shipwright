@@ -1,6 +1,7 @@
 #include <nlohmann/json.hpp>
 
 #include "soh/Network/Anchor/Anchor.h"
+#include "soh/Enhancements/game-interactor/GameInteractor_Hooks.h"
 #include "soh/Enhancements/randomizer/static_data.h"
 #include "soh/Notification/Notification.h"
 #include "soh/SohGui/ImGuiUtils.h"
@@ -83,8 +84,10 @@ void Anchor::HandlePacket_GiveItem(nlohmann::json payload) {
     if (heartPieces >= 4) {
         gSaveContext.inventory.questItems &= ~0xF0000000;
         gSaveContext.inventory.questItems += (heartPieces % 4) << (QUEST_HEART_PIECE + 4);
-        gSaveContext.healthCapacity += 0x10 * (heartPieces / 4);
-        gSaveContext.health += 0x10 * (heartPieces / 4);
+        if (GameInteractor_Should(VB_HEARTS_INCREASE_WITH_CONTAINERS, true)) {
+            gSaveContext.healthCapacity += 0x10 * (heartPieces / 4);
+            gSaveContext.health += 0x10 * (heartPieces / 4);
+        }
     }
 
     if (getItemEntry.getItemCategory != ITEM_CATEGORY_JUNK) {

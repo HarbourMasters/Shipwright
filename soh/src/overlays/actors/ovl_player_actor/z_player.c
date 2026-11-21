@@ -3537,7 +3537,7 @@ void func_80836448(PlayState* play, Player* this, LinkAnimationHeader* anim) {
     if (this->actor.category == ACTORCAT_PLAYER) {
         Audio_SetBgmVolumeOffDuringFanfare();
 
-        if (Inventory_ConsumeFairy(play)) {
+        if (GameInteractor_Should(VB_REVIVE_WITH_FAIRY, true, this) && Inventory_ConsumeFairy(play)) {
             play->gameOverCtx.state = GAMEOVER_REVIVE_START;
             this->av1.actionVar1 = 1;
         } else {
@@ -11665,7 +11665,7 @@ void Player_UpdateBodyBurn(PlayState* play, Player* this) {
             dmgCooldown = 7;
         }
 
-        if ((dmgCooldown & play->gameplayFrames) == 0) {
+        if (GameInteractor_Should(VB_INFLICT_BURN_DAMAGE, (dmgCooldown & play->gameplayFrames) == 0, this)) {
             Player_InflictDamage(play, -1);
         }
     } else {
@@ -14839,7 +14839,7 @@ void Player_Action_8084FB10(Player* this, PlayState* play) {
             this->stateFlags2 |= PLAYER_STATE2_FROZEN;
         }
 
-        if ((play->gameplayFrames % 4) == 0) {
+        if (GameInteractor_Should(VB_INFLICT_FREEZE_DAMAGE, (play->gameplayFrames % 4) == 0, this)) {
             Player_InflictDamage(play, -1);
         }
     } else {
@@ -14854,7 +14854,8 @@ void Player_Action_8084FBF4(Player* this, PlayState* play) {
     LinkAnimation_Update(play, &this->skelAnime);
     func_808382BC(this);
 
-    if (((this->av2.actionVar2 % 25) != 0) || func_80837B18(play, this, -1)) {
+    if (!GameInteractor_Should(VB_INFLICT_SHOCK_DAMAGE, (this->av2.actionVar2 % 25) == 0, this) ||
+        func_80837B18(play, this, -1)) {
         if (DECR(this->av2.actionVar2) == 0) {
             func_80839F90(this, play);
         }

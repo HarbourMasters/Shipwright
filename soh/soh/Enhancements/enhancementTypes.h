@@ -123,6 +123,12 @@ typedef enum {
     INGO_RACE_NONE,
 } IngoRaceType;
 
+typedef enum {
+    GLOOM_DOUBLE_DEFENSE_OFF,
+    GLOOM_DOUBLE_DEFENSE_ONCE,
+    GLOOM_DOUBLE_DEFENSE_EVERY_OTHER_HIT,
+} GloomDoubleDefenseMode;
+
 // The Bombchu Bowling prize cycle always runs in this order, only the entry it starts on is random
 typedef enum {
     BOWLING_FIRST_PRIZE_RANDOM,

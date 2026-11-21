@@ -1,5 +1,6 @@
 ﻿#include "SohMenu.h"
 #include <soh/Enhancements/enhancementTypes.h>
+#include "soh/Enhancements/Difficulty/GloomMode.h"
 #include "soh/Enhancements/SwitchAge.h"
 #include "soh/Enhancements/AdultMasks.h"
 #include "soh/Enhancements/BunnyHood.h"
@@ -92,6 +93,12 @@ static const std::map<int32_t, const char*> sleeplessWaterfallOptions = {
     { WATERFALL_ALWAYS, "Always" },
     { WATERFALL_ONCE, "Once" },
     { WATERFALL_NEVER, "Never" },
+};
+
+static const std::map<int32_t, const char*> gloomDoubleDefenseOptions = {
+    { GLOOM_DOUBLE_DEFENSE_OFF, "Off" },
+    { GLOOM_DOUBLE_DEFENSE_ONCE, "One Free Hit" },
+    { GLOOM_DOUBLE_DEFENSE_EVERY_OTHER_HIT, "Every Other Hit" },
 };
 
 static const std::map<int32_t, const char*> bombchuBowlingFirstPrizeOptions = {
@@ -1437,9 +1444,39 @@ void SohMenu::AddMenuEnhancements() {
     AddWidget(path, "Health", WIDGET_SEPARATOR_TEXT);
     AddWidget(path, "Permanent Heart Loss", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_ENHANCEMENT("PermanentHeartLoss"))
+        .PreFunc([](WidgetInfo& info) {
+            if (GloomMode::IsEnabled()) {
+                info.options->disabled = true;
+                info.options->disabledTooltip = "This option is disabled because \"Gloom Mode\" is turned on.";
+            } else if (CVarGetInteger(CVAR_ENHANCEMENT("PreventNewHeartContainer"), 0)) {
+                info.options->disabled = true;
+                info.options->disabledTooltip =
+                    "This option is disabled because \"Prevent Additional Heart Containers\" is turned on.";
+            } else {
+                info.options->disabled = false;
+            }
+        })
         .Options(CheckboxOptions().Tooltip(
             "When you lose 4 quarters of a heart you will permanently lose that Heart Container.\n\n"
             "Disabling this after the fact will restore your Heart Containers."));
+    AddWidget(path, "Prevent Additional Heart Containers", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_ENHANCEMENT("PreventNewHeartContainer"))
+        .PreFunc([](WidgetInfo& info) {
+            if (CVarGetInteger(CVAR_ENHANCEMENT("HurtContainer"), 0)) {
+                info.options->disabled = true;
+                info.options->disabledTooltip = "This option is disabled because \"Hurt Container Mode\" is turned on.";
+            } else if (CVarGetInteger(CVAR_ENHANCEMENT("PermanentHeartLoss"), 0)) {
+                info.options->disabled = true;
+                info.options->disabledTooltip =
+                    "This option is disabled because \"Permanent Heart Loss\" is turned on.";
+            } else {
+                info.options->disabled = false;
+            }
+        })
+        .Options(CheckboxOptions().Tooltip(
+            "Heart Containers and full sets of 4 Heart Pieces no longer increase your maximum health. They still "
+            "refill your health.\n\n"
+            "Randomizer logic still assumes that these items increase your health."));
     AddWidget(path, "Damage while Shielding", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_ENHANCEMENT("ShieldingDealsDamage"))
         .Options(CheckboxOptions().Tooltip("Attacks blocked with a shield will still deal their normal damage."));
@@ -1492,6 +1529,48 @@ void SohMenu::AddMenuEnhancements() {
         .Options(CheckboxOptions().Tooltip(
             "Disables Heart Drops, but not Heart Placements, like from a Deku Scrub running off.\n"
             "This simulates Hero Mode from other games in the series."));
+
+    AddWidget(path, "Gloom Mode", WIDGET_SEPARATOR_TEXT);
+    AddWidget(path, "Gloom Mode", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_ENHANCEMENT("GloomMode.Enabled"))
+        .PreFunc([](WidgetInfo& info) {
+            if (CVarGetInteger(CVAR_ENHANCEMENT("PermanentHeartLoss"), 0)) {
+                info.options->disabled = true;
+                info.options->disabledTooltip =
+                    "This option is disabled because \"Permanent Heart Loss\" is turned on.";
+            } else if (CVarGetInteger(CVAR_ENHANCEMENT("HurtContainer"), 0)) {
+                info.options->disabled = true;
+                info.options->disabledTooltip = "This option is disabled because \"Hurt Container Mode\" is turned on.";
+            } else {
+                info.options->disabled = false;
+            }
+        })
+        .Options(CheckboxOptions().Tooltip(
+            "Every hit, regardless of its damage, permanently removes one Heart Container and refills your health. "
+            "Burns, freezes and shocks cost one Heart Container in total. You die when your last Heart Container "
+            "is gone, and fairies cannot revive you."));
+    AddWidget(path, "Void Out on Damage", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_ENHANCEMENT("GloomMode.VoidOut"))
+        .PreFunc([](WidgetInfo& info) {
+            info.options->disabled = !GloomMode::IsEnabled();
+            info.options->disabledTooltip = "This option is disabled because \"Gloom Mode\" is turned off.";
+        })
+        .Options(
+            CheckboxOptions().Tooltip("Every hit also voids you out, returning you to where you entered the room."));
+    AddWidget(path, "Double Defense Protection", WIDGET_CVAR_COMBOBOX)
+        .CVar(CVAR_ENHANCEMENT("GloomMode.DoubleDefense"))
+        .PreFunc([](WidgetInfo& info) {
+            info.options->disabled = !GloomMode::IsEnabled();
+            info.options->disabledTooltip = "This option is disabled because \"Gloom Mode\" is turned off.";
+        })
+        .Options(ComboboxOptions()
+                     .ComboMap(gloomDoubleDefenseOptions)
+                     .DefaultIndex(GLOOM_DOUBLE_DEFENSE_OFF)
+                     .Tooltip("Lets Double Defense absorb hits in Gloom Mode. An absorbed hit costs no Heart "
+                              "Container, and the last heart loses its Double Defense outline until the "
+                              "protection is back.\n\n"
+                              "One Free Hit: Double Defense absorbs a single hit for the rest of the save.\n"
+                              "Every Other Hit: Double Defense absorbs every other hit."));
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Drops", WIDGET_SEPARATOR_TEXT);
@@ -1909,6 +1988,18 @@ void SohMenu::AddMenuEnhancements() {
         .Options(CheckboxOptions().Tooltip("A Wallmaster follows Link everywhere, don't get caught!"));
     AddWidget(path, "Hurt Container Mode", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_ENHANCEMENT("HurtContainer"))
+        .PreFunc([](WidgetInfo& info) {
+            if (GloomMode::IsEnabled()) {
+                info.options->disabled = true;
+                info.options->disabledTooltip = "This option is disabled because \"Gloom Mode\" is turned on.";
+            } else if (CVarGetInteger(CVAR_ENHANCEMENT("PreventNewHeartContainer"), 0)) {
+                info.options->disabled = true;
+                info.options->disabledTooltip =
+                    "This option is disabled because \"Prevent Additional Heart Containers\" is turned on.";
+            } else {
+                info.options->disabled = false;
+            }
+        })
         .Options(CheckboxOptions().Tooltip("Changes Heart Piece and Heart Container functionality.\n\n"
                                            " - Each Heart Container or full Heart Piece reduces Link's Hearts by 1.\n"
                                            " - Can be enabled retroactively after a File has already started."));
