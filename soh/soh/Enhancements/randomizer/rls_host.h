@@ -2,6 +2,9 @@
 
 #include "soh/Enhancements/randomizer/location_access.h"
 #include "soh/Enhancements/randomizer/entrance.h"
+#include "soh/Enhancements/randomizer/dungeon.h"
+#include "soh/Enhancements/randomizer/SeedContext.h"
+#include "soh/Enhancements/randomizer/trial.h"
 
 inline uint8_t setting(const RandomizerSettingKey key) {
     return ctx->GetOption(key).Get();
@@ -91,8 +94,13 @@ inline bool spirit_certain_access(RandomizerRegion region) {
     return SpiritCertainAccess(region);
 }
 
-inline bool can_plant_bean(const RandomizerRegion reg, const RandomizerGet bean) {
-    return CanPlantBean(reg, bean);
+inline bool can_plant_bean(const RandomizerRegion region, const RandomizerGet bean) {
+    assert(false);
+    return false;
+}
+
+inline bool can_plant_bean(const RandomizerGet bean) {
+    return CanPlantBean(bean);
 }
 
 inline int bottle_count() {
@@ -112,7 +120,11 @@ inline int effective_health() {
 }
 
 inline int hearts() {
-    return logic->Hearts();
+    return logic->Health() / 16;
+}
+
+inline int health() {
+    return logic->Health();
 }
 
 inline int dungeon_count() {
@@ -156,17 +168,18 @@ inline bool can_build_rainbow_bridge() {
 }
 
 inline bool can_trigger_lacs() {
-    return logic->CanTriggerLACS();
+    assert(false);
+    return false;
 }
 
 inline bool small_keys(SceneID scene, int requiredAmount) {
-    return logic->SmallKeys(static_cast<int16_t>(scene), requiredAmount);
+    return logic->SmallKeys(scene, requiredAmount);
 }
 
 inline int required_triforce_pieces() {
-    return ctx->GetOption(RSK_TRIFORCE_HUNT_PIECES_REQUIRED).Get() + 1;
+    return ctx->GetOption(RSK_WINCON_TRIFORCE_COUNT).Get();
 }
 
 inline int collected_triforce_pieces() {
-    return logic->GetSaveContext()->ship.quest.data.randomizer.triforcePiecesCollected;
+    return logic->GetTriforcePieceCount();
 }

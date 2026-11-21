@@ -1,23 +1,25 @@
-#include "CrowdControl.h"
-#include "CrowdControlTypes.h"
-#include <libultraship/bridge.h>
-#include <libultraship/libultraship.h>
 #include <nlohmann/json.hpp>
 #include <spdlog/spdlog.h>
-#include <spdlog/fmt/fmt.h>
+#include <libultraship/bridge/consolevariablebridge.h>
+
+#include "CrowdControl.h"
+#include "CrowdControlTypes.h"
 #include "soh/ShipInit.hpp"
 
 extern "C" {
 #include <z64.h>
-#include "variables.h"
-#include "functions.h"
-#include "macros.h"
 extern PlayState* gPlayState;
 }
 
 void CrowdControl::Enable() {
     Network::Enable(CVarGetString(CVAR_REMOTE_CROWD_CONTROL("Host"), "127.0.0.1"),
                     CVarGetInteger(CVAR_REMOTE_CROWD_CONTROL("Port"), 43384));
+    ShipInit::Init(CVAR_REMOTE_CROWD_CONTROL("Enabled"));
+}
+
+void CrowdControl::Disable() {
+    Network::Disable();
+    ShipInit::Init(CVAR_REMOTE_CROWD_CONTROL("Enabled"));
 }
 
 void CrowdControl::OnConnected() {
@@ -130,6 +132,10 @@ void CrowdControl::EmitMessage(uint32_t eventId, long timeRemaining, EffectResul
 }
 
 CrowdControl::EffectResult CrowdControl::ExecuteEffect(Effect* effect) {
+    if (!GameInteractor::IsPlayerInControl()) {
+        return EffectResult::Retry;
+    }
+
     GameInteractionEffectQueryResult giResult;
     if (effect->category == kEffectCatSpawnEnemy) {
         giResult = GameInteractor::RawAction::SpawnEnemyWithOffset(effect->spawnParams[0], effect->spawnParams[1],
@@ -147,6 +153,10 @@ CrowdControl::EffectResult CrowdControl::ExecuteEffect(Effect* effect) {
 /// Checks if effect can be applied -- should not be used to check for spawn enemy effects.
 CrowdControl::EffectResult CrowdControl::CanApplyEffect(Effect* effect) {
     assert(effect->category != kEffectCatSpawnEnemy || effect->category != kEffectCatSpawnActor);
+    if (!GameInteractor::IsPlayerInControl()) {
+        return EffectResult::Retry;
+    }
+
     GameInteractionEffectQueryResult giResult = GameInteractor::CanApplyEffect(*effect->giEffect.get());
 
     return TranslateGiEnum(giResult);
@@ -275,6 +285,9 @@ std::unique_ptr<CrowdControl::Effect> CrowdControl::ParseMessage(nlohmann::json 
             break;
         case kEffectSpawnWolfos:
             effect->spawnParams[0] = ACTOR_EN_WF;
+            // Match EnEncount1 wolfos spawner (0xFF00): high byte must be 0xFF so EnWf_Init does not treat
+            // switchFlag 0; Flags_GetSwitch(play, 0) is true in many scenes and would instantly kill the actor.
+            effect->spawnParams[1] = (0xFF << 8) | 0x00; // normal Wolfos; high byte 0xFF = no switch (vanilla encount)
             effect->category = kEffectCatSpawnEnemy;
             break;
         case kEffectSpawnWallmaster:
@@ -670,14 +683,3 @@ std::unique_ptr<CrowdControl::Effect> CrowdControl::ParseMessage(nlohmann::json 
 
     return effect;
 }
-
-void RegisterCrowdControlHooks() {
-    COND_VB_SHOULD(VB_SHOULD_LOAD_BG_IMAGE, CVarGetInteger(CVAR_REMOTE_CROWD_CONTROL("Enabled"), 0), {
-        int32_t* camId = va_arg(args, int*);
-        if (*camId == -1) {
-            *should = false;
-        }
-    });
-}
-
-static RegisterShipInitFunc initFunc(RegisterCrowdControlHooks, { CVAR_REMOTE_CROWD_CONTROL("Enabled") });
