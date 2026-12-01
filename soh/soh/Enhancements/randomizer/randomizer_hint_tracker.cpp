@@ -522,7 +522,13 @@ static void DrawHintList() {
         // "Hide found" only removes fully-collected hints from the journal view
         // (found is never set in the locations view).
         bool hideFound = found && CVarGetInteger(CVAR_TRACKER_HINT("HideFound"), 0);
-        if (!hideFound && (hintSearch.PassFilter(hintName.c_str()) || hintSearch.PassFilter(effectiveName.c_str()))) {
+        std::string search = hintName + " " + effectiveName;
+        if (read && !compact) {
+            std::string hintText = GetJoinedHintText(hintKey);
+            std::replace(hintText.begin(), hintText.end(), '\n', ' ');
+            search += " " + hintText;
+        }
+        if (!hideFound && hintSearch.PassFilter(search.c_str())) {
             group.entries.push_back({ hintKey, hintName, compact, sortRank, nameColor, found });
         }
     };
