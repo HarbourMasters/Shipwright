@@ -68,10 +68,10 @@ class Logic {
     bool CanDetonateBombFlowers();
     bool CanDetonateUprightBombFlower();
     bool BeanPlanted(LogicVal beanEvent);
-    bool CanMeleeRecoilHover(RecoilRequirements req);
-    bool CanRecoilHoverFromActor(ActorRecoilRequirements req);
+    bool CanMeleeRecoilHover(RandoRecoilRequirements req);
+    bool CanRecoilHoverFromActor(RandoActorRecoilRequirements req);
     bool CanBombRecoilHover(bool bombFlower = false);
-    bool CanRecoilHover(RecoilRequirements req, bool bombFlower = false);
+    bool CanRecoilHover(RandoRecoilRequirements req, bool bombFlower = false);
     bool Water3FCentralToHighEmblem();
     bool WaterRisingTargetTo3FCentral();
     bool WaterLevel(RandoWaterLevel level);
@@ -106,7 +106,7 @@ class Logic {
     uint8_t DungeonCount();
     uint16_t FireTimer();
     uint16_t WaterTimer();
-    bool TakeDamage(DamageAllowance allowance = DAMAGE_ANY);
+    bool TakeDamage(RandoDamageAllowance allowance = DAMAGE_ANY);
     bool CanVoid();
     bool CanOpenBombGrotto();
     bool CanOpenStormsGrotto();

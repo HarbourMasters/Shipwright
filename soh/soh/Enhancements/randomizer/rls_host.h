@@ -14,6 +14,14 @@ inline bool has(const RandomizerGet item) {
     return logic->HasItem(item);
 }
 
+inline bool item_use_allowed(const RandomizerGet item) {
+    return logic->ItemUseAllowed(item);
+}
+
+inline bool can_open_large_chest() {
+    return logic->CanOpenLargeChest();
+}
+
 inline bool flag(const LogicVal key) {
     return logic->Get(key);
 }
@@ -94,13 +102,16 @@ inline bool spirit_certain_access(RandomizerRegion region) {
     return SpiritCertainAccess(region);
 }
 
-inline bool can_plant_bean(const RandomizerRegion region, const RandomizerGet bean) {
-    assert(false);
-    return false;
-}
-
 inline bool can_plant_bean(const RandomizerGet bean) {
     return CanPlantBean(bean);
+}
+
+inline bool bean_planted(const LogicVal event) {
+    return logic->BeanPlanted(event);
+}
+
+inline bool can_void() {
+    return logic->CanVoid();
 }
 
 inline int bottle_count() {
@@ -167,19 +178,18 @@ inline bool can_build_rainbow_bridge() {
     return logic->CanBuildRainbowBridge();
 }
 
-inline bool can_trigger_lacs() {
-    assert(false);
-    return false;
-}
-
 inline bool small_keys(SceneID scene, int requiredAmount) {
     return logic->SmallKeys(scene, requiredAmount);
 }
 
-inline int required_triforce_pieces() {
-    return ctx->GetOption(RSK_WINCON_TRIFORCE_COUNT).Get();
+inline bool can_trigger_gbk() {
+    return logic->CanTriggerGBK();
 }
 
-inline int collected_triforce_pieces() {
-    return logic->GetTriforcePieceCount();
+inline bool can_trigger_ganons_soul() {
+    return logic->CanTriggerGanonsSoul();
+}
+
+inline bool can_trigger_wincon() {
+    return logic->CanTriggerWincon();
 }

@@ -897,7 +897,7 @@ void RegionTable_Init_SpiritTemple() {
         //If it is ever relevant for 1 age to spawn the mirror shield chest for the other can longshot across, it needs an eventAccess
         ENTRANCE(RR_SPIRIT_TEMPLE_MQ_RIGHT_HAND_EXIT, true),
         ENTRANCE(RR_DESERT_COLOSSUS,                  SpiritCertainAccess(RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND)),
-        ENTRANCE(RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT, (logic->CanJumpslash() && logic->CanMegajump(true) && logic->EffectiveHealth() > 24) || logic->CanBunnyMegaJumpslash()),
+        ENTRANCE(RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ, (logic->CanJumpslash() && logic->CanMegajump(true) && logic->EffectiveHealth() > 24) || logic->CanBunnyMegaJumpslash()),
     });
 
     areaTable[RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_HOLE] = Region("Spirit Temple MQ Big Blocks Hole", SCENE_SPIRIT_TEMPLE, {}, {}, {
@@ -1092,7 +1092,7 @@ void RegionTable_Init_SpiritTemple() {
         ENTRANCE(RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND, logic->CanUse(RG_LONGSHOT)),
         ENTRANCE(RR_SPIRIT_TEMPLE_MQ_ADULT_THRONE,     true),
         ENTRANCE(RR_DESERT_COLOSSUS,                   true),
-        ENTRANCE(RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT,  (logic->CanJumpslash() && logic->CanMegajump(true) && logic->EffectiveHealth() > 24) || logic->CanBunnyMegaJumpslash()),
+        ENTRANCE(RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ, (logic->CanJumpslash() && logic->CanMegajump(true) && logic->EffectiveHealth() > 24) || logic->CanBunnyMegaJumpslash()),
     });
 
     areaTable[RR_SPIRIT_TEMPLE_MQ_3F_GIBDO_ROOM] = Region("Spirit Temple MQ 3F Gibdo Room", SCENE_SPIRIT_TEMPLE, {}, {

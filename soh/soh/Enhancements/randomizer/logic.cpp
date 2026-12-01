@@ -1389,7 +1389,7 @@ bool Logic::BeanPlanted(LogicVal beanEvent) {
     return swch >> patch->swchFlag & 1;
 }
 
-bool Logic::CanMeleeRecoilHover(RecoilRequirements req) {
+bool Logic::CanMeleeRecoilHover(RandoRecoilRequirements req) {
     if (!(CanUse(RG_HOVER_BOOTS) && ctx->GetTrickOption(RT_HOVER_BOOST_SIMPLE))) {
         return false;
     }
@@ -1414,7 +1414,7 @@ bool Logic::CanMeleeRecoilHover(RecoilRequirements req) {
 }
 
 // some actors seem to normalise recoil distance, so the only thing that can matter is attack range
-bool Logic::CanRecoilHoverFromActor(ActorRecoilRequirements req) {
+bool Logic::CanRecoilHoverFromActor(RandoActorRecoilRequirements req) {
     if (!(CanUse(RG_HOVER_BOOTS) && ctx->GetTrickOption(RT_HOVER_BOOST_SIMPLE))) {
         return false;
     }
@@ -1438,7 +1438,7 @@ bool Logic::CanRecoilHoverFromActor(ActorRecoilRequirements req) {
     return can;
 }
 
-bool Logic::CanRecoilHover(RecoilRequirements req, bool bombFlower) {
+bool Logic::CanRecoilHover(RandoRecoilRequirements req, bool bombFlower) {
     if (!(CanUse(RG_HOVER_BOOTS) && ctx->GetTrickOption(RT_HOVER_BOOST_SIMPLE))) {
         return false;
     }
@@ -1846,7 +1846,7 @@ uint16_t Logic::WaterTimer() {
     return ctx->GetTrickOption(RT_FEWER_TUNIC_REQUIREMENTS) ? Health() / 2 : 0;
 }
 
-bool Logic::TakeDamage(DamageAllowance allowance) {
+bool Logic::TakeDamage(RandoDamageAllowance allowance) {
     return (CanUse(RG_BOTTLE_WITH_FAIRY) && allowance != DAMAGE_NO_FAIRY) || EffectiveHealth() > 8 ||
            CanUse(RG_NAYRUS_LOVE);
 }
