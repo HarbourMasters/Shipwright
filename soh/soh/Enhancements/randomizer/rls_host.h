@@ -5,6 +5,7 @@
 #include "soh/Enhancements/randomizer/dungeon.h"
 #include "soh/Enhancements/randomizer/SeedContext.h"
 #include "soh/Enhancements/randomizer/trial.h"
+#include <spdlog/spdlog.h>
 
 inline uint8_t setting(const RandomizerSettingKey key) {
     return ctx->GetOption(key).Get();
@@ -72,7 +73,12 @@ inline Rando::DungeonKey GetDungeonKey(SceneID scene) {
             return Rando::GERUDO_TRAINING_GROUND;
         case SCENE_INSIDE_GANONS_CASTLE:
             return Rando::GANONS_CASTLE;
+        default:
+            break;
     }
+    SPDLOG_ERROR("Missing case for SceneID of {} in GetDungeonKey.", static_cast<int>(scene));
+    assert(false);
+    return Rando::DEKU_TREE;
 }
 
 inline bool is_vanilla() {
