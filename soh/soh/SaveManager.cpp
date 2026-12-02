@@ -996,6 +996,8 @@ void SaveManager::InitFileNormal() {
     gSaveContext.ship.pendingSaleMod = MOD_NONE;
     gSaveContext.ship.pendingIceTrapCount = 0;
     gSaveContext.ship.maskMemory = PLAYER_MASK_NONE;
+    for (int i = 0; i < ARRAY_COUNT(gSaveContext.ship.ivanButtonItems); i++)
+        gSaveContext.ship.ivanButtonItems[i] = ITEM_NONE;
 
     // Init with normal quest unless only an MQ rom is provided
     if (gSaveContext.gameMode != GAMEMODE_TITLE_SCREEN) {
@@ -2258,6 +2260,9 @@ void SaveManager::LoadBaseVersion4() {
     SaveManager::Instance->LoadData("dogParams", gSaveContext.dogParams);
     SaveManager::Instance->LoadData("filenameLanguage", gSaveContext.ship.filenameLanguage);
     SaveManager::Instance->LoadData("maskMemory", gSaveContext.ship.maskMemory);
+    SaveManager::Instance->LoadArray("ivanButtonItems", ARRAY_COUNT(gSaveContext.ship.ivanButtonItems), [](size_t i) {
+        SaveManager::Instance->LoadData("", gSaveContext.ship.ivanButtonItems[i], static_cast<uint8_t>(ITEM_NONE));
+    });
 }
 
 void SaveManager::SaveBase(const SaveContext& saveContext, int sectionID, bool fullSave) {
@@ -2422,6 +2427,9 @@ void SaveManager::SaveBase(const SaveContext& saveContext, int sectionID, bool f
     SaveManager::Instance->SaveData("dogParams", saveContext.dogParams);
     SaveManager::Instance->SaveData("filenameLanguage", saveContext.ship.filenameLanguage);
     SaveManager::Instance->SaveData("maskMemory", saveContext.ship.maskMemory);
+    SaveManager::Instance->SaveArray("ivanButtonItems", ARRAY_COUNT(saveContext.ship.ivanButtonItems), [&](size_t i) {
+        SaveManager::Instance->SaveData("", saveContext.ship.ivanButtonItems[i]);
+    });
 }
 
 // Load a string into a char array based on size and ensuring it is null terminated when overflowed
