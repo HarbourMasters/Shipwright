@@ -95,7 +95,7 @@ void RegionTable_Init_JabuJabusBelly() {
     areaTable[RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_NORTH] = Region("Jabu Jabus Belly Water Switch Room North", SCENE_JABU_JABU, {
         //Events
         //RANDOTODO check how doorsanity handles ruto
-        EVENT_ACCESS(LOGIC_JABU_RUTO_IN_1F, ctx->GetOption(RSK_SKIP_CHILD_RUTO_BASEMENT) || (logic->Get(LOGIC_JABU_RUTO_IN_B1) && (logic->IsAdult || logic->HasItem(RG_BRONZE_SCALE)) && logic->HasItem(RG_SPEAK_ZORA) && logic->HasItem(RG_POWER_BRACELET))),
+        EVENT_ACCESS(LOGIC_JABU_RUTO_IN_1F, (ctx->GetOption(RSK_SKIP_CHILD_RUTO_BASEMENT) || (logic->Get(LOGIC_JABU_RUTO_IN_B1) && (logic->IsAdult || logic->HasItem(RG_BRONZE_SCALE)))) && logic->HasItem(RG_SPEAK_ZORA) && logic->HasItem(RG_POWER_BRACELET)),
     }, {
         //Locations
         //RUTO_IN_1F is not the proper flag for this, we only need to bring Ruto into the room,
