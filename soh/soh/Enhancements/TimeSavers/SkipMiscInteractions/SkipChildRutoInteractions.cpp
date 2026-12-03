@@ -19,9 +19,13 @@ static void Ru1PreInit(void* actorRef, bool* should) {
     Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_MEET_RUTO);
     Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_TALK_FIRST_TIME);
     Flags_SetInfTable(INFTABLE_143);
+}
 
-    // Skips a short dialogue sequence where Ruto tells you to throw her to the Sapphire
-    Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_WANTS_TO_BE_TOSSED_TO_SAPPHIRE);
+static void SapphireInit(void* actorRef) {
+    Actor* sapphire = static_cast<Actor*>(actorRef);
+    if (((sapphire->params & 0xFF) == 0x15) && (Actor_Find(&gPlayState->actorCtx, ACTOR_EN_RU1, ACTORCAT_NPC) != NULL)) {
+        Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_WANTS_TO_BE_TOSSED_TO_SAPPHIRE);
+    }
 }
 
 static void Ru1Init(void* actorRef) {
@@ -41,8 +45,11 @@ static void Ru1Init(void* actorRef) {
 }
 
 static void RegisterSkipChildRutoInteractions() {
-    // Skips several interactions with Child Ruto (see `Ru1PreInit` for details)
+    // Skips interactions with Child Ruto when first meeting her (see `Ru1PreInit` for details)
     COND_ID_HOOK(ShouldActorInit, ACTOR_EN_RU1, CVAR_SKIP_VALUE, Ru1PreInit);
+
+    // Skips a short dialogue sequence where Ruto tells you to throw her to the Sapphire
+    COND_ID_HOOK(OnActorInit, ACTOR_DEMO_EFFECT, CVAR_SKIP_VALUE, SapphireInit);
 
     // Prevents Ruto from running to the Sapphire when she wants to be tossed to it, instead she just stands up and
     // waits for link to get closer
