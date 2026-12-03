@@ -205,21 +205,6 @@ void TimeSaverOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_li
                     *should = false;
                 }
             }
-
-            if (gSaveContext.entranceIndex == ENTR_GANONS_TOWER_COLLAPSE_EXTERIOR_0) {
-                if (CVarGetInteger(CVAR_ENHANCEMENT("TimeSavers.SkipTowerEscape"), false) || IS_BOSS_RUSH) {
-                    Flags_SetEventChkInf(EVENTCHKINF_WATCHED_GANONS_CASTLE_COLLAPSE_CAUGHT_BY_GERUDO);
-                    gSaveContext.entranceIndex = ENTR_GANON_BOSS_0;
-                    *should = false;
-                }
-            }
-
-            if (gSaveContext.entranceIndex == ENTR_CASTLE_COURTYARD_GUARDS_DAY_0) {
-                if (CVarGetInteger(CVAR_ENHANCEMENT("TimeSavers.SkipChildStealth"), false)) {
-                    gSaveContext.entranceIndex = ENTR_CASTLE_COURTYARD_ZELDA_0;
-                    *should = false;
-                }
-            }
             break;
         }
         case VB_PLAY_ENTRANCE_CS: {
