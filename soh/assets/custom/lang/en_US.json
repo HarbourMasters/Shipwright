@@ -59,10 +59,6 @@
                     "Open - Jabu-Jabu's mouth opens without the need for a fish."
                 ]
             },
-            "skip_child_ruto_basement": {
-                "name": "Skip Carrying Ruto Through Jabu-Jabu Basement",
-                "description": "Link will not have to carry Ruto through the basement of Jabu-Jabu's Belly."
-            },
             "lock_overworld_doors": {
                 "name": "Lock Overworld Doors",
                 "description": "Add locks to all wooden overworld doors, requiring specific small keys to open them"
@@ -1214,6 +1210,10 @@
             "skip_child_stealth": {
                 "name": "Skip Child Stealth",
                 "description": "The crawlspace into Hyrule Castle goes straight to Zelda, skipping the guards."
+            },
+            "skip_child_ruto_basement": {
+                "name": "Skip Carrying Ruto Through Jabu-Jabu Basement",
+                "description": "Link will not have to carry Ruto through the basement of Jabu-Jabu's Belly."
             },
             "skip_epona_race": {
                 "name": "Skip Epona Race",
