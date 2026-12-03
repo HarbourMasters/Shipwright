@@ -2190,7 +2190,6 @@ void Settings::CreateOptions() {
                                                                &mOptions[RSK_ZORAS_FOUNTAIN],
                                                                &mOptions[RSK_SLEEPLESS_WATERFALL],
                                                                &mOptions[RSK_JABU_OPEN],
-                                                               &mOptions[RSK_SKIP_CHILD_RUTO_BASEMENT],
                                                                &mOptions[RSK_LOCK_OVERWORLD_DOORS],
                                                                &mOptions[RSK_GERUDO_FORTRESS],
                                                                &mOptions[RSK_RAINBOW_BRIDGE],
