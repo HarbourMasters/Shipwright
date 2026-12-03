@@ -20,9 +20,6 @@ static void Ru1PreInit(void* actorRef, bool* should) {
     Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_TALK_FIRST_TIME);
     Flags_SetInfTable(INFTABLE_143);
 
-    // Sets up Ruto in holes room as if carried there, thus skipping the basement portion of carrying her
-    Flags_SetInfTable(INFTABLE_147);
-
     // Skips a short dialogue sequence where Ruto tells you to throw her to the Sapphire
     Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_WANTS_TO_BE_TOSSED_TO_SAPPHIRE);
 }
