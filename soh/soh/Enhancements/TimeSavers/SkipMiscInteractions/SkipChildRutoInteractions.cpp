@@ -23,7 +23,8 @@ static void Ru1PreInit(void* actorRef, bool* should) {
 
 static void SapphireInit(void* actorRef) {
     Actor* sapphire = static_cast<Actor*>(actorRef);
-    if (((sapphire->params & 0xFF) == 0x15) && (Actor_Find(&gPlayState->actorCtx, ACTOR_EN_RU1, ACTORCAT_NPC) != NULL)) {
+    if (((sapphire->params & 0xFF) == 0x15) &&
+        (Actor_Find(&gPlayState->actorCtx, ACTOR_EN_RU1, ACTORCAT_NPC) != NULL)) {
         Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_WANTS_TO_BE_TOSSED_TO_SAPPHIRE);
     }
 }
