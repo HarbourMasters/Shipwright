@@ -366,7 +366,7 @@ RandomizerCheck showRandomizerCheck = RC_UNKNOWN_CHECK;
 void LogicTrackerWindow::ShowRandomizerCheck(RandomizerCheck randomizerCheck) {
     showRandomizerCheck = randomizerCheck;
 
-    auto window = Ship::Context::GetInstance()->GetWindow()->GetGui()->GetGuiWindow("Logic Tracker");
+    auto window = Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetGuiWindow("Logic Tracker");
     window->Show();
     ImGui::SetWindowFocus(window->GetName().c_str());
 }
@@ -400,8 +400,8 @@ static void CalculateShowRandomizerCheck() {
 
                 PopulateConnectionExpression(connection,
                                              { LogicRootKind::Location,
-                                               EnumToString(RandomizerRegion(randomizerRegion)).value_or(""),
-                                               EnumToString(showRandomizerCheck).value_or("") });
+                                               EnumToString(RandomizerRegion(randomizerRegion)),
+                                               EnumToString(showRandomizerCheck) });
 
                 node.Connections.emplace_back(std::move(connection));
                 logic->CurrentRegionKey = RR_NONE;
@@ -466,8 +466,8 @@ static void CalculateShowRandomizerRegion() {
         connection.AdultNightAccess = parentAccess.AdultNight;
 
         PopulateConnectionExpression(connection,
-                                     { LogicRootKind::Exit, EnumToString(entrance->GetParentRegionKey()).value_or(""),
-                                       EnumToString(entrance->GetOriginalConnectedRegionKey()).value_or("") });
+                                     { LogicRootKind::Exit, EnumToString(entrance->GetParentRegionKey()),
+                                       EnumToString(entrance->GetOriginalConnectedRegionKey()) });
 
         node.Connections.emplace_back(std::move(connection));
         logic->CurrentRegionKey = RR_NONE;
@@ -515,7 +515,7 @@ static void CalculateShowRandomizerEvent() {
         connection.AdultNightAccess = region.adultNight;
 
         PopulateConnectionExpression(
-            connection, { LogicRootKind::Event, EnumToString(eventInfo.RandomizerRegion).value_or(""), showEvent });
+            connection, { LogicRootKind::Event, EnumToString(eventInfo.RandomizerRegion), showEvent });
 
         node.Connections.emplace_back(std::move(connection));
         logic->CurrentRegionKey = RR_NONE;
@@ -1022,7 +1022,7 @@ static LogicExpression* GetExampleExpressions(index_t index) {
 
             case 29: return std::make_unique<MatchExpression<bool>>(30, std::vector<index_t>{31, 43, 54});
             case 30: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_GANON_SOUL, "RG_GANON_SOUL"}; }, "item", false);
-            case 31: return std::make_unique<MatchArm>(32, 41, false);
+            case 31: return std::make_unique<MatchArm>(32, 57, false);
             case 32: return std::make_unique<MatchArmPatterns>(std::vector<index_t>{33, 34, 35, 36, 37, 38, 39, 40});
             case 33: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_GOHMA_SOUL, "RG_GOHMA_SOUL"}; }, "RG_GOHMA_SOUL", false);
             case 34: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_KING_DODONGO_SOUL, "RG_KING_DODONGO_SOUL"}; }, "RG_KING_DODONGO_SOUL", false);
@@ -1038,16 +1038,21 @@ static LogicExpression* GetExampleExpressions(index_t index) {
             case 44: return std::make_unique<MatchArmPatterns>(std::vector<index_t>{45});
             case 45: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_GANON_SOUL, "RG_GANON_SOUL"}; }, "RG_GANON_SOUL", false);
             case 46: return std::make_unique<OrExpression>(std::vector<index_t>{47, 52});
-            case 47: return std::make_unique<ComparisonExpression>("!=", 48, 51);
+            case 47: return std::make_unique<ComparisonExpression>("==", 48, 51);
             case 48: return std::make_unique<ExternFunctionCallExpression>(empty, "setting", std::vector<index_t>{49});
             case 49: return std::make_unique<ParameterExpression>(0, "key", 50);
-            case 50: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RSK_SHUFFLE_BOSS_SOULS, "RSK_SHUFFLE_BOSS_SOULS"}; }, "RSK_SHUFFLE_BOSS_SOULS", false);
-            case 51: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RO_BOSS_SOULS_ON_PLUS_GANON, "RO_BOSS_SOULS_ON_PLUS_GANON"}; }, "RO_BOSS_SOULS_ON_PLUS_GANON", false);
+            case 50: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RSK_GANONS_SOUL, "RSK_GANONS_SOUL"}; }, "RSK_GANONS_SOUL", false);
+            case 51: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RO_GANONS_SOUL_STARTWITH, "RO_GANONS_SOUL_STARTWITH"}; }, "RO_GANONS_SOUL_STARTWITH", false);
             case 52: return std::make_unique<ExternFunctionCallExpression>(empty, "has", std::vector<index_t>{53});
-            case 53: return std::make_unique<ParameterExpression>(0, "item", 45);
+            case 53: return std::make_unique<ParameterExpression>(0, "item", 30);
             case 54: return std::make_unique<MatchArm>(55, 56, false);
             case 55: return std::make_unique<MatchArmPatterns>(std::vector<index_t>{});
             case 56: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return false; }, "never", false);
+            case 57: return std::make_unique<OrExpression>(std::vector<index_t>{58, 41});
+            case 58: return std::make_unique<NotExpression>(59);
+            case 59: return std::make_unique<ExternFunctionCallExpression>(empty, "setting", std::vector<index_t>{60});
+            case 60: return std::make_unique<ParameterExpression>(0, "key", 61);
+            case 61: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RSK_SHUFFLE_BOSS_SOULS, "RSK_SHUFFLE_BOSS_SOULS"}; }, "RSK_SHUFFLE_BOSS_SOULS", false);
 
             default: throw std::out_of_range("Invalid tracker expression index.");
         }
@@ -1222,9 +1227,8 @@ void LogicTrackerUserGuideWindow::DrawElement() {
             const value_t morphaSoul = EnumValue{RG_MORPHA_SOUL, "RG_MORPHA_SOUL"};
             const value_t bongoSoul = EnumValue{RG_BONGO_BONGO_SOUL, "RG_BONGO_BONGO_SOUL"};
             const value_t twinrovaSoul = EnumValue{RG_TWINROVA_SOUL, "RG_TWINROVA_SOUL"};
-            const value_t bossSoulSetting = EnumValue{RSK_SHUFFLE_BOSS_SOULS, "RSK_SHUFFLE_BOSS_SOULS"};
-            const value_t bossesOnly = EnumValue{RO_BOSS_SOULS_ON, "RO_BOSS_SOULS_ON"};
-            const value_t includingGanon = EnumValue{RO_BOSS_SOULS_ON_PLUS_GANON, "RO_BOSS_SOULS_ON_PLUS_GANON"};
+            const value_t ganonSoulSetting = EnumValue{RSK_GANONS_SOUL, "RSK_GANONS_SOUL"};
+            const value_t startWithGanonSoul = EnumValue{RO_GANONS_SOUL_STARTWITH, "RO_GANONS_SOUL_STARTWITH"};
             return std::to_array({
                 CreateUserGuideNode(0, "Check: ZR Frogs in the Rain",
                     CreateUserGuideRow(0, true, true, false, false, {
@@ -1283,8 +1287,15 @@ void LogicTrackerUserGuideWindow::DrawElement() {
                                 CreateUserGuideRow(39, bongoSoul, bongoSoul, bongoSoul, bongoSoul),
                                 CreateUserGuideRow(40, twinrovaSoul, twinrovaSoul, twinrovaSoul, twinrovaSoul)
                             }),
-                            CreateUserGuideRow(41, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
-                                CreateUserGuideRow(42, std::nullopt, std::nullopt, std::nullopt, std::nullopt)
+                            CreateUserGuideRow(57, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
+                                CreateUserGuideRow(58, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
+                                    CreateUserGuideRow(59, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
+                                        CreateUserGuideRow(60, std::nullopt, std::nullopt, std::nullopt, std::nullopt)
+                                    })
+                                }),
+                                CreateUserGuideRow(41, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
+                                    CreateUserGuideRow(42, std::nullopt, std::nullopt, std::nullopt, std::nullopt)
+                                })
                             })
                         }),
                         CreateUserGuideRow(43, true, true, true, true, {
@@ -1293,10 +1304,10 @@ void LogicTrackerUserGuideWindow::DrawElement() {
                             }),
                             CreateUserGuideRow(46, true, true, true, true, {
                                 CreateUserGuideRow(47, true, true, true, true, {
-                                    CreateUserGuideRow(48, bossesOnly, bossesOnly, bossesOnly, bossesOnly, {
-                                        CreateUserGuideRow(49, bossSoulSetting, bossSoulSetting, bossSoulSetting, bossSoulSetting)
+                                    CreateUserGuideRow(48, startWithGanonSoul, startWithGanonSoul, startWithGanonSoul, startWithGanonSoul, {
+                                        CreateUserGuideRow(49, ganonSoulSetting, ganonSoulSetting, ganonSoulSetting, ganonSoulSetting)
                                     }),
-                                    CreateUserGuideRow(51, includingGanon, includingGanon, includingGanon, includingGanon)
+                                    CreateUserGuideRow(51, startWithGanonSoul, startWithGanonSoul, startWithGanonSoul, startWithGanonSoul)
                                 }),
                                 CreateUserGuideRow(52, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
                                     CreateUserGuideRow(53, std::nullopt, std::nullopt, std::nullopt, std::nullopt)
@@ -1341,11 +1352,10 @@ void LogicTrackerUserGuideWindow::DrawElement() {
                     "unavailable, and Adult can use the Hammer, but Child cannot. any_age describe how "
                     "Adult can break the boulder and give Child access.");
         drawExample("Match expression example", 5,
-                    "This example shows the complete match inside has_boss_soul(item), not "
-                    "the helper's preceding shuffle-disabled alternative. The input is RG_GANON_SOUL and "
-                    "boss souls are shuffled without Ganon (RO_BOSS_SOULS_ON). None of the first arm's eight "
-                    "patterns match, so its has(item) body is blank. The Ganon arm matches; the setting "
-                    "comparison is true, skipping has(RG_GANON_SOUL) and the _: never catch-all. Results "
+                    "The input to has_boss_soul(item) is RG_GANON_SOUL, with Ganon's Soul set to Start With. "
+                    "None of the first arm's eight patterns match, so its shuffle setting and has(item) "
+                    "tests are blank. The Ganon arm matches and its setting comparison is true. That "
+                    "short-circuits has(item), and the match skips the _: never catch-all. Results "
                     "combine into All. These arms have no trailing-or fallthrough.");
         ImGui::Unindent(25.0f);
     }
