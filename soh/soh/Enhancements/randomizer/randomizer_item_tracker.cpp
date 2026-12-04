@@ -1580,6 +1580,34 @@ void UpdateVectors() {
         }
     }
 
+    // update misc window items before misc gets copied into the main window
+    if (GregDisplay() == SECTION_DISPLAY_EXTENDED_MISC_WINDOW &&
+        CVarGetInteger(CVAR_TRACKER_ITEM("DisplayType.Misc"), SECTION_DISPLAY_MAIN_WINDOW) !=
+            SECTION_DISPLAY_MAIN_WINDOW) {
+        if (std::none_of(miscItems.begin(), miscItems.end(), [](ItemTrackerItem item) {
+                return item.kind == ITEM_KIND_ITEM && item.id == ITEM_RUPEE_GREEN;
+            }))
+            miscItems.insert(miscItems.end(), gregItems.begin(), gregItems.end());
+    } else {
+        miscItems.erase(std::remove_if(miscItems.begin(), miscItems.end(),
+                                       [](ItemTrackerItem i) { return i.id == ITEM_RUPEE_GREEN; }),
+                        miscItems.end());
+    }
+
+    // if misc is separate and fishing pole isn't added, add fishing pole to misc
+    if (FishingPoleDisplay() == SECTION_DISPLAY_EXTENDED_MISC_WINDOW &&
+        CVarGetInteger(CVAR_TRACKER_ITEM("DisplayType.Misc"), SECTION_DISPLAY_MAIN_WINDOW) !=
+            SECTION_DISPLAY_MAIN_WINDOW) {
+        if (std::none_of(miscItems.begin(), miscItems.end(), [](ItemTrackerItem item) {
+                return item.kind == ITEM_KIND_ITEM && item.id == ITEM_FISHING_POLE;
+            }))
+            miscItems.insert(miscItems.end(), fishingPoleItems.begin(), fishingPoleItems.end());
+    } else {
+        miscItems.erase(std::remove_if(miscItems.begin(), miscItems.end(),
+                                       [](ItemTrackerItem i) { return i.id == ITEM_FISHING_POLE; }),
+                        miscItems.end());
+    }
+
     mainWindowItems.clear();
     if (CVarGetInteger(CVAR_TRACKER_ITEM("DisplayType.Inventory"), SECTION_DISPLAY_MAIN_WINDOW) ==
         SECTION_DISPLAY_MAIN_WINDOW) {
@@ -1636,25 +1664,12 @@ void UpdateVectors() {
         mainWindowItems.insert(mainWindowItems.end(), scarecrowsSongItems.begin(), scarecrowsSongItems.end());
     }
 
-    // if we're adding greg to the misc window,
-    // and misc isn't on the main window,
-    // and it doesn't already have greg, add him
-    if (GregDisplay() == SECTION_DISPLAY_EXTENDED_MISC_WINDOW &&
-        CVarGetInteger(CVAR_TRACKER_ITEM("DisplayType.Misc"), SECTION_DISPLAY_MAIN_WINDOW) !=
-            SECTION_DISPLAY_MAIN_WINDOW) {
-        if (std::none_of(miscItems.begin(), miscItems.end(), [](ItemTrackerItem item) {
-                return item.kind == ITEM_KIND_ITEM && item.id == ITEM_RUPEE_GREEN;
-            }))
-            miscItems.insert(miscItems.end(), gregItems.begin(), gregItems.end());
-    } else {
-        miscItems.erase(std::remove_if(miscItems.begin(), miscItems.end(),
-                                       [](ItemTrackerItem i) { return i.id == ITEM_RUPEE_GREEN; }),
-                        miscItems.end());
-    }
-
     bool newRowAdded = false;
-    // if we're adding greg to the main window
-    if (GregDisplay() == SECTION_DISPLAY_EXTENDED_MAIN_WINDOW) {
+    // misc window items fall back to the main window when misc is on it
+    if (GregDisplay() == SECTION_DISPLAY_EXTENDED_MAIN_WINDOW ||
+        (GregDisplay() == SECTION_DISPLAY_EXTENDED_MISC_WINDOW &&
+         CVarGetInteger(CVAR_TRACKER_ITEM("DisplayType.Misc"), SECTION_DISPLAY_MAIN_WINDOW) ==
+             SECTION_DISPLAY_MAIN_WINDOW)) {
         if (!newRowAdded) {
             // insert empty items until we're on a new row for greg
             while (mainWindowItems.size() % 6) {
@@ -1681,21 +1696,11 @@ void UpdateVectors() {
         mainWindowItems.insert(mainWindowItems.end(), triforcePieces.begin(), triforcePieces.end());
     }
 
-    // if misc is separate and fishing pole isn't added, add fishing pole to misc
-    if (FishingPoleDisplay() == SECTION_DISPLAY_EXTENDED_MISC_WINDOW &&
-        CVarGetInteger(CVAR_TRACKER_ITEM("DisplayType.Misc"), SECTION_DISPLAY_MAIN_WINDOW) !=
-            SECTION_DISPLAY_MAIN_WINDOW) {
-        if (std::none_of(miscItems.begin(), miscItems.end(), [](ItemTrackerItem item) {
-                return item.kind == ITEM_KIND_ITEM && item.id == ITEM_FISHING_POLE;
-            }))
-            miscItems.insert(miscItems.end(), fishingPoleItems.begin(), fishingPoleItems.end());
-    } else {
-        miscItems.erase(std::remove_if(miscItems.begin(), miscItems.end(),
-                                       [](ItemTrackerItem i) { return i.id == ITEM_FISHING_POLE; }),
-                        miscItems.end());
-    }
     // add fishing pole to main window
-    if (FishingPoleDisplay() == SECTION_DISPLAY_EXTENDED_MAIN_WINDOW) {
+    if (FishingPoleDisplay() == SECTION_DISPLAY_EXTENDED_MAIN_WINDOW ||
+        (FishingPoleDisplay() == SECTION_DISPLAY_EXTENDED_MISC_WINDOW &&
+         CVarGetInteger(CVAR_TRACKER_ITEM("DisplayType.Misc"), SECTION_DISPLAY_MAIN_WINDOW) ==
+             SECTION_DISPLAY_MAIN_WINDOW)) {
         if (!newRowAdded) {
             while (mainWindowItems.size() % 6) {
                 mainWindowItems.push_back(ITEM_TRACKER_ITEM(ITEM_NONE, "", 0, DrawItem));
