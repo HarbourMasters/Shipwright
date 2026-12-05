@@ -16,7 +16,6 @@ extern PlayState* gPlayState;
 }
 
 // generic grotto event list
-std::vector<EventAccess> grottoEvents;
 
 bool EventAccess::CheckConditionAtAgeTime(bool& age, bool& time) {
     logic->IsChild = false;
@@ -882,11 +881,6 @@ void RegionTable_Init() {
     using namespace Rando;
     ctx = Context::GetInstance().get();
     logic = ctx->GetLogic(); // RANDOTODO do not hardcode, instead allow accepting a Logic class somehow
-    grottoEvents = {
-        EVENT_ACCESS(LOGIC_FAIRY_ACCESS, logic->CallGossipFairy() || logic->CanUse(RG_STICKS)),
-        EVENT_ACCESS(LOGIC_BUG_ACCESS, logic->CanCutShrubs()),
-        EVENT_ACCESS(LOGIC_FISH_ACCESS, true),
-    };
     // Clear the array from any previous playthrough attempts. This is important so that
     // locations which appear in both MQ and Vanilla dungeons don't get set in both areas.
     areaTable.fill(Region("Invalid Region", SCENE_ID_MAX, {}, {}, {}));

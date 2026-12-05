@@ -689,31 +689,6 @@ bool Logic::CanUse(RandomizerGet itemName) {
     }
 }
 
-bool Logic::HasProjectile(HasProjectileAge age) {
-    return HasExplosives() ||
-           (age == HasProjectileAge::Child && (CanUse(RG_FAIRY_SLINGSHOT) || CanUse(RG_BOOMERANG))) ||
-           (age == HasProjectileAge::Adult && (CanUse(RG_HOOKSHOT) || CanUse(RG_FAIRY_BOW))) ||
-           (age == HasProjectileAge::Both && (CanUse(RG_FAIRY_SLINGSHOT) || CanUse(RG_BOOMERANG)) &&
-            (CanUse(RG_HOOKSHOT) || CanUse(RG_FAIRY_BOW))) ||
-           (age == HasProjectileAge::Either &&
-            (CanUse(RG_FAIRY_SLINGSHOT) || CanUse(RG_BOOMERANG) || CanUse(RG_HOOKSHOT) || CanUse(RG_FAIRY_BOW)));
-}
-
-bool Logic::CanGroundJump(bool hasBombflower) {
-    return ctx->GetTrickOption(RT_GROUND_JUMP) && CanStandingShield() &&
-           (CanUse(RG_BOMB_BAG) || (hasBombflower && HasItem(RG_GORONS_BRACELET)));
-}
-
-bool Logic::CanGroundJumpslash(bool hasBombflower) {
-    return ctx->GetTrickOption(RT_GROUND_JUMP_HARD) && CanStandingShield() && CanJumpslash() &&
-           (CanUse(RG_BOMB_BAG) || (hasBombflower && HasItem(RG_GORONS_BRACELET)));
-}
-
-bool Logic::CanMidairGroundJump(bool hasBombflower) {
-    return ctx->GetTrickOption(RT_GROUND_JUMP_HARD) && CanStandingShield() && CanUse(RG_HOVER_BOOTS) &&
-           (CanUse(RG_BOMB_BAG) || (hasBombflower && HasItem(RG_GORONS_BRACELET)));
-}
-
 bool Logic::CanMegajump(bool needsBunny, bool hasBombflower) {
     return ctx->GetTrickOption(RT_DAMAGE_BOOST_SIMPLE) && TakeDamage(DAMAGE_NO_FAIRY) &&
            (BunnyHood() || (!needsBunny && ctx->GetTrickOption(RT_HOVER_BOOST_SIMPLE) && CanUse(RG_HOVER_BOOTS))) &&
@@ -726,62 +701,8 @@ bool Logic::CanBunnyMegaJumpslash(bool hasBombflower) {
            (HasExplosives() || (hasBombflower && HasItem(RG_GORONS_BRACELET)));
 }
 
-bool Logic::CanMegadive(bool fallDamage, bool hasBombflower) {
-    return ctx->GetTrickOption(RT_DAMAGE_BOOST_SIMPLE) &&
-           (HasExplosives() || (hasBombflower && HasItem(RG_GORONS_BRACELET))) &&
-           (EffectiveHealth() > 16 || CanUse(RG_NAYRUS_LOVE) ||
-            (EffectiveHealth() > 8 && (fallDamage || CanUse(RG_BOTTLE_WITH_FAIRY))));
-}
-
-bool Logic::CanMidairDamageBoost(bool hasBombflower) {
-    return ctx->GetTrickOption(RT_DAMAGE_BOOST_SIMPLE) && CanJumpslash() && TakeDamage(DAMAGE_NO_FAIRY) &&
-           (CanUse(RG_BOMBCHU_5) ||
-            (CanStandingShield() && (CanUse(RG_BOMB_BAG) || (hasBombflower && HasItem(RG_GORONS_BRACELET)))));
-}
-
-bool Logic::CanOpenUnderwaterChest() {
-    return ctx->GetTrickOption(RT_OPEN_UNDERWATER_CHEST) && CanUse(RG_IRON_BOOTS) && CanUse(RG_HOOKSHOT) &&
-           HasItem(RG_OPEN_CHEST);
-}
-
 bool Logic::CanOpenLargeChest() {
     return CheckRandoInf(RAND_INF_CAN_OPEN_LARGE_CHEST);
-}
-
-uint8_t GetDifficultyValueFromString(Rando::Option& glitchOption) {
-    return 0;
-}
-
-// todo rewrite glitch section
-
-bool Logic::CanEquipSwap(RandomizerGet itemName) {
-    if (!HasItem(itemName))
-        return false;
-
-    if (CanDoGlitch(GlitchType::EquipSwapDins) || CanDoGlitch(GlitchType::EquipSwap))
-        return true;
-
-    return false;
-}
-
-bool Logic::CanDoGlitch(GlitchType glitch) {
-    // TODO: Uncomment when glitches are implemented
-    switch (glitch) {
-        case GlitchType::EquipSwapDins:
-            return ((IsAdult && HasItem(RG_DINS_FIRE)) || (IsChild && (HasItem(RG_STICKS) || HasItem(RG_DINS_FIRE)))) &&
-                   false;           // GlitchEquipSwapDins;
-        case GlitchType::EquipSwap: // todo: add bunny hood to adult item equippable list and child trade item to child
-                                    // item equippable list
-            return ((IsAdult && (HasItem(RG_DINS_FIRE) || HasItem(RG_FARORES_WIND) || HasItem(RG_NAYRUS_LOVE))) ||
-                    (IsChild && (HasItem(RG_STICKS) || HasItem(RG_FAIRY_SLINGSHOT) || HasItem(RG_BOOMERANG) ||
-                                 HasBottle() || CanUse(RG_NUTS) || HasItem(RG_FAIRY_OCARINA) ||
-                                 HasItem(RG_LENS_OF_TRUTH) || HasExplosives() || GetAmmo(ITEM_BEAN) > 0 ||
-                                 HasItem(RG_DINS_FIRE) || HasItem(RG_FARORES_WIND) || HasItem(RG_NAYRUS_LOVE)))) &&
-                   false; // GlitchEquipSwap;
-    }
-
-    // Shouldn't be reached
-    return false;
 }
 
 // RANDOTODO quantity is a placeholder for proper ammo use calculation logic. in time will want updating to account for
@@ -1146,68 +1067,6 @@ bool Logic::CanKillEnemy(RandomizerEnemy enemy, EnemyDistance distance, bool wal
     }
 }
 
-// It is rare for Pass Enemy to need distance, this only happens when the enemy blocks a platform and you can't reach it
-// before it blocks you an example is the Big Skulltula in water room of MQ deku, which is out of sword swing height but
-// blocks off the whole SoT block Can we get past this enemy in a tight space?
-bool Logic::CanPassEnemy(RandomizerEnemy enemy, EnemyDistance distance, bool wallOrFloor) {
-    if (CanKillEnemy(enemy, distance, wallOrFloor)) {
-        return true;
-    }
-    switch (enemy) {
-        case RE_GOLD_SKULLTULA:
-        case RE_GOHMA_LARVA:
-        case RE_LIZALFOS:
-        case RE_DODONGO: // RANDOTODO do dodongos block the way in tight corridors?
-        case RE_MAD_SCRUB:
-        case RE_KEESE:
-        case RE_FIRE_KEESE:
-        case RE_BLUE_BUBBLE:
-        case RE_DEAD_HAND:
-        case RE_DEKU_BABA:
-        case RE_WITHERED_DEKU_BABA:
-        case RE_STALFOS:
-        case RE_FLARE_DANCER:
-        case RE_WOLFOS:
-        case RE_WHITE_WOLFOS:
-        case RE_FLOORMASTER:
-        case RE_MEG:
-        case RE_ARMOS:
-        case RE_FREEZARD:
-        case RE_SPIKE:
-        case RE_DARK_LINK:
-        case RE_ANUBIS:
-        case RE_WALLMASTER:
-        case RE_PURPLE_LEEVER:
-        case RE_OCTOROK:
-            return true;
-        case RE_GERUDO_GUARD:
-            return ctx->GetTrickOption(RT_PASS_GUARDS_WITH_NOTHING) || HasItem(RG_GERUDO_MEMBERSHIP_CARD) ||
-                   CanUse(RG_FAIRY_BOW) || CanUse(RG_HOOKSHOT);
-        case RE_BREAK_ROOM_GUARD:
-            return HasItem(RG_GERUDO_MEMBERSHIP_CARD) || CanUse(RG_FAIRY_BOW) || CanUse(RG_HOOKSHOT);
-        case RE_BIG_SKULLTULA:
-            // hammer jumpslash can pass, but only on flat land where you can kill with hammer swing
-            return CanUse(RG_NUTS) || CanUse(RG_BOOMERANG) ||
-                   (ctx->GetTrickOption(RT_BIG_SKULLTULA_PAUSE_LIFT) && wallOrFloor && distance == ED_CLOSE);
-        case RE_LIKE_LIKE:
-            return CanUse(RG_HOOKSHOT) || CanUse(RG_BOOMERANG);
-        case RE_GIBDO:
-        case RE_REDEAD:
-            // You can move slowly to avoid getting screamed at
-            return true; // CanUse(RG_HOOKSHOT) || CanUse(RG_SUNS_SONG);
-        case RE_IRON_KNUCKLE:
-        case RE_BIG_OCTO:
-        case RE_WALLTULA: // consistent with RT_SPIRIT_WALL
-            return false;
-        case RE_GREEN_BUBBLE:
-            return TakeDamage() || CanUse(RG_NUTS) || CanUse(RG_BOOMERANG) || CanUse(RG_HOOKSHOT);
-        default:
-            SPDLOG_ERROR("CanPassEnemy reached `default`.");
-            assert(false);
-            return false;
-    }
-}
-
 // Can we avoid this enemy while climbing up a wall, or doing a difficult platforming challenge?
 // use grounded if the challenge is such that the enemy interferes even if it cannot hit link out of the air
 bool Logic::CanAvoidEnemy(RandomizerEnemy enemy, EnemyDistance distance, bool grounded, uint8_t quantity) {
@@ -1292,74 +1151,6 @@ bool Logic::CanAvoidEnemy(RandomizerEnemy enemy, EnemyDistance distance, bool gr
     }
 }
 
-bool Logic::CanGetEnemyDrop(RandomizerEnemy enemy, EnemyDistance distance, bool aboveLink) {
-    if (!CanKillEnemy(enemy, distance)) {
-        return false;
-    }
-    // RANDOTODO assumption broke with RC_WATER_TEMPLE_GS_BEHIND_GATE, redesign GS helpers
-    if (distance <= ED_MASTER_SWORD_JUMPSLASH) {
-        return true;
-    }
-    bool drop = false;
-    switch (enemy) {
-        case RE_GOLD_SKULLTULA:
-            switch (distance) {
-                case ED_CLOSE:
-                case ED_SHORT_JUMPSLASH:
-                case ED_MASTER_SWORD_JUMPSLASH:
-                case ED_LONG_JUMPSLASH:
-                case ED_BOMB_THROW:
-                case ED_BOOMERANG:
-                    drop = drop || CanUse(RG_BOOMERANG);
-                    [[fallthrough]];
-                case ED_HOOKSHOT:
-                    drop = drop || CanUse(RG_HOOKSHOT);
-                    [[fallthrough]];
-                case ED_LONGSHOT:
-                    drop = drop || CanUse(RG_LONGSHOT);
-                    [[fallthrough]];
-                case ED_FAR:
-                    break;
-                    // RANDOTODO double check all jumpslash kills that might be out of jump/backflip range
-            }
-            return drop;
-            break;
-        case RE_KEESE:
-        case RE_FIRE_KEESE:
-        case RE_GUAY:
-            return true;
-        default:
-            return aboveLink || (distance <= ED_BOOMERANG && CanUse(RG_BOOMERANG));
-    }
-}
-
-bool Logic::CanBreakMudWalls() {
-    return BlastOrSmash() || (ctx->GetTrickOption(RT_BLUE_FIRE_MUD_WALLS) && BlueFire());
-}
-
-bool Logic::CanGetDekuBabaSticks() {
-    return CanUseSword() || CanUse(RG_BOOMERANG);
-}
-
-bool Logic::CanGetDekuBabaNuts() {
-    return CanJumpslash() || CanUse(RG_FAIRY_SLINGSHOT) || CanUse(RG_FAIRY_BOW) || HasExplosives() ||
-           CanUse(RG_DINS_FIRE);
-}
-
-bool Logic::CanHitEyeTargets() {
-    return CanUse(RG_FAIRY_BOW) || CanUse(RG_FAIRY_SLINGSHOT);
-}
-
-bool Logic::CanDetonateBombFlowers() {
-    return CanUse(RG_FAIRY_BOW) || HasExplosives() || CanUse(RG_DINS_FIRE);
-}
-
-bool Logic::CanDetonateUprightBombFlower() {
-    return CanDetonateBombFlowers() || HasItem(RG_GORONS_BRACELET) ||
-           (ctx->GetTrickOption(RT_BLUE_FIRE_MUD_WALLS) && CanUse(RG_BOTTLE_WITH_BLUE_FIRE) &&
-            (EffectiveHealth() > 8 || CanUse(RG_NAYRUS_LOVE)));
-}
-
 bool Logic::BeanPlanted(LogicVal beanEvent) {
     // rely on Get, rest is to track bean being planted out of logic
     if (Get(beanEvent)) {
@@ -1389,111 +1180,6 @@ bool Logic::BeanPlanted(LogicVal beanEvent) {
     return swch >> patch->swchFlag & 1;
 }
 
-bool Logic::CanMeleeRecoilHover(RandoRecoilRequirements req) {
-    if (!(CanUse(RG_HOVER_BOOTS) && ctx->GetTrickOption(RT_HOVER_BOOST_SIMPLE))) {
-        return false;
-    }
-    bool can = false;
-    switch (req) {
-        case RECOIL_SWORD:
-            can = CanJumpslash();
-            break;
-        case RECOIL_SWORD_AND_SHIELD:
-            // hammer without shield gives better recoils than sword and shield
-            can = (CanJumpslash() && CanStandingShield());
-            [[fallthrough]];
-        case RECOIL_HAMMER:
-            can = can || CanUse(RG_MEGATON_HAMMER);
-            break;
-        case RECOIL_HAMMER_AND_SHIELD:
-            can = (CanUse(RG_MEGATON_HAMMER) && CanStandingShield());
-        default:
-            break;
-    }
-    return can;
-}
-
-// some actors seem to normalise recoil distance, so the only thing that can matter is attack range
-bool Logic::CanRecoilHoverFromActor(RandoActorRecoilRequirements req) {
-    if (!(CanUse(RG_HOVER_BOOTS) && ctx->GetTrickOption(RT_HOVER_BOOST_SIMPLE))) {
-        return false;
-    }
-    bool can = false;
-    switch (req) {
-        case ARECOIL_LONG_AND_SHIELD:
-            can = (CanUse(RG_STICKS) || CanUse(RG_BIGGORON_SWORD)) && CanStandingShield();
-            break;
-        case ARECOIL_SHORT:
-            can = CanUse(RG_MEGATON_HAMMER) || CanUse(RG_KOKIRI_SWORD);
-            [[fallthrough]];
-        case ARECOIL_MASTER:
-            can = can || CanUse(RG_MASTER_SWORD);
-            [[fallthrough]];
-        case ARECOIL_LONG:
-            can = can || CanUse(RG_STICKS) || CanUse(RG_BIGGORON_SWORD);
-            break;
-        default:
-            break;
-    }
-    return can;
-}
-
-bool Logic::CanRecoilHover(RandoRecoilRequirements req, bool bombFlower) {
-    if (!(CanUse(RG_HOVER_BOOTS) && ctx->GetTrickOption(RT_HOVER_BOOST_SIMPLE))) {
-        return false;
-    }
-    switch (req) {
-        case RECOIL_SWORD:
-            if (CanJumpslash()) {
-                return true;
-            }
-            break;
-        case RECOIL_SWORD_AND_SHIELD:
-            // hammer without shield gives better recoils than sword and shield
-            if (CanJumpslash() && CanStandingShield()) {
-                return true;
-            }
-            [[fallthrough]];
-        case RECOIL_HAMMER:
-            if (CanUse(RG_MEGATON_HAMMER)) {
-                return true;
-            }
-            break;
-        case RECOIL_HAMMER_AND_SHIELD:
-            if (CanUse(RG_MEGATON_HAMMER) && CanStandingShield()) {
-                return true;
-            }
-        case RECOIL_MAX:
-            break;
-    }
-    if (ctx->GetTrickOption(RT_DAMAGE_BOOST_SIMPLE) && TakeDamage(DAMAGE_NO_FAIRY) &&
-        (HasExplosives() || (bombFlower && HasItem(RG_GORONS_BRACELET)))) {
-        return true;
-    }
-    return false;
-}
-
-bool Logic::CanBombRecoilHover(bool bombFlower) {
-    return ctx->GetTrickOption(RT_DAMAGE_BOOST_SIMPLE) && ctx->GetTrickOption(RT_HOVER_BOOST_SIMPLE) &&
-           CanUse(RG_HOVER_BOOTS) && HasExplosives() && TakeDamage(DAMAGE_NO_FAIRY);
-}
-
-bool Logic::Water3FCentralToHighEmblem() {
-    if (ctx->GetDungeon(WATER_TEMPLE)->IsMQ()) {
-        return CanUse(RG_HOOKSHOT) || (IsAdult && CanUse(RG_HOVER_BOOTS)) ||
-               ((IsAdult || BunnyHood()) && ctx->GetTrickOption(RT_WATER_HIGH_EMBLEM_JUMP)) || CanMegajump() ||
-               CanMidairGroundJump();
-    } else {
-        return (IsAdult && CanUse(RG_HOVER_BOOTS)) || CanMidairGroundJump() || CanMegajump() ||
-               ((Get(LOGIC_WATER_SCARECROW) && CanUse(RG_HOOKSHOT)) ||
-                ((IsAdult || BunnyHood()) && ctx->GetTrickOption(RT_WATER_HIGH_EMBLEM_JUMP)));
-    }
-}
-
-bool Logic::WaterRisingTargetTo3FCentral() {
-    return CanUse(RG_LONGSHOT) || CanRecoilHover(RECOIL_HAMMER) || CanMegajump(true);
-}
-
 /* Water level has 7 events that govern its logic.
  * LOGIC_WATER_LOW, LOGIC_WATER_MIDDLE say that the player for sure can set the water to this level
  * the COULD varients of these 2, as well as LOGIC_WATER_HIGH instead check for if using those emblems would be possible
@@ -1513,46 +1199,6 @@ bool Logic::WaterRisingTargetTo3FCentral() {
  * These exist because we can deduce we have access from knowing we always have access to a water level, and can then
  * change it as needed
  */
-bool Logic::WaterLevel(RandoWaterLevel level) {
-    switch (level) {
-        case WL_LOW:
-            return Get(LOGIC_WATER_LOW) ||
-                   // if we could get LOW from HIGH and HIGH from MID, then we can move to LOW from any water level
-                   (Get(LOGIC_WATER_COULD_LOW_FROM_HIGH) &&
-                    (Get(LOGIC_WATER_COULD_HIGH_FROM_MID) || Get(LOGIC_WATER_HIGH)) && CanUse(RG_ZELDAS_LULLABY));
-        case WL_LOW_OR_MID:
-            return Get(LOGIC_WATER_LOW) || Get(LOGIC_WATER_MIDDLE) ||
-                   // The water level is either at HIGH, in which case we can set it to LOW, LOW, or MID, so we only
-                   // have to check COULD_LOW and ZL
-                   ((Get(LOGIC_WATER_COULD_LOW_FROM_HIGH) || Get(LOGIC_WATER_LOW)) && CanUse(RG_ZELDAS_LULLABY));
-        case WL_MID:
-            return Get(LOGIC_WATER_MIDDLE) ||
-                   // LOGIC_WATER_COULD_MIDDLE is LOGIC_WATER_COULD_MIDDLE_FROM_LOW in practice, due to WL_LOW being a
-                   // hard requirement for WL_MID
-                   (Get(LOGIC_WATER_LOW) && Get(LOGIC_WATER_COULD_MIDDLE)) ||
-                   // If we have COULD_MIDDLE, we know we could move to LOW from HIGH,
-                   // we're either already MID, on LOW can set MID, or on HIGH so you can set LOW and thus MID.
-                   ((Get(LOGIC_WATER_COULD_LOW_FROM_HIGH) || Get(LOGIC_WATER_COULD_LOW)) &&
-                    Get(LOGIC_WATER_COULD_MIDDLE) && CanUse(RG_ZELDAS_LULLABY));
-        case WL_HIGH:
-            // If we don't have ZL, we're stuck on high anyway, so we only need to check for if we can reset it to high
-            return Get(LOGIC_WATER_HIGH) ||
-                   // If water is MID and we COULD_HIGH_FROM_MID, then if water is MID we can set it HIGH
-                   // so we only need to check if we could make it MID from LOW
-                   (Get(LOGIC_WATER_COULD_HIGH_FROM_MID) && Get(LOGIC_WATER_COULD_MIDDLE));
-        case WL_HIGH_OR_MID:
-            // If we don't have ZL, we're stuck on high anyway, so we only need to check for if we can reset it to high
-            return Get(LOGIC_WATER_MIDDLE) || Get(LOGIC_WATER_HIGH) ||
-                   // The water level is either at LOW, in which case COULD_MIDDLE can set it to MID, MID, or HIGH, so
-                   // we only have to check COULD_MIDDLE if we don't have ZL, then we are at high, so we can skip that
-                   // too
-                   (Get(LOGIC_WATER_COULD_MIDDLE));
-    }
-    SPDLOG_ERROR("WaterLevel reached `return false;`. Missing case for a Water Level");
-    assert(false);
-    return false;
-}
-
 Logic::Logic() {
 }
 
@@ -1601,11 +1247,6 @@ bool Logic::CanJumpslashExceptHammer() {
 
 bool Logic::CanJumpslash() {
     return CanJumpslashExceptHammer() || CanUse(RG_MEGATON_HAMMER);
-}
-
-bool Logic::CanClearStalagmite() {
-    return CanJumpslash() || HasExplosives() || CanUse(RG_GIANTS_KNIFE) ||
-           (ctx->GetTrickOption(RT_ICE_STALAGMITE_HOOKSHOT) && CanUse(RG_HOOKSHOT));
 }
 
 bool Logic::CanHitSwitch(EnemyDistance distance, bool inWater) {
@@ -1692,64 +1333,6 @@ bool Logic::ScarecrowsSong() {
            (!ctx->GetOption(RSK_SHUFFLE_SCARECROWS_SONG) && Get(LOGIC_CHILD_SCARECROW) && Get(LOGIC_ADULT_SCARECROW));
 }
 
-bool Logic::BlueFire() {
-    return CanUse(RG_BOTTLE_WITH_BLUE_FIRE) || (ctx->GetOption(RSK_BLUE_FIRE_ARROWS) && CanUse(RG_ICE_ARROWS));
-}
-
-bool Logic::CanBreakPots(EnemyDistance distance, bool wallOrFloor, bool inWater) {
-    bool hit = false;
-    switch (distance) {
-        case ED_CLOSE:
-            hit = HasItem(RG_POWER_BRACELET);
-            [[fallthrough]];
-        case ED_SHORT_JUMPSLASH:
-            hit = hit || CanUse(RG_KOKIRI_SWORD) || CanUse(RG_MEGATON_HAMMER) || CanUse(RG_GIANTS_KNIFE);
-            [[fallthrough]];
-        case ED_MASTER_SWORD_JUMPSLASH:
-            hit = hit || CanUse(RG_MASTER_SWORD);
-            [[fallthrough]];
-        case ED_LONG_JUMPSLASH:
-            hit = hit || CanUse(RG_BIGGORON_SWORD) || CanUse(RG_STICKS);
-            [[fallthrough]];
-        case ED_BOMB_THROW:
-            hit = hit || (!inWater && CanUse(RG_BOMB_BAG));
-            [[fallthrough]];
-        case ED_BOOMERANG:
-            hit = hit || CanUse(RG_BOOMERANG);
-            [[fallthrough]];
-        case ED_HOOKSHOT:
-            hit = hit || CanUse(RG_HOOKSHOT);
-            [[fallthrough]];
-        case ED_LONGSHOT:
-            hit = hit || CanUse(RG_LONGSHOT);
-            [[fallthrough]];
-        case ED_FAR:
-            hit = hit || CanUse(RG_FAIRY_SLINGSHOT) || CanUse(RG_FAIRY_BOW);
-            break;
-    }
-    return hit || (wallOrFloor && CanUse(RG_BOMBCHU_5));
-}
-
-bool Logic::CanBreakCrates() {
-    return true;
-}
-
-bool Logic::CanBreakSmallCrates() {
-    return CanJumpslash() || HasExplosives() || HasItem(RG_POWER_BRACELET);
-}
-
-bool Logic::CanBreakRocks() {
-    return BlastOrSmash() || HasItem(RG_POWER_BRACELET);
-}
-
-bool Logic::CanBonkTrees() {
-    return true;
-}
-
-bool Logic::CanRead() {
-    return true;
-}
-
 bool Logic::HasExplosives() {
     return CanUse(RG_BOMB_BAG) || CanUse(RG_BOMBCHU_5);
 }
@@ -1758,30 +1341,8 @@ bool Logic::BlastOrSmash() {
     return HasExplosives() || CanUse(RG_MEGATON_HAMMER);
 }
 
-bool Logic::CanSpawnSoilSkull(RandomizerGet bean) {
-    return IsChild && CanUse(RG_BOTTLE_WITH_BUGS) && HasItem(bean);
-}
-
 bool Logic::CanReflectNuts() {
     return CanUse(RG_DEKU_SHIELD) || (IsAdult && HasItem(RG_HYLIAN_SHIELD));
-}
-
-bool Logic::CanCutShrubs() {
-    return CanUse(RG_KOKIRI_SWORD) || CanUse(RG_BOOMERANG) || HasExplosives() || CanUse(RG_MASTER_SWORD) ||
-           CanUse(RG_MEGATON_HAMMER) || CanUse(RG_BIGGORON_SWORD) || CanUse(RG_GIANTS_KNIFE) ||
-           HasItem(RG_GORONS_BRACELET);
-}
-
-bool Logic::CanStunDeku() {
-    return CanAttack() || CanUse(RG_NUTS) || CanReflectNuts();
-}
-
-bool Logic::CallGossipFairyExceptSuns() {
-    return CanUse(RG_ZELDAS_LULLABY) || CanUse(RG_EPONAS_SONG) || CanUse(RG_SONG_OF_TIME);
-}
-
-bool Logic::CallGossipFairy() {
-    return CallGossipFairyExceptSuns() || CanUse(RG_SUNS_SONG);
 }
 
 // Our health pool in OoT health units (16 per heart). Environmental damage, such as the hot/cold and
@@ -1863,33 +1424,8 @@ bool Logic::CanVoid() {
     return Health() > (FULL_HEART_HEALTH >> (HasItem(RG_DOUBLE_DEFENSE) ? 1 : 0));
 }
 
-bool Logic::CanOpenBombGrotto() {
-    return BlastOrSmash() && (HasItem(RG_STONE_OF_AGONY) || ctx->GetTrickOption(RT_GROTTOS_WITHOUT_AGONY));
-}
-
-bool Logic::CanOpenStormsGrotto() {
-    return CanUse(RG_SONG_OF_STORMS) && (HasItem(RG_STONE_OF_AGONY) || ctx->GetTrickOption(RT_GROTTOS_WITHOUT_AGONY));
-}
-
-bool Logic::CanGetNightTimeGS() {
-    return AtNight && (CanUse(RG_SUNS_SONG) || !ctx->GetOption(RSK_SKULLS_SUNS_SONG));
-}
-
-bool Logic::CanBreakUpperBeehives() {
-    return HookshotOrBoomerang() || (ctx->GetTrickOption(RT_BOMBCHU_BEEHIVES) && CanUse(RG_BOMBCHU_5)) ||
-           (ctx->GetOption(RSK_SLINGBOW_BREAK_BEEHIVES) && (CanUse(RG_FAIRY_BOW) || CanUse(RG_FAIRY_SLINGSHOT)));
-}
-
-bool Logic::CanBreakLowerBeehives() {
-    return CanBreakUpperBeehives() || CanUse(RG_BOMB_BAG);
-}
-
 bool Logic::HasFireSource() {
     return CanUse(RG_DINS_FIRE) || CanUse(RG_FIRE_ARROWS);
-}
-
-bool Logic::HasFireSourceWithTorch() {
-    return HasFireSource() || CanUse(RG_STICKS);
 }
 
 bool Logic::SunlightArrows() {
@@ -1901,22 +1437,8 @@ bool Logic::BunnyHood() {
     return ctx->GetOption(RSK_BUNNY_HOOD) && CanUse(RG_BUNNY_HOOD);
 }
 
-// Hovering with the extra speed the hood gives
-bool Logic::BunnyHovers() {
-    return CanUse(RG_HOVER_BOOTS) && BunnyHood();
-}
-
 bool Logic::CanStandingShield() {
     return CanUse(RG_MIRROR_SHIELD) || (IsAdult && HasItem(RG_HYLIAN_SHIELD)) || CanUse(RG_DEKU_SHIELD);
-}
-
-bool Logic::CanShield() {
-    return CanUse(RG_MIRROR_SHIELD) || HasItem(RG_HYLIAN_SHIELD) || CanUse(RG_DEKU_SHIELD);
-}
-
-bool Logic::CanUseProjectile() {
-    return HasExplosives() || CanUse(RG_FAIRY_BOW) || CanUse(RG_HOOKSHOT) || CanUse(RG_FAIRY_SLINGSHOT) ||
-           CanUse(RG_BOOMERANG);
 }
 
 bool Logic::CanBuildRainbowBridge() {
@@ -3059,22 +2581,6 @@ bool Logic::ReachScarecrow() {
     return ScarecrowsSong() && CanUse(RG_HOOKSHOT);
 }
 
-bool Logic::ReachDistantScarecrow() {
-    return ScarecrowsSong() && CanUse(RG_LONGSHOT);
-}
-
-bool Logic::CanClimbLadder() {
-    return HasItem(RG_CLIMB) || (ctx->GetTrickOption(RT_HOOKSHOT_LADDERS) && CanUse(RG_HOOKSHOT));
-}
-
-bool Logic::CanClimbHighLadder() {
-    return HasItem(RG_CLIMB) || (ctx->GetTrickOption(RT_HOOKSHOT_LADDERS) && CanUse(RG_LONGSHOT));
-}
-
-bool Logic::SummonEpona() {
-    return IsAdult && Get(LOGIC_FREED_EPONA) && CanUse(RG_EPONAS_SONG);
-}
-
 bool Logic::IsReverseAccessPossible() {
     // If we ever allow dungeon entrances to connect to boss rooms directly in dungeon chains, or for 1 boss door to
     // lead to another dungeons boss door, add RSK_MIX_DUNGEON_ENTRANCES to the final condition
@@ -3086,62 +2592,6 @@ bool Logic::IsReverseAccessPossible() {
              (ctx->GetOption(RSK_MIX_OVERWORLD_ENTRANCES) || ctx->GetOption(RSK_MIX_INTERIOR_ENTRANCES))));
 }
 
-bool Logic::DMCUpperToPots() {
-    return CanUse(RG_HOVER_BOOTS) || BunnyHood() ||
-           (IsAdult &&
-            ((Get(LOGIC_DMC_BOULDER)) || (ctx->GetTrickOption(RT_DMC_BOULDER_SKIP) /* && CanUse(RG_ROLL)*/)));
-}
-
-bool Logic::DMCPotsToPad() {
-    return CanUse(RG_HOVER_BOOTS) || (BunnyHood() && (IsAdult || HasItem(RG_CLIMB))) || CanUse(RG_HOOKSHOT) ||
-           CanMegajump() ||
-           (IsAdult && ((CanShield() && ctx->GetTrickOption(RT_DMC_BOLERO_JUMP) && HasItem(RG_POWER_BRACELET)) ||
-                        (HasItem(RG_CLIMB) && CanMidairDamageBoost())));
-}
-
-bool Logic::DMCPadToPots() {
-    return (CanUse(RG_HOVER_BOOTS) && (IsAdult || (HasItem(RG_CLIMB) /*&& can roll or bunny*/))) ||
-           CanUse(RG_HOOKSHOT) || (IsAdult && BunnyHood() && HasItem(RG_CLIMB));
-}
-
-// via scarecrow or bunny megajump
-bool Logic::DMCUpperToPad() {
-    return (TakeDamage() && ctx->GetTrickOption(RT_UNINTUITIVE_JUMPS) &&
-            ((IsAdult && ReachDistantScarecrow()) ||
-             (((IsAdult && CanMegajump(true)) || CanBombRecoilHover() || CanBunnyMegaJumpslash()) &&
-              EffectiveHealth() > 24))) ||
-           CanMegajump(true);
-}
-
-bool Logic::DMCHoverToPoH() {
-    return (ctx->GetTrickOption(RT_DMC_HOVER_BEAN_POH) && CanUse(RG_HOVER_BOOTS)) || CanMegajump() ||
-           (IsAdult &&
-            (CanMidairDamageBoost() || (CanUse(RG_BOMB_BAG) && CanUse(RG_BOMBCHU_5) && CanStandingShield())));
-}
-
-bool Logic::DMCPadToFarPlatform() {
-    // you can go this way as child easily with a bunny megajump, but not the reverse.
-    // the difference is ledge grab angles so there's probably some way to make it
-    return (IsAdult && (ReachDistantScarecrow() || CanBombRecoilHover())) || CanMegajump(true);
-}
-
-// adult + hookshot may be unintuitive
-bool Logic::ForestMQNEToNWViaWell() {
-    return (((HasItem(RG_CLIMB) && (Get(LOGIC_FOREST_DRAINED_WELL) || HasItem(RG_BRONZE_SCALE))) ||
-             (IsAdult && CanUse(RG_HOOKSHOT)) || CanUse(RG_LONGSHOT)) &&
-            (Get(LOGIC_FOREST_DRAINED_WELL) || (CanUse(RG_IRON_BOOTS) && WaterTimer() >= 16))) ||
-           (HasItem(RG_GOLDEN_SCALE) && HasItem(RG_CLIMB) && WaterTimer() >= 16);
-}
-
-bool Logic::ForestMQNWToNEViaWell() {
-    return HasItem(RG_CLIMB) &&
-           (Get(LOGIC_FOREST_DRAINED_WELL) ||
-            (WaterTimer() >= 16 &&
-             (HasItem(RG_GOLDEN_SCALE) ||
-              (HasItem(RG_BRONZE_SCALE) && (CanUse(RG_IRON_BOOTS) || CanUse(RG_LONGSHOT) ||
-                                            (ctx->GetTrickOption(RT_FOREST_WELL_SWIM) && CanUse(RG_HOOKSHOT)))))));
-}
-
 bool Logic::SpiritExplosiveKeyLogic() {
     return SmallKeys(SCENE_SPIRIT_TEMPLE, HasExplosives() ? 1 : 2);
 }
@@ -3149,15 +2599,6 @@ bool Logic::SpiritExplosiveKeyLogic() {
 bool Logic::SpiritWestToSkull() {
     return (IsAdult && (ctx->GetTrickOption(RT_SPIRIT_STATUE_JUMP) || BunnyHood())) || CanUse(RG_HOVER_BOOTS) ||
            ReachScarecrow() || CanMegajump();
-}
-
-bool Logic::SpiritSunBlockSouthLedge() {
-    // also possible to do a backwalk hover + backflip if you equip hovers as you start backwalk to accelerate faster
-    return HasItem(RG_POWER_BRACELET) || IsAdult || CanKillEnemy(RE_BEAMOS) || BunnyHovers() ||
-           (CanUse(RG_HOOKSHOT) &&
-            (HasFireSource() ||
-             (Get(LOGIC_SPIRIT_SUN_BLOCK_TORCH) &&
-              (CanUse(RG_STICKS) || (ctx->GetTrickOption(RT_SPIRIT_SUN_CHEST) && CanUse(RG_FAIRY_BOW))))));
 }
 
 bool Logic::SpiritEastToSwitch() {
@@ -3182,24 +2623,6 @@ bool Logic::MQSpiritStatueSouthDoor() {
                                CanUse(RG_SONG_OF_TIME) && (HasItem(RG_CLIMB) || CanUse(RG_HOOKSHOT)));
 }
 
-bool Logic::MQSpirit4KeyColossus() {
-    // !QUANTUM LOGIC!
-    // We only need 4 keys and the ability to reach both hands for adult to logically be able to drop down onto Desert
-    // Colossus This is because there are only 3 keys that can be wasted without opening up either this lock to East
-    // hand, or the West Hand lock through Sun Block Room and both directions allow you to drop onto colossus
-    // CanKillEnemy(RE_FLOORMASTER) is implied
-    return CanAvoidEnemy(RE_BEAMOS, ED_CLOSE, true, 4) && CanUse(RG_SONG_OF_TIME) && CanJumpslash() &&
-           (HasItem(RG_POWER_BRACELET) || SunlightArrows()) &&
-           (ctx->GetTrickOption(RT_LENS_SPIRIT_MQ) || CanUse(RG_LENS_OF_TRUTH)) && CanKillEnemy(RE_IRON_KNUCKLE) &&
-           CanUse(RG_HOOKSHOT);
-}
-
-bool Logic::MQSpirit4KeyWestHand() {
-    // !QUANTUM LOGIC!
-    // Continuing from MQSpirit4KeyColossus, if we also have a longshot, we can go from the East hand to the West hand,
-    // meaning we always have access to East Hand
-    return CanUse(RG_LONGSHOT) && MQSpirit4KeyColossus();
-}
 // This version of the function handles Shared Access for child, based on what adult could do if they existed
 bool Logic::CouldMQSpirit4KeyWestHand() {
     return CanAvoidEnemy(RE_BEAMOS, ED_CLOSE, true, 4) && CanUse(RG_SONG_OF_TIME) &&
