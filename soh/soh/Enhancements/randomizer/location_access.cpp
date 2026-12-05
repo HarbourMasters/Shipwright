@@ -4,6 +4,7 @@
 #include "soh/Enhancements/randomizer/SeedContext.h"
 #include "soh/Enhancements/randomizer/entrance.h"
 
+#include "logic/generated/soh/functions.gen.h"
 #include "logic/generated/soh/regions.gen.h"
 
 #include <fstream>
@@ -616,124 +617,124 @@ std::map<RandomizerRegion, SpiritLogicData> Region::spiritLogicData = {
     //Vanilla Child uses ExplosiveKeyLogic here because they need to exist for shared adult checks
     {RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F,       {5, 0, 3, 0,
                                                  []{return true;},
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult);},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult);},
                                              }},
     {RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F,       {5, 0, 3, 0,
-                                                 []{return logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT);},
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult);},
+                                                 []{return logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT);},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult);},
                                              }},
     {RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM,        {5, 0, 3, 0,
                                                  []{return false;},
-                                                 []{return logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT);},
-                                                 []{return logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult);},
+                                                 []{return logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT);},
+                                                 []{return can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult);},
                                              }},
     {RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD,     {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult);},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult);},
                                              }},
     {RR_SPIRIT_TEMPLE_INNER_WEST_HAND,       {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult);},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult);},
                                              }},
     {RR_SPIRIT_TEMPLE_GS_LEDGE,              {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic() && logic->SpiritWestToSkull() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return logic->SpiritExplosiveKeyLogic() && logic->SpiritWestToSkull() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->SpiritWestToSkull() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult));},
+                                                 []{return spirit_explosive_key_logic() && spirit_west_to_skull() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return spirit_explosive_key_logic() && spirit_west_to_skull() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return spirit_west_to_skull() && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult));},
                                              }},
     {RR_SPIRIT_TEMPLE_STATUE_ROOM,           {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic();},
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return spirit_explosive_key_logic();},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
                                                  []{return true;},
                                              }},
     {RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE, {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return (((logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT)) || logic->CanUse(RG_HOVER_BOOTS)) && logic->HasItem(RG_POWER_BRACELET)) || (logic->CanKillEnemy(RE_BEAMOS) && logic->CanUse(RG_LONGSHOT));},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return (((logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT)) || can_use(RG_HOVER_BOOTS)) && logic->HasItem(RG_POWER_BRACELET)) || (can_kill(RE_BEAMOS, ED_CLOSE, true, 1, false, false) && can_use(RG_LONGSHOT));},
                                              }},
     {RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS,      {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->SpiritExplosiveKeyLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return (((logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT)) || logic->CanUse(RG_HOVER_BOOTS)) && logic->HasItem(RG_POWER_BRACELET)) || (logic->CanKillEnemy(RE_BEAMOS) && logic->CanUse(RG_LONGSHOT));},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return spirit_explosive_key_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return (((logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT)) || can_use(RG_HOVER_BOOTS)) && logic->HasItem(RG_POWER_BRACELET)) || (can_kill(RE_BEAMOS, ED_CLOSE, true, 1, false, false) && can_use(RG_LONGSHOT));},
                                              }},
     {RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND,      {5, 5, 3, 3,
-                                                 []{return logic->OuterWestHandLogic();},
-                                                 []{return logic->OuterWestHandLogic();},
-                                                 []{return logic->OuterWestHandLogic();},
+                                                 []{return outer_west_hand_logic();},
+                                                 []{return outer_west_hand_logic();},
+                                                 []{return outer_west_hand_logic();},
                                              }},
     {RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT,     {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic() && logic->CanUse(RG_HOOKSHOT) && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult);},
+                                                 []{return spirit_explosive_key_logic() && can_use(RG_HOOKSHOT) && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult);},
                                              }},
     {RR_SPIRIT_TEMPLE_INNER_LEFT_HAND,       {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic() && logic->CanUse(RG_HOOKSHOT) && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult);},
+                                                 []{return spirit_explosive_key_logic() && can_use(RG_HOOKSHOT) && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult);},
                                              }},
     {RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH,       {5, 0, 3, 0,
-                                                 []{return logic->SpiritExplosiveKeyLogic() && logic->CanUse(RG_HOOKSHOT) && logic->SpiritEastToSwitch();},
-                                                 []{return logic->SpiritEastToSwitch() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->SpiritEastToSwitch() && (logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult));}}},
+                                                 []{return spirit_explosive_key_logic() && can_use(RG_HOOKSHOT) && spirit_east_to_switch();},
+                                                 []{return spirit_east_to_switch() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return spirit_east_to_switch() && (can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult));}}},
 
     {RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT,    {5, 5, 3, 3,
-                                                 []{return logic->SpiritHandToArch();},
-                                                 []{return logic->SpiritHandToArch();},
-                                                 []{return logic->SpiritHandToArch();},
+                                                 []{return spirit_hand_to_arch(ctx->GetDungeon(Rando::SPIRIT_TEMPLE)->IsMQ());},
+                                                 []{return spirit_hand_to_arch(ctx->GetDungeon(Rando::SPIRIT_TEMPLE)->IsMQ());},
+                                                 []{return spirit_hand_to_arch(ctx->GetDungeon(Rando::SPIRIT_TEMPLE)->IsMQ());},
                                              }},
     //MQ
     {RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE,    {7, 6, 7, 7,
-                                                 []{return logic->StatueRoomMQKeyLogic();},
-                                                 []{return logic->SmallKeys(SCENE_SPIRIT_TEMPLE, 6) && logic->CanHitSwitch() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT));},
-                                                 []{return logic->StatueRoomMQKeyLogic() && logic->CanHitSwitch() && ((logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT)) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult));},
+                                                 []{return statue_room_mq_key_logic();},
+                                                 []{return logic->SmallKeys(SCENE_SPIRIT_TEMPLE, 6) && can_hit_switch(ED_CLOSE, false) && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT));},
+                                                 []{return statue_room_mq_key_logic() && can_hit_switch(ED_CLOSE, false) && ((logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT)) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult));},
                                              }},
     {RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR,       {7, 6, 7, 7,
-                                                 []{return logic->StatueRoomMQKeyLogic() && logic->CanHitSwitch() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return logic->SmallKeys(SCENE_SPIRIT_TEMPLE, 6) && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT));},
-                                                 []{return logic->StatueRoomMQKeyLogic() && ((logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT)) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult));},
+                                                 []{return statue_room_mq_key_logic() && can_hit_switch(ED_CLOSE, false) && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return logic->SmallKeys(SCENE_SPIRIT_TEMPLE, 6) && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT));},
+                                                 []{return statue_room_mq_key_logic() && ((logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT)) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult));},
                                              }},
     {RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD,  {7, 0, 0, 0,
-                                                 []{return logic->CanHitSwitch() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT);},
-                                                 []{return logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult);},
+                                                 []{return can_hit_switch(ED_CLOSE, false) && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT);},
+                                                 []{return logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult);},
                                              }},
     {RR_SPIRIT_TEMPLE_MQ_POT_LEDGE,          {7, 0, 0, 0,
-                                                 []{return logic->CanHitSwitch() && logic->MQSpiritWestToPots() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return logic->MQSpiritWestToPots() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT));},
-                                                 []{return logic->CanUse(RG_HOVER_BOOTS) || ((logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult)) && logic->MQSpiritWestToPots());},
+                                                 []{return can_hit_switch(ED_CLOSE, false) && mq_spirit_west_to_pots() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return mq_spirit_west_to_pots() && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT));},
+                                                 []{return can_use(RG_HOVER_BOOTS) || ((logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || (bunny_hood() && can_jumpslash() && logic->IsAdult)) && mq_spirit_west_to_pots());},
                                              }},
     {RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND,   {7, 0, 0, 0,
-                                                 []{return logic->CanHitSwitch() && logic->MQSpiritWestToPots() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return logic->MQSpiritWestToPots() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT));},
-                                                 []{return logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult) || ((logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT)) && (logic->IsAdult || logic->CanJumpslash() || logic->BunnyHood()));},
+                                                 []{return can_hit_switch(ED_CLOSE, false) && mq_spirit_west_to_pots() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return mq_spirit_west_to_pots() && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT));},
+                                                 []{return can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult) || ((logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT)) && (logic->IsAdult || can_jumpslash() || bunny_hood()));},
                                              }},
     {RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM,        {7, 0, 0, 0,
-                                                 []{return logic->CanHitSwitch() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
+                                                 []{return can_hit_switch(ED_CLOSE, false) && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
                                                  []{return true;},
                                                  []{return true;},
                                              }},
     {RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM,     {7, 0, 0, 0,
-                                                 []{return logic->CanHitSwitch() && logic->MQSpiritStatueToSunBlock() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT));},
-                                                 []{return logic->MQSpiritStatueToSunBlock() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT));},
-                                                 []{return logic->MQSpiritStatueToSunBlock() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult));},
+                                                 []{return can_hit_switch(ED_CLOSE, false) && mq_spirit_statue_to_sun_block() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT));},
+                                                 []{return mq_spirit_statue_to_sun_block() && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT));},
+                                                 []{return mq_spirit_statue_to_sun_block() && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult));},
                                              }},
     {RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND,   {7, 7, 4, 4,
-                                                 []{return logic->CanHitSwitch() && logic->OuterWestHandMQLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
-                                                 []{return logic->OuterWestHandMQLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT));},
-                                                 []{return logic->OuterWestHandMQLogic() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_HOOKSHOT) || logic->CanUse(RG_HOVER_BOOTS) || (logic->BunnyHood() && logic->CanJumpslash() && logic->IsAdult));},
+                                                 []{return can_hit_switch(ED_CLOSE, false) && outer_west_hand_mq_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && logic->HasItem(RG_POWER_BRACELET);},
+                                                 []{return outer_west_hand_mq_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT));},
+                                                 []{return outer_west_hand_mq_logic() && (logic->HasItem(RG_CLIMB) || can_use(RG_HOOKSHOT) || can_use(RG_HOVER_BOOTS) || (bunny_hood() && can_jumpslash() && logic->IsAdult));},
                                              }},
     {RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR,    {7, 0, 0, 0,
-                                                 []{return logic->CanHitSwitch() && (logic->HasItem(RG_CLIMB) || logic->CanUse(RG_LONGSHOT)) && areaTable[RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR].AnyAgeTime([]{return logic->MQSpiritStatueSouthDoor();});},
+                                                 []{return can_hit_switch(ED_CLOSE, false) && (logic->HasItem(RG_CLIMB) || can_use(RG_LONGSHOT)) && areaTable[RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR].AnyAgeTime([]{return mq_spirit_statue_south_door();});},
                                                  []{return true;},
-                                                 []{return areaTable[RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR].AnyAgeTime([]{return logic->MQSpiritStatueSouthDoor();});},
+                                                 []{return areaTable[RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR].AnyAgeTime([]{return mq_spirit_statue_south_door();});},
                                              }},
     {RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ, {7, 7, 4, 4,
-                                                 []{return logic->SpiritHandToArch();},
-                                                 []{return logic->SpiritHandToArch();},
-                                                 []{return logic->SpiritHandToArch();},
+                                                 []{return spirit_hand_to_arch(ctx->GetDungeon(Rando::SPIRIT_TEMPLE)->IsMQ());},
+                                                 []{return spirit_hand_to_arch(ctx->GetDungeon(Rando::SPIRIT_TEMPLE)->IsMQ());},
+                                                 []{return spirit_hand_to_arch(ctx->GetDungeon(Rando::SPIRIT_TEMPLE)->IsMQ());},
                                              }},
 };
 // clang-format on
@@ -743,7 +744,7 @@ bool SpiritCertainAccess(RandomizerRegion region) {
     if (logic->IsChild) {
         uint8_t keys = curRegionData.childKeys;
         uint8_t revKeys = curRegionData.childRevKeys;
-        bool knownFrontAccess = logic->Get(LOGIC_FORWARDS_SPIRIT_CHILD) || !logic->IsReverseAccessPossible();
+        bool knownFrontAccess = logic->Get(LOGIC_FORWARDS_SPIRIT_CHILD) || !is_reverse_access_possible();
         // If we have enough keys that an age cannot be kept out, we have Certain Access
         // otherwise if we have entered in reverse and can reach from the face, we have Certain Access
         return ((knownFrontAccess && curRegionData.childAccess()) && logic->SmallKeys(SCENE_SPIRIT_TEMPLE, keys)) ||
@@ -754,7 +755,7 @@ bool SpiritCertainAccess(RandomizerRegion region) {
     } else {
         uint8_t keys = curRegionData.adultKeys;
         uint8_t revKeys = curRegionData.adultRevKeys;
-        bool knownFrontAccess = logic->Get(LOGIC_FORWARDS_SPIRIT_ADULT) || !logic->IsReverseAccessPossible();
+        bool knownFrontAccess = logic->Get(LOGIC_FORWARDS_SPIRIT_ADULT) || !is_reverse_access_possible();
         // If we have enough keys that an age cannot be kept out, we have Certain Access
         // otherwise if we have entered in reverse and can reach from the face, we have Certain Access
         return ((knownFrontAccess && curRegionData.adultAccess()) && logic->SmallKeys(SCENE_SPIRIT_TEMPLE, keys)) ||
@@ -819,14 +820,14 @@ bool SpiritShared(RandomizerRegion region, ConditionFn condition, bool anyAge, R
             // If Adult can get there and get the check, we can get the check in logic
             // If reverse spirit is also possible, we need to make sure Adult can get it via reverse entry too
             result = (curRegionData.adultAccess() &&
-                      (!logic->IsReverseAccessPossible() || curRegionData.reverseAccess) && condition()) ||
+                      (!is_reverse_access_possible() || curRegionData.reverseAccess) && condition()) ||
                      (otherRegion != RR_NONE &&
                       (Region::spiritLogicData[otherRegion].adultAccess() &&
-                       (!logic->IsReverseAccessPossible() || Region::spiritLogicData[otherRegion].reverseAccess()) &&
+                       (!is_reverse_access_possible() || Region::spiritLogicData[otherRegion].reverseAccess()) &&
                        otherCondition())) ||
                      (thirdRegion != RR_NONE &&
                       (Region::spiritLogicData[thirdRegion].adultAccess() &&
-                       (!logic->IsReverseAccessPossible() || Region::spiritLogicData[thirdRegion].reverseAccess()) &&
+                       (!is_reverse_access_possible() || Region::spiritLogicData[thirdRegion].reverseAccess()) &&
                        thirdCondition()));
         }
     } else if (areaTable[region].Adult() && pastAdult) {
@@ -843,14 +844,14 @@ bool SpiritShared(RandomizerRegion region, ConditionFn condition, bool anyAge, R
             // If Child can get there and get the check, we can get the check in logic
             // If reverse spirit is also possible, we need to make sure Child can get it via reverse entry too
             result = (curRegionData.childAccess() &&
-                      (!logic->IsReverseAccessPossible() || curRegionData.reverseAccess()) && condition()) ||
+                      (!is_reverse_access_possible() || curRegionData.reverseAccess()) && condition()) ||
                      (otherRegion != RR_NONE &&
                       (Region::spiritLogicData[otherRegion].childAccess() &&
-                       (!logic->IsReverseAccessPossible() || Region::spiritLogicData[otherRegion].reverseAccess()) &&
+                       (!is_reverse_access_possible() || Region::spiritLogicData[otherRegion].reverseAccess()) &&
                        otherCondition())) ||
                      (thirdRegion != RR_NONE &&
                       (Region::spiritLogicData[thirdRegion].childAccess() &&
-                       (!logic->IsReverseAccessPossible() || Region::spiritLogicData[thirdRegion].reverseAccess()) &&
+                       (!is_reverse_access_possible() || Region::spiritLogicData[thirdRegion].reverseAccess()) &&
                        thirdCondition()));
         }
     }

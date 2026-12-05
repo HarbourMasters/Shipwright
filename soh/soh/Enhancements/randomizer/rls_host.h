@@ -144,16 +144,8 @@ inline int health() {
     return logic->Health();
 }
 
-inline int dungeon_count() {
-    return logic->DungeonCount();
-}
-
 inline int stone_count() {
     return logic->StoneCount();
-}
-
-inline int medallion_count() {
-    return logic->MedallionCount();
 }
 
 inline int fire_timer() {
