@@ -33,4 +33,4 @@ CLANG_FORMAT="${CLANG_FORMAT:-clang-format-14}"
 # or a quoted path with spaces; the NUL-separated file list reaches
 # xargs over the pipe, so it never passes through eval
 
-find soh -type f \( -name "*.c" -o -name "*.cpp" -o \( \( -name "*.h" -o -name "*.hpp" \) ! -path "soh/src/*" ! -path "soh/include/*" \) \) ! -path "soh/assets/*" -print0 | eval "xargs -0 $CLANG_FORMAT -i --verbose"
+find soh -type f \( -name "*.c" -o -name "*.cpp" -o \( \( -name "*.h" -o -name "*.hpp" \) ! -path "soh/src/*" ! -path "soh/include/*" \) \) ! -path "soh/assets/*" ! -path "soh/soh/Enhancements/randomizer/logic/*" -print0 | eval "xargs -0 $CLANG_FORMAT -i --verbose"

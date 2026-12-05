@@ -249,7 +249,6 @@ class Region {
 };
 
 extern std::array<Region, RR_MAX> areaTable;
-extern std::vector<EventAccess> grottoEvents;
 
 bool AnyAgeTime(ConditionFn condition);
 bool SpiritShared(
@@ -257,7 +256,6 @@ bool SpiritShared(
     ConditionFn otherCondition = [] { return false; }, RandomizerRegion thirdRegion = RR_NONE,
     ConditionFn thirdCondition = [] { return false; });
 bool SpiritCertainAccess(RandomizerRegion region);
-bool DMCPadToPots();
 bool CanPlantBean(RandomizerGet bean);
 
 namespace Regions {
@@ -271,41 +269,3 @@ void RegionTable_Init();
 Region* RegionTable(const RandomizerRegion regionKey);
 std::vector<Rando::Entrance*> GetShuffleableEntrances(Rando::EntranceType type, bool onlyPrimary = true);
 Rando::Entrance* GetEntrance(RandomizerRegion source, RandomizerRegion destination);
-
-void RegionTable_Init_Root();
-// Overworld
-void RegionTable_Init_KokiriForest();
-void RegionTable_Init_LostWoods();
-void RegionTable_Init_SacredForestMeadow();
-void RegionTable_Init_HyruleField();
-void RegionTable_Init_LakeHylia();
-void RegionTable_Init_LonLonRanch();
-void RegionTable_Init_Market();
-void RegionTable_Init_TempleOfTime();
-void RegionTable_Init_CastleGrounds();
-void RegionTable_Init_Kakariko();
-void RegionTable_Init_Graveyard();
-void RegionTable_Init_DeathMountainTrail();
-void RegionTable_Init_GoronCity();
-void RegionTable_Init_DeathMountainCrater();
-void RegionTable_Init_ZoraRiver();
-void RegionTable_Init_ZorasDomain();
-void RegionTable_Init_ZorasFountain();
-void RegionTable_Init_GerudoValley();
-void RegionTable_Init_GerudoFortress();
-void RegionTable_Init_HauntedWasteland();
-void RegionTable_Init_DesertColossus();
-// Dungeons
-void RegionTable_Init_DekuTree();
-void RegionTable_Init_DodongosCavern();
-void RegionTable_Init_JabuJabusBelly();
-void RegionTable_Init_ForestTemple();
-void RegionTable_Init_FireTemple();
-void RegionTable_Init_WaterTemple();
-void RegionTable_Init_SpiritTemple();
-void RegionTable_Init_ShadowTemple();
-void RegionTable_Init_BottomOfTheWell();
-void RegionTable_Init_IceCavern();
-void RegionTable_Init_ThievesHideout();
-void RegionTable_Init_GerudoTrainingGround();
-void RegionTable_Init_GanonsCastle();
