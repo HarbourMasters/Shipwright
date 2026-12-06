@@ -1407,7 +1407,7 @@ void AudioLoad_Init(void* heap, size_t heapSize) {
         int j = i - startingSeqNum;
         SequenceData* sDat = ResourceMgr_LoadSeqPtrByName(customSeqList[j]);
         // Read before the branch below rewrites numFonts.
-        u8 isStreamed = (sDat->numFonts == -1);
+        bool isStreamed = sDat->numFonts == -1;
 
         if (sDat->numFonts == -1) {
             uint8_t crcBytes[sizeof(uint64_t)];
