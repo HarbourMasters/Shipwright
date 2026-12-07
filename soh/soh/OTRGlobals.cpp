@@ -1407,7 +1407,6 @@ std::unordered_map<ItemID, GetItemID> ItemIDtoGetItemIDMap{
     { ITEM_STICK_UPGRADE_30, GI_STICK_UPGRADE_30 },
     { ITEM_STONE_OF_AGONY, GI_STONE_OF_AGONY },
     { ITEM_SWORD_BGS, GI_SWORD_BGS },
-    { ITEM_SWORD_BGS, GI_SWORD_KNIFE },
     { ITEM_SWORD_BROKEN, GI_SWORD_BROKEN },
     { ITEM_SWORD_KOKIRI, GI_SWORD_KOKIRI },
     { ITEM_TUNIC_GORON, GI_TUNIC_GORON },
@@ -1894,6 +1893,10 @@ extern "C" void Graph_ProcessGfxCommands(Gfx* commands) {
     // OTRTODO: FIGURE OUT END FRAME POINT
     /* if (OTRGlobals::Instance->context->lastScancode != -1)
          OTRGlobals::Instance->context->lastScancode = -1;*/
+}
+
+extern "C" int32_t GfxGetCurrentGameTick() {
+    return gPlayState != nullptr ? static_cast<int32_t>(gPlayState->gameplayFrames) : 0;
 }
 
 extern "C" void OTRGetPixelDepthPrepare(float x, float y) {
