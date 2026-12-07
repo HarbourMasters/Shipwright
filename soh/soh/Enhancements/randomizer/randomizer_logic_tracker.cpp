@@ -398,10 +398,9 @@ static void CalculateShowRandomizerCheck() {
                 connection.AdultDayAccess = region.adultDay;
                 connection.AdultNightAccess = region.adultNight;
 
-                PopulateConnectionExpression(connection,
-                                             { LogicRootKind::Location,
-                                               EnumToString(RandomizerRegion(randomizerRegion)),
-                                               EnumToString(showRandomizerCheck) });
+                PopulateConnectionExpression(connection, { LogicRootKind::Location,
+                                                           EnumToString(RandomizerRegion(randomizerRegion)),
+                                                           EnumToString(showRandomizerCheck) });
 
                 node.Connections.emplace_back(std::move(connection));
                 logic->CurrentRegionKey = RR_NONE;
@@ -465,9 +464,8 @@ static void CalculateShowRandomizerRegion() {
         connection.AdultDayAccess = parentAccess.AdultDay;
         connection.AdultNightAccess = parentAccess.AdultNight;
 
-        PopulateConnectionExpression(connection,
-                                     { LogicRootKind::Exit, EnumToString(entrance->GetParentRegionKey()),
-                                       EnumToString(entrance->GetOriginalConnectedRegionKey()) });
+        PopulateConnectionExpression(connection, { LogicRootKind::Exit, EnumToString(entrance->GetParentRegionKey()),
+                                                   EnumToString(entrance->GetOriginalConnectedRegionKey()) });
 
         node.Connections.emplace_back(std::move(connection));
         logic->CurrentRegionKey = RR_NONE;
@@ -514,8 +512,8 @@ static void CalculateShowRandomizerEvent() {
         connection.AdultDayAccess = region.adultDay;
         connection.AdultNightAccess = region.adultNight;
 
-        PopulateConnectionExpression(
-            connection, { LogicRootKind::Event, EnumToString(eventInfo.RandomizerRegion), showEvent });
+        PopulateConnectionExpression(connection,
+                                     { LogicRootKind::Event, EnumToString(eventInfo.RandomizerRegion), showEvent });
 
         node.Connections.emplace_back(std::move(connection));
         logic->CurrentRegionKey = RR_NONE;

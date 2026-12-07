@@ -2607,7 +2607,8 @@ void CheckTrackerSettingsWindow::DrawElement() {
                                     .Color(THEME_COLOR)
                                     .Tooltip("Open the Logic Tracker user guide and examples.");
         if (UIWidgets::Button("User Guide", userGuideOptions)) {
-            auto window = Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetGuiWindow("Logic Tracker User Guide");
+            auto window =
+                Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetGuiWindow("Logic Tracker User Guide");
             window->Show();
             ImGui::SetWindowFocus(window->GetName().c_str());
         }
