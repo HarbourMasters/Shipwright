@@ -70,7 +70,7 @@ extern "C" void ObjTsubo_RandomizerDraw(Actor* thisx, PlayState* play) {
                     break;
             }
         } else {
-            gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gPotMajorDL);
+            gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gPotStandardDL);
         }
     } else {
         gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gPotDL);

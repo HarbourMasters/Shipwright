@@ -47,34 +47,39 @@ extern "C" void ObjKibako2_RandomizerDraw(Actor* thisx, PlayState* play) {
         return;
     }
 
-    GetItemEntry crateItem =
-        Rando::Context::GetInstance()->GetFinalGIEntry(crateIdentity->randomizerCheck, true, GI_NONE);
-    getItemCategory = Randomizer_AdjustItemCategory(crateItem);
+    if (useMatchContents) {
+        GetItemEntry crateItem =
+            Rando::Context::GetInstance()->GetFinalGIEntry(crateIdentity->randomizerCheck, true, GI_NONE);
+        getItemCategory = Randomizer_AdjustItemCategory(crateItem);
 
-    // Change texture
-    switch (getItemCategory) {
-        case ITEM_CATEGORY_MAJOR:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeMajorCrateDL);
-            break;
-        case ITEM_CATEGORY_SKULLTULA_TOKEN:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeTokenCrateDL);
-            break;
-        case ITEM_CATEGORY_SMALL_KEY:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeSmallKeyCrateDL);
-            break;
-        case ITEM_CATEGORY_BOSS_KEY:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeBossKeyCrateDL);
-            break;
-        case ITEM_CATEGORY_HEALTH:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeHeartCrateDL);
-            break;
-        case ITEM_CATEGORY_LESSER:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeMinorCrateDL);
-            break;
-        case ITEM_CATEGORY_JUNK:
-        default:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeJunkCrateDL);
-            break;
+        // Change texture
+        switch (getItemCategory) {
+            case ITEM_CATEGORY_MAJOR:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeMajorCrateDL);
+                break;
+            case ITEM_CATEGORY_SKULLTULA_TOKEN:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeTokenCrateDL);
+                break;
+            case ITEM_CATEGORY_SMALL_KEY:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeSmallKeyCrateDL);
+                break;
+            case ITEM_CATEGORY_BOSS_KEY:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeBossKeyCrateDL);
+                break;
+            case ITEM_CATEGORY_HEALTH:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeHeartCrateDL);
+                break;
+            case ITEM_CATEGORY_LESSER:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeMinorCrateDL);
+                break;
+            case ITEM_CATEGORY_JUNK:
+            default:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeJunkCrateDL);
+                break;
+        }
+    } else {
+        Gfx_DrawDListOpa(play, (Gfx*)gLargeRandoCrateDL);
+        return;
     }
 }
 
@@ -103,34 +108,39 @@ extern "C" void ObjKibako_RandomizerDraw(Actor* thisx, PlayState* play) {
         return;
     }
 
-    GetItemEntry smallCrateItem =
-        Rando::Context::GetInstance()->GetFinalGIEntry(crateIdentity->randomizerCheck, true, GI_NONE);
-    getItemCategory = Randomizer_AdjustItemCategory(smallCrateItem);
+    if (useMatchContents) {
+        GetItemEntry smallCrateItem =
+            Rando::Context::GetInstance()->GetFinalGIEntry(crateIdentity->randomizerCheck, true, GI_NONE);
+        getItemCategory = Randomizer_AdjustItemCategory(smallCrateItem);
 
-    // Change texture
-    switch (getItemCategory) {
-        case ITEM_CATEGORY_MAJOR:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallMajorCrateDL);
-            break;
-        case ITEM_CATEGORY_SKULLTULA_TOKEN:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallTokenCrateDL);
-            break;
-        case ITEM_CATEGORY_SMALL_KEY:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallSmallKeyCrateDL);
-            break;
-        case ITEM_CATEGORY_BOSS_KEY:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallBossKeyCrateDL);
-            break;
-        case ITEM_CATEGORY_HEALTH:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallHeartCrateDL);
-            break;
-        case ITEM_CATEGORY_LESSER:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallMinorCrateDL);
-            break;
-        case ITEM_CATEGORY_JUNK:
-        default:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallJunkCrateDL);
-            break;
+        // Change texture
+        switch (getItemCategory) {
+            case ITEM_CATEGORY_MAJOR:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallMajorCrateDL);
+                break;
+            case ITEM_CATEGORY_SKULLTULA_TOKEN:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallTokenCrateDL);
+                break;
+            case ITEM_CATEGORY_SMALL_KEY:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallSmallKeyCrateDL);
+                break;
+            case ITEM_CATEGORY_BOSS_KEY:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallBossKeyCrateDL);
+                break;
+            case ITEM_CATEGORY_HEALTH:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallHeartCrateDL);
+                break;
+            case ITEM_CATEGORY_LESSER:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallMinorCrateDL);
+                break;
+            case ITEM_CATEGORY_JUNK:
+            default:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallJunkCrateDL);
+                break;
+        }
+    } else {
+        Gfx_DrawDListOpa(play, (Gfx*)gSmallRandoCrateDL);
+        return;
     }
 }
 

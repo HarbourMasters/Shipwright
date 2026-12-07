@@ -7,6 +7,7 @@
 #include "item_category_adj.h"
 #include "soh/Enhancements/randomizer/randomizer.h"
 #include "soh/Enhancements/randomizer/RCToRandInf.h"
+#include "soh/Enhancements/enhancementTypes.h"
 #include "soh/ShipInit.hpp"
 
 extern "C" {
