@@ -819,8 +819,8 @@ bool SpiritShared(RandomizerRegion region, ConditionFn condition, bool anyAge, R
 
             // If Adult can get there and get the check, we can get the check in logic
             // If reverse spirit is also possible, we need to make sure Adult can get it via reverse entry too
-            result = (curRegionData.adultAccess() &&
-                      (!is_reverse_access_possible() || curRegionData.reverseAccess) && condition()) ||
+            result = (curRegionData.adultAccess() && (!is_reverse_access_possible() || curRegionData.reverseAccess) &&
+                      condition()) ||
                      (otherRegion != RR_NONE &&
                       (Region::spiritLogicData[otherRegion].adultAccess() &&
                        (!is_reverse_access_possible() || Region::spiritLogicData[otherRegion].reverseAccess()) &&
@@ -843,8 +843,8 @@ bool SpiritShared(RandomizerRegion region, ConditionFn condition, bool anyAge, R
 
             // If Child can get there and get the check, we can get the check in logic
             // If reverse spirit is also possible, we need to make sure Child can get it via reverse entry too
-            result = (curRegionData.childAccess() &&
-                      (!is_reverse_access_possible() || curRegionData.reverseAccess()) && condition()) ||
+            result = (curRegionData.childAccess() && (!is_reverse_access_possible() || curRegionData.reverseAccess()) &&
+                      condition()) ||
                      (otherRegion != RR_NONE &&
                       (Region::spiritLogicData[otherRegion].childAccess() &&
                        (!is_reverse_access_possible() || Region::spiritLogicData[otherRegion].reverseAccess()) &&
