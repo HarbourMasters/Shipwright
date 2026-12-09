@@ -24,14 +24,11 @@ void FrameInterpolation_RecordOpenChild(const void* a, int b);
 void FrameInterpolation_RecordCloseChild(void);
 }
 
-static const ALIGN_ASSET(2) char kMarketMinimapDayTex[] =
-    "__OTR__textures/map_grand_static/gMarketDayMinimapTex";
+static const ALIGN_ASSET(2) char kMarketMinimapDayTex[] = "__OTR__textures/map_grand_static/gMarketDayMinimapTex";
 
-static const ALIGN_ASSET(2) char kMarketMinimapNightTex[] =
-    "__OTR__textures/map_grand_static/gMarketNightMinimapTex";
+static const ALIGN_ASSET(2) char kMarketMinimapNightTex[] = "__OTR__textures/map_grand_static/gMarketNightMinimapTex";
 
-static const ALIGN_ASSET(2) char kMarketRuinsMinimapTex[] =
-    "__OTR__textures/map_grand_static/gMarketRuinsMinimapTex";
+static const ALIGN_ASSET(2) char kMarketRuinsMinimapTex[] = "__OTR__textures/map_grand_static/gMarketRuinsMinimapTex";
 
 static const ALIGN_ASSET(2) char kMarketEntranceDayTex[] =
     "__OTR__textures/map_grand_static/gMarketEntranceDayMinimapTex";
@@ -42,8 +39,7 @@ static const ALIGN_ASSET(2) char kMarketEntranceNightTex[] =
 static const ALIGN_ASSET(2) char kMarketEntranceRuinsTex[] =
     "__OTR__textures/map_grand_static/gMarketEntranceRuinsMinimapTex";
 
-static const ALIGN_ASSET(2) char kToTEntranceDayTex[] =
-    "__OTR__textures/map_grand_static/gToTEntranceDayMinimapTex";
+static const ALIGN_ASSET(2) char kToTEntranceDayTex[] = "__OTR__textures/map_grand_static/gToTEntranceDayMinimapTex";
 
 static const ALIGN_ASSET(2) char kToTEntranceNightTex[] =
     "__OTR__textures/map_grand_static/gToTEntranceNightMinimapTex";
@@ -51,11 +47,9 @@ static const ALIGN_ASSET(2) char kToTEntranceNightTex[] =
 static const ALIGN_ASSET(2) char kToTEntranceRuinsTex[] =
     "__OTR__textures/map_grand_static/gToTEntranceRuinsMinimapTex";
 
-static const ALIGN_ASSET(2) char kBackAlleyDayTex[] =
-    "__OTR__textures/map_grand_static/gBackAlleyDayMinimapTex";
+static const ALIGN_ASSET(2) char kBackAlleyDayTex[] = "__OTR__textures/map_grand_static/gBackAlleyDayMinimapTex";
 
-static const ALIGN_ASSET(2) char kBackAlleyNightTex[] =
-    "__OTR__textures/map_grand_static/gBackAlleyNightMinimapTex";
+static const ALIGN_ASSET(2) char kBackAlleyNightTex[] = "__OTR__textures/map_grand_static/gBackAlleyNightMinimapTex";
 
 struct MinimapConfig {
     const char* texture;
@@ -118,49 +112,91 @@ bool IsEnabled() {
 
 const MinimapConfig& GetMinimapConfig() {
     static const MinimapConfig marketDay = {
-        kMarketMinimapDayTex, 64, 59, 234, 162, kMarketCompassScaleX, kMarketCompassScaleY,
-        kMarketCompassOffsetX, kMarketCompassOffsetY
+        kMarketMinimapDayTex, 64, 59, 234, 162, kMarketCompassScaleX, kMarketCompassScaleY, kMarketCompassOffsetX,
+        kMarketCompassOffsetY
     };
     static const MinimapConfig marketNight = {
-        kMarketMinimapNightTex, 64, 59, 234, 162, kMarketCompassScaleX, kMarketCompassScaleY,
-        kMarketCompassOffsetX, kMarketCompassOffsetY
+        kMarketMinimapNightTex, 64, 59, 234, 162, kMarketCompassScaleX, kMarketCompassScaleY, kMarketCompassOffsetX,
+        kMarketCompassOffsetY
     };
     static const MinimapConfig marketRuins = {
-        kMarketRuinsMinimapTex, 64, 59, 234, 162, kMarketCompassScaleX, kMarketCompassScaleY,
-        kMarketCompassOffsetX, kMarketCompassOffsetY
+        kMarketRuinsMinimapTex, 64, 59, 234, 162, kMarketCompassScaleX, kMarketCompassScaleY, kMarketCompassOffsetX,
+        kMarketCompassOffsetY
     };
-    static const MinimapConfig entranceDay = {
-        kMarketEntranceDayTex, 48, 48, 250, 173, kMarketEntranceCompassScaleX, kMarketEntranceCompassScaleY,
-        kMarketEntranceCompassOffsetX, kMarketEntranceCompassOffsetY
-    };
-    static const MinimapConfig entranceNight = {
-        kMarketEntranceNightTex, 48, 48, 250, 173, kMarketEntranceCompassScaleX, kMarketEntranceCompassScaleY,
-        kMarketEntranceCompassOffsetX, kMarketEntranceCompassOffsetY
-    };
-    static const MinimapConfig entranceRuins = {
-        kMarketEntranceRuinsTex, 48, 48, 250, 173, kMarketEntranceCompassScaleX, kMarketEntranceCompassScaleY,
-        kMarketEntranceCompassOffsetX, kMarketEntranceCompassOffsetY
-    };
-    static const MinimapConfig totEntranceDay = {
-        kToTEntranceDayTex, 64, 59, 234, 162, kToTEntranceCompassScaleX, kToTEntranceCompassScaleY,
-        kToTEntranceCompassOffsetX, kToTEntranceCompassOffsetY
-    };
-    static const MinimapConfig totEntranceNight = {
-        kToTEntranceNightTex, 64, 59, 234, 162, kToTEntranceCompassScaleX, kToTEntranceCompassScaleY,
-        kToTEntranceCompassOffsetX, kToTEntranceCompassOffsetY
-    };
-    static const MinimapConfig totEntranceRuins = {
-        kToTEntranceRuinsTex, 64, 59, 234, 162, kToTEntranceCompassScaleX, kToTEntranceCompassScaleY,
-        kToTEntranceCompassOffsetX, kToTEntranceCompassOffsetY
-    };
-    static const MinimapConfig backAlleyDay = {
-        kBackAlleyDayTex, 64, 59, 234, 162, kBackAlleyCompassScaleX, kBackAlleyCompassScaleY,
-        kBackAlleyCompassOffsetX, kBackAlleyCompassOffsetY, true
-    };
-    static const MinimapConfig backAlleyNight = {
-        kBackAlleyNightTex, 64, 59, 234, 162, kBackAlleyCompassScaleX, kBackAlleyCompassScaleY,
-        kBackAlleyCompassOffsetX, kBackAlleyCompassOffsetY, true
-    };
+    static const MinimapConfig entranceDay = { kMarketEntranceDayTex,
+                                               48,
+                                               48,
+                                               250,
+                                               173,
+                                               kMarketEntranceCompassScaleX,
+                                               kMarketEntranceCompassScaleY,
+                                               kMarketEntranceCompassOffsetX,
+                                               kMarketEntranceCompassOffsetY };
+    static const MinimapConfig entranceNight = { kMarketEntranceNightTex,
+                                                 48,
+                                                 48,
+                                                 250,
+                                                 173,
+                                                 kMarketEntranceCompassScaleX,
+                                                 kMarketEntranceCompassScaleY,
+                                                 kMarketEntranceCompassOffsetX,
+                                                 kMarketEntranceCompassOffsetY };
+    static const MinimapConfig entranceRuins = { kMarketEntranceRuinsTex,
+                                                 48,
+                                                 48,
+                                                 250,
+                                                 173,
+                                                 kMarketEntranceCompassScaleX,
+                                                 kMarketEntranceCompassScaleY,
+                                                 kMarketEntranceCompassOffsetX,
+                                                 kMarketEntranceCompassOffsetY };
+    static const MinimapConfig totEntranceDay = { kToTEntranceDayTex,
+                                                  64,
+                                                  59,
+                                                  234,
+                                                  162,
+                                                  kToTEntranceCompassScaleX,
+                                                  kToTEntranceCompassScaleY,
+                                                  kToTEntranceCompassOffsetX,
+                                                  kToTEntranceCompassOffsetY };
+    static const MinimapConfig totEntranceNight = { kToTEntranceNightTex,
+                                                    64,
+                                                    59,
+                                                    234,
+                                                    162,
+                                                    kToTEntranceCompassScaleX,
+                                                    kToTEntranceCompassScaleY,
+                                                    kToTEntranceCompassOffsetX,
+                                                    kToTEntranceCompassOffsetY };
+    static const MinimapConfig totEntranceRuins = { kToTEntranceRuinsTex,
+                                                    64,
+                                                    59,
+                                                    234,
+                                                    162,
+                                                    kToTEntranceCompassScaleX,
+                                                    kToTEntranceCompassScaleY,
+                                                    kToTEntranceCompassOffsetX,
+                                                    kToTEntranceCompassOffsetY };
+    static const MinimapConfig backAlleyDay = { kBackAlleyDayTex,
+                                                64,
+                                                59,
+                                                234,
+                                                162,
+                                                kBackAlleyCompassScaleX,
+                                                kBackAlleyCompassScaleY,
+                                                kBackAlleyCompassOffsetX,
+                                                kBackAlleyCompassOffsetY,
+                                                true };
+    static const MinimapConfig backAlleyNight = { kBackAlleyNightTex,
+                                                  64,
+                                                  59,
+                                                  234,
+                                                  162,
+                                                  kBackAlleyCompassScaleX,
+                                                  kBackAlleyCompassScaleY,
+                                                  kBackAlleyCompassOffsetX,
+                                                  kBackAlleyCompassOffsetY,
+                                                  true };
 
     switch (gPlayState->sceneNum) {
         case SCENE_MARKET_NIGHT:
