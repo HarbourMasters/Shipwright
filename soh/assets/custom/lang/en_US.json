@@ -1212,8 +1212,11 @@
                 "description": "The crawlspace into Hyrule Castle goes straight to Zelda, skipping the guards."
             },
             "skip_child_ruto_basement": {
-                "name": "Skip Carrying Ruto Through Jabu-Jabu Basement",
-                "description": "Link will not have to carry Ruto through the basement of Jabu-Jabu's Belly."
+                "name": "Start Carrying Ruto at First Floor",
+                "description": [
+                    "Ruto in Jabu-Jabu's Belly will already be at the first floor.\n",
+                    "Only applied in the original version of the dungeon, since in Master Quest, you already don't need to bring Ruto up."
+                ]
             },
             "skip_epona_race": {
                 "name": "Skip Epona Race",

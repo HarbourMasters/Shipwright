@@ -594,9 +594,15 @@ void SohMenu::AddMenuEnhancements() {
         .CVar(CVAR_ENHANCEMENT("TimeSavers.SkipChildStealth"))
         .Options(CheckboxOptions().Tooltip(
             "The crawlspace into Hyrule Castle goes straight to Zelda, skipping the guards."));
-    AddWidget(path, "Skip Carrying Ruto Through Jabu-Jabu Basement", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_ENHANCEMENT("TimeSavers.SkipChildRutoBasement"))
-        .Options(CheckboxOptions().Tooltip("Skip the basement section of carrying Ruto through Jabu-Jabu."));
+    AddWidget(path, "Start Carrying Ruto at First Floor", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_ENHANCEMENT("TimeSavers.StartChildRutoAtF1"))
+        .PreFunc([](WidgetInfo& info) {
+            info.options->disabled = IS_RANDO && OTRGlobals::Instance->gRandoContext->GetOption(RSK_START_RUTO_AT_F1);
+            info.options->disabledTooltip = "This setting is disabled because a randomizer savefile with the option "
+                                            "\"Start Carrying Ruto at First Floor\" is loaded.";
+        })
+        .Options(CheckboxOptions().Tooltip("Link starts carrying Ruto from the first floor of Jabu-Jabu's Belly. "
+                                           "Skips the basement portion of carrying her."));
     AddWidget(path, "Skip Tower Escape", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_ENHANCEMENT("TimeSavers.SkipTowerEscape"))
         .Options(CheckboxOptions().Tooltip("Skip the tower escape sequence between Ganondorf and Ganon."));
