@@ -1,6 +1,7 @@
 #include <libultraship/bridge/consolevariablebridge.h>
 #include "soh/Enhancements/cosmetics/cosmeticsTypes.h"
 #include "soh/Enhancements/game-interactor/GameInteractor.h"
+#include "soh/Network/Anchor/Anchor.h"
 #include "soh/OTRGlobals.h"
 #include "soh/ShipInit.hpp"
 #include "soh/cvar_prefixes.h"
@@ -108,6 +109,12 @@ bool IsMarketScene() {
 
 bool IsEnabled() {
     return CVarGetInteger(CVAR_ENHANCEMENT("MarketMinimap"), 0) != 0;
+}
+
+bool IsAnchorMinimapEnabled() {
+    return Anchor::Instance != nullptr && Anchor::Instance->isConnected &&
+           CVarGetInteger(CVAR_REMOTE_ANCHOR("ShowOtherPlayersOnMinimap"), 1) &&
+           Anchor::Instance->roomState.showLocationsMode != 0;
 }
 
 const MinimapConfig& GetMinimapConfig() {
@@ -270,7 +277,7 @@ void GetMinimapPosition(const MinimapConfig& config, int16_t* x, int16_t* y) {
 }
 
 void DrawCompassArrow(Gfx*& overlayDisp, const MinimapConfig& config, const Vec3f& position, int16_t direction,
-                      Color_RGB8 color) {
+                      Color_RGB8 color, float scale = 0.4f) {
     const bool mirrored = CVarGetInteger(CVAR_ENHANCEMENT("MirroredWorld"), 0) != 0;
     int16_t xMargin;
     int16_t yMargin;
@@ -313,13 +320,29 @@ void DrawCompassArrow(Gfx*& overlayDisp, const MinimapConfig& config, const Vec3
 
     gSPMatrix(overlayDisp++, &gMtxClear, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     Matrix_Translate(compassX, compassY, 0.0f, MTXMODE_NEW);
-    Matrix_Scale(0.4f, 0.4f, 0.4f, MTXMODE_APPLY);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_RotateX(-1.6f, MTXMODE_APPLY);
     const float compassRotation = config.rotateCompassClockwise ? (mirrored ? -1.5707963f : 1.5707963f) : 0.0f;
     Matrix_RotateY((direction * (mirrored ? -1 : 1)) / 10.0f + compassRotation, MTXMODE_APPLY);
     gSPMatrix(overlayDisp++, MATRIX_NEWMTX(gPlayState->state.gfxCtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gDPSetPrimColor(overlayDisp++, 0, 0xFF, color.r, color.g, color.b, 255);
     gSPDisplayList(overlayDisp++, (Gfx*)gCompassArrowDL);
+}
+
+void DrawAnchorPlayerArrows(Gfx*& overlayDisp, const MinimapConfig& config) {
+    if (!IsAnchorMinimapEnabled()) {
+        return;
+    }
+
+    const std::string teamId = CVarGetString(CVAR_REMOTE_ANCHOR("TeamId"), "default");
+    for (auto& clientPair : Anchor::Instance->clients) {
+        AnchorClient& client = clientPair.second;
+        if (!client.self && client.online && client.player && client.sceneNum == gPlayState->sceneNum &&
+            (Anchor::Instance->roomState.showLocationsMode == 2 || client.teamId == teamId)) {
+            DrawCompassArrow(overlayDisp, config, client.player->actor.world.pos,
+                             (0x7FFF - client.player->actor.shape.rot.y) / 0x400, client.color, 0.3f);
+        }
+    }
 }
 
 // functional but hard to read, needs review
@@ -382,7 +405,11 @@ void DrawAreaMinimap() {
     if (CVarGetInteger(CVAR_COSMETIC("HUD.MinimapPosition.Changed"), 0)) {
         currentPositionColor = CVarGetColor24(CVAR_COSMETIC("HUD.MinimapPosition.Value"), currentPositionColor);
     }
+    if (IsAnchorMinimapEnabled()) {
+        currentPositionColor = CVarGetColor24(CVAR_REMOTE_ANCHOR("Color.Value"), { 100, 255, 100 });
+    }
     Player* player = GET_PLAYER(gPlayState);
+    DrawAnchorPlayerArrows(OVERLAY_DISP, config);
     DrawCompassArrow(OVERLAY_DISP, config, player->actor.world.pos, (0x7FFF - player->actor.shape.rot.y) / 0x400,
                      currentPositionColor);
 
