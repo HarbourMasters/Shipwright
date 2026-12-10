@@ -7,7 +7,6 @@
 #include "z_en_blkobj.h"
 #include "objects/object_blkobj/object_blkobj.h"
 #include "soh/Enhancements/game-interactor/GameInteractor_Hooks.h"
-#include <libultraship/bridge/consolevariablebridge.h>
 
 #define FLAGS (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED)
 
@@ -98,19 +97,28 @@ void EnBlkobj_SpawnDarkLink(EnBlkobj* this, PlayState* play) {
     }
 }
 
+// #region SOH [Enhancement] Enemy randomizer and crowd control can replace Dark Link or add enemies to his room
+static u8 EnBlkobj_RoomHasEnemies(EnBlkobj* this, PlayState* play) {
+    Actor* actor = play->actorCtx.actorLists[ACTORCAT_ENEMY].head;
+
+    while (actor != NULL) {
+        if (actor->room == this->dyna.actor.room) {
+            return true;
+        }
+        actor = actor->next;
+    }
+    return false;
+}
+// #endregion
+
 void EnBlkobj_DarkLinkFight(EnBlkobj* this, PlayState* play) {
     s32 alphaMod;
 
     if (this->timer == 0) {
-        // Dark Link room completed.
-        // Check for if Dark Link is defeated in authentic gameplay.
-        // Check for if all enemies are defeated with enemy randomizer or crowd control on.
-        uint8_t roomCleared = (!CVarGetInteger(CVAR_ENHANCEMENT("RandomizedEnemies"), 0) &&
-                               !(CVarGetInteger(CVAR_REMOTE_CROWD_CONTROL("Enabled"), 0)) &&
-                               Actor_Find(&play->actorCtx, ACTOR_EN_TORCH2, ACTORCAT_BOSS) == NULL) ||
-                              ((CVarGetInteger(CVAR_ENHANCEMENT("RandomizedEnemies"), 0) ||
-                                (CVarGetInteger(CVAR_REMOTE_CROWD_CONTROL("Enabled"), 0))) &&
-                               Flags_GetTempClear(play, this->dyna.actor.room));
+        // Dark Link room completed once Dark Link and any enemies spawned in the room are defeated.
+        // This checks what is in the room rather than the current settings, which can change mid-fight.
+        uint8_t roomCleared =
+            Actor_Find(&play->actorCtx, ACTOR_EN_TORCH2, ACTORCAT_BOSS) == NULL && !EnBlkobj_RoomHasEnemies(this, play);
         if (roomCleared) {
             Flags_SetClear(play, this->dyna.actor.room);
             this->timer++;
