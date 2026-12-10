@@ -443,18 +443,36 @@ static s16 sLastFileChooseButtonIndex;
  * Lastly, set any warning labels if appropriate.
  * Update function for `CM_MAIN_MENU`
  */
-void FileChoose_UpdateMainMenu(GameState* thisx) {
+void FileChoose_SetDefaultName(FileChooseContext* this) {
     static u8 emptyName[] = { 0x3E, 0x3E, 0x3E, 0x3E, 0x3E, 0x3E, 0x3E, 0x3E };
     static u8 emptyNameNES[] = { 0xDF, 0xDF, 0xDF, 0xDF, 0xDF, 0xDF, 0xDF, 0xDF };
     static u8 linkName[] = { 0x15, 0x2C, 0x31, 0x2E, 0x3E, 0x3E, 0x3E, 0x3E };
     static u8 linkNameNES[] = { 0xB6, 0xCD, 0xD2, 0xCF, 0xDF, 0xDF, 0xDF, 0xDF };
     static u8 linkNameJP[] = { 0x81, 0x87, 0x61, 0xDF, 0xDF, 0xDF, 0xDF, 0xDF };
+    u8* defaultName;
+    u8 isDefaultNameOptionSet = CVarGetInteger(CVAR_ENHANCEMENT("LinkDefaultName"), 0);
 
+    this->newFileNameCharCount = isDefaultNameOptionSet ? 4 : 0;
+    if (gSaveContext.language == LANGUAGE_JPN) { // Japanese
+        if (isDefaultNameOptionSet) {
+            // Set player name to "リンク" ("Link" in Katakana, 3 characters long) when playing in Japanese.
+            defaultName = &linkNameJP;
+            this->newFileNameCharCount = 3;
+        } else {
+            defaultName = &emptyNameNES;
+        }
+    } else if (ResourceMgr_GetGameRegion(0) == GAME_REGION_PAL) {
+        defaultName = isDefaultNameOptionSet ? &linkName : &emptyName;
+    } else { // GAME_REGION_NTSC
+        defaultName = isDefaultNameOptionSet ? &linkNameNES : &emptyNameNES;
+    }
+    memcpy(Save_GetSaveMetaInfo(this->buttonIndex)->playerName, defaultName, 8);
+}
+
+void FileChoose_UpdateMainMenu(GameState* thisx) {
     FileChooseContext* this = (FileChooseContext*)thisx;
     Input* input = &this->state.input[0];
     bool dpad = CVarGetInteger(CVAR_SETTING("DpadInText"), 0);
-    u8* defaultName;
-    u8 isDefaultNameOptionSet;
 
     FileChoose_UpdateRandomizer();
     if (generating) {
@@ -476,25 +494,12 @@ void FileChoose_UpdateMainMenu(GameState* thisx) {
                 this->charIndex = 0;
                 this->charBgAlpha = 0;
 
-                isDefaultNameOptionSet = CVarGetInteger(CVAR_ENHANCEMENT("LinkDefaultName"), 0);
-                this->newFileNameCharCount = isDefaultNameOptionSet ? 4 : 0;
                 this->nameEntryBoxPosX = 120;
                 this->nameEntryBoxAlpha = 0;
-                if (gSaveContext.language == LANGUAGE_JPN) { // Japanese
-                    if (isDefaultNameOptionSet) {
-                        // Set player name to "リンク" ("Link" in Katakana, 3 characters long) when playing in Japanese.
-                        defaultName = &linkNameJP;
-                        this->newFileNameCharCount = 3;
-                    } else {
-                        defaultName = &emptyNameNES;
-                    }
+                if (gSaveContext.language == LANGUAGE_JPN) {
                     this->charPage = FS_CHAR_PAGE_HIRA; // Default to Hiragana Keyboard
-                } else if (ResourceMgr_GetGameRegion(0) == GAME_REGION_PAL) {
-                    defaultName = isDefaultNameOptionSet ? &linkName : &emptyName;
-                } else { // GAME_REGION_NTSC
-                    defaultName = isDefaultNameOptionSet ? &linkNameNES : &emptyNameNES;
                 }
-                memcpy(Save_GetSaveMetaInfo(this->buttonIndex)->playerName, defaultName, 8);
+                FileChoose_SetDefaultName(this);
             } else if (!FileChoose_IsSaveCompatible(Save_GetSaveMetaInfo(this->buttonIndex))) {
                 Audio_PlaySfxGeneral(NA_SE_SY_FSEL_ERROR, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
                                      &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
@@ -769,9 +774,9 @@ void FileChoose_StartSettings(GameState* thisx) {
 
 /**
  * Leave a quest's settings menu for the name entry keyboard, which is the last step before the file is created.
- * The name itself was already filled in when the empty file was picked on the main menu.
  */
 void FileChoose_StartNameEntryFromMenu(FileChooseContext* this) {
+    FileChoose_SetDefaultName(this);
     this->prevConfigMode = this->configMode;
     this->configMode = CM_ROTATE_TO_NAME_ENTRY;
     CVarSetInteger(CVAR_GENERAL("OnFileSelectNameEntry"), 1);
@@ -831,6 +836,7 @@ void FileChoose_UpdateQuestMenu(GameState* thisx) {
             Audio_PlaySfxGeneral(NA_SE_SY_FSEL_DECIDE_L, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
                                  &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
             osSyncPrintf("Selected Dungeon Quest: %d\n", IS_MASTER_QUEST);
+            FileChoose_SetDefaultName(this);
             this->prevConfigMode = this->configMode;
             this->configMode = CM_ROTATE_TO_NAME_ENTRY;
             this->logoAlpha = 0;
