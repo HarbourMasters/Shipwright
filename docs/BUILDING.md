@@ -27,7 +27,7 @@ It is recommended that you install Python and Git standalone, the install proces
 
 After setup and initial build, use the built-in OTR extraction to make your oot.o2r/oot-mq.o2r files.
 
-##Build using powershell
+## Build using powershell
 
 Ninja is not supported when building via powershell due to issues with the platform.
 These commands assume that Cmake is on the path. likely locations for the .exe's are `C:\Program Files\CMake\bin\` or `C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin`
