@@ -38,7 +38,7 @@ void RegionTable_Init_JabuJabusBelly() {
 
     areaTable[RR_JABU_JABUS_BELLY_HOLES_ROOM] = Region("Jabu Jabus Belly Holes Room", SCENE_JABU_JABU, {
         //Events
-        EVENT_ACCESS(LOGIC_JABU_RUTO_IN_B1, true),
+        EVENT_ACCESS(LOGIC_JABU_RUTO_IN_B1, !ctx->GetOption(RSK_START_RUTO_AT_F1) || (logic->HasItem(RG_SPEAK_ZORA) && logic->HasItem(RG_POWER_BRACELET))),
     }, {}, {
         //Exits
         ENTRANCE(RR_JABU_JABUS_BELLY_LIFT_ROOM,              true),
@@ -95,7 +95,7 @@ void RegionTable_Init_JabuJabusBelly() {
     areaTable[RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_NORTH] = Region("Jabu Jabus Belly Water Switch Room North", SCENE_JABU_JABU, {
         //Events
         //RANDOTODO check how doorsanity handles ruto
-        EVENT_ACCESS(LOGIC_JABU_RUTO_IN_1F, logic->Get(LOGIC_JABU_RUTO_IN_B1) && (logic->IsAdult || logic->HasItem(RG_BRONZE_SCALE)) && logic->HasItem(RG_SPEAK_ZORA) && logic->HasItem(RG_POWER_BRACELET)),
+        EVENT_ACCESS(LOGIC_JABU_RUTO_IN_1F, (ctx->GetOption(RSK_START_RUTO_AT_F1) || (logic->Get(LOGIC_JABU_RUTO_IN_B1) && (logic->IsAdult || logic->HasItem(RG_BRONZE_SCALE)))) && logic->HasItem(RG_SPEAK_ZORA) && logic->HasItem(RG_POWER_BRACELET)),
     }, {
         //Locations
         //RUTO_IN_1F is not the proper flag for this, we only need to bring Ruto into the room,
@@ -405,7 +405,7 @@ void RegionTable_Init_JabuJabusBelly() {
         //Exits
         ENTRANCE(RR_JABU_JABUS_BELLY_MQ_HOLES_ROOM,              logic->HasItem(RG_CLIMB)),
         ENTRANCE(RR_JABU_JABUS_BELLY_MQ_TO_BIGOCTO,              logic->Get(LOGIC_JABU_WEST_TENTACLE)),
-        ENTRANCE(RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH, logic->HasItem(RG_SPEAK_ZORA) && logic->HasItem(RG_POWER_BRACELET) && logic->Get(LOGIC_JABU_RUTO_IN_B1)),
+        ENTRANCE(RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH, logic->HasItem(RG_SPEAK_ZORA) && logic->HasItem(RG_POWER_BRACELET) && (logic->Get(LOGIC_JABU_RUTO_IN_B1) || ctx->GetOption(RSK_START_RUTO_AT_F1))),
         ENTRANCE(RR_JABU_JABUS_BELLY_MQ_HOLES_B1_SW_DOOR,        true),
     });
 
