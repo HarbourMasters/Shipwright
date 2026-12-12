@@ -4075,6 +4075,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // play->roomCtx.curRoom.num == 6 && !this->unk_21A
+    // ```
+    // #### `args`
+    // - `*EnTakaraMan`
+    VB_TAKARA_MAN_SET_FINAL_ROOM_TEXT,
+
+    // #### `result`
+    // ```c
     // Rand_ZeroFloat(1.99f) < 1.0f
     // ```
     // Whether the chest game swaps which side of the room holds the key chest.
