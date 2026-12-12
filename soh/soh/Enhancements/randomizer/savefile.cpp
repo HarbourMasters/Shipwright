@@ -118,7 +118,7 @@ void GiveLinksPocketItem() {
     if (Randomizer_GetSettingValue(RSK_LINKS_POCKET) != RO_LINKS_POCKET_NOTHING) {
         GetItemEntry getItemEntry = Randomizer_GetItemFromKnownCheck(RC_LINKS_POCKET, (GetItemID)RG_NONE);
         StartingItemGive(getItemEntry, RC_LINKS_POCKET);
-        // If we re-add the above, we'll get the item on save creation, now it's given on first load.
+        // Given before hook registration.  RandomizerApplyOwnedItemFlags applies on load
         Flags_SetRandomizerInf(RAND_INF_LINKS_POCKET);
     }
 }
