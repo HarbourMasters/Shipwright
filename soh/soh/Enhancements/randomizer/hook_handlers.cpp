@@ -890,7 +890,8 @@ void RandomizerOnDialogMessageHandler() {
                 break;
             case TEXT_GRANNYS_SHOP:
                 if (revealMerchant && nonBeanMerchants &&
-                    (ctx->GetOption(RSK_SHUFFLE_ADULT_TRADE) || INV_CONTENT(ITEM_CLAIM_CHECK) == ITEM_CLAIM_CHECK)) {
+                    (ctx->GetOption(RSK_SHUFFLE_ADULT_TRADE) || ctx->GetOption(RSK_EARLY_GRANNYS_SHOP) ||
+                     INV_CONTENT(ITEM_CLAIM_CHECK) == ITEM_CLAIM_CHECK)) {
                     reveal = RC_KAK_GRANNYS_SHOP;
                 }
                 break;

@@ -90,7 +90,8 @@ void BuildMedigoronMessage(uint16_t* textId, bool* loadFromMessageTable) {
 
 void BuildGrannyMessage(uint16_t* textId, bool* loadFromMessageTable) {
     if (!Flags_GetRandomizerInf(RAND_INF_MERCHANTS_GRANNYS_SHOP) &&
-        (RAND_GET_OPTION(RSK_SHUFFLE_ADULT_TRADE) || INV_CONTENT(ITEM_CLAIM_CHECK) == ITEM_CLAIM_CHECK)) {
+        (RAND_GET_OPTION(RSK_SHUFFLE_ADULT_TRADE) || RAND_GET_OPTION(RSK_EARLY_GRANNYS_SHOP) ||
+         INV_CONTENT(ITEM_CLAIM_CHECK) == ITEM_CLAIM_CHECK)) {
         CustomMessage msg = CustomMessage("Want to buy [[color]][[1]]%w for %y[[2]] Rupees%w?\x1B%gYes&No%w",
                                           "Möchten Sie [[color]][[1]]%w für %y[[2]] Rubin%w kaufen?\x1B%gJa&Nein%w",
                                           "Voulez-vous acheter [[color]][[1]]%w pour %y[[2]] Rubis%w?\x1B%gOui&Non%w");
