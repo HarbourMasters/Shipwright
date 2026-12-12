@@ -111,7 +111,8 @@ void func_80B1778C(EnTakaraMan* this, PlayState* play) {
         }
     } else {
         yawDiff = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
-        if (play->roomCtx.curRoom.num == 6 && !this->unk_21A) {
+        if (GameInteractor_Should(VB_TAKARA_MAN_SET_FINAL_ROOM_TEXT, play->roomCtx.curRoom.num == 6 && !this->unk_21A,
+                                  this)) {
             this->actor.textId = 0x6E; // Real Gambler
             this->unk_21A = 1;
             this->dialogState = TEXT_STATE_DONE;
