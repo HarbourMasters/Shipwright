@@ -13,7 +13,7 @@ This guide is made for absolute beginners in software development to guide them 
 - Setting pull behaviour to `Rebase` helps avoid unnecessary commits on your tree, which can cause conflicts and other issues in the future. If you expect to collaborate with others on your fork, `fast-forward-only` may help avoid surprises, but may also complicate the pulling process.
 - While it is correctly set by default, always set line endings to either `checkout Windows-style, commit Unix-style` or `Checkout as-is, commit Unix-style`. Some windows word processors may struggle with the latter, but development tools should be fine. This is needed to maintain consistency in development.
 
-4. (Optional) Windows users not comfortable with the command line may wish to download a more visual git client. The common reccomendation for this is [TortoiseGit](https://tortoisegit.org/). This program adds commands to the right click menu of folders that bring up GUIs for various git commands, while being more powerful and flexible than Github Desktop. Be sure to install the dependencies link to by the download page. this guide will include instructions for both the Command Line (which can be accessed on windows via Git Bash, which can also be accessed via the right-click menu if git is installed from the above link.) or with TortoiseGit.
+4. (Optional) Windows users not comfortable with the command line may wish to download a more visual git client. The common recommendation for this is [TortoiseGit](https://tortoisegit.org/). This program adds commands to the right click menu of folders that bring up GUIs for various git commands, while being more powerful and flexible than Github Desktop. Be sure to install the dependencies link to by the download page. this guide will include instructions for both the Command Line (which can be accessed on windows via Git Bash, which can also be accessed via the right-click menu if git is installed from the above link.) or with TortoiseGit.
 
 5. Find your fork's .git url by going to your fork's github pag and clicking the green `Code` button, and clone it. to do this...
 - On Command line: `git clone <url> --recursive`. If you forget the --recusive, enter `git submodule update --init` to download submodules manually.
@@ -33,7 +33,7 @@ Now you have the files, Proceed to [BUILDING.md](https://github.com/HarbourMaste
 - On Command line: git remote add <name> <url>
 - with TortoiseGit: Rightclick the Shipwright folder, click git sync, then `Manage` next to the Remote URL box. then enter the name you wish to use to refer to it in the Name box and the .git url of the main repo in URL, then click `Add New/Save`. You should not need to disable tags for the main repo.
 
-Step 1 only needs performing once, on subsquent updates you can skip to step 2.
+Step 1 only needs performing once, on subsequent updates you can skip to step 2.
 
 2. Fetch the Main Repo's data, then rebase it onto the current branch.
 - On Command line: `git fetch --all`, then `git rebase <name>/<branch>`
@@ -67,7 +67,7 @@ Regardless you should now be able to debug by going to the debugging sidebar and
 
 ## Making a Basic Feature Branch and turning it into a PR
 
-In order to make a feature branch, you must first choose which branch to use as a base. Generally there are 2 options, `develop` which is the latest nightly that intends to be the next version of ship, and `develop-<release name>`, which handles bugfix patches for the latest release. Fixes added to the fix branch will be merged into develop at the maintainer's convinience. If it has been a long time since the last release, the maintainer may request fixes go to develop instead.
+In order to make a feature branch, you must first choose which branch to use as a base. Generally there are 2 options, `develop` which is the latest nightly that intends to be the next version of ship, and `develop-<release name>`, which handles bugfix patches for the latest release. Fixes added to the fix branch will be merged into develop at the maintainer's convenience. If it has been a long time since the last release, the maintainer may request fixes go to develop instead.
 
 1. Update your fork as described above.
 2. Switch to the branch you want to use as a base.
@@ -95,4 +95,4 @@ If the main repo has changed the same lines of code as your feature branch, you 
 1. Go into VS Code(ium) and click the branch symbol on the left sidebar. This is the git sidebar, and shows you every conflicted file(s) with a red !. Click 1 of them, then `Resolve in Merge Editor`
 2. The new interface will have 3 code windows. The upper left window is what the Base repo has done while the upper right is what your branch has done. For each conflict, whose changes will be highlighted, you can choose to either accept 1 side of the conflict by clicking `Accept Incoming` or `Accept Current`, you can sometimes quickly merge them by clicking `Accept Combination`, or you can use the lower box to enter the result manually. You can also accept 1 or both and then edit what merge left over for you.
 3. On the right side, between the windows, is a button that shows how many conflicts are remaining. You can click it to jump to the next one. When it says there are no conflicts left, click `Complete Merge`.
-4. Once all the files with conflicts have completed thier merge, click continue in the sidebar to commit the conflict resolution.
+4. Once all the files with conflicts have completed their merge, click continue in the sidebar to commit the conflict resolution.
