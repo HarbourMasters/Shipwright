@@ -491,24 +491,38 @@ static void PlantAllBeans() {
     AMMO(ITEM_BEAN) = 0;
 }
 
-void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
-    if (randomizerQueuedCheck == RC_UNKNOWN_CHECK)
-        return;
-
-    auto loc = Rando::Context::GetInstance()->GetItemLocation(randomizerQueuedCheck);
-    if (randomizerQueuedItemEntry.modIndex == receivedItemEntry.modIndex &&
-        randomizerQueuedItemEntry.itemId == receivedItemEntry.itemId) {
-        SPDLOG_INFO("Item received mod {} item {} from RC {}", receivedItemEntry.modIndex, receivedItemEntry.itemId,
-                    static_cast<uint32_t>(randomizerQueuedCheck));
-        loc->SetCheckStatus(RCSHOW_COLLECTED);
-        CheckTracker::SpoilAreaFromCheck(randomizerQueuedCheck);
-        CheckTracker::RecalculateAllAreaTotals();
-        CheckTracker::RecalculateAvailableChecks();
-        SaveManager::Instance->SaveSection(gSaveContext.fileNum, SECTION_ID_TRACKER_DATA, true);
-        randomizerQueuedCheck = RC_UNKNOWN_CHECK;
-        randomizerQueuedItemEntry = GET_ITEM_NONE;
+static void RandomizerApplyOwnedItemFlags() {
+    if (RAND_GET_OPTION(RSK_SKIP_EPONA_RACE) && CHECK_QUEST_ITEM(QUEST_SONG_EPONA)) {
+        Flags_SetEventChkInf(EVENTCHKINF_EPONA_OBTAINED);
     }
 
+    if (RAND_GET_OPTION(RSK_SKIP_PLANTING_BEANS) && INV_CONTENT(ITEM_BEAN) == ITEM_BEAN && AMMO(ITEM_BEAN) > 0) {
+        if (gPlayState != nullptr) {
+            PlantAllBeans();
+        } else {
+            for (const BeanPatch& patch : beanPatches) {
+                gSaveContext.sceneFlags[patch.scene].swch |= 1 << patch.swchFlag;
+            }
+            AMMO(ITEM_BEAN) = 0;
+        }
+    }
+
+    if (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_DEKU)) {
+        Flags_SetRandomizerInf(RAND_INF_HAS_FOUND_DEKU_SHIELD);
+    }
+    if (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_HYLIAN)) {
+        Flags_SetRandomizerInf(RAND_INF_HAS_FOUND_HYLIAN_SHIELD);
+    }
+    if (CHECK_OWNED_EQUIP(EQUIP_TYPE_TUNIC, EQUIP_INV_TUNIC_GORON)) {
+        Flags_SetRandomizerInf(RAND_INF_HAS_FOUND_GORON_TUNIC);
+    }
+    if (CHECK_OWNED_EQUIP(EQUIP_TYPE_TUNIC, EQUIP_INV_TUNIC_ZORA)) {
+        Flags_SetRandomizerInf(RAND_INF_HAS_FOUND_ZORA_TUNIC);
+    }
+}
+
+void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
+    // Grants without a check apply immediately
     if (receivedItemEntry.modIndex == MOD_NONE) {
         switch (receivedItemEntry.itemId) {
             case ITEM_SHIELD_DEKU:
@@ -526,14 +540,31 @@ void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
         }
     }
 
-    if (receivedItemEntry.modIndex == MOD_RANDOMIZER && receivedItemEntry.getItemId == RG_MAGIC_BEAN_PACK) {
-        if (OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_SKIP_PLANTING_BEANS)) {
-            PlantAllBeans();
-        }
+    if (receivedItemEntry.modIndex == MOD_RANDOMIZER && receivedItemEntry.getItemId == RG_MAGIC_BEAN_PACK &&
+        RAND_GET_OPTION(RSK_SKIP_PLANTING_BEANS) && gPlayState != nullptr) {
+        PlantAllBeans();
     }
 
-    if (receivedItemEntry.modIndex == MOD_NONE && receivedItemEntry.itemId == ITEM_SONG_EPONA) {
+    if (RAND_GET_OPTION(RSK_SKIP_EPONA_RACE) && receivedItemEntry.modIndex == MOD_NONE &&
+        receivedItemEntry.itemId == ITEM_SONG_EPONA) {
         Flags_SetEventChkInf(EVENTCHKINF_EPONA_OBTAINED);
+    }
+
+    if (randomizerQueuedCheck == RC_UNKNOWN_CHECK)
+        return;
+
+    auto loc = Rando::Context::GetInstance()->GetItemLocation(randomizerQueuedCheck);
+    if (randomizerQueuedItemEntry.modIndex == receivedItemEntry.modIndex &&
+        randomizerQueuedItemEntry.itemId == receivedItemEntry.itemId) {
+        SPDLOG_INFO("Item received mod {} item {} from RC {}", receivedItemEntry.modIndex, receivedItemEntry.itemId,
+                    static_cast<uint32_t>(randomizerQueuedCheck));
+        loc->SetCheckStatus(RCSHOW_COLLECTED);
+        CheckTracker::SpoilAreaFromCheck(randomizerQueuedCheck);
+        CheckTracker::RecalculateAllAreaTotals();
+        CheckTracker::RecalculateAvailableChecks();
+        SaveManager::Instance->SaveSection(gSaveContext.fileNum, SECTION_ID_TRACKER_DATA, true);
+        randomizerQueuedCheck = RC_UNKNOWN_CHECK;
+        randomizerQueuedItemEntry = GET_ITEM_NONE;
     }
 
     if (receivedItemEntry.modIndex == MOD_NONE &&
@@ -2959,6 +2990,8 @@ static void RandomizerRegisterHooks() {
         if (RAND_GET_OPTION(RSK_FISHSANITY).IsNot(RO_FISHSANITY_OFF)) {
             Rando::Fishsanity::InitializeFromSave();
         }
+
+        RandomizerApplyOwnedItemFlags();
     });
 }
 
