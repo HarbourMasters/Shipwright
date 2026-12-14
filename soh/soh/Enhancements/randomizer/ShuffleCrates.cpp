@@ -9,10 +9,14 @@
 #include "soh/Enhancements/randomizer/RCToRandInf.h"
 #include "soh/ShipInit.hpp"
 
+#include "assets/objects/object_kibako2/object_kibako2.h"
+#include "assets/objects/gameplay_dangeon_keep/gameplay_dangeon_keep.h"
+
 extern "C" {
 #include "soh_assets.h"
 #include "overlays/actors/ovl_Obj_Kibako2/z_obj_kibako2.h"
 #include "overlays/actors/ovl_Obj_Kibako/z_obj_kibako.h"
+#include "soh/Enhancements/enhancementTypes.h"
 extern PlayState* gPlayState;
 }
 
@@ -21,12 +25,18 @@ extern void EnItem00_DrawRandomizedItem(EnItem00* enItem00, PlayState* play);
 extern "C" void ObjKibako2_RandomizerDraw(Actor* thisx, PlayState* play) {
     GetItemCategory getItemCategory;
     auto crateActor = ((ObjKibako2*)thisx);
-    bool csmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
+    int csmcSetting = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
     int requiresStoneAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
 
-    int isVanilla = !csmc || (requiresStoneAgony && !CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY));
+    int useMatchContents =
+        csmcSetting == CONTAINER_MATCH_CONTENTS_ON && !(requiresStoneAgony && !CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY));
 
-    if (isVanilla) {
+    if (csmcSetting == CONTAINER_MATCH_CONTENTS_OFF) {
+        Gfx_DrawDListOpa(play, (Gfx*)gLargeCrateDL);
+        return;
+    }
+
+    if (csmcSetting == CONTAINER_MATCH_CONTENTS_UNCHECKED) {
         Gfx_DrawDListOpa(play, (Gfx*)gLargeRandoCrateDL);
         return;
     }
@@ -37,46 +47,57 @@ extern "C" void ObjKibako2_RandomizerDraw(Actor* thisx, PlayState* play) {
         return;
     }
 
-    GetItemEntry crateItem =
-        Rando::Context::GetInstance()->GetFinalGIEntry(crateIdentity->randomizerCheck, true, GI_NONE);
-    getItemCategory = Randomizer_AdjustItemCategory(crateItem);
+    if (useMatchContents) {
+        GetItemEntry crateItem =
+            Rando::Context::GetInstance()->GetFinalGIEntry(crateIdentity->randomizerCheck, true, GI_NONE);
+        getItemCategory = Randomizer_AdjustItemCategory(crateItem);
 
-    // Change texture
-    switch (getItemCategory) {
-        case ITEM_CATEGORY_MAJOR:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeMajorCrateDL);
-            break;
-        case ITEM_CATEGORY_SKULLTULA_TOKEN:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeTokenCrateDL);
-            break;
-        case ITEM_CATEGORY_SMALL_KEY:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeSmallKeyCrateDL);
-            break;
-        case ITEM_CATEGORY_BOSS_KEY:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeBossKeyCrateDL);
-            break;
-        case ITEM_CATEGORY_HEALTH:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeHeartCrateDL);
-            break;
-        case ITEM_CATEGORY_LESSER:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeMinorCrateDL);
-            break;
-        case ITEM_CATEGORY_JUNK:
-        default:
-            Gfx_DrawDListOpa(play, (Gfx*)gLargeJunkCrateDL);
-            break;
+        // Change texture
+        switch (getItemCategory) {
+            case ITEM_CATEGORY_MAJOR:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeMajorCrateDL);
+                break;
+            case ITEM_CATEGORY_SKULLTULA_TOKEN:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeTokenCrateDL);
+                break;
+            case ITEM_CATEGORY_SMALL_KEY:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeSmallKeyCrateDL);
+                break;
+            case ITEM_CATEGORY_BOSS_KEY:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeBossKeyCrateDL);
+                break;
+            case ITEM_CATEGORY_HEALTH:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeHeartCrateDL);
+                break;
+            case ITEM_CATEGORY_LESSER:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeMinorCrateDL);
+                break;
+            case ITEM_CATEGORY_JUNK:
+            default:
+                Gfx_DrawDListOpa(play, (Gfx*)gLargeJunkCrateDL);
+                break;
+        }
+    } else {
+        Gfx_DrawDListOpa(play, (Gfx*)gLargeRandoCrateDL);
+        return;
     }
 }
 
 extern "C" void ObjKibako_RandomizerDraw(Actor* thisx, PlayState* play) {
     GetItemCategory getItemCategory;
     auto smallCrateActor = ((ObjKibako*)thisx);
-    bool csmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
+    int csmcSetting = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
     int requiresStoneAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
 
-    int isVanilla = !csmc || (requiresStoneAgony && !CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY));
+    int useMatchContents =
+        csmcSetting == CONTAINER_MATCH_CONTENTS_ON && !(requiresStoneAgony && !CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY));
 
-    if (isVanilla) {
+    if (csmcSetting == CONTAINER_MATCH_CONTENTS_OFF) {
+        Gfx_DrawDListOpa(play, (Gfx*)gSmallWoodenBoxDL);
+        return;
+    }
+
+    if (csmcSetting == CONTAINER_MATCH_CONTENTS_UNCHECKED) {
         Gfx_DrawDListOpa(play, (Gfx*)gSmallRandoCrateDL);
         return;
     }
@@ -87,34 +108,39 @@ extern "C" void ObjKibako_RandomizerDraw(Actor* thisx, PlayState* play) {
         return;
     }
 
-    GetItemEntry smallCrateItem =
-        Rando::Context::GetInstance()->GetFinalGIEntry(crateIdentity->randomizerCheck, true, GI_NONE);
-    getItemCategory = Randomizer_AdjustItemCategory(smallCrateItem);
+    if (useMatchContents) {
+        GetItemEntry smallCrateItem =
+            Rando::Context::GetInstance()->GetFinalGIEntry(crateIdentity->randomizerCheck, true, GI_NONE);
+        getItemCategory = Randomizer_AdjustItemCategory(smallCrateItem);
 
-    // Change texture
-    switch (getItemCategory) {
-        case ITEM_CATEGORY_MAJOR:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallMajorCrateDL);
-            break;
-        case ITEM_CATEGORY_SKULLTULA_TOKEN:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallTokenCrateDL);
-            break;
-        case ITEM_CATEGORY_SMALL_KEY:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallSmallKeyCrateDL);
-            break;
-        case ITEM_CATEGORY_BOSS_KEY:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallBossKeyCrateDL);
-            break;
-        case ITEM_CATEGORY_HEALTH:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallHeartCrateDL);
-            break;
-        case ITEM_CATEGORY_LESSER:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallMinorCrateDL);
-            break;
-        case ITEM_CATEGORY_JUNK:
-        default:
-            Gfx_DrawDListOpa(play, (Gfx*)gSmallJunkCrateDL);
-            break;
+        // Change texture
+        switch (getItemCategory) {
+            case ITEM_CATEGORY_MAJOR:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallMajorCrateDL);
+                break;
+            case ITEM_CATEGORY_SKULLTULA_TOKEN:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallTokenCrateDL);
+                break;
+            case ITEM_CATEGORY_SMALL_KEY:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallSmallKeyCrateDL);
+                break;
+            case ITEM_CATEGORY_BOSS_KEY:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallBossKeyCrateDL);
+                break;
+            case ITEM_CATEGORY_HEALTH:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallHeartCrateDL);
+                break;
+            case ITEM_CATEGORY_LESSER:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallMinorCrateDL);
+                break;
+            case ITEM_CATEGORY_JUNK:
+            default:
+                Gfx_DrawDListOpa(play, (Gfx*)gSmallJunkCrateDL);
+                break;
+        }
+    } else {
+        Gfx_DrawDListOpa(play, (Gfx*)gSmallRandoCrateDL);
+        return;
     }
 }
 
