@@ -17,6 +17,7 @@
 #include "soh/Enhancements/randomizer/static_data.h"
 #include "soh/OTRGlobals.h"
 #include "soh/SaveManager.h"
+#include "soh/SohGui/DiscordRichPresence.h"
 #include "soh/SohGui/UIWidgets.hpp"
 #include "soh/SohGui/SohGui.hpp"
 #include "dungeon.h"
@@ -580,6 +581,9 @@ void SetCheckCollected(RandomizerCheck rc) {
     doAreaScroll = true;
     UpdateOrdering(loc->GetArea());
     UpdateInventoryChecks();
+    if (IS_RANDO) {
+        DiscordRichPresence::Update();
+    }
 }
 
 bool IsAreaScene(SceneID sceneNum) {

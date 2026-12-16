@@ -1,6 +1,7 @@
 #include <nlohmann/json.hpp>
 
 #include "Anchor.h"
+#include "soh/SohGui/DiscordRichPresence.h"
 #include "soh/Enhancements/nametag.h"
 #include "soh/ObjectExtension/ObjectExtension.h"
 
@@ -25,6 +26,7 @@ void Anchor::Disable() {
 
     clients.clear();
     RefreshClientActors();
+    DiscordRichPresence::Update();
 }
 
 void Anchor::OnConnected() {
