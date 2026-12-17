@@ -1,8 +1,8 @@
 #include <nlohmann/json.hpp>
 
 #include "Anchor.h"
-#include "soh/SohGui/DiscordRichPresence.h"
 #include "soh/Enhancements/nametag.h"
+#include "soh/Network/Discord/DiscordRichPresence.h"
 #include "soh/ObjectExtension/ObjectExtension.h"
 
 extern "C" {

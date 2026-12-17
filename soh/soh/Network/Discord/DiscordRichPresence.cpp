@@ -17,8 +17,8 @@
 
 #include "soh/Enhancements/game-interactor/GameInteractor.h"
 #include "soh/Enhancements/randomizer/randomizer_check_tracker.h"
-#include "soh/SohGui/DiscordRichPresence.h"
 #include "soh/Network/Anchor/Anchor.h"
+#include "soh/Network/Discord/DiscordRichPresence.h"
 #include "soh/ShipInit.hpp"
 #include "soh/cvar_prefixes.h"
 #include "soh/util.h"

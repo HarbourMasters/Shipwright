@@ -1,5 +1,5 @@
 #include "SohMenu.h"
-#include "DiscordRichPresence.h"
+#include "soh/Network/Discord/DiscordRichPresence.h"
 #include "soh/Notification/Notification.h"
 #include "soh/Enhancements/enhancementTypes.h"
 #include "SohModals.h"
