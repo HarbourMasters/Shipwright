@@ -197,6 +197,17 @@ void SohMenu::AddMenuSettings() {
         .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); })
         .Options(CheckboxOptions().Tooltip(
             "Displays your game activity on Discord. It shows your current game mode, location and Anchor activity."));
+    auto discordPresenceDisabledFunc = [](WidgetInfo& info) {
+        info.options->disabled = !CVarGetInteger(CVAR_SETTING("DiscordRichPresence"), 0);
+        info.options->disabledTooltip = "This option requires Discord Rich Presence to be enabled.";
+    };
+    AddWidget(path, "Show Randomizer Check Count", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_SETTING("DiscordRandoChecks"))
+        .PreFunc(discordPresenceDisabledFunc)
+        .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); })
+        .Options(CheckboxOptions().DefaultValue(true).Tooltip(
+            "Displays your Randomizer check counter on Discord. Recommended to disable if you do not want your seed "
+            "potentially spoiled."));
 #endif
     AddWidget(path, "Reset Button Combination:", WIDGET_CVAR_BTN_SELECTOR)
         .CVar("gSettings.ResetBtn")

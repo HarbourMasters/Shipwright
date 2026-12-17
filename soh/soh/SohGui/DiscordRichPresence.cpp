@@ -41,6 +41,7 @@ extern PlayState* gPlayState;
 #endif
 
 #define CVAR_DISCORD_PRESENCE_NAME CVAR_SETTING("DiscordRichPresence")
+#define CVAR_DISCORD_PRESENCE_SHOW_RANDO_CHECK_COUNT CVAR_SETTING("DiscordRandoChecks")
 #endif
 
 namespace DiscordRichPresence {
@@ -179,10 +180,13 @@ class DiscordPresenceClient {
             return { .details = "Playing Boss Rush", .state = sceneName };
         }
         if (IS_RANDO) {
-            const std::string randoDetails = "Playing Randomizer (" +
-                                             std::to_string(CheckTracker::GetTotalChecksGotten()) + "/" +
-                                             std::to_string(CheckTracker::GetTotalChecks()) + " Checks)";
-            return { .details = randoDetails, .state = sceneName };
+            if (CVarGetInteger(CVAR_DISCORD_PRESENCE_SHOW_RANDO_CHECK_COUNT, 1)) {
+                const std::string randoDetails = "Playing Randomizer (" +
+                                                 std::to_string(CheckTracker::GetTotalChecksGotten()) + "/" +
+                                                 std::to_string(CheckTracker::GetTotalChecks()) + " Checks)";
+                return { .details = randoDetails, .state = sceneName };
+            }
+            return { .details = "Playing Randomizer", .state = sceneName };
         }
         return { .details = "Playing Vanilla", .state = sceneName };
     }
