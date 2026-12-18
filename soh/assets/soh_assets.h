@@ -170,6 +170,30 @@ static const ALIGN_ASSET(2) char gRandoCuttableGrassHeartDL[] = dgRandoCuttableG
 #define dgRandoCuttableGrassJunkDL "__OTR__objects/gameplay_keep/gRandoCuttableGrassJunkDL"
 static const ALIGN_ASSET(2) char gRandoCuttableGrassJunkDL[] = dgRandoCuttableGrassJunkDL;
 
+#define dgCMCSignRandomDL "__OTR__objects/object_cmc_sign/gCMCSignRandomDL"
+static const ALIGN_ASSET(2) char gCMCSignRandomDL[] = dgCMCSignRandomDL;
+
+#define dgCMCSignMinorDL "__OTR__objects/object_cmc_sign/gCMCSignMinorDL"
+static const ALIGN_ASSET(2) char gCMCSignMinorDL[] = dgCMCSignMinorDL;
+
+#define dgCMCSignMajorDL "__OTR__objects/object_cmc_sign/gCMCSignMajorDL"
+static const ALIGN_ASSET(2) char gCMCSignMajorDL[] = dgCMCSignMajorDL;
+
+#define dgCMCSignSmallKeyDL "__OTR__objects/object_cmc_sign/gCMCSignSmallKeyDL"
+static const ALIGN_ASSET(2) char gCMCSignSmallKeyDL[] = dgCMCSignSmallKeyDL;
+
+#define dgCMCSignBossKeyDL "__OTR__objects/object_cmc_sign/gCMCSignBossKeyDL"
+static const ALIGN_ASSET(2) char gCMCSignBossKeyDL[] = dgCMCSignBossKeyDL;
+
+#define dgCMCSignTokenDL "__OTR__objects/object_cmc_sign/gCMCSignTokenDL"
+static const ALIGN_ASSET(2) char gCMCSignTokenDL[] = dgCMCSignTokenDL;
+
+#define dgCMCSignHeartDL "__OTR__objects/object_cmc_sign/gCMCSignHeartDL"
+static const ALIGN_ASSET(2) char gCMCSignHeartDL[] = dgCMCSignHeartDL;
+
+#define dgCMCSignJunkDL "__OTR__objects/object_cmc_sign/gCMCSignJunkDL"
+static const ALIGN_ASSET(2) char gCMCSignJunkDL[] = dgCMCSignJunkDL;
+
 #define dgGiJabbernutDL "__OTR__objects/object_jabbernut/gGiJabbernutDL"
 static const ALIGN_ASSET(2) char gGiJabbernutDL[] = dgGiJabbernutDL;
 
