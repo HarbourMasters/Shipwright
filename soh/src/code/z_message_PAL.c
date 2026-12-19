@@ -1042,6 +1042,364 @@ static s16 MessageArabic_GetLineStartX(MessageContext* msgCtx, u16 startIndex) {
     return (s16)startX;
 }
 
+
+/*
+ * Reverse reveal for ArabicOoT visual-order lines.
+ *
+ * ArabicOoT message bytes are already arranged in final visual order. We must
+ * preserve each glyph's original texture slot and final x coordinate, but show
+ * the rightmost glyph first. The normal message crawl still advances through
+ * the byte stream; this helper draws the visible suffix of the active line in
+ * reverse order, while the ordinary loop continues to process controls and
+ * message timing.
+ *
+ * Complex inline objects (item icons, backgrounds and dynamic player names)
+ * are deliberately excluded from this first pass. Color controls, shifts,
+ * spaces, sound effects and text-speed controls are preserved.
+ */
+#define MESSAGE_ARABIC_MAX_REVEAL_GLYPHS 120
+
+typedef struct MessageArabicRevealGlyph {
+    u16 textureOffset;
+    s16 x;
+    s16 y;
+    s16 colorR;
+    s16 colorG;
+    s16 colorB;
+} MessageArabicRevealGlyph;
+
+static bool MessageArabic_IsLineTerminator(u8 character) {
+    return character == MESSAGE_NEWLINE || character == MESSAGE_BOX_BREAK || character == MESSAGE_END ||
+           character == MESSAGE_TEXTID || character == MESSAGE_BOX_BREAK_DELAYED || character == MESSAGE_FADE ||
+           character == MESSAGE_FADE2 || character == MESSAGE_EVENT || character == MESSAGE_PERSISTENT;
+}
+
+static u16 MessageArabic_CountGlyphTexturesBefore(MessageContext* msgCtx, u16 endIndex) {
+    u16 i = 0;
+    u16 textureOffset = 0;
+
+    while (i < endIndex && i < msgCtx->decodedTextLen) {
+        const u8 character = msgCtx->msgBufDecoded[i];
+
+        switch (character) {
+            case MESSAGE_COLOR:
+            case MESSAGE_SHIFT:
+            case MESSAGE_TEXT_SPEED:
+                i += 2;
+                break;
+            case MESSAGE_SFX:
+                i += 3;
+                break;
+            case MESSAGE_ITEM_ICON:
+                i += 2;
+                break;
+            case MESSAGE_NAME:
+                textureOffset += FONT_CHAR_TEX_SIZE;
+                i++;
+                break;
+            case ' ':
+            case MESSAGE_NEWLINE:
+            case MESSAGE_BACKGROUND:
+            case MESSAGE_QUICKTEXT_ENABLE:
+            case MESSAGE_QUICKTEXT_DISABLE:
+            case MESSAGE_AWAIT_BUTTON_PRESS:
+            case MESSAGE_UNSKIPPABLE:
+            case MESSAGE_TWO_CHOICE:
+            case MESSAGE_THREE_CHOICE:
+            case MESSAGE_OCARINA:
+                i++;
+                break;
+            default:
+                if (MessageArabic_IsLineTerminator(character)) {
+                    return textureOffset;
+                }
+                if (character >= ' ') {
+                    textureOffset += FONT_CHAR_TEX_SIZE;
+                }
+                i++;
+                break;
+        }
+    }
+
+    return textureOffset;
+}
+
+static bool MessageArabic_DrawReverseReveal(PlayState* play, MessageContext* msgCtx, Font* font, Gfx** gfxP,
+                                             u16* activeLineStartOut, u16* activeLineEndOut) {
+    MessageArabicRevealGlyph glyphs[MESSAGE_ARABIC_MAX_REVEAL_GLYPHS];
+    u16 progressEnd;
+    u16 lineStart = 0;
+    u16 lineEnd;
+    u16 i;
+    u16 textureOffset;
+    u16 glyphCount = 0;
+    u16 visibleGlyphCount = 0;
+    u16 lineNumber = 0;
+    bool hasArabicGlyph = false;
+    bool hasUnsupportedControl = false;
+    s32 x;
+    s16 y;
+    s16 savedR;
+    s16 savedG;
+    s16 savedB;
+    s16 savedX;
+    s16 savedY;
+    Gfx* gfx = *gfxP;
+    const s32 spacing = CVarGetInteger(CVAR_ENHANCEMENT("TextSpacing"), 6);
+    const f32 scale = R_TEXT_CHAR_SCALE / 100.0f;
+
+    if (sTextIsCredits || msgCtx->choiceNum != 0 ||
+        !CVarGetInteger(CVAR_ENHANCEMENT("ArabicTextRTL"), 1) || msgCtx->decodedTextLen == 0) {
+        return false;
+    }
+
+    progressEnd = msgCtx->textDrawPos;
+    if (progressEnd > msgCtx->decodedTextLen) {
+        progressEnd = msgCtx->decodedTextLen;
+    }
+
+    // Find the line currently being revealed. Parse control sequences while
+    // scanning so a color parameter or sound-effect byte equal to NEWLINE is
+    // never mistaken for an actual line break.
+    for (i = 0; i < progressEnd;) {
+        const u8 character = msgCtx->msgBufDecoded[i];
+        switch (character) {
+            case MESSAGE_COLOR:
+            case MESSAGE_SHIFT:
+            case MESSAGE_TEXT_SPEED:
+                i += 2;
+                break;
+            case MESSAGE_SFX:
+                i += 3;
+                break;
+            case MESSAGE_ITEM_ICON:
+                i += 2;
+                break;
+            case MESSAGE_NEWLINE:
+                lineStart = i + 1;
+                lineNumber++;
+                i++;
+                break;
+            default:
+                if (MessageArabic_IsLineTerminator(character)) {
+                    i = progressEnd;
+                } else {
+                    i++;
+                }
+                break;
+        }
+    }
+
+    lineEnd = lineStart;
+    while (lineEnd < msgCtx->decodedTextLen) {
+        const u8 character = msgCtx->msgBufDecoded[lineEnd];
+        if (character == MESSAGE_NEWLINE || MessageArabic_IsLineTerminator(character)) {
+            break;
+        }
+        switch (character) {
+            case MESSAGE_COLOR:
+            case MESSAGE_SHIFT:
+            case MESSAGE_TEXT_SPEED:
+                lineEnd += 2;
+                break;
+            case MESSAGE_SFX:
+                lineEnd += 3;
+                break;
+            case MESSAGE_ITEM_ICON:
+                lineEnd += 2;
+                break;
+            default:
+                lineEnd++;
+                break;
+        }
+    }
+
+    if (lineEnd <= lineStart) {
+        return false;
+    }
+
+    // First pass: verify the line is supported and contains at least one of
+    // the ArabicOoT replacement glyphs. Inline textures need their own layout.
+    for (i = lineStart; i < lineEnd;) {
+        const u8 character = msgCtx->msgBufDecoded[i];
+
+        switch (character) {
+            case MESSAGE_COLOR:
+            case MESSAGE_SHIFT:
+            case MESSAGE_TEXT_SPEED:
+                i += 2;
+                break;
+            case MESSAGE_SFX:
+                i += 3;
+                break;
+            case MESSAGE_QUICKTEXT_ENABLE:
+            case MESSAGE_QUICKTEXT_DISABLE:
+            case MESSAGE_AWAIT_BUTTON_PRESS:
+            case MESSAGE_UNSKIPPABLE:
+                i++;
+                break;
+            case ' ':
+                i++;
+                break;
+            case MESSAGE_ITEM_ICON:
+            case MESSAGE_BACKGROUND:
+            case MESSAGE_NAME:
+                hasUnsupportedControl = true;
+                i++;
+                break;
+            default:
+                if (MessageArabic_IsLineTerminator(character)) {
+                    i = lineEnd;
+                } else {
+                    if (MessageArabic_IsVisualGlyph(character)) {
+                        hasArabicGlyph = true;
+                    }
+                    if (character < ' ' || character >= (' ' + ARRAY_COUNT(sFontWidths))) {
+                        hasUnsupportedControl = true;
+                    }
+                    i++;
+                }
+                break;
+        }
+    }
+
+    if (!hasArabicGlyph || hasUnsupportedControl) {
+        return false;
+    }
+
+    // Count how many glyphs from this line have been reached by the regular
+    // left-to-right message crawl. That count selects a suffix of the visual
+    // line, so its rightmost glyph appears first.
+    for (i = lineStart; i < progressEnd && i < lineEnd;) {
+        const u8 character = msgCtx->msgBufDecoded[i];
+        switch (character) {
+            case MESSAGE_COLOR:
+            case MESSAGE_SHIFT:
+            case MESSAGE_TEXT_SPEED:
+                i += 2;
+                break;
+            case MESSAGE_SFX:
+                i += 3;
+                break;
+            case MESSAGE_QUICKTEXT_ENABLE:
+            case MESSAGE_QUICKTEXT_DISABLE:
+            case MESSAGE_AWAIT_BUTTON_PRESS:
+            case MESSAGE_UNSKIPPABLE:
+            case ' ':
+                i++;
+                break;
+            default:
+                if (character >= ' ' && character < (' ' + ARRAY_COUNT(sFontWidths))) {
+                    visibleGlyphCount++;
+                }
+                i++;
+                break;
+        }
+    }
+
+    if (visibleGlyphCount == 0) {
+        *activeLineStartOut = lineStart;
+        *activeLineEndOut = lineEnd;
+        return true;
+    }
+
+    textureOffset = MessageArabic_CountGlyphTexturesBefore(msgCtx, lineStart);
+    x = MessageArabic_GetLineStartX(msgCtx, lineStart);
+    y = (s16)(R_TEXT_INIT_YPOS + lineNumber * R_TEXT_LINE_SPACING);
+    savedR = msgCtx->textColorR;
+    savedG = msgCtx->textColorG;
+    savedB = msgCtx->textColorB;
+    savedX = msgCtx->textPosX;
+    savedY = msgCtx->textPosY;
+
+    // Build the complete line in its existing visual order, retaining exact
+    // positions, texture indices and per-character colors.
+    for (i = lineStart; i < lineEnd;) {
+        const u8 character = msgCtx->msgBufDecoded[i];
+
+        switch (character) {
+            case MESSAGE_COLOR:
+                Message_SetTextColor(msgCtx, msgCtx->msgBufDecoded[i + 1] & 0xF);
+                i += 2;
+                break;
+            case MESSAGE_SHIFT:
+                x += msgCtx->msgBufDecoded[i + 1];
+                i += 2;
+                break;
+            case MESSAGE_SFX:
+                i += 3;
+                break;
+            case MESSAGE_TEXT_SPEED:
+                i += 2;
+                break;
+            case MESSAGE_QUICKTEXT_ENABLE:
+            case MESSAGE_QUICKTEXT_DISABLE:
+            case MESSAGE_AWAIT_BUTTON_PRESS:
+            case MESSAGE_UNSKIPPABLE:
+                i++;
+                break;
+            case ' ':
+                x += spacing;
+                i++;
+                break;
+            default:
+                if (glyphCount >= MESSAGE_ARABIC_MAX_REVEAL_GLYPHS) {
+                    hasUnsupportedControl = true;
+                    i = lineEnd;
+                    break;
+                }
+                if (textureOffset >= FONT_CHAR_TEX_SIZE * 120) {
+                    hasUnsupportedControl = true;
+                    i = lineEnd;
+                    break;
+                }
+                glyphs[glyphCount].textureOffset = textureOffset;
+                glyphs[glyphCount].x = (s16)x;
+                glyphs[glyphCount].y = y;
+                glyphs[glyphCount].colorR = msgCtx->textColorR;
+                glyphs[glyphCount].colorG = msgCtx->textColorG;
+                glyphs[glyphCount].colorB = msgCtx->textColorB;
+                glyphCount++;
+                textureOffset += FONT_CHAR_TEX_SIZE;
+                x += (s32)(sFontWidths[character - ' '] * scale);
+                i++;
+                break;
+        }
+    }
+
+    // Restore the state expected by the normal control-code processing loop.
+    msgCtx->textColorR = savedR;
+    msgCtx->textColorG = savedG;
+    msgCtx->textColorB = savedB;
+
+    if (hasUnsupportedControl || glyphCount == 0 || visibleGlyphCount > glyphCount) {
+        return false;
+    }
+
+    // Issue draw calls from the rightmost glyph to the leftmost glyph, while
+    // using each glyph's original x coordinate and texture slot. The final
+    // image is therefore unchanged; only the reveal direction is reversed.
+    for (i = glyphCount; i > glyphCount - visibleGlyphCount; i--) {
+        MessageArabicRevealGlyph* glyph = &glyphs[i - 1];
+        msgCtx->textColorR = glyph->colorR;
+        msgCtx->textColorG = glyph->colorG;
+        msgCtx->textColorB = glyph->colorB;
+        msgCtx->textPosX = glyph->x;
+        msgCtx->textPosY = glyph->y;
+        Message_DrawTextChar(play, &font->charTexBuf[glyph->textureOffset], &gfx);
+    }
+
+    msgCtx->textColorR = savedR;
+    msgCtx->textColorG = savedG;
+    msgCtx->textColorB = savedB;
+    msgCtx->textPosX = savedX;
+    msgCtx->textPosY = savedY;
+    *gfxP = gfx;
+    *activeLineStartOut = lineStart;
+    *activeLineEndOut = lineEnd;
+    return true;
+}
+
 void Message_HandleOcarina(PlayState* play) {
     MessageContext* msgCtx = &play->msgCtx;
 
@@ -1129,6 +1487,8 @@ void Message_DrawTextJPN(PlayState* play, Gfx** gfxP) {
 
     msgCtx->unk_E3D0 = 0;
     charTexIdx = 0;
+    arabicReverseReveal = MessageArabic_DrawReverseReveal(play, msgCtx, font, &gfx,
+                                                           &arabicRevealLineStart, &arabicRevealLineEnd);
 
     for (i = 0; i < msgCtx->textDrawPos; i++) {
         character = msgCtx->msgBufDecodedWide[i];
@@ -1450,6 +1810,9 @@ void Message_DrawText(PlayState* play, Gfx** gfxP) {
     u16 charTexIdx;
     Font* font = &play->msgCtx.font;
     Gfx* gfx = *gfxP;
+    u16 arabicRevealLineStart = 0;
+    u16 arabicRevealLineEnd = 0;
+    bool arabicReverseReveal;
 
     play->msgCtx.textPosX = MessageArabic_GetLineStartX(msgCtx, 0);
 
@@ -1750,7 +2113,9 @@ void Message_DrawText(PlayState* play, Gfx** gfxP) {
                     Audio_PlaySfxGeneral(0, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
                                          &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
                 }
-                Message_DrawTextChar(play, &font->charTexBuf[charTexIdx], &gfx);
+                if (!arabicReverseReveal || i < arabicRevealLineStart || i >= arabicRevealLineEnd) {
+                    Message_DrawTextChar(play, &font->charTexBuf[charTexIdx], &gfx);
+                }
                 charTexIdx += FONT_CHAR_TEX_SIZE;
 
                 msgCtx->textPosX += (s32)(sFontWidths[character - ' '] * (R_TEXT_CHAR_SCALE / 100.0f));
