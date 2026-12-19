@@ -1487,8 +1487,6 @@ void Message_DrawTextJPN(PlayState* play, Gfx** gfxP) {
 
     msgCtx->unk_E3D0 = 0;
     charTexIdx = 0;
-    arabicReverseReveal = MessageArabic_DrawReverseReveal(play, msgCtx, font, &gfx,
-                                                           &arabicRevealLineStart, &arabicRevealLineEnd);
 
     for (i = 0; i < msgCtx->textDrawPos; i++) {
         character = msgCtx->msgBufDecodedWide[i];
@@ -1832,6 +1830,8 @@ void Message_DrawText(PlayState* play, Gfx** gfxP) {
 
     msgCtx->unk_E3D0 = 0;
     charTexIdx = 0;
+    arabicReverseReveal = MessageArabic_DrawReverseReveal(play, msgCtx, font, &gfx,
+                                                           &arabicRevealLineStart, &arabicRevealLineEnd);
 
     for (i = 0; i < msgCtx->textDrawPos; i++) {
         character = msgCtx->msgBufDecoded[i];
