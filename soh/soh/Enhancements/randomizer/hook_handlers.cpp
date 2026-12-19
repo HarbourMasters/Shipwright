@@ -1157,7 +1157,8 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
             *should = Flags_GetRandomizerInf(RAND_INF_TALON_SENT_MALON_HOME);
             break;
         case VB_MIDO_CONSIDER_DEKU_TREE_DEAD:
-            *should = Flags_GetEventChkInf(EVENTCHKINF_OBTAINED_KOKIRI_EMERALD_DEKU_TREE_DEAD);
+            *should = Flags_GetEventChkInf(EVENTCHKINF_OBTAINED_KOKIRI_EMERALD_DEKU_TREE_DEAD) &&
+                      Flags_GetEventChkInf(EVENTCHKINF_SHOWED_MIDO_SWORD_SHIELD);
             break;
         case VB_OPEN_CHEST: {
             EnBox* chest = va_arg(args, EnBox*);
