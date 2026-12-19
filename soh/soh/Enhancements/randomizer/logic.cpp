@@ -2992,7 +2992,7 @@ bool Logic::IsReverseAccessPossible() {
 }
 
 bool Logic::DMCUpperToPots() {
-    return CanUse(RG_HOVER_BOOTS) || BunnyHood() ||
+    return CanUse(RG_HOVER_BOOTS) || (BunnyHood() && (IsAdult || ctx->GetTrickOption(RT_UNINTUITIVE_JUMPS))) ||
            (IsAdult &&
             ((Get(LOGIC_DMC_BOULDER)) || (ctx->GetTrickOption(RT_DMC_BOULDER_SKIP) /* && CanUse(RG_ROLL)*/)));
 }
