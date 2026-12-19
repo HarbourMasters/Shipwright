@@ -879,6 +879,169 @@ u16 Message_DrawItemIcon(PlayState* play, u16 itemId, Gfx** p, u16 i) {
     return i;
 }
 
+/*
+ * ArabicOoT compatibility:
+ *
+ * The ArabicOoT O2R font pack stores already-shaped Arabic glyphs in the
+ * game's one-byte character slots. Its message strings are also stored in
+ * visual order (left-to-right in the byte stream), so the renderer must NOT
+ * reverse or reshape these bytes. We only right-align each visual-order line.
+ *
+ * This deliberately remains separate from Unicode/UTF-8 shaping. Supporting
+ * logical-order UTF-8 input requires a separate shaping + bidi conversion
+ * stage before the game's one-byte message decoder.
+ */
+static bool MessageArabic_IsVisualGlyph(u8 character) {
+    if ((character >= 0x41 && character <= 0x5A) ||
+        (character >= 0x61 && character <= 0x7A) ||
+        (character >= 0x80 && character <= 0x9E)) {
+        return true;
+    }
+
+    switch (character) {
+        case 0x22: // Arabic glyph texture replaces the quotation-mark slot
+        case 0x23: // Arabic glyph texture replaces the number-sign slot
+        case 0x24: // Arabic glyph texture replaces the dollar-sign slot
+        case 0x25: // Arabic glyph texture replaces the percent-sign slot
+        case 0x26: // Arabic glyph texture replaces the ampersand slot
+        case 0x27: // Arabic glyph texture replaces the apostrophe slot
+        case 0x2A: // Arabic glyph texture replaces the asterisk slot
+        case 0x2B: // Arabic glyph texture replaces the plus-sign slot
+        case 0x2C: // Arabic glyph texture replaces the comma slot
+        case 0x2F: // Arabic glyph texture replaces the solidus slot
+        case 0x3B: // Arabic glyph texture replaces the semicolon slot
+        case 0x3C: // Arabic glyph texture replaces the less-than slot
+        case 0x3D: // Arabic glyph texture replaces the equals slot
+        case 0x3E: // Arabic glyph texture replaces the greater-than slot
+        case 0x3F: // Arabic glyph texture replaces the question-mark slot
+        case 0x40: // Arabic glyph texture replaces the at-sign slot
+        case 0x5B: // Arabic glyph texture replaces the left-bracket slot
+        case 0x5C: // Arabic glyph texture replaces the reverse-solidus slot
+        case 0x5D: // Arabic glyph texture replaces the right-bracket slot
+        case 0x5E: // Arabic glyph texture replaces the circumflex slot
+        case 0x5F: // Arabic glyph texture replaces the underscore slot
+        case 0x60: // Arabic glyph texture replaces the grave-accent slot
+        case 0x7B: // Arabic glyph texture replaces the left-brace slot
+        case 0x7C: // Arabic glyph texture replaces the vertical-line slot
+        case 0x7D: // Arabic glyph texture replaces the right-brace slot
+            return true;
+        default:
+            return false;
+    }
+}
+
+static s32 MessageArabic_GetVisualLineWidth(MessageContext* msgCtx, u16 startIndex, bool* hasArabicGlyph) {
+    s32 width = 0;
+    const f32 scale = R_TEXT_CHAR_SCALE / 100.0f;
+    const u16 textLength = msgCtx->decodedTextLen;
+
+    *hasArabicGlyph = false;
+
+    for (u16 i = startIndex; i < textLength;) {
+        const u8 character = msgCtx->msgBufDecoded[i];
+
+        // A line is wrapped in the message data already. Do not measure beyond it.
+        if (character == MESSAGE_NEWLINE || character == MESSAGE_BOX_BREAK || character == MESSAGE_END ||
+            character == MESSAGE_TEXTID || character == MESSAGE_BOX_BREAK_DELAYED || character == MESSAGE_FADE ||
+            character == MESSAGE_FADE2 || character == MESSAGE_EVENT || character == MESSAGE_PERSISTENT) {
+            break;
+        }
+
+        if (MessageArabic_IsVisualGlyph(character)) {
+            *hasArabicGlyph = true;
+        }
+
+        switch (character) {
+            case MESSAGE_COLOR:
+                i += 2; // control byte + color parameter
+                break;
+            case MESSAGE_SHIFT:
+                if (i + 1 < textLength) {
+                    width += msgCtx->msgBufDecoded[i + 1];
+                }
+                i += 2;
+                break;
+            case MESSAGE_ITEM_ICON:
+                width += 32;
+                i += 2; // control byte + item ID
+                break;
+            case MESSAGE_SFX:
+                i += 3; // control byte + 16-bit sound ID
+                break;
+            case MESSAGE_TEXT_SPEED:
+                i += 2;
+                break;
+            case MESSAGE_BACKGROUND:
+                width += 32;
+                i++;
+                break;
+            case MESSAGE_QUICKTEXT_ENABLE:
+            case MESSAGE_QUICKTEXT_DISABLE:
+            case MESSAGE_PERSISTENT:
+            case MESSAGE_EVENT:
+            case MESSAGE_AWAIT_BUTTON_PRESS:
+            case MESSAGE_UNSKIPPABLE:
+            case MESSAGE_TWO_CHOICE:
+            case MESSAGE_THREE_CHOICE:
+            case MESSAGE_OCARINA:
+                i++;
+                break;
+            case ' ':
+                width += CVarGetInteger(CVAR_ENHANCEMENT("TextSpacing"), 6);
+                i++;
+                break;
+            case MESSAGE_NAME:
+                // The runtime player-name glyphs are drawn at approximately one 16px cell.
+                width += (s32)(16.0f * scale);
+                i++;
+                break;
+            default:
+                if (character >= ' ' && character < (' ' + ARRAY_COUNT(sFontWidths))) {
+                    width += (s32)(sFontWidths[character - ' '] * scale);
+                }
+                i++;
+                break;
+        }
+    }
+
+    return width;
+}
+
+static s16 MessageArabic_GetLineStartX(MessageContext* msgCtx, u16 startIndex) {
+    bool hasArabicGlyph = false;
+    const s32 lineWidth = MessageArabic_GetVisualLineWidth(msgCtx, startIndex, &hasArabicGlyph);
+
+    // Keep credits and choice menus on their existing layout until their dedicated
+    // right-side choice cursor/spacing is handled separately.
+    if (!hasArabicGlyph || sTextIsCredits || msgCtx->choiceNum != 0 ||
+        !CVarGetInteger(CVAR_ENHANCEMENT("ArabicTextRTL"), 1)) {
+        return R_TEXT_INIT_XPOS;
+    }
+
+    // The textbox coordinates are dynamic, so use its current right edge rather
+    // than a hard-coded 320px text margin. Eight pixels preserve the original
+    // inner padding of the game's textbox.
+    s32 rightEdge = R_TEXTBOX_X + R_TEXTBOX_WIDTH - 8;
+    s32 leftEdge = R_TEXTBOX_X + 8;
+
+    if (rightEdge > SCREEN_WIDTH - 8) {
+        rightEdge = SCREEN_WIDTH - 8;
+    }
+    if (leftEdge < 8) {
+        leftEdge = 8;
+    }
+    if (rightEdge <= leftEdge) {
+        rightEdge = SCREEN_WIDTH - 8;
+    }
+
+    s32 startX = rightEdge - lineWidth;
+    if (startX < leftEdge) {
+        startX = leftEdge;
+    }
+
+    return (s16)startX;
+}
+
 void Message_HandleOcarina(PlayState* play) {
     MessageContext* msgCtx = &play->msgCtx;
 
@@ -1288,7 +1451,7 @@ void Message_DrawText(PlayState* play, Gfx** gfxP) {
     Font* font = &play->msgCtx.font;
     Gfx* gfx = *gfxP;
 
-    play->msgCtx.textPosX = R_TEXT_INIT_XPOS;
+    play->msgCtx.textPosX = MessageArabic_GetLineStartX(msgCtx, 0);
 
     if (!sTextIsCredits) {
         msgCtx->textPosY = R_TEXT_INIT_YPOS;
@@ -1312,7 +1475,7 @@ void Message_DrawText(PlayState* play, Gfx** gfxP) {
 
         switch (character) {
             case MESSAGE_NEWLINE:
-                msgCtx->textPosX = R_TEXT_INIT_XPOS;
+                msgCtx->textPosX = MessageArabic_GetLineStartX(msgCtx, i + 1);
                 if (msgCtx->choiceNum == 1 || msgCtx->choiceNum == 3) {
                     msgCtx->textPosX += 32;
                 }
