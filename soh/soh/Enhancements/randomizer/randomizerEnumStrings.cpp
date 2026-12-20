@@ -11,9 +11,9 @@ static std::string NameOrValue(std::string_view name, std::string_view enumName,
     std::string_view EnumToString(EnumName value) { \
         switch (value) {
 
-#define RANDO_ENUM_ITEM(name, ...) \
-    case name:                     \
-        return #name;
+#define RANDO_ENUM_ITEM(prefix, name, ...) \
+    case prefix##_##name:                  \
+        return #prefix "_" #name;
 
 #define RANDO_ENUM_END(EnumName)                                              \
     }                                                                         \
