@@ -58,18 +58,18 @@ gGerudoValleyWithBrokenBridgeMinimapTex:
   width: 80
   height: 65
 
-gGerudosFortessMinimapTex:
+gGerudosFortressMinimapTex:
   type: TEXTURE
   offset: 0x7068
-  symbol: gGerudosFortessMinimapTex
+  symbol: gGerudosFortressMinimapTex
   format: IA4
   width: 80
   height: 85
 
-gGerudosFortressMinimapTex:
+gGerudosFortressWithArcheryMinimapTex:
   type: TEXTURE
   offset: 0xD600
-  symbol: gGerudosFortressMinimapTex
+  symbol: gGerudosFortressWithArcheryMinimapTex
   format: IA4
   width: 80
   height: 85
@@ -92,7 +92,7 @@ gGraveyardMinimapTex:
 
 gHauntedWastelandMinimapTex:
   type: TEXTURE
-  offset: 0x6208
+  offset: 0x7DB0
   symbol: gHauntedWastelandMinimapTex
   format: IA4
   width: 64
@@ -148,7 +148,7 @@ gLonLonRanchMinimapTex:
 
 gLostWoodsMinimapTex:
   type: TEXTURE
-  offset: 0x7DB0
+  offset: 0x6208
   symbol: gLostWoodsMinimapTex
   format: IA4
   width: 64

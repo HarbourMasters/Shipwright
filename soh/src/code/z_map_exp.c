@@ -113,10 +113,10 @@ const char* minimapTableOW[] = {
     gZorasDomainMinimapTex,
     gZorasFountainMinimapTex,
     gGerudoValleyMinimapTex,
-    gHauntedWastelandMinimapTex,
-    gDesertColossusMinimapTex,
-    gGerudosFortessMinimapTex,
     gLostWoodsMinimapTex,
+    gDesertColossusMinimapTex,
+    gGerudosFortressMinimapTex,
+    gHauntedWastelandMinimapTex,
     gHyruleCastleAreaMinimapTex,
     gDeathMountainTrailMinimapTex,
     gDeathMountainCraterMinimapTex,
@@ -126,7 +126,7 @@ const char* minimapTableOW[] = {
     gExploredShadowGraveyardMinimapTex,
     gDrainedLakeHyliaMinimapTex,
     gGerudoValleyWithBrokenBridgeMinimapTex,
-    gGerudosFortressMinimapTex,
+    gGerudosFortressWithArcheryMinimapTex,
 };
 
 const char* minimapTableDangeon[] = {
