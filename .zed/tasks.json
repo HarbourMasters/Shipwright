@@ -1,0 +1,44 @@
+[
+    {
+        "label": "Update Submodules (libultraship, torch)",
+        "command": "git submodule update --init",
+        "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    {
+        "label": "Setup CMake Project (build-cmake)",
+        "command": "cmake -S . -B build-cmake -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    {
+        "label": "Generate SOH OTR (soh.o2r only)",
+        "command": "cmake --build build-cmake --target GenerateSohOtr",
+        "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    {
+        "label": "Build Project (OTR + compile)",
+        "command": "cmake --build build-cmake --target GenerateSohOtr && cmake --build build-cmake",
+        "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    {
+        "label": "Build All (configure + OTR + compile)",
+        "command": "cmake -S . -B build-cmake -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && cmake --build build-cmake --target GenerateSohOtr && cmake --build build-cmake",
+        "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    {
+        "label": "Build and Run (compile then launch game)",
+        "command": "cmake --build build-cmake --target GenerateSohOtr && cmake --build build-cmake && cd build-cmake/soh && if [ -x soh-macos ]; then ./soh-macos; else ./soh.elf; fi",
+        "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    {
+        "label": "Clean Project",
+        "command": "cmake --build build-cmake --target clean",
+        "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    {
+        "label": "Build and Debug (LLDB)",
+        "command": "cmake --build build-cmake --target GenerateSohOtr && cmake --build build-cmake && cd build-cmake/soh && if [ -x soh-macos ]; then lldb -o run -- ./soh-macos; else lldb -o run -- ./soh.elf; fi",
+        "cwd": "$ZED_WORKTREE_ROOT",
+        "use_new_terminal": true,
+        "allow_concurrent_runs": false
+    }
+]

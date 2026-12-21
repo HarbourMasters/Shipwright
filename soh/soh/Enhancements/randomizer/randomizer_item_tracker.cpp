@@ -423,9 +423,23 @@ std::unordered_map<uint32_t, ItemTrackerItem> actualItemTrackerItemMap = {
     { ITEM_CLAIM_CHECK, ITEM_TRACKER_ITEM(ITEM_CLAIM_CHECK, "", 0, DrawItem) },
 };
 
-std::vector<uint32_t> buttonMap = {
-    BTN_A, BTN_B, BTN_CUP,   BTN_CDOWN, BTN_CLEFT, BTN_CRIGHT, BTN_L,
-    BTN_Z, BTN_R, BTN_START, BTN_DUP,   BTN_DDOWN, BTN_DLEFT,  BTN_DRIGHT,
+std::array<uint32_t, 16> buttons = {
+    BTN_A,
+    BTN_B,
+    BTN_CUP,
+    BTN_CDOWN,
+    BTN_CLEFT,
+    BTN_CRIGHT,
+    BTN_L,
+    BTN_Z,
+    BTN_R,
+    BTN_START,
+    BTN_DUP,
+    BTN_DDOWN,
+    BTN_DLEFT,
+    BTN_DRIGHT,
+    BTN_CUSTOM_MODIFIER1,
+    BTN_CUSTOM_MODIFIER2,
 };
 
 typedef enum {
@@ -738,7 +752,7 @@ void DrawItemCount(ItemTrackerItem item, bool hideMax) {
         Flags_GetRandomizerInf(RAND_INF_CAN_OPEN_CHEST)) {
         const char* ident = Flags_GetRandomizerInf(RAND_INF_CAN_OPEN_LARGE_CHEST) ? "B" : "S";
 
-        ImVec2 textPos = ImVec2(p.x + (iconSize / 2) - (ImGui::CalcTextSize(ident).x * textScalingFactor / 2) +
+        ImVec2 textPos = ImVec2(p.x + (iconSize >> 1) - (ImGui::CalcTextSize(ident).x * textScalingFactor / 2) +
                                     8 * textScalingFactor,
                                 p.y - 22 * textScalingFactor);
 
@@ -1446,15 +1460,17 @@ void DrawItemsInRows(std::vector<ItemTrackerItem> items, int columns = 6) {
 void DrawItemsInACircle(std::vector<ItemTrackerItem> items) {
     int iconSize = CVarGetInteger(CVAR_TRACKER_ITEM("IconSize"), 36);
     int iconSpacing = CVarGetInteger(CVAR_TRACKER_ITEM("IconSpacing"), 12);
+    int radius = iconSize + iconSpacing;
 
     ImVec2 max = ImGui::GetWindowContentRegionMax();
-    float radius = (iconSize + iconSpacing) * 2.0f;
 
     for (size_t i = 0; i < items.size(); i++) {
-        float angle = static_cast<float>(i) / items.size() * 2.0f * M_PIf;
-        float x = (radius / 2.0f) * cos(angle) + max.x / 2.0f;
-        float y = (radius / 2.0f) * sin(angle) + max.y / 2.0f;
-        ImGui::SetCursorPos(ImVec2(x - (CVarGetInteger(CVAR_TRACKER_ITEM("IconSize"), 36) - 8) / 2.0f, y + 4));
+        double angle = static_cast<double>(i) / items.size() * (2.0 * M_PI);
+        double x = radius * cos(angle) + max.x / 2.0;
+        double y = radius * sin(angle) + max.y / 2.0;
+        ImGui::SetCursorPos(
+            ImVec2(static_cast<float>(x - (CVarGetInteger(CVAR_TRACKER_ITEM("IconSize"), 36) - 8) / 2.0),
+                   static_cast<float>(y + 4)));
         items[i].drawFunc(items[i]);
     }
 }
@@ -1833,8 +1849,8 @@ void ItemTrackerWindow::DrawElement() {
 
     int iconSize = CVarGetInteger(CVAR_TRACKER_ITEM("IconSize"), 36);
     int iconSpacing = CVarGetInteger(CVAR_TRACKER_ITEM("IconSpacing"), 12);
-    int comboButton1Mask = buttonMap[CVarGetInteger(CVAR_TRACKER_ITEM("ComboButton1"), TRACKER_COMBO_BUTTON_L)];
-    int comboButton2Mask = buttonMap[CVarGetInteger(CVAR_TRACKER_ITEM("ComboButton2"), TRACKER_COMBO_BUTTON_R)];
+    int comboButton1Mask = buttons[CVarGetInteger(CVAR_TRACKER_ITEM("ComboButton1"), TRACKER_COMBO_BUTTON_L)];
+    int comboButton2Mask = buttons[CVarGetInteger(CVAR_TRACKER_ITEM("ComboButton2"), TRACKER_COMBO_BUTTON_R)];
     OSContPad* buttonsPressed =
         std::dynamic_pointer_cast<LUS::ControlDeck>(Ship::Context::GetRawInstance()->GetControlDeck())->GetPads();
     bool comboButtonsHeld = buttonsPressed != nullptr && buttonsPressed[0].button & comboButton1Mask &&
