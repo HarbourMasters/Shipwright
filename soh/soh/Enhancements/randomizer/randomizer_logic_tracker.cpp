@@ -984,73 +984,25 @@ static LogicExpression* GetExampleExpressions(index_t index) {
     auto createExpression = [](index_t index) -> std::unique_ptr<LogicExpression> {
         auto empty = [](std::span<EvalResult>) -> value_t { throw std::logic_error("User guide results are supplied explicitly."); };
         switch (index) {
-            case 0: return std::make_unique<AndExpression>(std::vector<index_t>{1, 2});
-            case 1: return std::make_unique<ExternFunctionCallExpression>(empty, "is_child", std::vector<index_t>{});
-            case 2: return std::make_unique<ExternFunctionCallExpression>(empty, "can_use", std::vector<index_t>{3});
-            case 3: return std::make_unique<ParameterExpression>(0, "item", 4);
-            case 4: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_SONG_OF_STORMS, "RG_SONG_OF_STORMS"}; }, "RG_SONG_OF_STORMS", false);
-
-            case 5: return std::make_unique<OrExpression>(std::vector<index_t>{6, 9});
-            case 6: return std::make_unique<ExternFunctionCallExpression>(empty, "has", std::vector<index_t>{7});
-            case 7: return std::make_unique<ParameterExpression>(0, "item", 8);
-            case 8: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_SILVER_SCALE, "RG_SILVER_SCALE"}; }, "RG_SILVER_SCALE", false);
-            case 9: return std::make_unique<ExternFunctionCallExpression>(empty, "can_use", std::vector<index_t>{10});
-            case 10: return std::make_unique<ParameterExpression>(0, "item", 11);
-            case 11: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_IRON_BOOTS, "RG_IRON_BOOTS"}; }, "RG_IRON_BOOTS", false);
-
-            case 12: return std::make_unique<ExternFunctionCallExpression>(empty, "has", std::vector<index_t>{13});
-            case 13: return std::make_unique<ParameterExpression>(0, "item", 14);
-            case 14: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_POWER_BRACELET, "RG_POWER_BRACELET"}; }, "RG_POWER_BRACELET", false);
-
-            case 15: return std::make_unique<OrExpression>(std::vector<index_t>{16, 17});
-            case 16: return std::make_unique<AndExpression>(std::vector<index_t>{1, 12});
-            case 17: return std::make_unique<ExternFunctionCallExpression>(empty, "can_use", std::vector<index_t>{18});
-            case 18: return std::make_unique<ParameterExpression>(0, "item", 19);
-            case 19: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_HOVER_BOOTS, "RG_HOVER_BOOTS"}; }, "RG_HOVER_BOOTS", false);
-
-            case 20: return std::make_unique<ExternFunctionCallExpression>(empty, "any_age", std::vector<index_t>{21});
-            case 21: return std::make_unique<ParameterExpression>(0, "condition", 22);
-            case 22: return std::make_unique<ConditionExpression>(23);
-            case 23: return std::make_unique<FunctionCallExpression>("blast_or_smash", std::vector<index_t>{}, 24);
-            case 24: return std::make_unique<OrExpression>(std::vector<index_t>{25, 26});
-            case 25: return std::make_unique<ExternFunctionCallExpression>(empty, "has_explosives", std::vector<index_t>{});
-            case 26: return std::make_unique<ExternFunctionCallExpression>(empty, "can_use", std::vector<index_t>{27});
-            case 27: return std::make_unique<ParameterExpression>(0, "item", 28);
-            case 28: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_MEGATON_HAMMER, "RG_MEGATON_HAMMER"}; }, "RG_MEGATON_HAMMER", false);
-
-            case 29: return std::make_unique<MatchExpression<bool>>(30, std::vector<index_t>{31, 43, 54});
-            case 30: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_GANON_SOUL, "RG_GANON_SOUL"}; }, "item", false);
-            case 31: return std::make_unique<MatchArm>(32, 57, false);
-            case 32: return std::make_unique<MatchArmPatterns>(std::vector<index_t>{33, 34, 35, 36, 37, 38, 39, 40});
-            case 33: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_GOHMA_SOUL, "RG_GOHMA_SOUL"}; }, "RG_GOHMA_SOUL", false);
-            case 34: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_KING_DODONGO_SOUL, "RG_KING_DODONGO_SOUL"}; }, "RG_KING_DODONGO_SOUL", false);
-            case 35: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_BARINADE_SOUL, "RG_BARINADE_SOUL"}; }, "RG_BARINADE_SOUL", false);
-            case 36: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_PHANTOM_GANON_SOUL, "RG_PHANTOM_GANON_SOUL"}; }, "RG_PHANTOM_GANON_SOUL", false);
-            case 37: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_VOLVAGIA_SOUL, "RG_VOLVAGIA_SOUL"}; }, "RG_VOLVAGIA_SOUL", false);
-            case 38: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_MORPHA_SOUL, "RG_MORPHA_SOUL"}; }, "RG_MORPHA_SOUL", false);
-            case 39: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_BONGO_BONGO_SOUL, "RG_BONGO_BONGO_SOUL"}; }, "RG_BONGO_BONGO_SOUL", false);
-            case 40: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_TWINROVA_SOUL, "RG_TWINROVA_SOUL"}; }, "RG_TWINROVA_SOUL", false);
-            case 41: return std::make_unique<ExternFunctionCallExpression>(empty, "has", std::vector<index_t>{42});
-            case 42: return std::make_unique<ParameterExpression>(0, "item", 30);
-            case 43: return std::make_unique<MatchArm>(44, 46, false);
-            case 44: return std::make_unique<MatchArmPatterns>(std::vector<index_t>{45});
-            case 45: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_GANON_SOUL, "RG_GANON_SOUL"}; }, "RG_GANON_SOUL", false);
-            case 46: return std::make_unique<OrExpression>(std::vector<index_t>{47, 52});
-            case 47: return std::make_unique<ComparisonExpression>("==", 48, 51);
-            case 48: return std::make_unique<ExternFunctionCallExpression>(empty, "setting", std::vector<index_t>{49});
-            case 49: return std::make_unique<ParameterExpression>(0, "key", 50);
-            case 50: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RSK_GANONS_SOUL, "RSK_GANONS_SOUL"}; }, "RSK_GANONS_SOUL", false);
-            case 51: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RO_GANONS_SOUL_STARTWITH, "RO_GANONS_SOUL_STARTWITH"}; }, "RO_GANONS_SOUL_STARTWITH", false);
-            case 52: return std::make_unique<ExternFunctionCallExpression>(empty, "has", std::vector<index_t>{53});
-            case 53: return std::make_unique<ParameterExpression>(0, "item", 30);
-            case 54: return std::make_unique<MatchArm>(55, 56, false);
-            case 55: return std::make_unique<MatchArmPatterns>(std::vector<index_t>{});
-            case 56: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return false; }, "never", false);
-            case 57: return std::make_unique<OrExpression>(std::vector<index_t>{58, 41});
-            case 58: return std::make_unique<NotExpression>(59);
-            case 59: return std::make_unique<ExternFunctionCallExpression>(empty, "setting", std::vector<index_t>{60});
-            case 60: return std::make_unique<ParameterExpression>(0, "key", 61);
-            case 61: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RSK_SHUFFLE_BOSS_SOULS, "RSK_SHUFFLE_BOSS_SOULS"}; }, "RSK_SHUFFLE_BOSS_SOULS", false);
+            case 0: return std::make_unique<AndExpression>(std::vector<index_t>{1, 2, 3});
+            case 1: return std::make_unique<ExternFunctionCallExpression>(empty, "can_get_night_time_gs", std::vector<index_t>{});
+            case 2: return std::make_unique<ExternFunctionCallExpression>(empty, "is_adult", std::vector<index_t>{});
+            case 3: return std::make_unique<OrExpression>(std::vector<index_t>{4, 5, 6});
+            case 4: return std::make_unique<AndExpression>(std::vector<index_t>{7, 8});
+            case 5: return std::make_unique<ExternFunctionCallExpression>(empty, "can_use", std::vector<index_t>{9});
+            case 6: return std::make_unique<AndExpression>(std::vector<index_t>{10, 11});
+            case 7: return std::make_unique<ExternFunctionCallExpression>(empty, "bean_planted", std::vector<index_t>{12});
+            case 8: return std::make_unique<ExternFunctionCallExpression>(empty, "can_attack", std::vector<index_t>{});
+            case 9: return std::make_unique<ParameterExpression>(0, "item", 13);
+            case 10: return std::make_unique<ExternFunctionCallExpression>(empty, "trick", std::vector<index_t>{14});
+            case 11: return std::make_unique<ExternFunctionCallExpression>(empty, "can_use", std::vector<index_t>{15});
+            case 12: return std::make_unique<ParameterExpression>(0, "event", 16);
+            case 13: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_LONGSHOT, "RG_LONGSHOT"}; }, "RG_LONGSHOT", false);
+            case 14: return std::make_unique<ParameterExpression>(0, "trick", 17);
+            case 15: return std::make_unique<ParameterExpression>(0, "item", 18);
+            case 16: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{LOGIC_PLANT_DESERT_COLOSSUS_BEAN, "LOGIC_PLANT_DESERT_COLOSSUS_BEAN"}; }, "LOGIC_PLANT_DESERT_COLOSSUS_BEAN", false);
+            case 17: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RT_COLOSSUS_GS, "RT_COLOSSUS_GS"}; }, "RT_COLOSSUS_GS", false);
+            case 18: return std::make_unique<ValueExpression>([](VariableScope&) -> value_t { return EnumValue{RG_HOOKSHOT, "RG_HOOKSHOT"}; }, "RG_HOOKSHOT", false);
 
             default: throw std::out_of_range("Invalid tracker expression index.");
         }
@@ -1064,12 +1016,13 @@ static LogicExpression* GetExampleExpressions(index_t index) {
     return ptr;
 }
 
-static ExpressionTable::ExpressionRow CreateUserGuideRow(index_t index, std::optional<value_t> childDay,
+static ExpressionTable::ExpressionRow CreateUserGuideRow(index_t index, bool expand, std::optional<value_t> childDay,
                                                          std::optional<value_t> childNight,
                                                          std::optional<value_t> adultDay,
                                                          std::optional<value_t> adultNight,
                                                          std::vector<ExpressionTable::ExpressionRow> children = {}) {
     ExpressionTable::ExpressionRow row;
+    row.Expanded = expand;
     row.Expression = GetExampleExpressions(index);
     row.ChildDay = std::move(childDay);
     row.ChildNight = std::move(childNight);
@@ -1080,14 +1033,7 @@ static ExpressionTable::ExpressionRow CreateUserGuideRow(index_t index, std::opt
     return row;
 }
 
-static ExpressionTable::ExpressionRow CreateUserGuideConditionRow(index_t index, ExpressionTable::ExpressionRow body) {
-    auto row = CreateUserGuideRow(index, body.ChildDay, body.ChildNight, body.AdultDay, body.AdultNight);
-    row.ConditionBodies.emplace_back(std::move(body));
-    return row;
-}
-
 static LogicTrackerNode CreateUserGuideNode(size_t id, const char* name, ExpressionTable::ExpressionRow root,
-                                            bool expandExpression = false,
                                             RandomizerRegion sourceRegion = RR_KAKARIKO_VILLAGE,
                                             const char* sourceName = "Kakariko Village") {
     LogicTrackerNode node;
@@ -1103,12 +1049,6 @@ static LogicTrackerNode CreateUserGuideNode(size_t id, const char* name, Express
     connection.AdultDayAccess = true;
     connection.AdultNightAccess = true;
 
-    root.Expanded = expandExpression;
-    if (expandExpression) {
-        for (auto& child : root.Children) {
-            child.Expanded = true;
-        }
-    }
     connection.ExpressionTable.Root = std::move(root);
     auto [combineAll, combineChild, combineAdult] = CalculateCombines(connection.ExpressionTable.Root);
     connection.ExpressionTable.CombineAll = combineAll;
@@ -1120,243 +1060,166 @@ static LogicTrackerNode CreateUserGuideNode(size_t id, const char* name, Express
 }
 
 void LogicTrackerUserGuideWindow::DrawElement() {
-    ImGui::TextWrapped("Randomizer Checks and Regions often have several ways to access them, "
-                       "so the logic tracker starts with the target you're investigating (Check, Region, or Event) "
-                       "and shows the logic from every connected source region.");
+    // clang-format off
+    static auto examples = [] {
+        return std::to_array({
+            CreateUserGuideNode(0, "Check: Colossus GS Hill",
+                CreateUserGuideRow(0, false, false, false, true, true, {
+                    CreateUserGuideRow(1, false, false, false, true, true),
+                    CreateUserGuideRow(2, false, false, false, true, true),
+                    CreateUserGuideRow(3, false, false, false, true, true, {
+                        CreateUserGuideRow(4, false, false, false, true, true, {
+                            CreateUserGuideRow(7, false, false, false, true, true),
+                            CreateUserGuideRow(8, false, false, false, true, true)
+                        }),
+                        CreateUserGuideRow(5, false, false, false, false, false, {
+                            CreateUserGuideRow(9, false, false, false, false, false, {
+                                CreateUserGuideRow(13, false, false, false, false, false)
+                            })
+                        }),
+                        CreateUserGuideRow(6, false, false, false, true, true, {
+                            CreateUserGuideRow(10, false, false, false, true, true, {
+                                CreateUserGuideRow(14, false, false, false, true, true, {
+                                    CreateUserGuideRow(17, false, false, false, true, true)
+                                })
+                            }),
+                            CreateUserGuideRow(11, false, false, false, true, true, {
+                                CreateUserGuideRow(15, false, false, false, true, true, {
+                                    CreateUserGuideRow(18, false, false, false, true, true)
+                                })
+                            })
+                        })
+                    })
+                }), RR_DESERT_COLOSSUS, "Desert Colossus"),
+            CreateUserGuideNode(1, "Check: Colossus GS Hill",
+                CreateUserGuideRow(0, true, false, false, true, true, {
+                    CreateUserGuideRow(1, false, false, false, true, true),
+                    CreateUserGuideRow(2, false, false, false, true, true),
+                    CreateUserGuideRow(3, false, false, false, true, true, {
+                        CreateUserGuideRow(4, false, false, false, true, true, {
+                            CreateUserGuideRow(7, false, false, false, true, true),
+                            CreateUserGuideRow(8, false, false, false, true, true)
+                        }),
+                        CreateUserGuideRow(5, false, false, false, false, false, {
+                            CreateUserGuideRow(9, false, false, false, false, false, {
+                                CreateUserGuideRow(13, false, false, false, false, false)
+                            })
+                        }),
+                        CreateUserGuideRow(6, false, false, false, true, true, {
+                            CreateUserGuideRow(10, false, false, false, true, true, {
+                                CreateUserGuideRow(14, false, false, false, true, true, {
+                                    CreateUserGuideRow(17, false, false, false, true, true)
+                                })
+                            }),
+                            CreateUserGuideRow(11, false, false, false, true, true, {
+                                CreateUserGuideRow(15, false, false, false, true, true, {
+                                    CreateUserGuideRow(18, false, false, false, true, true)
+                                })
+                            })
+                        })
+                    })
+                }), RR_DESERT_COLOSSUS, "Desert Colossus"),
+            CreateUserGuideNode(2, "Check: Colossus GS Hill",
+                CreateUserGuideRow(0, true, false, false, true, true, {
+                    CreateUserGuideRow(1, false, false, false, true, true),
+                    CreateUserGuideRow(2, false, false, false, true, true),
+                    CreateUserGuideRow(3, true, false, false, true, true, {
+                        CreateUserGuideRow(4, false, false, false, true, true, {
+                            CreateUserGuideRow(7, false, false, false, true, true),
+                            CreateUserGuideRow(8, false, false, false, true, true)
+                        }),
+                        CreateUserGuideRow(5, false, false, false, false, false, {
+                            CreateUserGuideRow(9, false, false, false, false, false, {
+                                CreateUserGuideRow(13, false, false, false, false, false)
+                            })
+                        }),
+                        CreateUserGuideRow(6, false, false, false, true, true, {
+                            CreateUserGuideRow(10, false, false, false, true, true, {
+                                CreateUserGuideRow(14, false, false, false, true, true, {
+                                    CreateUserGuideRow(17, false, false, false, true, true)
+                                })
+                            }),
+                            CreateUserGuideRow(11, false, false, false, true, true, {
+                                CreateUserGuideRow(15, false, false, false, true, true, {
+                                    CreateUserGuideRow(18, false, false, false, true, true)
+                                })
+                            })
+                        })
+                    })
+                }), RR_DESERT_COLOSSUS, "Desert Colossus"),
+        });
+    }();
+    // clang-format on
 
-    const ImVec4 accentColor = ImGui::GetStyleColorVec4(ImGuiCol_CheckMark);
-    const auto drawHeading = [&](const char* heading) {
-        ImGui::Spacing();
-        const bool open = ImGui::CollapsingHeader(heading, ImGuiTreeNodeFlags_SpanAvailWidth);
-        return open;
-    };
-    const auto drawBullet = [&](const char* keyword, const char* description) {
+    const auto drawBullet = [](const char* text) {
         ImGui::Bullet();
-        ImGui::PushFont(OTRGlobals::Instance->fontMono);
-        ImGui::TextColored(accentColor, "%s", keyword);
-        ImGui::PopFont();
         ImGui::SameLine();
-        ImGui::TextWrapped("%s", description);
+        ImGui::TextWrapped("%s", text);
     };
 
-    if (drawHeading("1. Read the connection: From " ICON_FA_ARROW_RIGHT " To")) {
-        drawBullet("To", "The target: a check to obtain, a region to enter, or an event to trigger.");
-        drawBullet("From", "The source region. Expand this row to inspect its requirements for the target.");
-        drawBullet("Multiple From rows", "Different connections to the same target.");
-    }
+    ImGui::TextWrapped(
+        "The Logic Tracker allows viewing of the logic statements used by the game to determine whether the player can "
+        "access a specific check, region, or event. Due to the nature of OoT randomization, with many different ways "
+        "to reach areas and obtain checks, logic statements can be quite complex. As an example, we'll start with a "
+        "random check: the Gold Skulltula atop the hill in the center of Desert Colossus.");
 
-    if (drawHeading("2. Expand the requirements")) {
-        drawBullet("Level 0",
-                   "The full requirement expression. Click a numbered Level button to expand or collapse its parts.");
-        drawBullet("Sub-expressions", "Smaller parts of a requirement, not additional connections.");
-        drawBullet("true / false", "The requirement is satisfied / not satisfied.");
-        drawBullet("Blank", "No evaluated value, not automatically false. The source may be unreachable for that "
-                            "age/time, or the expression branch may have been skipped.");
-        drawBullet("and / or", "Both requirements / either requirement.");
-        drawBullet("Expression colors",
-                   "Distinguish parts of a requirement; they help show the terms of the operation / function.");
-    }
+    ImGui::Spacing();
+    DrawNode(examples[0]);
 
-    if (drawHeading("3. Access " ICON_FA_ARROW_RIGHT " Availability and Age / Time")) {
-        drawBullet("Access", "Left of the arrow: when you can reach the From region.");
-        drawBullet("Available", "Right of the arrow: when this connection's requirements are satisfied.");
-        drawBullet("All / Child / Adult", "Columns combine matching results across ages or times.");
-    }
+    ImGui::TextWrapped("At the top is the name of the target check - \"Colossus GS Hill\". Below this, regions the "
+                       "check is accessible from are shown. Checks will only show one region, but when viewing region "
+                       "logic there may be multiple - more on that later.");
+    ImGui::Spacing();
+    ImGui::TextWrapped("For now, the check is accessible from one region - \"Desert Colossus\". Below the region "
+                       "header is a table showing the logic evaluation.");
+    ImGui::Spacing();
+    ImGui::TextWrapped(
+        "In the center of the table is the logic expression itself. This is the rule which the game evaluates to "
+        "determine if a check is accessible. This statement is comprised of three smaller sub-statements which are "
+        "evaluated together as AND statements - the check is only accessible if all three of the sub-statements are "
+        "true. By clicking on the number 0 to the left - the level - this whole statement can be separated into these "
+        "three individual \"level 1\" sub-statements:");
 
-    if (drawHeading("4. Follow dependencies")) {
-        drawBullet("Check gear", "Investigate how to reach the check.");
-        drawBullet("Region gear", "Investigate how to reach the From region.");
-        drawBullet("Event gear", "Investigate where and how an event can be triggered. Events are logical states "
-                                 "or capabilities, not necessarily item checks.");
-        drawBullet("Originally to", "A shuffled entrance's original destination. To shows its current destination.");
-        drawBullet("Undiscovered Entrance", "Hides the entrance name to prevent spoilers. It can be shown using the "
-                                            "console command: acpue (Available Checks - Process Undiscovered Exits)");
-    }
+    ImGui::Spacing();
+    DrawNode(examples[1]);
 
-    if (drawHeading("5. any_age")) {
-        drawBullet("any_age(condition)",
-                   "Tests a requirement using the ages that can reach the current From region. "
-                   "Child and Adult flags can both be enabled; at least one age must have access.");
-        drawBullet("Shared actions", "An action possible as a reachable Adult can satisfy a shared requirement "
-                                     "for Child. This does not mean Child can equip Adult-only items.");
-        drawBullet("Age/time columns", "Still name the outer connection's context. Inside this helper, a row "
-                                       "such as is_adult() can be true in a Child column because the helper is "
-                                       "testing access with different age flags.");
-    }
+    ImGui::TextWrapped("Since these level 1 statements are separated by AND, the check is only accessible if all of "
+                       "the following are true:");
+    drawBullet("can_get_night_time_gs(): This statement tells the game that this Skulltula only spawns at night "
+               "(important for optional settings and day/night availability, more on that later).");
+    drawBullet("is_adult(): Link is currently Adult - this GS doesn't appear as Child.");
+    drawBullet("(bean_planted(LOGIC_PLANT_DESERT_COLOSSUS_BEAN) and can_attack()) or can_use(RG_LONGSHOT) or "
+               "(trick(RT_COLOSSUS_GS) and can_use(RG_HOOKSHOT))");
+    ImGui::Spacing();
+    ImGui::TextWrapped("This final statement is important, as it determines what items and abilities Link must have "
+                       "obtained in order to get this check. Just like the level 0 statement, this statement can also "
+                       "be broken down into its components by clicking on the level number to the left:");
 
-    if (drawHeading("6. Match expressions")) {
-        drawBullet("match value", "Selects a requirement based on a value, such as an item, setting, or distance. "
-                                  "The compact <N arms> display shows how many branches exist; expand its Level "
-                                  "button to inspect the input and arms.");
-        drawBullet("Pattern: body", "The pattern before the colon is compared with the input. The body after "
-                                    "the colon is the requirement used when that arm matches. Arms are checked "
-                                    "in order; normally the first matching arm supplies the result, even if false.");
-        drawBullet("A or B:", "Multiple patterns before the colon match either input value. This is different "
-                              "from an or inside the requirement body.");
-        drawBullet("_:", "An optional catch-all pattern, placed last. If no arm matches and there is no "
-                         "catch-all, the result is false for a boolean match or zero for a numeric match.");
-        drawBullet("Trailing or", "An or at the end of an arm enables fallthrough: if its body is false, try "
-                                  "the next arm's body without requiring its pattern to match. Continue until "
-                                  "a body is true or an arm without trailing or ends the chain.");
-        drawBullet("Blank bodies", "Unmatched bodies and later skipped arms have no evaluated value. A visited "
-                                   "arm can show false for its pattern test while its body remains blank; "
-                                   "this does not mean the body itself failed.");
-    }
+    ImGui::Spacing();
+    DrawNode(examples[2]);
 
-    if (drawHeading("7. Examples")) {
-        ImGui::Indent(25.0f);
-        ImGui::TextWrapped("For these examples, assume each From region is reachable at every age and time. "
-                           "Expand headers and Level buttons as in the tracker; gear navigation is disabled here.");
-
-        // clang-format off
-        static auto examples = [] {
-            const value_t storms = EnumValue{RG_SONG_OF_STORMS, "RG_SONG_OF_STORMS"};
-            const value_t scale = EnumValue{RG_SILVER_SCALE, "RG_SILVER_SCALE"};
-            const value_t ironBoots = EnumValue{RG_IRON_BOOTS, "RG_IRON_BOOTS"};
-            const value_t powerBracelet = EnumValue{RG_POWER_BRACELET, "RG_POWER_BRACELET"};
-            const value_t hoverBoots = EnumValue{RG_HOVER_BOOTS, "RG_HOVER_BOOTS"};
-            const value_t hammer = EnumValue{RG_MEGATON_HAMMER, "RG_MEGATON_HAMMER"};
-            const value_t ganonSoul = EnumValue{RG_GANON_SOUL, "RG_GANON_SOUL"};
-            const value_t gohmaSoul = EnumValue{RG_GOHMA_SOUL, "RG_GOHMA_SOUL"};
-            const value_t dodongoSoul = EnumValue{RG_KING_DODONGO_SOUL, "RG_KING_DODONGO_SOUL"};
-            const value_t barinadeSoul = EnumValue{RG_BARINADE_SOUL, "RG_BARINADE_SOUL"};
-            const value_t phantomGanonSoul = EnumValue{RG_PHANTOM_GANON_SOUL, "RG_PHANTOM_GANON_SOUL"};
-            const value_t volvagiaSoul = EnumValue{RG_VOLVAGIA_SOUL, "RG_VOLVAGIA_SOUL"};
-            const value_t morphaSoul = EnumValue{RG_MORPHA_SOUL, "RG_MORPHA_SOUL"};
-            const value_t bongoSoul = EnumValue{RG_BONGO_BONGO_SOUL, "RG_BONGO_BONGO_SOUL"};
-            const value_t twinrovaSoul = EnumValue{RG_TWINROVA_SOUL, "RG_TWINROVA_SOUL"};
-            const value_t ganonSoulSetting = EnumValue{RSK_GANONS_SOUL, "RSK_GANONS_SOUL"};
-            const value_t startWithGanonSoul = EnumValue{RO_GANONS_SOUL_STARTWITH, "RO_GANONS_SOUL_STARTWITH"};
-            return std::to_array({
-                CreateUserGuideNode(0, "Check: ZR Frogs in the Rain",
-                    CreateUserGuideRow(0, true, true, false, false, {
-                        CreateUserGuideRow(1, true, true, false, false),
-                        CreateUserGuideRow(2, true, true, std::nullopt, std::nullopt, {
-                            CreateUserGuideRow(3, storms, storms, std::nullopt, std::nullopt)
-                        })
-                    }), false, RR_ZORAS_RIVER, "Zora River"),
-                CreateUserGuideNode(1, "Region: ZR From Shortcut",
-                    CreateUserGuideRow(5, false, false, true, true, {
-                        CreateUserGuideRow(6, false, false, false, false, {
-                            CreateUserGuideRow(7, scale, scale, scale, scale)
-                        }),
-                        CreateUserGuideRow(9, false, false, true, true, {
-                            CreateUserGuideRow(10, ironBoots, ironBoots, ironBoots, ironBoots)
-                        })
-                    }), false, RR_ZORAS_RIVER, "Zora River"),
-                CreateUserGuideNode(2, "Event: LOGIC_BUG_ACCESS",
-                    CreateUserGuideRow(12, false, false, false, false, {
-                        CreateUserGuideRow(13, powerBracelet, powerBracelet, powerBracelet, powerBracelet)
-                    }), false, RR_DESERT_COLOSSUS, "Desert Colossus"),
-                CreateUserGuideNode(3, "Region: ZR Pillar",
-                    CreateUserGuideRow(15, true, true, true, true, {
-                        CreateUserGuideRow(16, true, true, false, false, {
-                            CreateUserGuideRow(1, true, true, false, false),
-                            CreateUserGuideRow(12, true, true, std::nullopt, std::nullopt, {
-                                CreateUserGuideRow(13, powerBracelet, powerBracelet, std::nullopt, std::nullopt)
-                            })
-                        }),
-                        CreateUserGuideRow(17, std::nullopt, std::nullopt, true, true, {
-                            CreateUserGuideRow(18, std::nullopt, std::nullopt, hoverBoots, hoverBoots)
-                        })
-                    }), true, RR_ZR_ATOP_LADDER, "ZR Atop Ladder"),
-                CreateUserGuideNode(4, "Region: ZR Fairy Grotto",
-                    CreateUserGuideRow(20, true, true, true, true, {
-                        CreateUserGuideConditionRow(21, CreateUserGuideRow(23, true, true, true, true, {
-                            CreateUserGuideRow(24, true, true, true, true, {
-                                CreateUserGuideRow(25, false, false, false, false),
-                                CreateUserGuideRow(26, true, true, true, true, {
-                                    CreateUserGuideRow(27, hammer, hammer, hammer, hammer)
-                                })
-                            })
-                        }))
-                    }), true, RR_ZR_ATOP_LADDER, "ZR Atop Ladder"),
-                CreateUserGuideNode(5, "Sub-expression: Ganondorf Hint / has_boss_soul match",
-                    CreateUserGuideRow(29, true, true, true, true, {
-                        CreateUserGuideRow(30, ganonSoul, ganonSoul, ganonSoul, ganonSoul),
-                        CreateUserGuideRow(31, false, false, false, false, {
-                            CreateUserGuideRow(32, false, false, false, false, {
-                                CreateUserGuideRow(33, gohmaSoul, gohmaSoul, gohmaSoul, gohmaSoul),
-                                CreateUserGuideRow(34, dodongoSoul, dodongoSoul, dodongoSoul, dodongoSoul),
-                                CreateUserGuideRow(35, barinadeSoul, barinadeSoul, barinadeSoul, barinadeSoul),
-                                CreateUserGuideRow(36, phantomGanonSoul, phantomGanonSoul, phantomGanonSoul, phantomGanonSoul),
-                                CreateUserGuideRow(37, volvagiaSoul, volvagiaSoul, volvagiaSoul, volvagiaSoul),
-                                CreateUserGuideRow(38, morphaSoul, morphaSoul, morphaSoul, morphaSoul),
-                                CreateUserGuideRow(39, bongoSoul, bongoSoul, bongoSoul, bongoSoul),
-                                CreateUserGuideRow(40, twinrovaSoul, twinrovaSoul, twinrovaSoul, twinrovaSoul)
-                            }),
-                            CreateUserGuideRow(57, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
-                                CreateUserGuideRow(58, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
-                                    CreateUserGuideRow(59, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
-                                        CreateUserGuideRow(60, std::nullopt, std::nullopt, std::nullopt, std::nullopt)
-                                    })
-                                }),
-                                CreateUserGuideRow(41, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
-                                    CreateUserGuideRow(42, std::nullopt, std::nullopt, std::nullopt, std::nullopt)
-                                })
-                            })
-                        }),
-                        CreateUserGuideRow(43, true, true, true, true, {
-                            CreateUserGuideRow(44, true, true, true, true, {
-                                CreateUserGuideRow(45, ganonSoul, ganonSoul, ganonSoul, ganonSoul)
-                            }),
-                            CreateUserGuideRow(46, true, true, true, true, {
-                                CreateUserGuideRow(47, true, true, true, true, {
-                                    CreateUserGuideRow(48, startWithGanonSoul, startWithGanonSoul, startWithGanonSoul, startWithGanonSoul, {
-                                        CreateUserGuideRow(49, ganonSoulSetting, ganonSoulSetting, ganonSoulSetting, ganonSoulSetting)
-                                    }),
-                                    CreateUserGuideRow(51, startWithGanonSoul, startWithGanonSoul, startWithGanonSoul, startWithGanonSoul)
-                                }),
-                                CreateUserGuideRow(52, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
-                                    CreateUserGuideRow(53, std::nullopt, std::nullopt, std::nullopt, std::nullopt)
-                                })
-                            })
-                        }),
-                        CreateUserGuideRow(54, std::nullopt, std::nullopt, std::nullopt, std::nullopt, {
-                            CreateUserGuideRow(55, std::nullopt, std::nullopt, std::nullopt, std::nullopt),
-                            CreateUserGuideRow(56, std::nullopt, std::nullopt, std::nullopt, std::nullopt)
-                        })
-                    }), true, RR_GANONS_TOWER_GANONDORF_LAIR, "Ganondorf's Lair"),
-            });
-        }();
-        // clang-format on
-
-        const auto drawExample = [&](const char* title, size_t index, const char* explanation) {
-            if (drawHeading(title)) {
-                ImGui::Indent(25.0f);
-                ImGui::TextWrapped("%s", explanation);
-                DrawNode(examples[index]);
-                ImGui::Unindent(25.0f);
-            }
-        };
-
-        drawExample(
-            "Check example", 0,
-            "Assume Song of Storms can be played. The check requires Child and can_use(RG_SONG_OF_STORMS), "
-            "so All access becomes Child availability. Adult fails the first AND term, leaving the song test blank.");
-        drawExample(
-            "Entrance example", 1,
-            "Assume Silver Scale is missing and Iron Boots are usable as Adult. The scale OR boots alternatives "
-            "give Adult availability.");
-        drawExample("Event example", 2,
-                    "Assume Power Bracelet is missing. This region's has(RG_POWER_BRACELET) requirement is false for "
-                    "every age/time.");
-        drawExample("Sub-expression example", 3,
-                    "Assume Power Bracelet is owned and Hover Boots are usable as Adult. Child passes the nested "
-                    "is_child() AND bracelet branch. Adult skips the bracelet test but passes the boots branch.");
-        drawExample("any_age example", 4,
-                    "The entrance requires any_age(blast_or_smash()). The helper tests has_explosives() "
-                    "OR can_use(RG_MEGATON_HAMMER). Assume both ages reach the ladder, explosives are "
-                    "unavailable, and Adult can use the Hammer, but Child cannot. any_age describe how "
-                    "Adult can break the boulder and give Child access.");
-        drawExample("Match expression example", 5,
-                    "The input to has_boss_soul(item) is RG_GANON_SOUL, with Ganon's Soul set to Start With. "
-                    "None of the first arm's eight patterns match, so its shuffle setting and has(item) "
-                    "tests are blank. The Ganon arm matches and its setting comparison is true. That "
-                    "short-circuits has(item), and the match skips the _: never catch-all. Results "
-                    "combine into All. These arms have no trailing-or fallthrough.");
-        ImGui::Unindent(25.0f);
-    }
+    ImGui::TextWrapped("This can significantly improve the readability of complex statements (nested brackets are VERY "
+                       "hard to parse properly). Additionally, to aid readability, each sub-statement uses a different "
+                       "color. For example, in the level 0 statement, each level 1 statement is a different color.");
+    ImGui::Spacing();
+    ImGui::TextWrapped("To reach this check, we need one of the following:");
+    drawBullet(
+        "bean_planted(event: LOGIC_PLANT_DESERT_COLOSSUS_BEAN) and can_attack(): This GS can be obtained by planting "
+        "the Colossus bean, riding it to the hill, jumping off, and killing the Skulltula. The can_attack() term "
+        "determines whether you have a valid damage source with which to kill the Skulltula: since you're standing "
+        "next to it, any damage source allowed by the game's logic will work.");
+    drawBullet("can_use(item: RG_LONGSHOT): The GS can be killed from the ground with the Longshot, which can "
+               "then be used to grab the item it drops.");
+    drawBullet("trick(key: RT_COLOSSUS_GS) and can_use(item: RG_HOOKSHOT): With the trick \"Colossus Hill GS "
+               "with Hookshot\" enabled, this Skulltula can be killed with only the Hookshot.");
+    ImGui::Spacing();
+    ImGui::TextWrapped(
+        "These three statements describe the ways the game considers whether Link can collect the item with his "
+        "current gear. Because they are joined by OR, the check is accessible if any one of them is true. The game "
+        "does not prefer one valid method over another; it only determines whether at least one method is available.");
+    ImGui::Spacing();
+    ImGui::TextWrapped("Let's return to the table, keeping the current expanded statements. On the right side is the "
+                       "game's evaluation of the check's accessibility.");
 }
 
 void LogicTrackerUserGuideWindow::InitElement() {
