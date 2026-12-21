@@ -497,19 +497,6 @@ static void RandomizerApplyOwnedItemFlags() {
         Flags_SetEventChkInf(EVENTCHKINF_EPONA_OBTAINED);
     }
 
-    auto loc = Rando::Context::GetInstance()->GetItemLocation(randomizerQueuedCheck);
-    if (randomizerQueuedItemEntry.modIndex == receivedItemEntry.modIndex &&
-        randomizerQueuedItemEntry.itemId == receivedItemEntry.itemId) {
-        SPDLOG_INFO("Item received mod {} item {} from RC {}", receivedItemEntry.modIndex, receivedItemEntry.itemId,
-                    static_cast<uint32_t>(randomizerQueuedCheck));
-        loc->SetCheckStatus(RCSHOW_COLLECTED);
-        CheckTracker::SpoilAreaFromCheck(randomizerQueuedCheck);
-        CheckTracker::RecalculateAllAreaTotals();
-        CheckTracker::RecalculateAvailableChecks();
-        DiscordRichPresence::Update();
-        SaveManager::Instance->SaveSection(gSaveContext.fileNum, SECTION_ID_TRACKER_DATA, true);
-        randomizerQueuedCheck = RC_UNKNOWN_CHECK;
-        randomizerQueuedItemEntry = GET_ITEM_NONE;
     if (RAND_GET_OPTION(RSK_SKIP_PLANTING_BEANS) && INV_CONTENT(ITEM_BEAN) == ITEM_BEAN && AMMO(ITEM_BEAN) > 0) {
         if (gPlayState != nullptr) {
             PlantAllBeans();
