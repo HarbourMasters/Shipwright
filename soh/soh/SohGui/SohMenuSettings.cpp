@@ -194,6 +194,7 @@ void SohMenu::AddMenuSettings() {
 #if defined(_WIN32) || defined(__linux__) || defined(__APPLE__)
     AddWidget(path, "Discord Rich Presence", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("DiscordRichPresence"))
+        .RaceDisable(false)
         .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); })
         .Options(CheckboxOptions().Tooltip(
             "Displays your game activity on Discord. It shows your current game mode, location and Anchor activity."));
@@ -203,6 +204,7 @@ void SohMenu::AddMenuSettings() {
     };
     AddWidget(path, "Show Randomizer Check Count", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("DiscordRandoChecks"))
+        .RaceDisable(false)
         .PreFunc(discordPresenceDisabledFunc)
         .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); })
         .Options(CheckboxOptions().DefaultValue(true).Tooltip(

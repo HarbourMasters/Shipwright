@@ -14,6 +14,7 @@
 
 #include <libultraship/bridge/consolevariablebridge.h>
 #include <nlohmann/json.hpp>
+#include <spdlog/spdlog.h>
 
 #include "soh/Enhancements/game-interactor/GameInteractor.h"
 #include "soh/Enhancements/randomizer/randomizer_check_tracker.h"
@@ -48,13 +49,13 @@ namespace DiscordRichPresence {
 #if defined(_WIN32) || defined(__linux__) || defined(__APPLE__)
 constexpr char DiscordApplicationId[] = "1582073733143728180";
 constexpr char DiscordLogoAssetKey[] = "soh_logo";
-enum class DiscordOpcode : uint32_t {
+typedef enum class DiscordOpcode : uint32_t {
     Handshake,
     Frame,
     Close,
     Ping,
     Pong,
-};
+} DiscordOpcode;
 
 struct PresenceState {
     std::string details;
@@ -221,6 +222,7 @@ class DiscordPresenceClient {
             }
 
             if (!IsConnected() && !Connect()) {
+                SPDLOG_DEBUG("[Discord] Failed to connect to Discord IPC; retrying in 5 seconds.");
                 nextRetry = std::chrono::steady_clock::now() + std::chrono::seconds(5);
                 continue;
             }
@@ -552,10 +554,10 @@ void RegisterDiscordPresence() {
     COND_HOOK(OnSceneInit, enabled, [](int16_t) { Update(); });
     COND_HOOK(OnSceneSpawnActors, enabled, []() {
         if (gSaveContext.gameMode == GAMEMODE_TITLE_SCREEN) {
-            Update();
+            DiscordPresenceClient::GetInstance().Update(true);
         }
     });
-    COND_HOOK(OnPresentFileSelect, enabled, []() { Update(); });
+    COND_HOOK(OnPresentFileSelect, enabled, []() { DiscordPresenceClient::GetInstance().Update(true); });
 }
 
 void Update() {
