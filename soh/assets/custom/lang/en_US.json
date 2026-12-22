@@ -1,5 +1,190 @@
 {
     "language_name": "English (US)",
+    "options": {
+        "!!!comment!!!": "Tooltips don't work yet, they will be added later",
+        "gSettings": {
+            "Menu": {
+                "Popout": {
+                    "name": "Popout Menu"
+                },
+                "Theme": {
+                    "name": "Menu Theme"
+                },
+                "BackgroundOpacity": {
+                    "name": "Menu Background Opacity"
+                },
+                "SidebarSearch": {
+                    "name": "Search In Sidebar"
+                },
+                "SearchAutofocus": {
+                    "name": "Search Input Autofocus"
+                }
+            },
+            "CursorVisibility": {
+                "name": "Cursor Always Visible"
+            },
+            "ResetBtn": {
+                "name": "Reset Button Combination:"
+            },
+            "BootSequence": {
+                "name": "Boot Sequence"
+            },
+            "TitleScreenTranslation": {
+                "name": "Translate Title Screen"
+            },
+            "Languages": {
+                "name": "Language"
+            },
+            "A11yTTS": {
+                "name": "Text to Speech"
+            },
+            "A11yTTSRate": {
+                "name": "Speech Rate: %d%%"
+            },
+            "A11yTTSVolume": {
+                "name": "Speech Volume: %d%%"
+            },
+            "A11yTTSPitch": {
+                "name": "Speech Pitch: %d"
+            },
+            "A11yDisableIdleCam": {
+                "name": "Disable Idle Camera Re-Centering"
+            },
+            "A11yNoScreenFlashForFinishingBlow": {
+                "name": "Disable Screen Flash for Finishing Blow"
+            },
+            "A11yNoJabuWobble": {
+                "name": "Disable Jabu Wobble"
+            },
+            "A11yNoHeatHaze": {
+                "name": "Disable Heat Haze"
+            },
+            "ImGuiScale": {
+                "name": "ImGui Menu Scaling"
+            },
+            "Volume": {
+                "Master": {
+                    "name": "Master Volume: %d%%"
+                },
+                "MainMusic": {
+                    "name": "Main Music Volume: %d%%"
+                },
+                "SubMusic": {
+                    "name": "Sub Music Volume: %d%%"
+                },
+                "Fanfare": {
+                    "name": "Fanfare Volume: %d%%"
+                },
+                "SFX": {
+                    "name": "Sound Effects Volume: %d%%"
+                }
+            },
+            "InterpolationFPS": {
+                "name": "Current FPS"
+            },
+            "MatchRefreshRate": {
+                "name": "Match Refresh Rate"
+            },
+            "Notifications": {
+                "Position": {
+                    "name": "Position"
+                },
+                "Duration": {
+                    "name": "Duration (seconds):"
+                },
+                "BgOpacity": {
+                    "name": "Background Opacity"
+                },
+                "Size": {
+                    "name": "Size:"
+                },
+                "Mute": {
+                    "name": "Mute Notification Sound"
+                }
+            }
+        },
+        "gDeveloperTools": {
+            "DebugEnabled": {
+                "name": "Debug Mode"
+            },
+            "MapSelectBtn": {
+                "name": "Map Select Button Combination:"
+            },
+            "NoClipBtn": {
+                "name": "No Clip Button Combination:"
+            },
+            "RegEditEnabled": {
+                "name": "OoT Registry Editor"
+            },
+            "DebugSaveFileMode": {
+                "name": "Debug Save File Mode"
+            },
+            "SkulltulaDebugEnabled": {
+                "name": "OoT Skulltula Debug"
+            },
+            "ResourceLogging": {
+                "name": "Resource Logging"
+            },
+            "LogLevel": {
+                "name": "Log Level"
+            },
+            "BetterDebugWarpScreen": {
+                "name": "Better Debug Warp Screen"
+            },
+            "DebugWarpScreenTranslation": {
+                "name": "Debug Warp Screen Translation"
+            }
+        },
+        "gRandoSettings": {
+            "ManualSeedEntry": {
+                "name": "Manual Seed Entry"
+            }
+        },
+        "gRandoEnhancements": {
+            "RandoRelevantNavi": {
+                "name": "Rando-Relevant Navi Hints"
+            },
+            "RandomizeRupeeNames": {
+                "name": "Random Rupee Names"
+            },
+            "ColoredMapsAndCompasses": {
+                "name": "Map & Compass Colors Match Dungeon"
+            },
+            "GenericJabberNutModel": {
+                "name": "Jabber Nut Colors Match Kind"
+            },
+            "QuestItemFanfares": {
+                "name": "Quest Item Fanfares"
+            },
+            "MysteriousShuffle": {
+                "name": "Mysterious Shuffled Items"
+            },
+            "SimplerBossSoulModels": {
+                "name": "Simpler Boss Soul Models"
+            },
+            "EntrancesOnSigns": {
+                "name": "Signs Hint Entrances"
+            },
+            "TimeSavers": {
+                "SkipGetItemAnimation": {
+                    "name": "Skip Get Item Animations"
+                },
+                "SkipGetItemAnimationScale": {
+                    "name": "Item Scale: %.2f"
+                }
+            }
+        },
+        "gRemote": {
+            "CrowdControl": {
+                "EnemyNameTags": {
+                    "name": "Enemy Name Tags"
+                },
+                "SpawnedEnemiesIgnoredIngame": {
+                    "name": "Spawned Enemies Ignored Ingame"
+                }
+            }
+        }
+    },
     "randomizer": {
         "settings": {
             "forest": {

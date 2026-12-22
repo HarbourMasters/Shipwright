@@ -161,13 +161,11 @@ void SohMenu::AddMenuNetwork() {
         }
     });
     AddWidget(path, "Additional Settings", WIDGET_SEPARATOR_TEXT);
-    AddWidget(path, "Enemy Name Tags", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_REMOTE_CROWD_CONTROL("EnemyNameTags"))
+    AddWidgetFromCVar(path, CVAR_REMOTE_CROWD_CONTROL("EnemyNameTags"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(true)
         .Options(CheckboxOptions().Tooltip(
             "When viewers spawn enemies, the enemy will have a name tag above them with the viewer's name."));
-    AddWidget(path, "Spawned Enemies Ignored Ingame", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_REMOTE_CROWD_CONTROL("SpawnedEnemiesIgnoredIngame"))
+    AddWidgetFromCVar(path, CVAR_REMOTE_CROWD_CONTROL("SpawnedEnemiesIgnoredIngame"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(true)
         .Options(CheckboxOptions().Tooltip("Enemies spawned by CrowdControl won't be considered for \"clear enemy "
                                            "rooms\", so they don't need to be killed to complete these rooms."));

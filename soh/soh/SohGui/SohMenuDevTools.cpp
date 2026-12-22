@@ -40,28 +40,27 @@ void SohMenu::AddMenuDevTools() {
     AddSidebarEntry("Dev Tools", "General", 3);
     WidgetPath path = { "Dev Tools", "General", SECTION_COLUMN_1 };
 
-    AddWidget(path, "Popout Menu", WIDGET_CVAR_CHECKBOX)
-        .CVar("gSettings.Menu.Popout")
+    AddWidgetFromCVar(path, CVAR_SETTING("Menu.Popout"), WIDGET_CVAR_CHECKBOX)
         .Options(CheckboxOptions().Tooltip("Changes the menu display from overlay to windowed."));
-    AddWidget(path, "Debug Mode", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_DEVELOPER_TOOLS("DebugEnabled"))
+
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("DebugEnabled"), WIDGET_CVAR_CHECKBOX)
         .Options(
             CheckboxOptions().Tooltip("Enables Debug Mode, allowing you to select maps with L + R + Z, noclip "
                                       "with L + D-pad Right, and open the debug menu with L on the pause screen."));
-    AddWidget(path, "Map Select Button Combination:", WIDGET_CVAR_BTN_SELECTOR)
-        .CVar("gDeveloperTools.MapSelectBtn")
+
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("MapSelectBtn"), WIDGET_CVAR_BTN_SELECTOR)
         .Options(BtnSelectorOptions().DefaultValue(BTN_R | BTN_L | BTN_Z))
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); });
-    AddWidget(path, "No Clip Button Combination:", WIDGET_CVAR_BTN_SELECTOR)
-        .CVar("gDeveloperTools.NoClipBtn")
+
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("NoClipBtn"), WIDGET_CVAR_BTN_SELECTOR)
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); })
         .Options(BtnSelectorOptions().DefaultValue(BTN_L | BTN_DRIGHT));
-    AddWidget(path, "OoT Registry Editor", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_DEVELOPER_TOOLS("RegEditEnabled"))
+
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("RegEditEnabled"), WIDGET_CVAR_CHECKBOX)
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); })
         .Options(CheckboxOptions().Tooltip("Enables the registry editor."));
-    AddWidget(path, "Debug Save File Mode", WIDGET_CVAR_COMBOBOX)
-        .CVar(CVAR_DEVELOPER_TOOLS("DebugSaveFileMode"))
+
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("DebugSaveFileMode"), WIDGET_CVAR_COMBOBOX)
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); })
         .Options(ComboboxOptions()
                      .Tooltip("Changes the behavior of debug file select creation (creating a save file on slot 1 "
@@ -71,14 +70,14 @@ void SohMenu::AddMenuDevTools() {
                               "- Maxed: The debug save file will be a save file with all of the items & upgrades.")
                      .ComboMap(debugSaveFileModes)
                      .DefaultIndex(1));
-    AddWidget(path, "OoT Skulltula Debug", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_DEVELOPER_TOOLS("SkulltulaDebugEnabled"))
+
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("SkulltulaDebugEnabled"), WIDGET_CVAR_CHECKBOX)
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); })
         .Options(CheckboxOptions().Tooltip("Enables Skulltula Debug, when moving the cursor in the menu above various "
                                            "map icons (boss key, compass, map screen locations, etc.) will set the GS "
                                            "bits in that area.\nUSE WITH CAUTION AS IT DOES NOT UPDATE THE GS COUNT!"));
-    AddWidget(path, "Resource logging", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_DEVELOPER_TOOLS("ResourceLogging"))
+
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("ResourceLogging"), WIDGET_CVAR_CHECKBOX)
         .Options(CheckboxOptions().Tooltip("Logs some resources as XML when they're loaded in binary format."));
 
     AddWidget(path, "Frame Advance", WIDGET_CHECKBOX)
@@ -114,8 +113,7 @@ void SohMenu::AddMenuDevTools() {
             }
         })
         .SameLine(true);
-    AddWidget(path, "Log Level", WIDGET_CVAR_COMBOBOX)
-        .CVar(CVAR_DEVELOPER_TOOLS("LogLevel"))
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("LogLevel"), WIDGET_CVAR_COMBOBOX)
         .Options(ComboboxOptions()
                      .Tooltip("The log level determines which messages are printed to the console."
                               " This does not affect the log file output")
@@ -128,14 +126,12 @@ void SohMenu::AddMenuDevTools() {
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Warping", WIDGET_SEPARATOR_TEXT);
-    AddWidget(path, "Better Debug Warp Screen", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_DEVELOPER_TOOLS("BetterDebugWarpScreen"))
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("BetterDebugWarpScreen"), WIDGET_CVAR_CHECKBOX)
         .Options(
             CheckboxOptions()
                 .Tooltip("Optimized Debug Warp Screen, with the added ability to choose entrances and time of day.")
                 .DefaultValue(true));
-    AddWidget(path, "Debug Warp Screen Translation", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_DEVELOPER_TOOLS("DebugWarpScreenTranslation"))
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("DebugWarpScreenTranslation"), WIDGET_CVAR_CHECKBOX)
         .Options(CheckboxOptions()
                      .Tooltip("Translate the Debug Warp Screen based on the game language.")
                      .DefaultValue(true));
