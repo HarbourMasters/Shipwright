@@ -52,7 +52,7 @@ static const ALIGN_ASSET(2) char kBackAlleyDayTex[] = "__OTR__textures/map_grand
 
 static const ALIGN_ASSET(2) char kBackAlleyNightTex[] = "__OTR__textures/map_grand_static/gBackAlleyNightMinimapTex";
 
-struct MinimapConfig {
+typedef struct MinimapConfig {
     const char* texture;
     int16_t width;
     int16_t height;
@@ -63,7 +63,7 @@ struct MinimapConfig {
     int16_t compassOffsetX;
     int16_t compassOffsetY;
     bool rotateCompassClockwise = false;
-};
+} MinimapConfig;
 
 constexpr int16_t kMarketCompassScaleX = 3;
 constexpr int16_t kMarketCompassScaleY = 3;
@@ -85,12 +85,12 @@ constexpr int16_t kBackAlleyCompassScaleY = 3;
 constexpr int16_t kBackAlleyCompassOffsetX = 1405;
 constexpr int16_t kBackAlleyCompassOffsetY = -730;
 
-struct InitialPosition {
+typedef struct InitialPosition {
     int16_t sceneNum = -1;
     int16_t x = 0;
     int16_t z = 0;
     int16_t direction = 0;
-};
+} InitialPosition;
 
 InitialPosition sInitialPosition;
 bool sCaptureInitialPosition = false;
@@ -348,7 +348,7 @@ void DrawAnchorPlayerArrows(Gfx*& overlayDisp, const MinimapConfig& config) {
 // functional but hard to read, needs review
 void DrawAreaMinimap() {
     if (IsEnabled() && IsMarketScene() && CHECK_BTN_ALL(gPlayState->state.input[0].press.button, BTN_L) &&
-        !Play_InCsMode(gPlayState) && CanToggleMinimap()) {
+        !Play_InCsMode(gPlayState) && gPlayState->pauseCtx.state < 4 && CanToggleMinimap()) {
         if (!R_MINIMAP_DISABLED) {
             Audio_PlaySfxGeneral(NA_SE_SY_CAMERA_ZOOM_UP, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
                                  &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
@@ -450,15 +450,14 @@ void OnSceneInit(int16_t sceneNum) {
 }
 
 void RegisterMarketMinimap() {
-    static bool hooksRegistered = false;
-    if (hooksRegistered) {
-        return;
+    const bool isEnabled = IsEnabled();
+    if (!isEnabled) {
+        sInitialPosition.sceneNum = -1;
     }
-    hooksRegistered = true;
 
-    GameInteractor::Instance->RegisterGameHook<GameInteractor::OnSceneInit>(OnSceneInit);
-    GameInteractor::Instance->RegisterGameHook<GameInteractor::OnPlayerUpdate>(UpdateAreaMinimap);
-    GameInteractor::Instance->RegisterGameHook<GameInteractor::OnMinimapDraw>(DrawAreaMinimap);
+    COND_HOOK(OnSceneInit, isEnabled, OnSceneInit);
+    COND_HOOK(OnPlayerUpdate, isEnabled, UpdateAreaMinimap);
+    COND_HOOK(OnMinimapDraw, isEnabled, DrawAreaMinimap);
 }
 
-static RegisterShipInitFunc initFunc(RegisterMarketMinimap);
+static RegisterShipInitFunc initFunc(RegisterMarketMinimap, { CVAR_ENHANCEMENT("MarketMinimap") });
