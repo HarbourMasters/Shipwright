@@ -2703,13 +2703,13 @@ void CheckTrackerWindow::UpdateElement() {
 }
 
 void RegisterCheckTrackerWidgets() {
-    backgroundColorWidget = { .name = "Background Color##CheckTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    backgroundColorWidget = WidgetInfo::New("Background Color##CheckTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     backgroundColorWidget.CVar(CVAR_TRACKER_CHECK("BgColor"))
         .Options(
             ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Bg_Default).UseAlpha().ShowReset().ShowRandom());
     SohGui::GetSohMenu()->AddSearchWidget({ backgroundColorWidget, "Randomizer", "Check Tracker", "General Settings" });
 
-    windowTypeWidget = { .name = "Window Type##CheckTracker", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    windowTypeWidget = WidgetInfo::New("Window Type##CheckTracker", WidgetType::WIDGET_CVAR_COMBOBOX);
     windowTypeWidget.CVar(CVAR_TRACKER_CHECK("WindowType"))
         .Options(ComboboxOptions()
                      .DefaultIndex(TRACKER_WINDOW_WINDOW)
@@ -2719,7 +2719,7 @@ void RegisterCheckTrackerWidgets() {
                      .ComboMap(windowType));
     SohGui::GetSohMenu()->AddSearchWidget({ windowTypeWidget, "Randomizer", "Check Tracker", "General Settings" });
 
-    dungeonSpoilerWidget = { .name = "Vanilla/MQ Dungeon Spoilers", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    dungeonSpoilerWidget = WidgetInfo::New("Vanilla/MQ Dungeon Spoilers", WidgetType::WIDGET_CVAR_CHECKBOX);
     dungeonSpoilerWidget.CVar(CVAR_TRACKER_CHECK("MQSpoilers"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
@@ -2727,7 +2727,7 @@ void RegisterCheckTrackerWidgets() {
                               "Otherwise, Vanilla/MQ dungeon locations must be unlocked."));
     SohGui::GetSohMenu()->AddSearchWidget({ dungeonSpoilerWidget, "Randomizer", "Check Tracker", "General Settings" });
 
-    hideUnshuffledShopWidget = { .name = "Hide Unshuffled Shop Item Checks", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    hideUnshuffledShopWidget = WidgetInfo::New("Hide Unshuffled Shop Item Checks", WidgetType::WIDGET_CVAR_CHECKBOX);
     hideUnshuffledShopWidget.CVar(CVAR_TRACKER_CHECK("HideUnshuffledShopChecks"))
         .Options(
             CheckboxOptions()
@@ -2740,7 +2740,7 @@ void RegisterCheckTrackerWidgets() {
     SohGui::GetSohMenu()->AddSearchWidget(
         { hideUnshuffledShopWidget, "Randomizer", "Check Tracker", "General Settings" });
 
-    showGSWidget = { .name = "Always Show Gold Skulltulas", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    showGSWidget = WidgetInfo::New("Always Show Gold Skulltulas", WidgetType::WIDGET_CVAR_CHECKBOX);
     showGSWidget.CVar(CVAR_TRACKER_CHECK("AlwaysShowGSLocs"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
@@ -2751,14 +2751,14 @@ void RegisterCheckTrackerWidgets() {
         });
     SohGui::GetSohMenu()->AddSearchWidget({ showGSWidget, "Randomizer", "Check Tracker", "General Settings" });
 
-    showLogicWidget = { .name = "Show Logic", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    showLogicWidget = WidgetInfo::New("Show Logic", WidgetType::WIDGET_CVAR_CHECKBOX);
     showLogicWidget.CVar(CVAR_TRACKER_CHECK("ShowLogic"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("If enabled, will show a check's logic when hovering over it."));
     SohGui::GetSohMenu()->AddSearchWidget({ showLogicWidget, "Randomizer", "Check Tracker", "General Settings" });
 
-    checkAvailabilityWidget = { .name = "Enable Available Checks", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    checkAvailabilityWidget = WidgetInfo::New("Enable Available Checks", WidgetType::WIDGET_CVAR_CHECKBOX);
     checkAvailabilityWidget.CVar(CVAR_TRACKER_CHECK("EnableAvailableChecks"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)

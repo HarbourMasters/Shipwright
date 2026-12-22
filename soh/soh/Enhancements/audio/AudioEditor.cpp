@@ -912,30 +912,30 @@ void AudioEditor_UnlockAll() {
 }
 
 void RegisterAudioWidgets() {
-    lowHpAlarm = { .name = "Mute Low HP Alarm", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    lowHpAlarm = WidgetInfo::New("Mute Low HP Alarm", WidgetType::WIDGET_CVAR_CHECKBOX);
     lowHpAlarm.CVar(CVAR_AUDIO("LowHpAlarm"))
         .Options(CheckboxOptions().Color(THEME_COLOR).Tooltip("Disable the low HP beeping sound."));
     SohGui::mSohMenu->AddSearchWidget({ lowHpAlarm, "Enhancements", "Audio Editor", "Audio Options" });
 
-    naviCall = { .name = "Disable Navi Call Audio", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    naviCall = WidgetInfo::New("Disable Navi Call Audio", WidgetType::WIDGET_CVAR_CHECKBOX);
     naviCall.CVar(CVAR_AUDIO("DisableNaviCallAudio"))
         .Options(CheckboxOptions().Color(THEME_COLOR).Tooltip("Disables the voice audio when Navi calls you."));
     SohGui::mSohMenu->AddSearchWidget({ naviCall, "Enhancements", "Audio Editor", "Audio Options" });
 
-    enemyProx = { .name = "Disable Enemy Proximity Music", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    enemyProx = WidgetInfo::New("Disable Enemy Proximity Music", WidgetType::WIDGET_CVAR_CHECKBOX);
     enemyProx.CVar(CVAR_AUDIO("EnemyBGMDisable"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Disables the music change when getting close to enemies. Useful for hearing "
                               "your custom music for each scene more often."));
 
-    leeverProx = { .name = "Enable Enemy Proximity Music for Leever", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    leeverProx = WidgetInfo::New("Enable Enemy Proximity Music for Leever", WidgetType::WIDGET_CVAR_CHECKBOX);
     leeverProx.CVar(CVAR_AUDIO("LeeverEnemyBGM"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Plays the battle music when getting close to a Leever, like in Majora's Mask."));
 
-    leadingMusic = { .name = "Disable Leading Music in Lost Woods", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    leadingMusic = WidgetInfo::New("Disable Leading Music in Lost Woods", WidgetType::WIDGET_CVAR_CHECKBOX);
     leadingMusic.CVar(CVAR_AUDIO("LostWoodsConsistentVolume"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
@@ -945,7 +945,7 @@ void RegisterAudioWidgets() {
                               "the area for the effect to kick in."));
     SohGui::mSohMenu->AddSearchWidget({ leadingMusic, "Enhancements", "Audio Editor", "Audio Options" });
 
-    displaySeqName = { .name = "Display Sequence Name in Notifications", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    displaySeqName = WidgetInfo::New("Display Sequence Name in Notifications", WidgetType::WIDGET_CVAR_CHECKBOX);
     displaySeqName.CVar(CVAR_AUDIO("SeqNameNotification"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
@@ -953,12 +953,12 @@ void RegisterAudioWidgets() {
                               "(does not apply to fanfares or enemy BGM)."));
     SohGui::mSohMenu->AddSearchWidget({ displaySeqName, "Enhancements", "Audio Editor", "Audio Options" });
 
-    ovlDuration = { .name = "Sequence Notification Duration: %d seconds", .type = WidgetType::WIDGET_CVAR_SLIDER_INT };
+    ovlDuration = WidgetInfo::New("Sequence Notification Duration: %d seconds", WidgetType::WIDGET_CVAR_SLIDER_INT);
     ovlDuration.CVar(CVAR_AUDIO("SeqNameNotificationDuration"))
         .Options(IntSliderOptions().Color(THEME_COLOR).Min(1).Max(20).DefaultValue(10).Size(ImVec2(300.0f, 0.0f)));
     SohGui::mSohMenu->AddSearchWidget({ ovlDuration, "Enhancements", "Audio Editor", "Audio Options" });
 
-    voicePitch = { .name = "Link's Voice Pitch Multiplier", .type = WidgetType::WIDGET_CVAR_SLIDER_FLOAT };
+    voicePitch = WidgetInfo::New("Link's Voice Pitch Multiplier", WidgetType::WIDGET_CVAR_SLIDER_FLOAT);
     voicePitch.CVar(CVAR_AUDIO("LinkVoiceFreqMultiplier"))
         .Options(FloatSliderOptions()
                      .Color(THEME_COLOR)
@@ -969,8 +969,7 @@ void RegisterAudioWidgets() {
                      .Size(ImVec2(300.0f, 0.0f)));
     SohGui::mSohMenu->AddSearchWidget({ voicePitch, "Enhancements", "Audio Editor", "Audio Options" });
 
-    randomAudioGenModes = { .name = "Automatically Randomize All Music and Sound Effects",
-                            .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    randomAudioGenModes = WidgetInfo::New("Automatically Randomize All Music and Sound Effects", WidgetType::WIDGET_CVAR_COMBOBOX);
     randomAudioGenModes.CVar(CVAR_AUDIO("RandomizeAudioGenModes"))
         .Options(
             ComboboxOptions()
@@ -986,7 +985,7 @@ void RegisterAudioWidgets() {
                     "- On File Load (Seeded): Randomizes on file load based on the current randomizer seed/file."));
     SohGui::mSohMenu->AddSearchWidget({ randomAudioGenModes, "Enhancements", "Audio Editor", "Audio Options" });
 
-    lowerOctaves = { .name = "Lower Octaves of Unplayable High Notes", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    lowerOctaves = WidgetInfo::New("Lower Octaves of Unplayable High Notes", WidgetType::WIDGET_CVAR_CHECKBOX);
     lowerOctaves.CVar(CVAR_AUDIO("ExperimentalOctaveDrop"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)

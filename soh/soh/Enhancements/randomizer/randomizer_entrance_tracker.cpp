@@ -1070,15 +1070,14 @@ void EntranceTrackerWindow::InitElement() {
 }
 
 void RegisterCheckTrackerWidgets() {
-    backgroundColorWidget = { .name = "Background Color##EntranceTracker",
-                              .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    backgroundColorWidget = WidgetInfo::New("Background Color##EntranceTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     backgroundColorWidget.CVar(CVAR_TRACKER_ENTRANCE("BgColor"))
         .Options(
             ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Bg_Default).UseAlpha().ShowReset().ShowRandom());
     SohGui::GetSohMenu()->AddSearchWidget(
         { backgroundColorWidget, "Randomizer", "Entrance Tracker", "General Settings" });
 
-    windowTypeWidget = { .name = "Window Type##EntranceTracker", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    windowTypeWidget = WidgetInfo::New("Window Type##EntranceTracker", WidgetType::WIDGET_CVAR_COMBOBOX);
     windowTypeWidget.CVar(CVAR_TRACKER_ENTRANCE("WindowType"))
         .Options(ComboboxOptions()
                      .DefaultIndex(TRACKER_WINDOW_WINDOW)

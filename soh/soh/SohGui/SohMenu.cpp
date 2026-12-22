@@ -33,7 +33,7 @@ WidgetInfo& SohMenu::AddWidget(WidgetPath& pathInfo, std::string widgetName, Wid
         }
     }
     SidebarEntry& entry = sidebar.at(pathInfo.sidebarName);
-    entry.columnWidgets.at(column).push_back({ .name = widgetName, .type = widgetType });
+    entry.columnWidgets.at(column).push_back(WidgetInfo::New(widgetName, widgetType));
     WidgetInfo& widget = entry.columnWidgets.at(column).back();
     switch (widgetType) {
         case WIDGET_CHECKBOX:

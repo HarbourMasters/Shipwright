@@ -44,7 +44,7 @@ void SohMenu::AddMenuNetwork() {
         .Options(ButtonOptions().Tooltip("https://github.com/HarbourMasters/sail"));
     AddWidget(path, "Host & Port", WIDGET_CUSTOM).CustomFunction([](WidgetInfo& info) {
         ImGui::BeginDisabled(Sail::Instance->isEnabled || CVarGetInteger(CVAR_SETTING("DisableChanges"), 0));
-        ImGui::Text("%s", info.name.c_str());
+        ImGui::Text("%s", info.GetName().c_str());
         CVarInputString("##HostSail", CVAR_REMOTE_SAIL("Host"),
                         InputOptions()
                             .Color(THEME_COLOR)
@@ -70,9 +70,9 @@ void SohMenu::AddMenuNetwork() {
             uint16_t port = CVarGetInteger(CVAR_REMOTE_SAIL("Port"), 43384);
             info.options->disabled = !(!SohUtils::IsStringEmpty(host) && port > 1024 && port < 65535);
             if (Sail::Instance->isEnabled) {
-                info.name = "Disable##Sail";
+                info.SetName("Disable##Sail");
             } else {
-                info.name = "Enable##Sail";
+                info.SetName("Enable##Sail");
             }
         })
         .Callback([](WidgetInfo& info) {
@@ -89,9 +89,9 @@ void SohMenu::AddMenuNetwork() {
     AddWidget(path, "Connecting...##Sail", WIDGET_TEXT).PreFunc([](WidgetInfo& info) {
         info.isHidden = !Sail::Instance->isEnabled;
         if (Sail::Instance->isConnected) {
-            info.name = "Connected##Sail";
+            info.SetName("Connected##Sail");
         } else {
-            info.name = "Connecting...##Sail";
+            info.SetName("Connecting...##Sail");
         }
     });
 
@@ -110,7 +110,7 @@ void SohMenu::AddMenuNetwork() {
     AddWidget(path, "Connect to Crowd Control", WIDGET_SEPARATOR_TEXT);
     AddWidget(path, "Host & Port", WIDGET_CUSTOM).CustomFunction([](WidgetInfo& info) {
         ImGui::BeginDisabled(CrowdControl::Instance->isEnabled || CVarGetInteger(CVAR_SETTING("DisableChanges"), 0));
-        ImGui::Text("%s", info.name.c_str());
+        ImGui::Text("%s", info.GetName().c_str());
         CVarInputString("##HostCrowdControl", CVAR_REMOTE_CROWD_CONTROL("Host"),
                         InputOptions()
                             .Color(THEME_COLOR)
@@ -136,9 +136,9 @@ void SohMenu::AddMenuNetwork() {
             uint16_t port = CVarGetInteger(CVAR_REMOTE_CROWD_CONTROL("Port"), 43384);
             info.options->disabled = !(!SohUtils::IsStringEmpty(host) && port > 1024 && port < 65535);
             if (CrowdControl::Instance->isEnabled) {
-                info.name = "Disable##CrowdControl";
+                info.SetName("Disable##CrowdControl");
             } else {
-                info.name = "Enable##CrowdControl";
+                info.SetName("Enable##CrowdControl");
             }
         })
         .Callback([](WidgetInfo& info) {
@@ -155,9 +155,9 @@ void SohMenu::AddMenuNetwork() {
     AddWidget(path, "Connecting...", WIDGET_TEXT).PreFunc([](WidgetInfo& info) {
         info.isHidden = !CrowdControl::Instance->isEnabled;
         if (CrowdControl::Instance->isConnected) {
-            info.name = "Connected";
+            info.SetName("Connected");
         } else {
-            info.name = "Connecting...";
+            info.SetName("Connecting...");
         }
     });
     AddWidget(path, "Additional Settings", WIDGET_SEPARATOR_TEXT);

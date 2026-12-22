@@ -2226,13 +2226,13 @@ void ItemTrackerWindow::InitElement() {
 }
 
 void RegisterItemTrackerWidgets() {
-    backgroundColor = { .name = "Background Color##ItemTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    backgroundColor = WidgetInfo::New("Background Color##ItemTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     backgroundColor.CVar(CVAR_TRACKER_ITEM("BgColor"))
         .Options(
             ColorPickerOptions().Color(THEME_COLOR).DefaultValue({ 0, 0, 0, 0 }).UseAlpha().ShowReset().ShowRandom());
     SohGui::mSohMenu->AddSearchWidget({ backgroundColor, "Randomizer", "Item Tracker", "General Settings" });
 
-    windowTypeWidget = { .name = "Window Type##ItemTracker", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    windowTypeWidget = WidgetInfo::New("Window Type##ItemTracker", WidgetType::WIDGET_CVAR_COMBOBOX);
     windowTypeWidget.CVar(CVAR_TRACKER_ITEM("WindowType"))
         .Options(ComboboxOptions()
                      .DefaultIndex(TRACKER_WINDOW_FLOATING)
@@ -2243,7 +2243,7 @@ void RegisterItemTrackerWidgets() {
         .Callback([](WidgetInfo& info) { RefreshItemTrackerMainWindow(); });
     SohGui::mSohMenu->AddSearchWidget({ windowTypeWidget, "Randomizer", "Item Tracker", "General Settings" });
 
-    ammoTracking = { .name = "Ammo/Capacity Tracking", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    ammoTracking = WidgetInfo::New("Ammo/Capacity Tracking", WidgetType::WIDGET_CVAR_COMBOBOX);
     ammoTracking.CVar(CVAR_TRACKER_ITEM("ItemCountType"))
         .Options(ComboboxOptions()
                      .DefaultIndex(ITEM_TRACKER_NUMBER_CURRENT_CAPACITY_ONLY)
@@ -2255,7 +2255,7 @@ void RegisterItemTrackerWidgets() {
                               "\n\nNote: items without capacity upgrades will track ammo even in capacity mode"));
     SohGui::mSohMenu->AddSearchWidget({ ammoTracking, "Randomizer", "Item Tracker", "General Settings" });
 
-    keyTracking = { .name = "Key Count Tracking", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    keyTracking = WidgetInfo::New("Key Count Tracking", WidgetType::WIDGET_CVAR_COMBOBOX);
     keyTracking.CVar(CVAR_TRACKER_ITEM("KeyCounts"))
         .Options(ComboboxOptions()
                      .DefaultIndex(KEYS_COLLECTED_MAX)
@@ -2266,7 +2266,7 @@ void RegisterItemTrackerWidgets() {
                      .Tooltip("Customize what numbers are shown for key tracking."));
     SohGui::mSohMenu->AddSearchWidget({ keyTracking, "Randomizer", "Item Tracker", "General Settings" });
 
-    triforcePieceTracking = { .name = "Triforce Pieces", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    triforcePieceTracking = WidgetInfo::New("Triforce Pieces", WidgetType::WIDGET_CVAR_COMBOBOX);
     triforcePieceTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.TriforcePieces"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
@@ -2277,7 +2277,7 @@ void RegisterItemTrackerWidgets() {
         .Callback([](WidgetInfo& info) { RefreshItemTrackerMainWindow(); });
     SohGui::mSohMenu->AddSearchWidget({ triforcePieceTracking, "Randomizer", "Item Tracker", "General Settings" });
 
-    dungeonItemTracking = { .name = "Dungeon Items", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    dungeonItemTracking = WidgetInfo::New("Dungeon Items", WidgetType::WIDGET_CVAR_COMBOBOX);
     dungeonItemTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.DungeonItems"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
@@ -2290,7 +2290,7 @@ void RegisterItemTrackerWidgets() {
     SohGui::mSohMenu->AddSearchWidget(
         { dungeonItemTracking, "Randomizer", "Item Tracker", "General Settings", "keys maps compasses icon" });
 
-    gregTracking = { .name = "Greg", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    gregTracking = WidgetInfo::New("Greg", WidgetType::WIDGET_CVAR_COMBOBOX);
     gregTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.Greg"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_EXTENDED_HIDDEN)
@@ -2302,7 +2302,7 @@ void RegisterItemTrackerWidgets() {
     ;
     SohGui::mSohMenu->AddSearchWidget({ gregTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
 
-    beanSoulsTracking = { .name = "Bean Souls", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    beanSoulsTracking = WidgetInfo::New("Bean Souls", WidgetType::WIDGET_CVAR_COMBOBOX);
     beanSoulsTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.BeanSouls"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
@@ -2314,7 +2314,7 @@ void RegisterItemTrackerWidgets() {
     ;
     SohGui::mSohMenu->AddSearchWidget({ beanSoulsTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
 
-    bossSoulsTracking = { .name = "Boss Souls", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    bossSoulsTracking = WidgetInfo::New("Boss Souls", WidgetType::WIDGET_CVAR_COMBOBOX);
     bossSoulsTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.BossSouls"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
@@ -2326,7 +2326,7 @@ void RegisterItemTrackerWidgets() {
     ;
     SohGui::mSohMenu->AddSearchWidget({ bossSoulsTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
 
-    jabberNutsTracking = { .name = "Jabber Nuts", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    jabberNutsTracking = WidgetInfo::New("Jabber Nuts", WidgetType::WIDGET_CVAR_COMBOBOX);
     jabberNutsTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.JabberNuts"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
@@ -2338,7 +2338,7 @@ void RegisterItemTrackerWidgets() {
     ;
     SohGui::mSohMenu->AddSearchWidget({ jabberNutsTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
 
-    triforcePieceCount = { .name = "Triforce Piece Count Tracking", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    triforcePieceCount = WidgetInfo::New("Triforce Piece Count Tracking", WidgetType::WIDGET_CVAR_COMBOBOX);
     triforcePieceCount.CVar(CVAR_TRACKER_ITEM("TriforcePieceCounts"))
         .Options(ComboboxOptions()
                      .DefaultIndex(TRIFORCE_PIECE_COLLECTED_REQUIRED_MAX)
@@ -2349,7 +2349,7 @@ void RegisterItemTrackerWidgets() {
                      .Tooltip("Customize what numbers are shown for triforce piece tracking."));
     SohGui::mSohMenu->AddSearchWidget({ triforcePieceCount, "Randomizer", "Item Tracker", "General Settings" });
 
-    ocarinaButtonTracking = { .name = "Ocarina Buttons", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    ocarinaButtonTracking = WidgetInfo::New("Ocarina Buttons", WidgetType::WIDGET_CVAR_COMBOBOX);
     ocarinaButtonTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.OcarinaButtons"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
@@ -2362,7 +2362,7 @@ void RegisterItemTrackerWidgets() {
     SohGui::mSohMenu->AddSearchWidget(
         { ocarinaButtonTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
 
-    overworldKeysTracking = { .name = "Overworld Keys", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    overworldKeysTracking = WidgetInfo::New("Overworld Keys", WidgetType::WIDGET_CVAR_COMBOBOX);
     overworldKeysTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.OverworldKeys"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
@@ -2375,7 +2375,7 @@ void RegisterItemTrackerWidgets() {
     SohGui::mSohMenu->AddSearchWidget(
         { overworldKeysTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
 
-    fishingPoleTracking = { .name = "Fishing Pole", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    fishingPoleTracking = WidgetInfo::New("Fishing Pole", WidgetType::WIDGET_CVAR_COMBOBOX);
     fishingPoleTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.FishingPole"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_EXTENDED_HIDDEN)
@@ -2388,7 +2388,7 @@ void RegisterItemTrackerWidgets() {
     SohGui::mSohMenu->AddSearchWidget(
         { fishingPoleTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
 
-    silverRupeeTracking = { .name = "Silver Rupees", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    silverRupeeTracking = WidgetInfo::New("Silver Rupees", WidgetType::WIDGET_CVAR_COMBOBOX);
     silverRupeeTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.SilverRupees"))
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
@@ -2401,7 +2401,7 @@ void RegisterItemTrackerWidgets() {
     SohGui::mSohMenu->AddSearchWidget(
         { silverRupeeTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
 
-    personalNotesWiget = { .name = "Personal notes", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    personalNotesWiget = WidgetInfo::New("Personal notes", WidgetType::WIDGET_CVAR_COMBOBOX);
     static const char* notesDisabledTooltip =
         "Disabled because tracker is set to floating and display combo is enabled.";
     personalNotesWiget.CVar(CVAR_TRACKER_ITEM("DisplayType.Notes"))
@@ -2415,14 +2415,14 @@ void RegisterItemTrackerWidgets() {
     ;
     SohGui::mSohMenu->AddSearchWidget({ personalNotesWiget, "Randomizer", "Item Tracker", "General Settings" });
 
-    hookshotIdentWidget = { .name = "Show Hookshot Identifiers", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    hookshotIdentWidget = WidgetInfo::New("Show Hookshot Identifiers", WidgetType::WIDGET_CVAR_CHECKBOX);
     hookshotIdentWidget.CVar(CVAR_TRACKER_ITEM("HookshotIdentifier"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Shows an 'H' or an 'L' to more easily distinguish between Hookshot and Longshot."));
     SohGui::mSohMenu->AddSearchWidget({ hookshotIdentWidget, "Randomizer", "Item Tracker", "General Settings" });
 
-    openChestIdentWidget = { .name = "Show Open Chest Identifiers", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    openChestIdentWidget = WidgetInfo::New("Show Open Chest Identifiers", WidgetType::WIDGET_CVAR_CHECKBOX);
     openChestIdentWidget.CVar(CVAR_TRACKER_ITEM("OpenChestIdentifier"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)

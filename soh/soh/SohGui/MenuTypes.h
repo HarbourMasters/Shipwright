@@ -98,7 +98,13 @@ using OptionsVariant = std::variant<UIWidgets::ButtonOptions, UIWidgets::Checkbo
 // `isHidden` just prevents the widget from being drawn under whatever circumstances you specify in the `preFunc`
 // `sameLine` allows for specifying that the widget should be on the same line as the previous widget
 struct WidgetInfo {
+private:
     std::string name; // Used by all widgets
+
+    WidgetInfo(std::string _name, WidgetType _type, std::shared_ptr<UIWidgets::WidgetOptions> _options) : name(_name), type(_type), options(_options) {}
+public:
+    WidgetInfo() {}
+
     const char* cVar; // Used by all widgets except
     WidgetType type;
     std::shared_ptr<UIWidgets::WidgetOptions> options;
@@ -113,6 +119,18 @@ struct WidgetInfo {
     bool sameLine = false;
     bool raceDisable = true;
     bool hideInSearch = false;
+
+    static WidgetInfo New(std::string name, WidgetType type, std::shared_ptr<UIWidgets::WidgetOptions> options = nullptr) {
+        return WidgetInfo(name, type, options);
+    }
+
+    void SetName(std::string name) {
+        this->name = name;
+    }
+
+    const std::string& GetName() const {
+        return name;
+    }
 
     WidgetInfo& CVar(const char* cVar_) {
         cVar = cVar_;

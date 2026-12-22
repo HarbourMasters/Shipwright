@@ -565,7 +565,7 @@ void ModMenuWindow::InitElement() {
 }
 
 void RegisterModMenuWidgets() {
-    enableModsWidget = { .name = "Enable Mods", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    enableModsWidget = WidgetInfo::New("Enable Mods", WidgetType::WIDGET_CVAR_CHECKBOX);
     enableModsWidget.CVar(CVAR_SETTING("AltAssets"))
         .RaceDisable(false)
         .Options(UIWidgets::CheckboxOptions({ { .disabledTooltip = "Temporarily disabled while editing mods list." } })
@@ -578,7 +578,7 @@ void RegisterModMenuWidgets() {
         });
     SohGui::mSohMenu->AddSearchWidget({ enableModsWidget, "Settings", "Mod Menu", "Top", "alternate assets" });
 
-    tabHotkeyWidget = { .name = "Mods Tab Hotkey", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    tabHotkeyWidget = WidgetInfo::New("Mods Tab Hotkey", WidgetType::WIDGET_CVAR_CHECKBOX);
     tabHotkeyWidget.CVar(CVAR_SETTING("Mods.AlternateAssetsHotkey"))
         .RaceDisable(false)
         .Options(UIWidgets::CheckboxOptions()
