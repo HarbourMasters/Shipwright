@@ -1689,6 +1689,15 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - `*EnCow`
+    // - `**Gfx dList`
+    VB_HIDE_COW_NOSE_RING,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `*BgIceTurara`
     VB_ICICLE_SETUP_DRAW,
 
