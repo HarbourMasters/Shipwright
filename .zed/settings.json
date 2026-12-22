@@ -1,0 +1,22 @@
+{
+    "remove_trailing_whitespace_on_save": false,
+    "ensure_final_newline_on_save": false,
+    "languages": {
+        "C": {
+            "format_on_save": "off"
+        },
+        "C++": {
+            "format_on_save": "off"
+        },
+        "JSON": {
+            "format_on_save": "off"
+        }
+    },
+    "lsp": {
+        "clangd": {
+            "binary": {
+                "arguments": ["--compile-commands-dir=build-cmake"]
+            }
+        }
+    }
+}

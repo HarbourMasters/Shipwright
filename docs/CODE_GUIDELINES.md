@@ -66,19 +66,19 @@ In randomizer logic, `logic->IsChild`/`logic->IsAdult` must be at the beginning 
 
 Do not use the attribute `using` syntax introduzed in C++ 17.
 
-Do not include multiple attibutes in one attribute specifier sequence.
+Do not include multiple attributes in one attribute specifier sequence.
 
 Do not use the `[[assume(expression)]]` or `[[indeterminate]]` attributes as they can easily lead to UB.
 
 
 Functions that do not return must use the `[[noreturn]]` attribute.
 
-Functions that don't have any side effects and return a value must use the `[[nodiscard]]` attribute, prefferably with a reason specified.
+Functions that don't have any side effects and return a value must use the `[[nodiscard]]` attribute, preferably with a reason specified.
 
 Switch case fallthroughs must be marked with the `[[fallthrough]]` attribute.
 
 
-Use all other attributes as appropiate.
+Use all other attributes as appropriate.
 
 ## Types
 <!--
@@ -117,7 +117,7 @@ Use the `#pragma once` pre-processor directive instead of an inclusion macro.
 Do not expose function implementations in headers.
 
 ## Original Source
-We want to keep the files from the original source (`src/`) as similar to the [original decomp](https://github.com/zeldaret/oot) ones as possible, as such, the only changes that should be done (aside from removing differences previously introduced) are the addition of `GameInteractor_Should` calls (also reffered to as the "Vanilla Behaviour" system) and its associated header.
+We want to keep the files from the original source (`src/`) as similar to the [original decomp](https://github.com/zeldaret/oot) ones as possible, as such, the only changes that should be done (aside from removing differences previously introduced) are the addition of `GameInteractor_Should` calls (also referred to as the "Vanilla Behaviour" system) and its associated header.
 
 > [!NOTE]
 > We're not fully up to date with decomp so there might be some differences, contributions to bring our files closer to decomp's are welcome.
