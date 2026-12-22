@@ -1,0 +1,57 @@
+<DisplayList Version="0">
+	<PipeSync/>
+	<SetTextureLUT Mode="G_TT_NONE"/>
+	<Texture S="65535" T="65535" Level="0" Tile="0" On="1"/>
+	<SetTextureImage Path="objects/object_cow/gCowNoseRingCMCTex" Format="G_IM_FMT_I" Size="G_IM_SIZ_8b_LOAD_BLOCK" Width="1"/>
+	<SetTile Format="G_IM_FMT_I" Size="G_IM_SIZ_8b_LOAD_BLOCK" Line="0" TMem="0" Tile="7" Palette="0" Cms0="G_TX_WRAP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_WRAP" Cmt1="G_TX_NOMIRROR" MaskS="0" ShiftS="0" MaskT="0" ShiftT="0"/>
+	<LoadSync/>
+	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="31" Dxt="2048" />
+	<PipeSync/>
+	<SetTile Format="G_IM_FMT_I" Size="G_IM_SIZ_8b" Line="1" TMem="0" Tile="0" Palette="0" Cms0="G_TX_WRAP" Cms1="G_TX_MIRROR" Cmt0="G_TX_WRAP" Cmt1="G_TX_NOMIRROR" MaskS="3" ShiftS="0" MaskT="3" ShiftT="0"/>
+	<SetTileSize T="0" Uls="0" Ult="0" Lrs="28" Lrt="28"/>
+	<SetCombineLERP A0="G_CCMUX_1" B0="G_CCMUX_PRIMITIVE" C0="G_CCMUX_TEXEL0" D0="G_CCMUX_PRIMITIVE" Aa0="G_ACMUX_0" Ab0="G_ACMUX_0" Ac0="G_ACMUX_0" Ad0="G_ACMUX_1" A1="G_CCMUX_COMBINED" B1="G_CCMUX_0" C1="G_CCMUX_SHADE" D1="G_CCMUX_0" Aa1="G_ACMUX_0" Ab1="G_ACMUX_0" Ac1="G_ACMUX_0" Ad1="G_ACMUX_COMBINED"/>
+	<SetRenderMode Mode1="G_RM_FOG_SHADE_A" Mode2="G_RM_AA_ZB_OPA_SURF2" />
+	<ClearGeometryMode G_CULL_FRONT="1" G_TEXTURE_GEN="1" G_TEXTURE_GEN_LINEAR="1"/>
+	<SetGeometryMode G_CULL_BACK="1" G_FOG="1" G_LIGHTING="1" G_SHADE="1" G_SHADING_SMOOTH="1" G_ZBUFFER="1"/>
+	<SetPrimColor M="0" L="0" R="80" G="86" B="102" A="255"/>
+	<LoadVertices Path="objects/object_cow/gCowNoseRingSmallKeyVtx" VertexBufferIndex="0" VertexOffset="0" Count="32"/>
+	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="3" V12="1" Flag1="0"/>
+	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0"/>
+	<Triangles2 V00="8" V01="7" V02="6" Flag0="0" V10="8" V11="6" V12="9" Flag1="0"/>
+	<Triangles2 V00="10" V01="11" V02="12" Flag0="0" V10="13" V11="12" V12="11" Flag1="0"/>
+	<Triangles2 V00="4" V01="10" V02="14" Flag0="0" V10="4" V11="14" V12="15" Flag1="0"/>
+	<Triangles2 V00="8" V01="15" V02="14" Flag0="0" V10="8" V11="14" V12="13" Flag1="0"/>
+	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0"/>
+	<Triangles2 V00="20" V01="19" V02="18" Flag0="0" V10="20" V11="18" V12="21" Flag1="0"/>
+	<Triangles2 V00="22" V01="17" V02="23" Flag0="0" V10="22" V11="23" V12="24" Flag1="0"/>
+	<Triangles2 V00="25" V01="24" V02="23" Flag0="0" V10="25" V11="23" V12="21" Flag1="0"/>
+	<Triangles2 V00="26" V01="10" V02="27" Flag0="0" V10="26" V11="27" V12="13" Flag1="0"/>
+	<Triangles2 V00="28" V01="29" V02="5" Flag0="0" V10="28" V11="30" V12="29" Flag1="0"/>
+	<Triangles2 V00="28" V01="31" V02="30" Flag0="0" V10="28" V11="9" V12="31" Flag1="0"/>
+	<LoadVertices Path="objects/object_cow/gCowNoseRingSmallKeyVtx" VertexBufferIndex="0" VertexOffset="32" Count="32"/>
+	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="3" V12="1" Flag1="0"/>
+	<Triangles2 V00="4" V01="1" V02="3" Flag0="0" V10="4" V11="5" V12="1" Flag1="0"/>
+	<Triangles2 V00="6" V01="7" V02="8" Flag0="0" V10="6" V11="9" V12="7" Flag1="0"/>
+	<Triangles2 V00="10" V01="7" V02="9" Flag0="0" V10="10" V11="11" V12="7" Flag1="0"/>
+	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="15" V12="13" Flag1="0"/>
+	<Triangles2 V00="16" V01="13" V02="15" Flag0="0" V10="16" V11="17" V12="13" Flag1="0"/>
+	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="21" V12="19" Flag1="0"/>
+	<Triangles2 V00="22" V01="19" V02="21" Flag0="0" V10="22" V11="23" V12="19" Flag1="0"/>
+	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="27" V11="26" V12="25" Flag1="0"/>
+	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="31" V11="30" V12="29" Flag1="0"/>
+	<LoadVertices Path="objects/object_cow/gCowNoseRingSmallKeyVtx" VertexBufferIndex="0" VertexOffset="64" Count="20"/>
+	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="3" V11="1" V12="0" Flag1="0"/>
+	<Triangles2 V00="0" V01="4" V02="3" Flag0="0" V10="0" V11="5" V12="4" Flag1="0"/>
+	<Triangles2 V00="6" V01="4" V02="5" Flag0="0" V10="6" V11="7" V12="4" Flag1="0"/>
+	<Triangles2 V00="7" V01="6" V02="1" Flag0="0" V10="6" V11="2" V12="1" Flag1="0"/>
+	<Triangles2 V00="7" V01="1" V02="8" Flag0="0" V10="3" V11="8" V12="1" Flag1="0"/>
+	<Triangles2 V00="9" V01="8" V02="3" Flag0="0" V10="9" V11="3" V12="10" Flag1="0"/>
+	<Triangles2 V00="3" V01="11" V02="10" Flag0="0" V10="3" V11="4" V12="11" Flag1="0"/>
+	<Triangles2 V00="7" V01="11" V02="4" Flag0="0" V10="7" V11="12" V12="11" Flag1="0"/>
+	<Triangles2 V00="9" V01="12" V02="7" Flag0="0" V10="9" V11="7" V12="8" Flag1="0"/>
+	<Triangles2 V00="13" V01="14" V02="15" Flag0="0" V10="13" V11="16" V12="14" Flag1="0"/>
+	<Triangles2 V00="13" V01="17" V02="16" Flag0="0" V10="17" V11="13" V12="18" Flag1="0"/>
+	<Triangles2 V00="19" V01="18" V02="13" Flag0="0" V10="13" V11="15" V12="19" Flag1="0"/>
+	<EndDisplayList/>
+</DisplayList>
+
