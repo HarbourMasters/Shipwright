@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <variant>
 
 #include "UIWidgetOptions.hpp"
@@ -19,6 +20,7 @@ typedef enum {
     DISABLE_FOR_FRAME_ADVANCE_OFF,
     DISABLE_FOR_ADVANCED_RESOLUTION_OFF,
     DISABLE_FOR_VERTICAL_RESOLUTION_OFF,
+    SAFE_FOR_RETROACHIEVEMENTS,
 } DisableOption;
 
 struct WidgetInfo;
@@ -112,6 +114,7 @@ struct WidgetInfo {
     bool isHidden = false;
     bool sameLine = false;
     bool raceDisable = true;
+    DisableVec overrides;
     bool hideInSearch = false;
 
     WidgetInfo& CVar(const char* cVar_) {
@@ -213,6 +216,15 @@ struct WidgetInfo {
         return *this;
     }
 
+    template <typename... Reasons> WidgetInfo& OverrideFor(Reasons... reasons) {
+        (overrides.push_back(reasons), ...);
+        return *this;
+    }
+
+    bool HasOverride(DisableOption reason) const {
+        return std::find(overrides.begin(), overrides.end(), reason) != overrides.end();
+    }
+
     WidgetInfo& HideInSearch(bool hide) {
         hideInSearch = hide;
         return *this;
@@ -238,11 +250,14 @@ struct WidgetPath {
 // `reason` is the text displayed in the disabledTooltip when a widget is disabled by a particular DisableReason
 // `active` is what's referenced when determining disabled status for a widget that uses this. This can also be used to
 // hold reasons to hide widgets so that their evaluations are also only run once per frame
+// `appliesByDefault` disables every widget that doesn't use OverrideFor for the reason, instead of those that ask for
+// it
 struct disabledInfo {
     DisableInfoFunc evaluation;
     const char* reason;
     bool active = false;
     int32_t value = 0;
+    bool appliesByDefault = false;
 };
 
 // Contains the name displayed in the sidebar (label), the number of columns to use in drawing (columnCount; for visual

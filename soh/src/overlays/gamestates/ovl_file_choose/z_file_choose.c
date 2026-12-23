@@ -2169,7 +2169,7 @@ void FileChoose_DrawWindowContents(GameState* thisx) {
             if (!Save_GetSaveMetaInfo(i)->valid) {
                 questLabelText = NULL;
             }
-            if (questLabelText != NULL) {
+            if (GameInteractor_Should(VB_FILE_SELECT_DRAW_QUEST_LABEL, questLabelText != NULL, &questLabelText, i)) {
                 if (!FileChoose_IsSaveCompatible(Save_GetSaveMetaInfo(i))) {
                     questLabelAlpha = this->nameBoxAlpha[i];
                     gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, sWindowContentColors[1][0], sWindowContentColors[1][1],
@@ -2199,7 +2199,7 @@ void FileChoose_DrawWindowContents(GameState* thisx) {
                                 G_TX_NOLOD, G_TX_NOLOD);
             gSP1Quadrangle(POLY_OPA_DISP++, 12, 14, 15, 13, 0);
 
-            if (this->n64ddFlags[i] || Save_GetSaveMetaInfo(i)->quest != QUEST_NORMAL) {
+            if (this->n64ddFlags[i] || questLabelText != NULL) {
                 gSP1Quadrangle(POLY_OPA_DISP++, 16, 18, 19, 17, 0);
             }
 
@@ -2589,11 +2589,13 @@ void FileChoose_ConfirmFile(GameState* thisx) {
 
     if (CHECK_BTN_ALL(input->press.button, BTN_START) || (CHECK_BTN_ALL(input->press.button, BTN_A))) {
         if (this->confirmButtonIndex == FS_BTN_CONFIRM_YES) {
-            Rumble_Request(300.0f, 180, 20, 100);
-            Audio_PlaySfxGeneral(NA_SE_SY_FSEL_DECIDE_L, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
-                                 &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
-            this->selectMode = SM_FADE_OUT;
-            func_800F6964(0xF);
+            if (GameInteractor_Should(VB_FILE_SELECT_START_GAME, true, this->buttonIndex)) {
+                Rumble_Request(300.0f, 180, 20, 100);
+                Audio_PlaySfxGeneral(NA_SE_SY_FSEL_DECIDE_L, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
+                                     &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
+                this->selectMode = SM_FADE_OUT;
+                func_800F6964(0xF);
+            }
         } else {
             Audio_PlaySfxGeneral(NA_SE_SY_FSEL_CLOSE, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
                                  &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);

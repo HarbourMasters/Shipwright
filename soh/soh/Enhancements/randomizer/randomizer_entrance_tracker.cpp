@@ -1073,6 +1073,7 @@ void RegisterCheckTrackerWidgets() {
     backgroundColorWidget = { .name = "Background Color##EntranceTracker",
                               .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     backgroundColorWidget.CVar(CVAR_TRACKER_ENTRANCE("BgColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(
             ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Bg_Default).UseAlpha().ShowReset().ShowRandom());
     SohGui::GetSohMenu()->AddSearchWidget(
@@ -1080,6 +1081,7 @@ void RegisterCheckTrackerWidgets() {
 
     windowTypeWidget = { .name = "Window Type##EntranceTracker", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     windowTypeWidget.CVar(CVAR_TRACKER_ENTRANCE("WindowType"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(TRACKER_WINDOW_WINDOW)
                      .ComponentAlignment(ComponentAlignments::Right)

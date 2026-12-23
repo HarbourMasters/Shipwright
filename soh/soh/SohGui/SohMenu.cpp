@@ -2,6 +2,7 @@
 #include <ship/Context.h>
 
 #include "SohMenu.h"
+#include "soh/RetroAchievements/Port/Lock.h"
 
 extern "C" {
 extern PlayState* gPlayState;
@@ -88,6 +89,7 @@ void SohMenu::AddMenuElements() {
     AddMenuEnhancements();
     AddMenuRandomizer();
     AddMenuNetwork();
+    RetroAchievements::Port::RegisterMenu();
     AddMenuDevTools();
 
     if (CVarGetInteger(CVAR_SETTING("Menu.SidebarSearch"), 0)) {
@@ -161,6 +163,10 @@ void SohMenu::InitElement() {
                return !CVarGetInteger(CVAR_PREFIX_ADVANCED_RESOLUTION ".VerticalResolutionToggle", 0);
            },
             "Vertical Resolution Toggle is Off" } },
+        { SAFE_FOR_RETROACHIEVEMENTS,
+          { .evaluation = [](disabledInfo& info) -> bool { return RetroAchievements::Port::AreSettingsLocked(); },
+            .reason = "RetroAchievements Mode Active",
+            .appliesByDefault = true } },
     };
 }
 

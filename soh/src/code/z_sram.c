@@ -273,7 +273,9 @@ void Sram_InitSave(FileChooseContext* fileChooseCtx) {
         Speedrun_InitSaveFile(fileChooseCtx->speedrunIndex);
     }
 
-    Save_SaveFile();
+    if (GameInteractor_Should(VB_SAVE_NEW_FILE, true, fileChooseCtx->buttonIndex)) {
+        Save_SaveFile();
+    }
     SaveManager_ThreadPoolWait();
 }
 

@@ -2225,12 +2225,14 @@ void ItemTrackerWindow::InitElement() {
 void RegisterItemTrackerWidgets() {
     backgroundColor = { .name = "Background Color##ItemTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     backgroundColor.CVar(CVAR_TRACKER_ITEM("BgColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(
             ColorPickerOptions().Color(THEME_COLOR).DefaultValue({ 0, 0, 0, 0 }).UseAlpha().ShowReset().ShowRandom());
     SohGui::mSohMenu->AddSearchWidget({ backgroundColor, "Randomizer", "Item Tracker", "General Settings" });
 
     windowTypeWidget = { .name = "Window Type##ItemTracker", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     windowTypeWidget.CVar(CVAR_TRACKER_ITEM("WindowType"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(TRACKER_WINDOW_FLOATING)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2242,6 +2244,7 @@ void RegisterItemTrackerWidgets() {
 
     ammoTracking = { .name = "Ammo/Capacity Tracking", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     ammoTracking.CVar(CVAR_TRACKER_ITEM("ItemCountType"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(ITEM_TRACKER_NUMBER_CURRENT_CAPACITY_ONLY)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2254,6 +2257,7 @@ void RegisterItemTrackerWidgets() {
 
     keyTracking = { .name = "Key Count Tracking", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     keyTracking.CVar(CVAR_TRACKER_ITEM("KeyCounts"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(KEYS_COLLECTED_MAX)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2265,6 +2269,7 @@ void RegisterItemTrackerWidgets() {
 
     triforcePieceTracking = { .name = "Triforce Pieces", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     triforcePieceTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.TriforcePieces"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2276,6 +2281,7 @@ void RegisterItemTrackerWidgets() {
 
     dungeonItemTracking = { .name = "Dungeon Items", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     dungeonItemTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.DungeonItems"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2289,6 +2295,7 @@ void RegisterItemTrackerWidgets() {
 
     gregTracking = { .name = "Greg", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     gregTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.Greg"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_EXTENDED_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2301,6 +2308,7 @@ void RegisterItemTrackerWidgets() {
 
     beanSoulsTracking = { .name = "Bean Souls", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     beanSoulsTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.BeanSouls"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2313,6 +2321,7 @@ void RegisterItemTrackerWidgets() {
 
     bossSoulsTracking = { .name = "Boss Souls", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     bossSoulsTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.BossSouls"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2325,6 +2334,7 @@ void RegisterItemTrackerWidgets() {
 
     jabberNutsTracking = { .name = "Jabber Nuts", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     jabberNutsTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.JabberNuts"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2337,6 +2347,7 @@ void RegisterItemTrackerWidgets() {
 
     triforcePieceCount = { .name = "Triforce Piece Count Tracking", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     triforcePieceCount.CVar(CVAR_TRACKER_ITEM("TriforcePieceCounts"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(TRIFORCE_PIECE_COLLECTED_REQUIRED_MAX)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2348,6 +2359,7 @@ void RegisterItemTrackerWidgets() {
 
     ocarinaButtonTracking = { .name = "Ocarina Buttons", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     ocarinaButtonTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.OcarinaButtons"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2361,6 +2373,7 @@ void RegisterItemTrackerWidgets() {
 
     overworldKeysTracking = { .name = "Overworld Keys", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     overworldKeysTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.OverworldKeys"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2374,6 +2387,7 @@ void RegisterItemTrackerWidgets() {
 
     fishingPoleTracking = { .name = "Fishing Pole", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     fishingPoleTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.FishingPole"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_EXTENDED_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2387,6 +2401,7 @@ void RegisterItemTrackerWidgets() {
 
     silverRupeeTracking = { .name = "Silver Rupees", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     silverRupeeTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.SilverRupees"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2402,6 +2417,7 @@ void RegisterItemTrackerWidgets() {
     static const char* notesDisabledTooltip =
         "Disabled because tracker is set to floating and display combo is enabled.";
     personalNotesWiget.CVar(CVAR_TRACKER_ITEM("DisplayType.Notes"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(SECTION_DISPLAY_HIDDEN)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2414,6 +2430,7 @@ void RegisterItemTrackerWidgets() {
 
     hookshotIdentWidget = { .name = "Show Hookshot Identifiers", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     hookshotIdentWidget.CVar(CVAR_TRACKER_ITEM("HookshotIdentifier"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Shows an 'H' or an 'L' to more easily distinguish between Hookshot and Longshot."));
@@ -2421,6 +2438,7 @@ void RegisterItemTrackerWidgets() {
 
     openChestIdentWidget = { .name = "Show Open Chest Identifiers", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     openChestIdentWidget.CVar(CVAR_TRACKER_ITEM("OpenChestIdentifier"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("With progressive Shuffle Open Chest, shows an 'S' when only small chests can be "

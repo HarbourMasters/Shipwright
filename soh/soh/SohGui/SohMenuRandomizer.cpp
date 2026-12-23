@@ -817,6 +817,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Popout Plandomizer Window", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("PlandomizerEditor"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Plandomizer Editor")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Enables the separate Randomizer Settings Window."));
@@ -829,6 +830,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Toggle Item Tracker", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("ItemTracker"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Item Tracker")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Toggles the Item Tracker.").EmbedWindow(false));
@@ -837,6 +839,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Popout Item Tracker Settings", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("ItemTrackerSettings"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Item Tracker Settings")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Enables the separate Item Tracker Settings Window."));
@@ -849,6 +852,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Toggle Entrance Tracker", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("EntranceTracker"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Entrance Tracker")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Toggles the Entrance Tracker.").EmbedWindow(false));
@@ -856,6 +860,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Toggle Entrance Tracker Graph", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("EntranceTrackerGraph"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Entrance Tracker Graph")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Toggles the Entrance Tracker Graph.").EmbedWindow(false));
@@ -864,6 +869,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Popout Entrance Tracker Settings", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("EntranceTrackerSettings"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Entrance Tracker Settings")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Enables the separate Entrance Tracker Settings Window."));
@@ -876,6 +882,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Toggle Check Tracker", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("CheckTracker"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Check Tracker")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Toggles the Check Tracker.").EmbedWindow(false));
@@ -884,6 +891,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Popout Check Tracker Settings", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("CheckTrackerSettings"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Check Tracker Settings")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Enables the separate Check Tracker Settings Window."));
@@ -896,6 +904,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Toggle Hint Tracker", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("HintTracker"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Hint Tracker")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Toggles the Hint Tracker.").EmbedWindow(false));
@@ -904,6 +913,7 @@ void SohMenu::AddMenuRandomizer() {
     AddWidget(path, "Popout Hint Tracker Settings", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("HintTrackerSettings"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Hint Tracker Settings")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Enables the separate Hint Tracker Settings Window."));

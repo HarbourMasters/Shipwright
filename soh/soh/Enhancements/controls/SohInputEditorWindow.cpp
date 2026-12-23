@@ -1871,11 +1871,14 @@ void SohInputEditorWindow::DrawElement() {
 
 void RegisterInputEditorWidgets() {
     dpadOcarina = { .name = "Dpad Ocarina Playback", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
-    dpadOcarina.CVar(CVAR_SETTING("CustomOcarina.Dpad")).Options(CheckboxOptions().Color(THEME_COLOR));
+    dpadOcarina.CVar(CVAR_SETTING("CustomOcarina.Dpad"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
+        .Options(CheckboxOptions().Color(THEME_COLOR));
     SohGui::mSohMenu->AddSearchWidget({ dpadOcarina, "Settings", "Controls", "Ocarina Controls", "" });
 
     freeLook = { .name = "Free Look", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     freeLook.CVar(CVAR_SETTING("FreeLook.Enabled"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(
             CheckboxOptions()
                 .Color(THEME_COLOR)
@@ -1888,6 +1891,7 @@ void RegisterInputEditorWidgets() {
 
     mouseControl = { .name = "Enable Mouse Controls", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     mouseControl.CVar(CVAR_SETTING("EnableMouse"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             bool enabled =
                 CVarGetInteger(CVAR_SETTING("EnableMouse"), 0) && CVarGetInteger(CVAR_SETTING("AutoCaptureMouse"), 1);
@@ -1904,6 +1908,7 @@ void RegisterInputEditorWidgets() {
 
     mouseAutoCapture = { .name = "Auto Capture Mouse Input", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     mouseAutoCapture.CVar(CVAR_SETTING("AutoCaptureMouse"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             bool enabled =
                 CVarGetInteger(CVAR_SETTING("EnableMouse"), 0) && CVarGetInteger(CVAR_SETTING("AutoCaptureMouse"), 1);
@@ -1920,6 +1925,7 @@ void RegisterInputEditorWidgets() {
     mouseDisableThirdPerson = { .name = "Disable Third-Person Mouse Controls",
                                 .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     mouseDisableThirdPerson.CVar(CVAR_SETTING("DisableThirdPersonMouse"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .PreFunc([](WidgetInfo& info) {
             info.options->disabled = !CVarGetInteger(CVAR_SETTING("EnableMouse"), 0);
             info.options->disabledTooltip = "Forced off because Mouse Controls are disabled.";
@@ -1931,11 +1937,14 @@ void RegisterInputEditorWidgets() {
     SohGui::mSohMenu->AddSearchWidget({ mouseDisableThirdPerson, "Settings", "Controls", "Camera Controls" });
 
     rightStickOcarina = { .name = "Right Stick Ocarina Playback", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
-    rightStickOcarina.CVar(CVAR_SETTING("CustomOcarina.RightStick")).Options(CheckboxOptions().Color(THEME_COLOR));
+    rightStickOcarina.CVar(CVAR_SETTING("CustomOcarina.RightStick"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
+        .Options(CheckboxOptions().Color(THEME_COLOR));
     SohGui::mSohMenu->AddSearchWidget({ rightStickOcarina, "Settings", "Controls", "Ocarina Controls" });
 
     dpadPause = { .name = "D-pad Support on Pause Screen", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     dpadPause.CVar(CVAR_SETTING("DPadOnPause"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Navigate Pause with the D-pad\nIf used with \"D-pad as Equip Items\", you must hold "
@@ -1944,6 +1953,7 @@ void RegisterInputEditorWidgets() {
 
     dpadText = { .name = "D-pad Support in Text Boxes", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     dpadText.CVar(CVAR_SETTING("DpadInText"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Navigate choices in text boxes, shop item selection, and the file select / name entry "

@@ -2580,6 +2580,7 @@ void RegisterCosmeticHooks() {
 void RegisterCosmeticWidgets() {
     goronNeck = { .name = "Goron Neck Length", .type = WidgetType::WIDGET_CVAR_SLIDER_FLOAT };
     goronNeck.CVar(CVAR_COSMETIC("Goron.NeckLength"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(UIWidgets::FloatSliderOptions()
                      .Format("%.0f")
                      .Min(0.0f)

@@ -114,6 +114,14 @@ set(PROJECT_NAME soh)
 configure_file( ${CMAKE_CURRENT_SOURCE_DIR}/src/boot/build.c.in ${CMAKE_CURRENT_SOURCE_DIR}/src/boot/build.c @ONLY)
 configure_file( ${CMAKE_CURRENT_SOURCE_DIR}/properties.h.in ${CMAKE_CURRENT_SOURCE_DIR}/properties.h @ONLY)
 
+add_custom_target(
+    GenerateGitInfo
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    COMMAND ${CMAKE_COMMAND} -D INPUT=${CMAKE_CURRENT_SOURCE_DIR}/src/boot/git.c.in -D OUTPUT=${CMAKE_BINARY_DIR}/generated/git.c -P ${CMAKE_SOURCE_DIR}/CMake/GenerateGitInfo.cmake
+    BYPRODUCTS ${CMAKE_BINARY_DIR}/generated/git.c
+    VERBATIM
+)
+
 set(Header_Files "resource.h")
 source_group("headers" FILES ${Header_Files})
 
@@ -232,6 +240,7 @@ set(ALL_FILES
     ${src__}
     ${RLS_GENERATED_SOURCES}
     ${RLS_GENERATED_HEADERS}
+    ${CMAKE_BINARY_DIR}/generated/git.c
  )
  
  ################################################################################
@@ -250,6 +259,7 @@ endif()
 add_dependencies(
     ${PROJECT_NAME}
     "${RLS_GENERATION_TARGET}"
+    GenerateGitInfo
 )
 
 if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
@@ -320,6 +330,68 @@ FetchContent_Declare(
         GIT_TAG da35f9d6c7374a95353fd1df1d394d44ab66cf01
 )
 FetchContent_MakeAvailable(dr_libs)
+
+################################################################################
+# RetroAchievements
+################################################################################
+if(NOT MSVC)
+    find_package(CURL)
+endif()
+if(MSVC OR CURL_FOUND)
+    set(RETROACHIEVEMENTS_DEFAULT ON)
+else()
+    set(RETROACHIEVEMENTS_DEFAULT OFF)
+endif()
+option(USE_RETROACHIEVEMENTS "Enable RetroAchievements (casual mode)" ${RETROACHIEVEMENTS_DEFAULT})
+
+if(USE_RETROACHIEVEMENTS)
+    if(MSVC)
+        vcpkg_install_packages(curl)
+    endif()
+    find_package(CURL REQUIRED)
+
+    FetchContent_Declare(
+        rcheevos
+        GIT_REPOSITORY https://github.com/RetroAchievements/rcheevos.git
+        GIT_TAG 1433173220a7eaede6a9ed7a18e94117be1821e0 # v12.5.0
+    )
+    FetchContent_MakeAvailable(rcheevos)
+
+    file(GLOB RCHEEVOS_SOURCES
+        ${rcheevos_SOURCE_DIR}/src/rapi/*.c
+        ${rcheevos_SOURCE_DIR}/src/rcheevos/*.c
+        ${rcheevos_SOURCE_DIR}/src/rhash/*.c
+    )
+    add_library(rcheevos STATIC
+        ${RCHEEVOS_SOURCES}
+        ${rcheevos_SOURCE_DIR}/src/rc_client.c
+        ${rcheevos_SOURCE_DIR}/src/rc_compat.c
+        ${rcheevos_SOURCE_DIR}/src/rc_util.c
+        ${rcheevos_SOURCE_DIR}/src/rc_version.c
+    )
+    target_include_directories(rcheevos PUBLIC ${rcheevos_SOURCE_DIR}/include)
+    # StormLib's libtomcrypt defines the same names
+    target_compile_definitions(rcheevos PRIVATE md5_init=rc_md5_init md5_append=rc_md5_append md5_finish=rc_md5_finish)
+    if(MSVC)
+        set_target_properties(rcheevos PROPERTIES
+            MSVC_RUNTIME_LIBRARY "$<IF:$<CONFIG:Debug>,MultiThreadedDebug,MultiThreaded>")
+        target_compile_definitions(rcheevos PRIVATE $<$<CONFIG:Release>:NDEBUG>)
+        target_compile_options(rcheevos PRIVATE $<$<CONFIG:Release>:/O2>)
+    endif()
+    find_package(Threads REQUIRED)
+    target_link_libraries(rcheevos PRIVATE Threads::Threads)
+
+    target_link_libraries(${PROJECT_NAME} PRIVATE rcheevos CURL::libcurl)
+    if(WIN32)
+        target_link_libraries(${PROJECT_NAME} PRIVATE crypt32)
+    endif()
+    if(APPLE)
+        find_library(SECURITY Security)
+        find_library(CORE_FOUNDATION CoreFoundation)
+        target_link_libraries(${PROJECT_NAME} PRIVATE ${SECURITY} ${CORE_FOUNDATION})
+    endif()
+    target_compile_definitions(${PROJECT_NAME} PRIVATE USE_RETROACHIEVEMENTS)
+endif()
 
 find_package(SDL2)
 set(SDL2-INCLUDE ${SDL2_INCLUDE_DIRS})

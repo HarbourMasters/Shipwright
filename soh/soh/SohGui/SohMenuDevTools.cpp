@@ -147,6 +147,7 @@ void SohMenu::AddMenuDevTools() {
     AddWidget(path, "Popout Stats Window", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("SohStats"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Stats##Soh")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Enables the separate Stats Window."));

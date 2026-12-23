@@ -23,6 +23,9 @@
 #include "soh/Enhancements/randomizer/settings.h"
 #include "ResourceManagerHelpers.h"
 #include "soh/SohGui/SohGui.hpp"
+#ifdef USE_RETROACHIEVEMENTS
+#include "Companion.h"
+#endif
 
 extern "C" {
 #include "z64.h"
@@ -33,6 +36,43 @@ extern "C" {
 
 extern "C" SaveContext gSaveContext;
 using namespace std::string_literals;
+
+#ifdef USE_RETROACHIEVEMENTS
+// nlohmann::json sorts its keys, so the same content always dumps the same text.
+static std::string RetroAchievementsDigest(nlohmann::json content, const std::string& user) {
+    if (content.contains("sections")) {
+        content["sections"].erase("retroAchievements");
+    }
+    const std::string text = content.dump() + user;
+    return Companion::CalculateHash(std::vector<uint8_t>(text.begin(), text.end()));
+}
+
+// Before anything reads the file with operator[], which adds the keys it doesn't find. Only a vanilla file can be an
+// RA file.
+static void ReadRetroAchievements(int fileNum, const nlohmann::json& file, char (&user)[32], u8& revoked) {
+    user[0] = '\0';
+    revoked = 0;
+    if (!file.contains("sections") || !file["sections"].contains("retroAchievements") ||
+        file.value("fileType", (int)FILE_TYPE_SAVE_VANILLA) != FILE_TYPE_SAVE_VANILLA) {
+        return;
+    }
+    const nlohmann::json& ra = file["sections"]["retroAchievements"].value("data", nlohmann::json::object());
+    const std::string owner = ra.value("user", "");
+    if (owner.empty()) {
+        return;
+    }
+    const std::string digest = RetroAchievementsDigest(file, owner);
+    const bool intact = ra.contains("digest") && ra["digest"].is_string() && ra["digest"].get<std::string>() == digest;
+    revoked = !intact || ra.value("revoked", false);
+    if (!intact) {
+        SPDLOG_WARN("[RetroAchievements] File {} revoked: edited outside the game (digest {}, the save records {})",
+                    fileNum, digest, ra.contains("digest") ? ra["digest"].dump() : "none");
+    } else if (revoked) {
+        SPDLOG_INFO("[RetroAchievements] File {} was revoked in an earlier session", fileNum);
+    }
+    std::snprintf(user, sizeof(user), "%s", owner.c_str());
+}
+#endif
 
 #if defined(__WIIU__) || defined(__SWITCH__)
 // std::filesystem::copy_file doesn't work properly with the Wii U's toolchain atm
@@ -188,6 +228,11 @@ SaveManager::SaveManager() {
 
     AddLoadFunction("randomizer", 1, LoadRandomizer);
     AddSaveFunction("randomizer", 1, SaveRandomizer, true, SECTION_PARENT_NONE);
+
+#ifdef USE_RETROACHIEVEMENTS
+    // Read by ReadRetroAchievements, which needs the whole file.
+    AddLoadFunction("retroAchievements", 1, [] {});
+#endif
 
     AddInitFunction(InitFileImpl);
 
@@ -638,6 +683,10 @@ void SaveManager::StartupCheckAndInitMeta(int fileNum) {
         assert(false);
         return;
     }
+#ifdef USE_RETROACHIEVEMENTS
+    ReadRetroAchievements(fileNum, metaSaveBlock, fileMetaInfo[fileNum].retroAchievementsUser,
+                          fileMetaInfo[fileNum].retroAchievementsRevoked);
+#endif
 
     nlohmann::json& sections = metaSaveBlock["sections"];
     if (sections.contains("randomizer")) {
@@ -834,6 +883,9 @@ void SaveManager::InitMeta(int fileNum) {
     fileMetaInfo[fileNum].buildVersionPatch = gSaveContext.ship.stats.buildVersionPatch;
     SohUtils::CopyStringToCharArray(fileMetaInfo[fileNum].buildVersion, gSaveContext.ship.stats.buildVersion,
                                     ARRAY_COUNT(fileMetaInfo[fileNum].buildVersion));
+    fileMetaInfo[fileNum].retroAchievementsRevoked = gSaveContext.ship.retroAchievementsRevoked;
+    std::memcpy(fileMetaInfo[fileNum].retroAchievementsUser, gSaveContext.ship.retroAchievementsUser,
+                sizeof(fileMetaInfo[fileNum].retroAchievementsUser));
 }
 
 void SaveManager::InitFile(bool isDebug) {
@@ -996,6 +1048,8 @@ void SaveManager::InitFileNormal() {
     gSaveContext.ship.pendingSaleMod = MOD_NONE;
     gSaveContext.ship.pendingIceTrapCount = 0;
     gSaveContext.ship.maskMemory = PLAYER_MASK_NONE;
+    gSaveContext.ship.retroAchievementsRevoked = 0;
+    gSaveContext.ship.retroAchievementsUser[0] = '\0';
 
     // Init with normal quest unless only an MQ rom is provided
     if (gSaveContext.gameMode != GAMEMODE_TITLE_SCREEN) {
@@ -1309,6 +1363,23 @@ void SaveManager::SaveFileThreaded(int fileNum, const SaveContext& saveContext, 
         svi.func(saveContext, sectionID, false);
     }
 
+#ifdef USE_RETROACHIEVEMENTS
+    // On every write, since one section saved alone still changes the file.
+    if (saveContext.ship.retroAchievementsUser[0] != '\0') {
+        const std::string user = saveContext.ship.retroAchievementsUser;
+        const std::string digest = RetroAchievementsDigest(saveBlock, user);
+        saveBlock["sections"]["retroAchievements"] = {
+            { "version", 1 },
+            { "data",
+              { { "revoked", saveContext.ship.retroAchievementsRevoked != 0 },
+                { "user", user },
+                { "digest", digest } } },
+        };
+    } else if (saveBlock.contains("sections")) {
+        saveBlock["sections"].erase("retroAchievements");
+    }
+#endif
+
     if (!WriteFileSafely(GetFileName(fileNum), saveBlock.dump(1))) {
         return;
     }
@@ -1374,6 +1445,10 @@ void SaveManager::LoadFile(int fileNum) {
             SPDLOG_ERROR("Save at {} contains no version", fileName.string());
             assert(false);
         }
+#ifdef USE_RETROACHIEVEMENTS
+        ReadRetroAchievements(fileNum, saveBlock, gSaveContext.ship.retroAchievementsUser,
+                              gSaveContext.ship.retroAchievementsRevoked);
+#endif
         int fileType = saveBlock.value("fileType", (int)FILE_TYPE_SAVE_VANILLA);
         if (fileType == FILE_TYPE_SAVE_RANDO) {
             gSaveContext.ship.quest.id = QUEST_RANDOMIZER;

@@ -1,0 +1,8 @@
+#include <libultraship/libultra.h>
+
+const char gGitBranch[] = "@GIT_BRANCH@";
+const char gGitCommitHash[] = "@GIT_COMMIT_HASH@";
+const char gGitCommitTag[] = "@GIT_COMMIT_TAG@";
+const char gGitRepo[] = "@GIT_REPO@";
+const char gGitRepoUrl[] = "@GIT_REPO_URL@";
+const u8 gGitDirty = @GIT_DIRTY@;
