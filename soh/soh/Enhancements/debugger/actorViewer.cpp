@@ -753,7 +753,7 @@ void CreateActorSpecificData() {
             }
         }
 
-        return piece ? (s16)0xFFDD : (fishingSign ? 0x300 : textId);
+        return piece ? static_cast<s16>(0xFFDD - 0x10000) : (fishingSign ? 0x300 : textId);
     };
 
     actorSpecificData[ACTOR_EN_KUSA] = [](s16 params) -> s16 {
