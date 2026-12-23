@@ -46,17 +46,11 @@ void SpeakThreadTask(std::string text, std::string language) {
     auto wText = CharToWideString(text);
     auto wLanguage = CharToWideString(language);
 
-    auto speakText = L"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='" +
-        wLanguage +
-        L"'><pitch absmiddle='" +
-        std::to_wstring(sPitchAbsMiddle.load()) +
-        L"'/>" +
-        wText +
-        L"</speak>";
+    auto speakText = L"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='" + wLanguage +
+                     L"'><pitch absmiddle='" + std::to_wstring(sPitchAbsMiddle.load()) + L"'/>" + wText + L"</speak>";
 
     ispVoice->Speak(speakText.c_str(), SPF_IS_XML | SPF_ASYNC | SPF_PURGEBEFORESPEAK, NULL);
 }
-
 
 void SAPISpeechSynthesizer::Speak(const char* text, const char* language) {
     // convert to string so char buffers don't have to be kept alive by caller

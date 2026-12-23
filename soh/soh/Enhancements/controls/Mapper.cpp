@@ -342,13 +342,17 @@ static int32_t BindingIndexForKey(const std::string& key) {
     if (axis != SDL_CONTROLLER_AXIS_INVALID) {
         switch (axis) {
             case SDL_CONTROLLER_AXIS_LEFTX:
-                return SDL_CONTROLLER_BUTTON_MAX + static_cast<int32_t>(sign == '+' ? AXIS_LEFTX_POSITIVE : AXIS_LEFTX_NEGATIVE);
+                return SDL_CONTROLLER_BUTTON_MAX +
+                       static_cast<int32_t>(sign == '+' ? AXIS_LEFTX_POSITIVE : AXIS_LEFTX_NEGATIVE);
             case SDL_CONTROLLER_AXIS_LEFTY:
-                return SDL_CONTROLLER_BUTTON_MAX + static_cast<int32_t>(sign == '+' ? AXIS_LEFTY_POSITIVE : AXIS_LEFTY_NEGATIVE);
+                return SDL_CONTROLLER_BUTTON_MAX +
+                       static_cast<int32_t>(sign == '+' ? AXIS_LEFTY_POSITIVE : AXIS_LEFTY_NEGATIVE);
             case SDL_CONTROLLER_AXIS_RIGHTX:
-                return SDL_CONTROLLER_BUTTON_MAX + static_cast<int32_t>(sign == '+' ? AXIS_RIGHTX_POSITIVE : AXIS_RIGHTX_NEGATIVE);
+                return SDL_CONTROLLER_BUTTON_MAX +
+                       static_cast<int32_t>(sign == '+' ? AXIS_RIGHTX_POSITIVE : AXIS_RIGHTX_NEGATIVE);
             case SDL_CONTROLLER_AXIS_RIGHTY:
-                return SDL_CONTROLLER_BUTTON_MAX + static_cast<int32_t>(sign == '+' ? AXIS_RIGHTY_POSITIVE : AXIS_RIGHTY_NEGATIVE);
+                return SDL_CONTROLLER_BUTTON_MAX +
+                       static_cast<int32_t>(sign == '+' ? AXIS_RIGHTY_POSITIVE : AXIS_RIGHTY_NEGATIVE);
             case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
                 return SDL_CONTROLLER_BUTTON_MAX + static_cast<int32_t>(AXIS_TRIGGERLEFT);
             case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
