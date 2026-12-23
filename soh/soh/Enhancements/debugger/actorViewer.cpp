@@ -736,7 +736,8 @@ void CreateActorSpecificData() {
     };
 
     actorSpecificData[ACTOR_EN_KANBAN] = [](s16 params) -> s16 {
-        bool piece = params == (s16)0xFFDD;
+        // needed to correctly cast to s16
+        bool piece = params == static_cast<s16>(0xFFDD - 0x10000);
         bool fishingSign = params == 0x300;
         if (ImGui::Checkbox("Piece", &piece)) {
             fishingSign = false;

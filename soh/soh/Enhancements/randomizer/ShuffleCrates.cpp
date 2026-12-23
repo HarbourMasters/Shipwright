@@ -20,7 +20,6 @@ extern void EnItem00_DrawRandomizedItem(EnItem00* enItem00, PlayState* play);
 
 extern "C" void ObjKibako2_RandomizerDraw(Actor* thisx, PlayState* play) {
     GetItemCategory getItemCategory;
-    auto crateActor = ((ObjKibako2*)thisx);
     bool csmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
     int requiresStoneAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
 
@@ -70,7 +69,6 @@ extern "C" void ObjKibako2_RandomizerDraw(Actor* thisx, PlayState* play) {
 
 extern "C" void ObjKibako_RandomizerDraw(Actor* thisx, PlayState* play) {
     GetItemCategory getItemCategory;
-    auto smallCrateActor = ((ObjKibako*)thisx);
     bool csmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
     int requiresStoneAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
 
@@ -255,8 +253,6 @@ void ObjKibako2_RandomizerInit(void* actorRef) {
                                               (s16)actor->world.pos.x == -860 && (s16)actor->world.pos.z == -90))))
         return;
 
-    ObjKibako2* crateActor = static_cast<ObjKibako2*>(actorRef);
-
     auto crateIdentity = IdentifyCrate(gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z);
     ObjectExtension::GetInstance().Set<CheckIdentity>(actor, std::move(crateIdentity));
 }
@@ -266,8 +262,6 @@ void ObjKibako_RandomizerInit(void* actorRef) {
 
     if (actor->id != ACTOR_OBJ_KIBAKO)
         return;
-
-    ObjKibako* smallCrateActor = static_cast<ObjKibako*>(actorRef);
 
     auto crateIdentity = IdentifySmallCrate(gPlayState->sceneNum, (s16)actor->home.pos.x, (s16)actor->home.pos.z);
     ObjectExtension::GetInstance().Set<CheckIdentity>(actor, std::move(crateIdentity));

@@ -27,7 +27,6 @@ extern PlayState* gPlayState;
 extern void EnItem00_DrawRandomizedItem(EnItem00* enItem00, PlayState* play);
 
 static void Sparkles(PlayState* play, Actor* actor, bool boulder, CheckIdentity rockIdentity) {
-    GraphicsContext* __gfxCtx = play->state.gfxCtx;
     int csmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
     int requiresStoneAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
 

@@ -81,9 +81,6 @@ static void TimeDisplayGetTimer(uint32_t timeID) {
     textureDisplay = 0;
     textColor = COLOR_WHITE;
 
-    Player* player = GET_PLAYER(gPlayState);
-    uint32_t timer1 = gSaveContext.timerSeconds;
-
     auto gui = std::dynamic_pointer_cast<Fast::Fast3dGui>(
         std::dynamic_pointer_cast<Fast::Fast3dGui>(Ship::Context::GetRawInstance()->GetWindow()->GetGui()));
 

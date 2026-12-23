@@ -405,78 +405,75 @@ elseif ("${CMAKE_CXX_COMPILER_ID}" MATCHES "GNU|Clang|AppleClang")
         LOG_LEVEL_GAME_PRINTS=${SPDLOG_LEVEL_OFF}
     )
 endif()
+
 ################################################################################
 # Compile and link options
 ################################################################################
 if(MSVC)
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        $<$<CONFIG:Release>:
+            /O2;
+            /Oi;
+            /Gy
+        >
+        /permissive-;
+        /MP;
+        /sdl-;
+        # disable C4100 as we use a lot of callbacks that don't always use all their parameters
+        /wd4100;
+        # disable C4201 as anonymous structs are a compiler extension that's implemented in all of our supported compilers (GCC, Clang & MSVC)
+        /wd4201;
+        # disable C4456, C4457, C4458 & 4459 as variable shadowing (https://en.wikipedia.org/wiki/Variable_shadowing) is a valid and widely used coding pattern
+        /wd4456;
+        /wd4457;
+        /wd4458;
+        /wd4459;
+        # temporarily disable C4244, C4245, C4310 & C5054 as it's a lot of work to fix them
+        # TODO: Fix all occurences of these warning and enable them
+        /wd4244;
+        /wd4245;
+        /wd4310;
+        /wd5054;
+        /W4;
+        /WX;
+        ${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
+        ${DEFAULT_CXX_EXCEPTION_HANDLING}
+    )
+    target_link_options(${PROJECT_NAME} PRIVATE
+        $<$<CONFIG:Release>:
+            /OPT:REF;
+            /OPT:ICF;
+            /INCREMENTAL:NO;
+            /FORCE:MULTIPLE
+        >
+        /MANIFEST:NO;
+        /DEBUG;
+        /SUBSYSTEM:WINDOWS
+    )
+
     if(SOH_WINDOWS_64BIT)
         target_compile_options(${PROJECT_NAME} PRIVATE
             $<$<CONFIG:Debug>:
-                /Od
+                /Od;
+                /ZI;
             >
-            $<$<CONFIG:Release>:
-                /O2;
-                /Oi;
-                /Gy;
-            >
-            /W3;
-            /WX;
-            /bigobj;
-            /sdl-;
-            /permissive-;
-            /MP;
-            ${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
-            ${DEFAULT_CXX_EXCEPTION_HANDLING}
+            /bigobj
         )
-        target_compile_options(${PROJECT_NAME} PRIVATE  $<$<CONFIG:Debug>:/ZI;>)
+        target_link_options(${PROJECT_NAME} PRIVATE
+            $<$<CONFIG:Debug>:
+                /INCREMENTAL
+            >
+        )
     elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "Win32")
         target_compile_options(${PROJECT_NAME} PRIVATE
             $<$<CONFIG:Debug>:
                 /RTCs
             >
-            $<$<CONFIG:Release>:
-                /O2;
-                /Oi;
-                /Gy
-            >
-            /permissive-;
-            /MP;
-            /sdl-;
-            /W3;
-            /WX;
-            ${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
-            ${DEFAULT_CXX_EXCEPTION_HANDLING}
         )
-    endif()
-    if(SOH_WINDOWS_64BIT)
-        target_link_options(${PROJECT_NAME} PRIVATE
-            $<$<CONFIG:Debug>:
-                /INCREMENTAL
-            >
-            $<$<CONFIG:Release>:
-                /OPT:REF;
-                /OPT:ICF;
-                /INCREMENTAL:NO;
-                /FORCE:MULTIPLE
-            >
-            /MANIFEST:NO;
-            /DEBUG;
-            /SUBSYSTEM:WINDOWS
-        )
-    elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "Win32")
         target_link_options(${PROJECT_NAME} PRIVATE
             $<$<CONFIG:Debug>:
                 /STACK:8777216
             >
-            $<$<CONFIG:Release>:
-                /OPT:REF;
-                /OPT:ICF;
-                /INCREMENTAL:NO;
-                /FORCE:MULTIPLE
-            >
-            /MANIFEST:NO;
-            /DEBUG;
-            /SUBSYSTEM:WINDOWS
         )
     endif()
 endif()

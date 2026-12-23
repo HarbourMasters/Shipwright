@@ -145,7 +145,7 @@ struct HookInfo {
 #define REGISTER_VB_SHOULD(flag, body)                                                  \
     GameInteractor::Instance->RegisterGameHookForID<GameInteractor::OnVanillaBehavior>( \
         flag, [](GIVanillaBehavior _, bool* should, va_list _originalArgs) {            \
-            va_list args;                                                               \
+            [[maybe_unused]] va_list args;                                              \
             va_copy(args, _originalArgs);                                               \
             body;                                                                       \
             va_end(args);                                                               \

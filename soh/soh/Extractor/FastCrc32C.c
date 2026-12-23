@@ -140,13 +140,16 @@ uint32_t CRC32C(unsigned char* data, size_t dataSize) {
         return CRC32IntrinImpl(data, dataSize);
     }
 #else
-    unsigned int cpuidData[4] = {};
+
 #ifdef _WIN32
+    // windows uses signed bits for some reason
+    int cpuidData[4] = {};
     __cpuid(cpuidData, 1);
 #elif __APPLE__ || (defined(__aarch64__) && defined(__ARM_FEATURE_CRC32))
     // Every Mac that supports SoH should support this instruction. Also check for ARM64 at the same time
     return CRC32IntrinImpl(data, dataSize);
 #else
+    unsigned int cpuidData[4] = {};
     __get_cpuid(1, &cpuidData[0], &cpuidData[1], &cpuidData[2], &cpuidData[3]);
 #endif
 

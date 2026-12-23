@@ -1316,7 +1316,6 @@ static bool GenerateRandoHandler(std::shared_ptr<Ship::Console> Console, const s
         uint32_t value = std::stoi(args[1], NULL, 10);
         std::string seed = "";
         if (args.size() == 3) {
-            int testing = std::stoi(args[1], nullptr, 10);
             seed = "seed_testing_count";
         }
 

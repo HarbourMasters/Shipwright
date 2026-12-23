@@ -2,13 +2,6 @@
 #include "soh/resource/type/Cutscene.h"
 #include "spdlog/spdlog.h"
 
-static uint32_t read_CMD_BBBB(Ship::BinaryReader* reader) {
-    uint32_t v;
-    reader->Read((char*)&v, sizeof(uint32_t));
-
-    return v;
-}
-
 static uint32_t read_CMD_BBH(Ship::BinaryReader* reader) {
     uint32_t v;
     reader->Read((char*)&v, sizeof(uint32_t));

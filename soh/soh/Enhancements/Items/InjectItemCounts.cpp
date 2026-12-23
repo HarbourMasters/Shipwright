@@ -11,7 +11,7 @@ extern "C" {
 #include "variables.h"
 }
 
-void BuildSkulltulaMessage(uint16_t* textId, bool* loadFromMessageTable) {
+void BuildSkulltulaMessage([[maybe_unused]] uint16_t* textId, bool* loadFromMessageTable) {
     CustomMessage msg =
         CustomMessage("You got a %rGold Skulltula Token%w!&You've collected %r[[d]]%w |token|tokens|&in total!",
                       "Ein %rGoldenes Skulltula-Symbol%w!&Du hast nun insgesamt %r[[d]]&%w|Goldenes "
@@ -41,7 +41,7 @@ void BuildSkulltulaMessage(uint16_t* textId, bool* loadFromMessageTable) {
     *loadFromMessageTable = false;
 }
 
-void BuildHeartContainerMessage(uint16_t* textId, bool* loadFromMessageTable) {
+void BuildHeartContainerMessage([[maybe_unused]] uint16_t* textId, bool* loadFromMessageTable) {
     CustomMessage msg = CustomMessage(
         "You got a %rHeart Container%w!&You've collected %r[[heartContainerCount]]%w containers&in total!",
         "Ein %rHerzcontainer%w!&Du hast nun insgesamt %r[[heartContainerCount]]%w&Herzcontainer gesammelt!",
@@ -52,7 +52,7 @@ void BuildHeartContainerMessage(uint16_t* textId, bool* loadFromMessageTable) {
     *loadFromMessageTable = false;
 }
 
-void BuildHeartPieceMessage(uint16_t* textId, bool* loadFromMessageTable) {
+void BuildHeartPieceMessage([[maybe_unused]] uint16_t* textId, bool* loadFromMessageTable) {
     CustomMessage msg =
         CustomMessage("You got a %rHeart Piece%w!&You've collected %r[[heartPieceCount]]%w pieces&in total!",
                       "Ein %rHerzteil%w!&Du hast nun insgesamt %r[[heartPieceCount]]%w&Herzteile gesammelt!",

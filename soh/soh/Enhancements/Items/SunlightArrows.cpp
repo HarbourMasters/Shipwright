@@ -82,7 +82,7 @@ void RegisterSunlightArrowsHooks() {
         }
     });
 
-    COND_ID_HOOK(ShouldActorUpdate, ACTOR_OBJ_LIGHTSWITCH, shouldRegister, [](void* actorPtr, bool* result) {
+    COND_ID_HOOK(ShouldActorUpdate, ACTOR_OBJ_LIGHTSWITCH, shouldRegister, [](void* actorPtr, [[maybe_unused]] bool* result) {
         ObjLightswitch* thisx = (ObjLightswitch*)actorPtr;
         if ((thisx->collider.base.acFlags & AC_HIT) && thisx->collider.base.ac != nullptr) {
             auto sunData = ObjectExtension::GetInstance().Get<SunlightArrowData>(&thisx->actor);
