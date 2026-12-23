@@ -428,12 +428,11 @@ if(MSVC)
         /wd4457;
         /wd4458;
         /wd4459;
-        # temporarily disable C4244, C4245, C4310 & C5054 as it's a lot of work to fix them
+        # temporarily disable C4244, C4245 & C4310 as it's a lot of work to fix them
         # TODO: Fix all occurences of these warning and enable them
         /wd4244;
         /wd4245;
         /wd4310;
-        /wd5054;
         /W4;
         /WX;
         ${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
