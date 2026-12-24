@@ -1,4 +1,5 @@
 <DisplayList Version="0">
-	<JumpToDisplaylist Path="objects/gameplay_field_keep/gFieldKakeraLesserDL"/>
+	<CallDisplayList Path="objects/gameplay_field_keep/gFieldKakeraLesserDL"/>
+	<EndDisplayList/>
 </DisplayList>
 

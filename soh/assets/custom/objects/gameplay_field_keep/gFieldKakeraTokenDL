@@ -1,4 +1,5 @@
 <DisplayList Version="0">
+	<CallDisplayList Path="objects/gameplay_field_keep/gFieldKakeraDL"/>
 	<PipeSync/>
 	<SetTextureLUT Mode="G_TT_NONE"/>
 	<Texture S="4999" T="6000" Level="0" Tile="0" On="1"/>
@@ -59,6 +60,6 @@
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="27" V11="28" V12="29" Flag1="0"/>
 	<LoadVertices Path="objects/gameplay_field_keep/gFieldKakeraTokenVtx" VertexBufferIndex="0" VertexOffset="210" Count="6"/>
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="3" V11="4" V12="5" Flag1="0"/>
-	<JumpToDisplaylist Path="objects/gameplay_field_keep/gFieldKakeraDL"/>
+	<EndDisplayList/>
 </DisplayList>
 
