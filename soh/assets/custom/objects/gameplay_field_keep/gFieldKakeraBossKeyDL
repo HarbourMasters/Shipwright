@@ -14,7 +14,7 @@
 	<SetRenderMode Mode1="G_RM_FOG_SHADE_A" Mode2="G_RM_AA_ZB_OPA_SURF2" />
 	<ClearGeometryMode G_CULL_FRONT="1"/>
 	<SetGeometryMode G_CULL_BACK="1" G_FOG="1" G_LIGHTING="1" G_SHADE="1" G_SHADING_SMOOTH="1" G_TEXTURE_GEN="1" G_TEXTURE_GEN_LINEAR="1" G_ZBUFFER="1"/>
-	<SetEnvColor R="59" G="74" B="85" A="255"/>
+	<SetEnvColor R="91" G="116" B="0" A="255"/>
 	<SetPrimColor M="0" L="0" R="255" G="215" B="0" A="255"/>
 	<LoadVertices Path="objects/gameplay_field_keep/gFieldKakeraBossKeyVtx" VertexBufferIndex="0" VertexOffset="0" Count="30"/>
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="3" V11="4" V12="5" Flag1="0"/>
