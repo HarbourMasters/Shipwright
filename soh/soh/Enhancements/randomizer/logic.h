@@ -7,18 +7,6 @@
 
 namespace Rando {
 
-enum class HasProjectileAge {
-    Adult,
-    Child,
-    Both,
-    Either,
-};
-
-enum class GlitchType {
-    EquipSwapDins,
-    EquipSwap,
-};
-
 class Logic {
   public:
     uint8_t Bottles = 0;
@@ -38,67 +26,16 @@ class Logic {
 
     SaveContext* mSaveContext = nullptr;
     Logic();
-    bool CanUse(RandomizerGet itemName);
-    bool HasProjectile(HasProjectileAge age);
     bool HasItem(RandomizerGet itemName);
     bool ItemUseAllowed(RandomizerGet itemName);
     bool BAllowed();
     bool SmallKeys(SceneID scene, uint8_t requiredAmount);
-    bool CanGroundJump(bool hasBombflower = false);
-    bool CanGroundJumpslash(bool hasBombflower = false);
-    bool CanMidairGroundJump(bool hasBombflower = false);
-    bool CanMegajump(bool needsBunny = false, bool hasBombflower = false);
-    bool CanBunnyMegaJumpslash(bool hasBombflower = false);
-    bool CanMegadive(bool fallDamage = true, bool hasBombflower = false);
-    bool CanMidairDamageBoost(bool hasBombflower = false);
-    bool CanOpenUnderwaterChest();
     bool CanOpenLargeChest();
-    bool CanDoGlitch(GlitchType glitch);
-    bool CanEquipSwap(RandomizerGet itemName);
-    bool CanKillEnemy(RandomizerEnemy enemy, EnemyDistance distance = ED_CLOSE, bool wallOrFloor = true,
-                      uint8_t quantity = 1, bool timer = false, bool inWater = false);
-    bool CanPassEnemy(RandomizerEnemy enemy, EnemyDistance distance = ED_CLOSE, bool wallOrFloor = true);
-    bool CanAvoidEnemy(RandomizerEnemy enemy, EnemyDistance distance = ED_CLOSE, bool grounded = false,
-                       uint8_t quantity = 1);
-    bool CanGetEnemyDrop(RandomizerEnemy enemy, EnemyDistance distance = ED_CLOSE, bool aboveLink = false);
-    bool CanBreakMudWalls();
-    bool CanGetDekuBabaSticks();
-    bool CanGetDekuBabaNuts();
-    bool CanHitEyeTargets();
-    bool CanDetonateBombFlowers();
-    bool CanDetonateUprightBombFlower();
     bool BeanPlanted(LogicVal beanEvent);
-    bool CanMeleeRecoilHover(RecoilRequirements req);
-    bool CanRecoilHoverFromActor(ActorRecoilRequirements req);
-    bool CanBombRecoilHover(bool bombFlower = false);
-    bool CanRecoilHover(RecoilRequirements req, bool bombFlower = false);
-    bool Water3FCentralToHighEmblem();
-    bool WaterRisingTargetTo3FCentral();
-    bool WaterLevel(RandoWaterLevel level);
     uint8_t BottleCount();
     uint8_t OcarinaButtons();
-    bool HasBottle();
-    bool CanUseSword();
-    bool CanJumpslashExceptHammer();
-    bool CanJumpslash();
-    bool CanClearStalagmite();
-    bool CanHitSwitch(EnemyDistance distance = ED_CLOSE, bool inWater = false);
-    bool CanDamage();
-    bool CanAttack();
     bool BombchusEnabled();
-    bool BombchuRefill();
     bool ShopItemNotForSale(RandomizerCheck loc);
-    bool HookshotOrBoomerang();
-    bool ScarecrowsSong();
-    bool BlueFire();
-    bool HasExplosives();
-    bool BlastOrSmash();
-    bool CanSpawnSoilSkull(RandomizerGet bean);
-    bool CanReflectNuts();
-    bool CanCutShrubs();
-    bool CanStunDeku();
-    bool CallGossipFairy();
-    bool CallGossipFairyExceptSuns();
     uint16_t Health();
     uint16_t EffectiveHealth();
     uint8_t StoneCount();
@@ -106,37 +43,11 @@ class Logic {
     uint8_t DungeonCount();
     uint16_t FireTimer();
     uint16_t WaterTimer();
-    bool TakeDamage(DamageAllowance allowance = DAMAGE_ANY);
     bool CanVoid();
-    bool CanOpenBombGrotto();
-    bool CanOpenStormsGrotto();
-    bool CanGetNightTimeGS();
-    bool CanBreakUpperBeehives();
-    bool CanBreakLowerBeehives();
-    bool CanBreakPots(EnemyDistance distance = ED_CLOSE, bool wallOrFloor = true, bool inWater = false);
-    bool CanBreakCrates();
-    bool CanBreakSmallCrates();
-    bool CanBreakRocks();
-    bool CanBonkTrees();
-    bool CanRead();
-    bool HasFireSource();
-    bool HasFireSourceWithTorch();
-    bool SunlightArrows();
-    bool BunnyHood();
-    bool BunnyHovers();
-    bool CanStandingShield();
-    bool CanShield();
-    bool CanUseProjectile();
     bool CanBuildRainbowBridge();
     bool CanTriggerGBK();
     bool CanTriggerGanonsSoul();
     bool CanTriggerWincon();
-    bool IsFireLoopLocked();
-    bool ReachScarecrow();
-    bool ReachDistantScarecrow();
-    bool CanClimbLadder();
-    bool CanClimbHighLadder();
-    bool SummonEpona();
     void Reset(bool resetSaveContext = true);
     void SetContext(std::shared_ptr<Context> _ctx);
     bool Get(LogicVal logicVal);
@@ -170,29 +81,6 @@ class Logic {
     static const std::array<uint32_t, RG_MAX> RandoGetToQuestItem;
     static const std::array<SceneID, RG_MAX> RandoGetToDungeonScene;
     static const std::array<uint32_t, RG_MAX> RandoGetToEquipFlag;
-    bool IsReverseAccessPossible();
-    bool DMCUpperToPots();
-    bool DMCPotsToPad();
-    bool DMCPadToPots();
-    bool DMCUpperToPad();
-    bool DMCHoverToPoH();
-    bool DMCPadToFarPlatform();
-    bool ForestMQNEToNWViaWell();
-    bool ForestMQNWToNEViaWell();
-    bool SpiritEastToSwitch();
-    bool SpiritWestToSkull();
-    bool SpiritSunBlockSouthLedge();
-    bool MQSpiritWestToPots();
-    bool MQSpiritStatueToSunBlock();
-    bool MQSpiritStatueSouthDoor();
-    bool MQSpirit4KeyColossus();
-    bool MQSpirit4KeyWestHand();
-    bool CouldMQSpirit4KeyWestHand();
-    bool OuterWestHandLogic();
-    bool OuterWestHandMQLogic();
-    bool SpiritHandToArch();
-    bool SpiritExplosiveKeyLogic();
-    bool StatueRoomMQKeyLogic();
 
   private:
     std::shared_ptr<Context> ctx;
