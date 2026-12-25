@@ -93,19 +93,30 @@ inline bool is_mq() {
     return ctx->GetDungeon(dungeonKey)->IsMQ();
 }
 
-inline bool any_age(ConditionFn condition) {
+inline bool dungeon_is_vanilla(SceneID scene) {
+    auto dungeonKey = GetDungeonKey(scene);
+    return ctx->GetDungeon(dungeonKey)->IsVanilla();
+}
+
+inline bool dungeon_is_mq(SceneID scene) {
+    auto dungeonKey = GetDungeonKey(scene);
+    return ctx->GetDungeon(dungeonKey)->IsMQ();
+}
+
+inline bool any_age(ConditionFnCap condition) {
     return AnyAgeTime(condition);
 }
 
-inline bool spirit_shared(
-    RandomizerRegion region, ConditionFn condition, bool anyAge = false, RandomizerRegion otherRegion = RR_NONE,
-    ConditionFn otherCondition = [] { return false; }, RandomizerRegion thirdRegion = RR_NONE,
-    ConditionFn thirdCondition = [] { return false; }) {
-    return SpiritShared(region, condition, anyAge, otherRegion, otherCondition, thirdRegion, thirdCondition);
+inline bool region_any_age(RandomizerRegion reg, ConditionFnCap condition) {
+    return areaTable[reg].AnyAgeTime(condition);
 }
 
-inline bool spirit_certain_access(RandomizerRegion region) {
-    return SpiritCertainAccess(region);
+inline bool region_reachable_as_child(RandomizerRegion reg) {
+    return areaTable[reg].Child();
+}
+
+inline bool region_reachable_as_adult(RandomizerRegion reg) {
+    return areaTable[reg].Adult();
 }
 
 inline bool can_plant_bean(const RandomizerGet bean) {
@@ -190,4 +201,28 @@ inline bool can_trigger_ganons_soul() {
 
 inline bool can_trigger_wincon() {
     return logic->CanTriggerWincon();
+}
+
+struct LogicGuard {
+    bool IsChild, IsAdult, AtDay, AtNight;
+    LogicGuard() {
+        IsChild = logic->IsChild;
+        IsAdult = logic->IsAdult;
+        AtDay = logic->AtDay;
+        AtNight = logic->AtNight;
+    }
+
+    ~LogicGuard() {
+        logic->IsChild = IsChild;
+        logic->IsAdult = IsAdult;
+        logic->AtDay = AtDay;
+        logic->AtNight = AtNight;
+    }
+};
+
+inline bool as_age(bool child, bool adult, ConditionFnCap condition) {
+    LogicGuard logicGuard;
+    logic->IsChild = child;
+    logic->IsAdult = adult;
+    return condition();
 }

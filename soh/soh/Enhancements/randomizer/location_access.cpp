@@ -861,7 +861,7 @@ bool SpiritShared(RandomizerRegion region, ConditionFn condition, bool anyAge, R
     return result;
 }
 
-bool AnyAgeTime(ConditionFn condition) {
+bool AnyAgeTime(ConditionFnCap condition) {
     assert(logic->CurrentRegionKey != RR_NONE);
     return areaTable[logic->CurrentRegionKey].AnyAgeTime(condition);
 }
