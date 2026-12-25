@@ -2,6 +2,7 @@
 
 #include "Anchor.h"
 #include "soh/Enhancements/nametag.h"
+#include "soh/Network/Discord/DiscordRichPresence.h"
 #include "soh/ObjectExtension/ObjectExtension.h"
 
 extern "C" {
@@ -25,6 +26,7 @@ void Anchor::Disable() {
 
     clients.clear();
     RefreshClientActors();
+    DiscordRichPresence::Update();
 }
 
 void Anchor::OnConnected() {
