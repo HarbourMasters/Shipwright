@@ -11,7 +11,25 @@ extern "C" {
 Actor* func_80AEB124(PlayState* play);
 }
 
-void Ru1Init(void* actorRef) {
+static constexpr const char* CVAR_SKIP_NAME = CVAR_ENHANCEMENT("TimeSavers.SkipMiscInteractions");
+#define CVAR_SKIP_VALUE CVarGetInteger(CVAR_SKIP_NAME, IS_RANDO)
+
+static void Ru1PreInit(void* actorRef, bool* should) {
+    // Skips the Child Ruto introduction cutscene, where she drops down into the hole in Jabu-Jabu's Belly
+    Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_MEET_RUTO);
+    Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_TALK_FIRST_TIME);
+    Flags_SetInfTable(INFTABLE_143);
+}
+
+static void SapphireInit(void* actorRef) {
+    Actor* sapphire = static_cast<Actor*>(actorRef);
+    if (((sapphire->params & 0xFF) == 0x15) &&
+        (Actor_Find(&gPlayState->actorCtx, ACTOR_EN_RU1, ACTORCAT_NPC) != NULL)) {
+        Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_WANTS_TO_BE_TOSSED_TO_SAPPHIRE);
+    }
+}
+
+static void Ru1Init(void* actorRef) {
     if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_SPEAK) && !Flags_GetRandomizerInf(RAND_INF_CAN_SPEAK_ZORA)) {
         return;
     }
@@ -27,74 +45,45 @@ void Ru1Init(void* actorRef) {
     }
 }
 
-void RegisterSkipChildRutoInteractions() {
-    // Skips the Child Ruto introduction cutscene, where she drops down into the hole in Jabu-Jabu's Belly
-    COND_VB_SHOULD(
-        VB_PLAY_CHILD_RUTO_INTRO, CVarGetInteger(CVAR_ENHANCEMENT("TimeSavers.SkipMiscInteractions"), IS_RANDO), {
-            EnRu1* enRu1 = va_arg(args, EnRu1*);
-
-            Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_MEET_RUTO);
-            Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_TALK_FIRST_TIME);
-            Flags_SetInfTable(INFTABLE_143);
-            enRu1->drawConfig = 1;
-            enRu1->actor.world.pos.x = 127.0f;
-            enRu1->actor.world.pos.y = -340.0f;
-            enRu1->actor.world.pos.z = -3041.0f;
-            enRu1->actor.shape.rot.y = enRu1->actor.world.rot.y = -5098;
-
-            if (*should) {
-                Animation_Change(&enRu1->skelAnime, (AnimationHeader*)&gRutoChildTurnAroundAnim, 1.0f, 0,
-                                 Animation_GetLastFrame((void*)&gRutoChildTurnAroundAnim), ANIMMODE_ONCE, -8.0f);
-                enRu1->action = 10;
-            }
-
-            *should = false;
-        });
+static void RegisterSkipChildRutoInteractions() {
+    // Skips interactions with Child Ruto when first meeting her (see `Ru1PreInit` for details)
+    COND_ID_HOOK(ShouldActorInit, ACTOR_EN_RU1, CVAR_SKIP_VALUE, Ru1PreInit);
 
     // Skips a short dialogue sequence where Ruto tells you to throw her to the Sapphire
-    COND_VB_SHOULD(VB_RUTO_WANT_TO_BE_TOSSED_TO_SAPPHIRE,
-                   CVarGetInteger(CVAR_ENHANCEMENT("TimeSavers.SkipMiscInteractions"), IS_RANDO), {
-                       if (*should) {
-                           Flags_SetInfTable(INFTABLE_RUTO_IN_JJ_WANTS_TO_BE_TOSSED_TO_SAPPHIRE);
-                           *should = false;
-                       }
-                   });
+    COND_ID_HOOK(OnActorInit, ACTOR_DEMO_EFFECT, CVAR_SKIP_VALUE, SapphireInit);
 
     // Prevents Ruto from running to the Sapphire when she wants to be tossed to it, instead she just stands up and
     // waits for link to get closer
-    COND_VB_SHOULD(VB_RUTO_RUN_TO_SAPPHIRE,
-                   CVarGetInteger(CVAR_ENHANCEMENT("TimeSavers.SkipMiscInteractions"), IS_RANDO), {
-                       EnRu1* enRu1 = va_arg(args, EnRu1*);
-                       DynaPolyActor* dynaPolyActor = va_arg(args, DynaPolyActor*);
+    COND_VB_SHOULD(VB_RUTO_RUN_TO_SAPPHIRE, CVAR_SKIP_VALUE, {
+        EnRu1* enRu1 = va_arg(args, EnRu1*);
+        DynaPolyActor* dynaPolyActor = va_arg(args, DynaPolyActor*);
 
-                       if (*should) {
-                           enRu1->unk_28C = (BgBdanObjects*)dynaPolyActor;
-                           Flags_SetInfTable(INFTABLE_145);
-                           Flags_SetSwitch(gPlayState, 0x02);
-                           Flags_SetSwitch(gPlayState, 0x1F);
-                           enRu1->action = 42;
-                           Animation_Change(&enRu1->skelAnime, (AnimationHeader*)&gRutoChildWait2Anim, 1.0f, 0,
-                                            Animation_GetLastFrame((void*)&gRutoChildWait2Anim), ANIMMODE_LOOP, -8.0f);
-                           // If BgBdan objects has set the camera setting to CAM_SET_NORMAL1 (2), don't reset the
-                           // camera setting to 1. This prevents the One Point Cutscene of Ruto getting lifted up
-                           // from getting queued up twice.
-                           if (enRu1->unk_28C->cameraSetting != 2) {
-                               enRu1->unk_28C->cameraSetting = 1;
-                           }
-                           Actor* sapphire = func_80AEB124(gPlayState);
-                           if (sapphire != NULL) {
-                               Actor_Kill(sapphire);
-                           }
-                           enRu1->actor.room = gPlayState->roomCtx.curRoom.num;
-                           *should = false;
-                       }
-                   });
+        if (*should) {
+            enRu1->unk_28C = (BgBdanObjects*)dynaPolyActor;
+            Flags_SetInfTable(INFTABLE_145);
+            Flags_SetSwitch(gPlayState, 0x02);
+            Flags_SetSwitch(gPlayState, 0x1F);
+            enRu1->action = 42;
+            Animation_Change(&enRu1->skelAnime, (AnimationHeader*)&gRutoChildWait2Anim, 1.0f, 0,
+                             Animation_GetLastFrame((void*)&gRutoChildWait2Anim), ANIMMODE_LOOP, -8.0f);
+            // If BgBdan objects has set the camera setting to CAM_SET_NORMAL1 (2), don't reset the
+            // camera setting to 1. This prevents the One Point Cutscene of Ruto getting lifted up
+            // from getting queued up twice.
+            if (enRu1->unk_28C->cameraSetting != 2) {
+                enRu1->unk_28C->cameraSetting = 1;
+            }
+            Actor* sapphire = func_80AEB124(gPlayState);
+            if (sapphire != NULL) {
+                Actor_Kill(sapphire);
+            }
+            enRu1->actor.room = gPlayState->roomCtx.curRoom.num;
+            *should = false;
+        }
+    });
 
     // This overrides the behavior that causes Ruto to get upset at you before sitting back down again when
     // INFTABLE_RUTO_IN_JJ_TALK_FIRST_TIME is set
-    COND_ID_HOOK(OnActorInit, ACTOR_EN_RU1,
-                 CVarGetInteger(CVAR_ENHANCEMENT("TimeSavers.SkipMiscInteractions"), IS_RANDO), Ru1Init);
+    COND_ID_HOOK(OnActorInit, ACTOR_EN_RU1, CVAR_SKIP_VALUE, Ru1Init);
 }
 
-static RegisterShipInitFunc initFunc(RegisterSkipChildRutoInteractions,
-                                     { CVAR_ENHANCEMENT("TimeSavers.SkipMiscInteractions"), "IS_RANDO" });
+static RegisterShipInitFunc initFunc(RegisterSkipChildRutoInteractions, { CVAR_SKIP_NAME, "IS_RANDO" });

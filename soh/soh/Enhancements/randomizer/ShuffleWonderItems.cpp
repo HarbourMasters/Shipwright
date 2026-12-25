@@ -264,10 +264,7 @@ void EnWonderItem_RandomizerSpawnCollectible(EnWonderItem* wonderActor, PlayStat
 }
 
 void WonderHeishi_RandomizerSpawnCollectible(PlayState* play, Vec3f pos, f32 rotY) {
-    EnItem00* item00;
-    Player* player = GET_PLAYER(gPlayState);
-
-    item00 = (EnItem00*)Item_DropCollectible(play, &pos, ITEM00_SOH_DUMMY);
+    EnItem00* item00 = (EnItem00*)Item_DropCollectible(play, &pos, ITEM00_SOH_DUMMY);
     item00->randoInf = RAND_INF_HC_WONDER_COURTYARD_LEFT_WINDOW;
     item00->itemEntry =
         Rando::Context::GetInstance()->GetFinalGIEntry(RC_HC_WONDER_COURTYARD_LEFT_WINDOW, true, GI_NONE);

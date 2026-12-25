@@ -39,8 +39,8 @@ static const ALIGN_ASSET(2) char gHauntedWastelandMinimapTex[] = dgHauntedWastel
 #define dgDesertColossusMinimapTex "__OTR__textures/map_grand_static/gDesertColossusMinimapTex"
 static const ALIGN_ASSET(2) char gDesertColossusMinimapTex[] = dgDesertColossusMinimapTex;
 
-#define dgGerudosFortessMinimapTex "__OTR__textures/map_grand_static/gGerudosFortessMinimapTex"
-static const ALIGN_ASSET(2) char gGerudosFortessMinimapTex[] = dgGerudosFortessMinimapTex;
+#define dgGerudosFortressMinimapTex "__OTR__textures/map_grand_static/gGerudosFortressMinimapTex"
+static const ALIGN_ASSET(2) char gGerudosFortressMinimapTex[] = dgGerudosFortressMinimapTex;
 
 #define dgLostWoodsMinimapTex "__OTR__textures/map_grand_static/gLostWoodsMinimapTex"
 static const ALIGN_ASSET(2) char gLostWoodsMinimapTex[] = dgLostWoodsMinimapTex;
@@ -72,7 +72,7 @@ static const ALIGN_ASSET(2) char gDrainedLakeHyliaMinimapTex[] = dgDrainedLakeHy
 #define dgGerudoValleyWithBrokenBridgeMinimapTex "__OTR__textures/map_grand_static/gGerudoValleyWithBrokenBridgeMinimapTex"
 static const ALIGN_ASSET(2) char gGerudoValleyWithBrokenBridgeMinimapTex[] = dgGerudoValleyWithBrokenBridgeMinimapTex;
 
-#define dgGerudosFortressMinimapTex "__OTR__textures/map_grand_static/gGerudosFortressMinimapTex"
-static const ALIGN_ASSET(2) char gGerudosFortressMinimapTex[] = dgGerudosFortressMinimapTex;
+#define dgGerudosFortressWithArcheryMinimapTex "__OTR__textures/map_grand_static/gGerudosFortressWithArcheryMinimapTex"
+static const ALIGN_ASSET(2) char gGerudosFortressWithArcheryMinimapTex[] = dgGerudosFortressWithArcheryMinimapTex;
 
 #endif // TEXTURES_MAP_GRAND_STATIC_H

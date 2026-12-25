@@ -107,6 +107,16 @@ void RegisterShuffleTreasureChestGame() {
         *should = false;
     });
 
+    // keys can come from elsewhere, so the final room is reachable before he has been paid
+    COND_VB_SHOULD(VB_TAKARA_MAN_SET_FINAL_ROOM_TEXT, shouldRegister, {
+        EnTakaraMan* takaraMan = va_arg(args, EnTakaraMan*);
+        if (!Flags_GetRandomizerInf(RAND_INF_MARKET_TREASURE_CHEST_GAME_SHOPKEEPER)) {
+            *should = false;
+        } else if (Flags_GetItemGetInf(ITEMGETINF_1B) && !takaraMan->unk_21A) {
+            *should = true;
+        }
+    });
+
     COND_VB_SHOULD(VB_EN_CHANGER_SWAP_CHESTS, shouldRegister, { *should = false; });
 
     COND_VB_SHOULD(VB_CHEST_SET_TREASURE_FLAG, shouldRegister, {

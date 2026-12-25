@@ -418,7 +418,6 @@ void RandomizerOnPlayerUpdateForRCQueueHandler() {
     RandomizerCheck rc = randomizerQueuedChecks.front();
     auto loc = Rando::Context::GetInstance()->GetItemLocation(rc);
     RandomizerGet vanillaRandomizerGet = Rando::StaticData::GetLocation(rc)->GetVanillaItem();
-    GetItemID vanillaItem = (GetItemID)Rando::StaticData::RetrieveItem(vanillaRandomizerGet).GetItemID();
     GetItemEntry getItemEntry =
         Rando::Context::GetInstance()->GetFinalGIEntry(rc, true, (GetItemID)vanillaRandomizerGet, true);
     GetItemCategory getItemCategory = Randomizer_AdjustItemCategory(getItemEntry);
@@ -491,24 +490,38 @@ static void PlantAllBeans() {
     AMMO(ITEM_BEAN) = 0;
 }
 
-void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
-    if (randomizerQueuedCheck == RC_UNKNOWN_CHECK)
-        return;
-
-    auto loc = Rando::Context::GetInstance()->GetItemLocation(randomizerQueuedCheck);
-    if (randomizerQueuedItemEntry.modIndex == receivedItemEntry.modIndex &&
-        randomizerQueuedItemEntry.itemId == receivedItemEntry.itemId) {
-        SPDLOG_INFO("Item received mod {} item {} from RC {}", receivedItemEntry.modIndex, receivedItemEntry.itemId,
-                    static_cast<uint32_t>(randomizerQueuedCheck));
-        loc->SetCheckStatus(RCSHOW_COLLECTED);
-        CheckTracker::SpoilAreaFromCheck(randomizerQueuedCheck);
-        CheckTracker::RecalculateAllAreaTotals();
-        CheckTracker::RecalculateAvailableChecks();
-        SaveManager::Instance->SaveSection(gSaveContext.fileNum, SECTION_ID_TRACKER_DATA, true);
-        randomizerQueuedCheck = RC_UNKNOWN_CHECK;
-        randomizerQueuedItemEntry = GET_ITEM_NONE;
+static void RandomizerApplyOwnedItemFlags() {
+    if (RAND_GET_OPTION(RSK_SKIP_EPONA_RACE) && CHECK_QUEST_ITEM(QUEST_SONG_EPONA)) {
+        Flags_SetEventChkInf(EVENTCHKINF_EPONA_OBTAINED);
     }
 
+    if (RAND_GET_OPTION(RSK_SKIP_PLANTING_BEANS) && INV_CONTENT(ITEM_BEAN) == ITEM_BEAN && AMMO(ITEM_BEAN) > 0) {
+        if (gPlayState != nullptr) {
+            PlantAllBeans();
+        } else {
+            for (const BeanPatch& patch : beanPatches) {
+                gSaveContext.sceneFlags[patch.scene].swch |= 1 << patch.swchFlag;
+            }
+            AMMO(ITEM_BEAN) = 0;
+        }
+    }
+
+    if (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_DEKU)) {
+        Flags_SetRandomizerInf(RAND_INF_HAS_FOUND_DEKU_SHIELD);
+    }
+    if (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_HYLIAN)) {
+        Flags_SetRandomizerInf(RAND_INF_HAS_FOUND_HYLIAN_SHIELD);
+    }
+    if (CHECK_OWNED_EQUIP(EQUIP_TYPE_TUNIC, EQUIP_INV_TUNIC_GORON)) {
+        Flags_SetRandomizerInf(RAND_INF_HAS_FOUND_GORON_TUNIC);
+    }
+    if (CHECK_OWNED_EQUIP(EQUIP_TYPE_TUNIC, EQUIP_INV_TUNIC_ZORA)) {
+        Flags_SetRandomizerInf(RAND_INF_HAS_FOUND_ZORA_TUNIC);
+    }
+}
+
+void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
+    // Grants without a check apply immediately
     if (receivedItemEntry.modIndex == MOD_NONE) {
         switch (receivedItemEntry.itemId) {
             case ITEM_SHIELD_DEKU:
@@ -526,14 +539,31 @@ void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
         }
     }
 
-    if (receivedItemEntry.modIndex == MOD_RANDOMIZER && receivedItemEntry.getItemId == RG_MAGIC_BEAN_PACK) {
-        if (OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_SKIP_PLANTING_BEANS)) {
-            PlantAllBeans();
-        }
+    if (receivedItemEntry.modIndex == MOD_RANDOMIZER && receivedItemEntry.getItemId == RG_MAGIC_BEAN_PACK &&
+        RAND_GET_OPTION(RSK_SKIP_PLANTING_BEANS) && gPlayState != nullptr) {
+        PlantAllBeans();
     }
 
-    if (receivedItemEntry.modIndex == MOD_NONE && receivedItemEntry.itemId == ITEM_SONG_EPONA) {
+    if (RAND_GET_OPTION(RSK_SKIP_EPONA_RACE) && receivedItemEntry.modIndex == MOD_NONE &&
+        receivedItemEntry.itemId == ITEM_SONG_EPONA) {
         Flags_SetEventChkInf(EVENTCHKINF_EPONA_OBTAINED);
+    }
+
+    if (randomizerQueuedCheck == RC_UNKNOWN_CHECK)
+        return;
+
+    auto loc = Rando::Context::GetInstance()->GetItemLocation(randomizerQueuedCheck);
+    if (randomizerQueuedItemEntry.modIndex == receivedItemEntry.modIndex &&
+        randomizerQueuedItemEntry.itemId == receivedItemEntry.itemId) {
+        SPDLOG_INFO("Item received mod {} item {} from RC {}", receivedItemEntry.modIndex, receivedItemEntry.itemId,
+                    static_cast<uint32_t>(randomizerQueuedCheck));
+        loc->SetCheckStatus(RCSHOW_COLLECTED);
+        CheckTracker::SpoilAreaFromCheck(randomizerQueuedCheck);
+        CheckTracker::RecalculateAllAreaTotals();
+        CheckTracker::RecalculateAvailableChecks();
+        SaveManager::Instance->SaveSection(gSaveContext.fileNum, SECTION_ID_TRACKER_DATA, true);
+        randomizerQueuedCheck = RC_UNKNOWN_CHECK;
+        randomizerQueuedItemEntry = GET_ITEM_NONE;
     }
 
     if (receivedItemEntry.modIndex == MOD_NONE &&
@@ -874,7 +904,6 @@ void RandomizerOnDialogMessageHandler() {
                 break;
             case TEXT_SCRUB_RANDOM:
                 if (ctx->GetOption(RSK_SCRUB_TEXT_HINT).Get() != RO_GENERIC_OFF) {
-                    EnDns* enDns = (EnDns*)actor;
                     auto checkIdentity = ObjectExtension::GetInstance().Get<ScrubIdentity>(actor);
                     if (checkIdentity != nullptr) {
                         reveal = OTRGlobals::Instance->gRandomizer->GetCheckFromRandomizerInf(
@@ -890,7 +919,8 @@ void RandomizerOnDialogMessageHandler() {
                 break;
             case TEXT_GRANNYS_SHOP:
                 if (revealMerchant && nonBeanMerchants &&
-                    (ctx->GetOption(RSK_SHUFFLE_ADULT_TRADE) || INV_CONTENT(ITEM_CLAIM_CHECK) == ITEM_CLAIM_CHECK)) {
+                    (ctx->GetOption(RSK_SHUFFLE_ADULT_TRADE) || ctx->GetOption(RSK_EARLY_GRANNYS_SHOP) ||
+                     INV_CONTENT(ITEM_CLAIM_CHECK) == ITEM_CLAIM_CHECK)) {
                     reveal = RC_KAK_GRANNYS_SHOP;
                 }
                 break;
@@ -995,7 +1025,6 @@ static ScrubIdentity IdentifyScrub(s32 sceneNum, s32 actorParams, s32 respawnDat
 // true when a swordless player should be funneled through temporary-B force path
 // (so their empty B is treated as "occupied", blocking swordless-on-Epona item glitch).
 static bool RandoCanTrackSwordless(PlayState* play) {
-    Player* player = GET_PLAYER(play);
     // Child is always assumed swordless until the Kokiri Sword is found; adult only with MS shuffle.
     bool isSwordless = (LINK_IS_CHILD || RAND_GET_OPTION(RSK_SHUFFLE_MASTER_SWORD)) &&
                        gSaveContext.equips.buttonItems[0] == ITEM_NONE && Flags_GetInfTable(INFTABLE_SWORDLESS);
@@ -1125,7 +1154,8 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
             *should = Flags_GetRandomizerInf(RAND_INF_TALON_SENT_MALON_HOME);
             break;
         case VB_MIDO_CONSIDER_DEKU_TREE_DEAD:
-            *should = Flags_GetEventChkInf(EVENTCHKINF_OBTAINED_KOKIRI_EMERALD_DEKU_TREE_DEAD);
+            *should = Flags_GetEventChkInf(EVENTCHKINF_OBTAINED_KOKIRI_EMERALD_DEKU_TREE_DEAD) &&
+                      Flags_GetEventChkInf(EVENTCHKINF_SHOWED_MIDO_SWORD_SHIELD);
             break;
         case VB_OPEN_CHEST: {
             EnBox* chest = va_arg(args, EnBox*);
@@ -1594,7 +1624,7 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
             break;
         }
         case VB_TRADE_ODD_POTION: {
-            EnKo* enKo = va_arg(args, EnKo*);
+            [[maybe_unused]] EnKo* enKo = va_arg(args, EnKo*);
             Flags_UnsetRandomizerInf(RAND_INF_ADULT_TRADES_HAS_ODD_POTION);
             Inventory_ReplaceItem(gPlayState, ITEM_ODD_POTION, Randomizer_GetNextAdultTradeItem());
             // Trigger the reward now
@@ -2986,6 +3016,8 @@ static void RandomizerRegisterHooks() {
         if (RAND_GET_OPTION(RSK_FISHSANITY).IsNot(RO_FISHSANITY_OFF)) {
             Rando::Fishsanity::InitializeFromSave();
         }
+
+        RandomizerApplyOwnedItemFlags();
     });
 }
 

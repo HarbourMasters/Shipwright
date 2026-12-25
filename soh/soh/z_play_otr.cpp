@@ -92,5 +92,5 @@ void OTRPlay_InitScene(PlayState* play, s32 spawn) {
 
     auto data2 = ResourceMgr_LoadVtxByCRC(0x68d4ea06044e228f);*/
 
-    volatile int a = 0;
+    [[maybe_unused]] volatile int a = 0;
 }

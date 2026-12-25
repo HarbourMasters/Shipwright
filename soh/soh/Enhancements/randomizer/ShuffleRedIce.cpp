@@ -23,8 +23,6 @@ uint8_t BgIceShelter_RandomizerHoldsItem(Actor* actor) {
         return false;
     }
 
-    RandomizerCheck rc = redIceIdentity->randomizerCheck;
-
     // Don't pull randomized item if icicle isn't randomized or is already checked
     if (!IS_RANDO || Flags_GetRandomizerInf(redIceIdentity->randomizerInf) ||
         redIceIdentity->randomizerCheck == RC_UNKNOWN_CHECK) {

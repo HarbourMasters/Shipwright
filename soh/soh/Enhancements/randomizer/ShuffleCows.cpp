@@ -1,11 +1,16 @@
+#include <libultraship/bridge/consolevariablebridge.h>
+
 #include <soh/OTRGlobals.h>
 #include "soh/Enhancements/game-interactor/GameInteractor.h"
-#include "static_data.h"
+#include "soh/Enhancements/randomizer/item_category_adj.h"
 #include "soh/Enhancements/randomizer/randomizer.h"
+#include "soh/ResourceManagerHelpers.h"
+#include "static_data.h"
 #include "soh/Enhancements/randomizer/RCToRandInf.h"
 #include "soh/ShipInit.hpp"
 
 extern "C" {
+#include "soh_assets.h"
 #include "src/overlays/actors/ovl_En_Cow/z_en_cow.h"
 extern PlayState* gPlayState;
 }
@@ -57,6 +62,39 @@ static CheckIdentity IdentifyCow(s32 sceneNum, s32 posX, s32 posZ) {
     return cowIdentity;
 }
 
+static const char* EnCow_GetNoseRingDL(EnCow* enCow) {
+    CheckIdentity cowIdentity = IdentifyCow(gPlayState->sceneNum, static_cast<int32_t>(enCow->actor.world.pos.x),
+                                            static_cast<int32_t>(enCow->actor.world.pos.z));
+    if (cowIdentity.randomizerCheck == RC_UNKNOWN_CHECK || Flags_GetRandomizerInf(cowIdentity.randomizerInf)) {
+        return nullptr;
+    }
+
+    bool cmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
+    bool requiresStoneOfAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
+    if (!cmc || (requiresStoneOfAgony && !CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY))) {
+        return gCowNoseRingRandomDL;
+    }
+
+    GetItemEntry item = Rando::Context::GetInstance()->GetFinalGIEntry(cowIdentity.randomizerCheck, true, GI_NONE);
+    switch (Randomizer_AdjustItemCategory(item)) {
+        case ITEM_CATEGORY_MAJOR:
+            return gCowNoseRingMajorDL;
+        case ITEM_CATEGORY_SKULLTULA_TOKEN:
+            return gCowNoseRingTokenDL;
+        case ITEM_CATEGORY_SMALL_KEY:
+            return gCowNoseRingSmallKeyDL;
+        case ITEM_CATEGORY_BOSS_KEY:
+            return gCowNoseRingBossKeyDL;
+        case ITEM_CATEGORY_HEALTH:
+            return gCowNoseRingHeartDL;
+        case ITEM_CATEGORY_LESSER:
+            return gCowNoseRingLesserDL;
+        case ITEM_CATEGORY_JUNK:
+        default:
+            return gCowNoseRingJunkDL;
+    }
+}
+
 void RegisterShuffleCows() {
     bool shouldRegister = IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_COWS);
 
@@ -78,6 +116,19 @@ void RegisterShuffleCows() {
         EnCow* enCow = va_arg(args, EnCow*);
         // If this is a cow we have to move, then move it now.
         EnCow_MoveForRandomizer(enCow, gPlayState);
+    });
+
+    COND_VB_SHOULD(VB_HIDE_COW_NOSE_RING, shouldRegister, {
+        EnCow* enCow = va_arg(args, EnCow*);
+        Gfx** dList = va_arg(args, Gfx**);
+        const char* noseRingDL = EnCow_GetNoseRingDL(enCow);
+        if (noseRingDL != nullptr) {
+            Gfx* noseRing = ResourceMgr_LoadGfxByName(noseRingDL);
+            if (noseRing != nullptr) {
+                *dList = noseRing;
+                *should = false;
+            }
+        }
     });
 }
 

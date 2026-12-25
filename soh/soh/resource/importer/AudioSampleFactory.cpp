@@ -124,11 +124,10 @@ static OggType GetOggType(OggFileData* data) {
 static void Mp3DecoderWorker(std::shared_ptr<SOH::AudioSample> audioSample, std::shared_ptr<Ship::File> sampleFile) {
     drmp3 mp3;
     drwav_uint64 numFrames;
-    drmp3_bool32 ret =
+    [[maybe_unused]] drmp3_bool32 ret =
         drmp3_init_memory(&mp3, sampleFile->Buffer.get()->data(), sampleFile->Buffer.get()->size(), nullptr);
     numFrames = drmp3_get_pcm_frame_count(&mp3);
     drwav_uint64 channels = mp3.channels;
-    drwav_uint64 sampleRate = mp3.sampleRate;
 
     audioSample->sample.sampleAddr = new uint8_t[numFrames * channels * 2];
     drmp3_read_pcm_frames_s16(&mp3, numFrames, (int16_t*)audioSample->sample.sampleAddr);
@@ -159,12 +158,11 @@ static void OggDecoderWorker(std::shared_ptr<SOH::AudioSample> audioSample, std:
             // Getting the type advanced the position. We are going to use a different library to decode the file which
             // assumes the file starts at 0
             fileData.pos = 0;
-            int ret = ov_open_callbacks(&fileData, &vf, nullptr, 0, vorbisCallbacks);
+            [[maybe_unused]] int ret = ov_open_callbacks(&fileData, &vf, nullptr, 0, vorbisCallbacks);
 
             vorbis_info* vi = ov_info(&vf, -1);
 
             uint64_t numFrames = ov_pcm_total(&vf, -1);
-            uint64_t sampleRate = vi->rate;
             uint64_t numChannels = vi->channels;
             int bitStream = 0;
             size_t toRead = numFrames * numChannels * 2;
@@ -303,7 +301,7 @@ ResourceFactoryXMLAudioSampleV0::ReadResource(std::shared_ptr<Ship::File> file,
             drwav wav;
             drwav_uint64 numFrames;
 
-            drwav_bool32 ret =
+            [[maybe_unused]] drwav_bool32 ret =
                 drwav_init_memory(&wav, sampleFile->Buffer.get()->data(), sampleFile->Buffer.get()->size(), nullptr);
 
             drwav_get_length_in_pcm_frames(&wav, &numFrames);

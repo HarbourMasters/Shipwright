@@ -10,6 +10,18 @@ If you are unsure how to get a copy of the code with which to build, follow the 
 4. Select `Open Folder` and choose the `Shipwright` folder where you cloned the repo.
 5. Click Build on the bottom toolbar. Windows users will be prompted for a target platform and should click `amd64`. If no options appear, click `Scan for kits` and try again once it is done.
 
+## Build using Zed
+
+1. Install dependencies for your OS as described below.
+2. Open the `Shipwright` folder in [Zed](https://zed.dev).
+3. Open Zed's terminal and run the build commands for your OS, found under [Build using powershell](#build-using-powershell) (Windows), [Build](#build) (Linux) or [macOS](#macos) below.
+
+   _Note: On Linux and macOS, add `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` to the `cmake -H. -Bbuild-cmake -GNinja` command so clangd can find the project's include paths and show correct errors._
+
+On Linux and macOS, these commands are also available as tasks in `.zed/tasks.json`. Open the command palette and run `task: spawn`, then pick a task such as `Update Submodules` then `Build All` then you can run Shipwright with `Build and Run`.
+
+_Note: By default, the command palette is `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS) and `task: spawn` is `Alt+Shift+T` (`Cmd+Shift+R` on macOS)._
+
 ## Windows
 
 Requires:
