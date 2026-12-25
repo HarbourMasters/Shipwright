@@ -992,7 +992,6 @@ std::string remap(uint8_t character) {
 
 std::string Message_TTS_Decode(uint8_t* sourceBuf, uint16_t startOfset, uint16_t size) {
     std::string output;
-    uint32_t destWriteIndex = 0;
     uint8_t isListingChoices = 0;
 
     for (uint16_t i = 0; i < size; i++) {

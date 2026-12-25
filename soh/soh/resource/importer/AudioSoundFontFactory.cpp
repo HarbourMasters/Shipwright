@@ -58,7 +58,7 @@ ResourceFactoryBinaryAudioSoundFontV2::ReadResource(std::shared_ptr<Ship::File> 
             drum->envelope[j].arg = BE16SWAP(arg);
         }
 
-        bool hasSample = reader->ReadInt8();
+        [[maybe_unused]] bool hasSample = reader->ReadInt8();
         std::string sampleFileName = reader->ReadString();
         drum->sound.tuning = reader->ReadFloat();
 
@@ -107,7 +107,7 @@ ResourceFactoryBinaryAudioSoundFontV2::ReadResource(std::shared_ptr<Ship::File> 
 
         bool hasLowNoteSoundFontEntry = reader->ReadInt8();
         if (hasLowNoteSoundFontEntry) {
-            bool hasSampleRef = reader->ReadInt8();
+            [[maybe_unused]] bool hasSampleRef = reader->ReadInt8();
             std::string sampleFileName = reader->ReadString();
             instrument->lowNotesSound.tuning = reader->ReadFloat();
             auto res =
@@ -121,7 +121,7 @@ ResourceFactoryBinaryAudioSoundFontV2::ReadResource(std::shared_ptr<Ship::File> 
         bool hasNormalNoteSoundFontEntry = reader->ReadInt8();
         if (hasNormalNoteSoundFontEntry) {
             // BENTODO remove in V3
-            bool hasSampleRef = reader->ReadInt8();
+            [[maybe_unused]] bool hasSampleRef = reader->ReadInt8();
             std::string sampleFileName = reader->ReadString();
             instrument->normalNotesSound.tuning = reader->ReadFloat();
             auto res =
@@ -134,7 +134,7 @@ ResourceFactoryBinaryAudioSoundFontV2::ReadResource(std::shared_ptr<Ship::File> 
 
         bool hasHighNoteSoundFontEntry = reader->ReadInt8();
         if (hasHighNoteSoundFontEntry) {
-            bool hasSampleRef = reader->ReadInt8();
+            [[maybe_unused]] bool hasSampleRef = reader->ReadInt8();
             std::string sampleFileName = reader->ReadString();
             instrument->highNotesSound.tuning = reader->ReadFloat();
             auto res =
@@ -162,7 +162,7 @@ ResourceFactoryBinaryAudioSoundFontV2::ReadResource(std::shared_ptr<Ship::File> 
 
         bool hasSFEntry = reader->ReadInt8();
         if (hasSFEntry) {
-            bool hasSampleRef = reader->ReadInt8();
+            [[maybe_unused]] bool hasSampleRef = reader->ReadInt8();
             std::string sampleFileName = reader->ReadString();
             soundEffect.tuning = reader->ReadFloat();
             auto res =
@@ -291,7 +291,7 @@ void ResourceFactoryXMLSoundFontV0::ParseInstruments(AudioSoundFont* soundFont, 
         unsigned int envCount = 0;
         std::vector<AdsrEnvelope> envelopes;
 
-        int isValid = element->BoolAttribute("IsValid");
+        [[maybe_unused]] int isValid = element->BoolAttribute("IsValid");
         instrument->loaded = element->IntAttribute("Loaded");
         instrument->normalRangeLo = element->IntAttribute("NormalRangeLo");
         instrument->normalRangeHi = element->IntAttribute("NormalRangeHi");
@@ -363,8 +363,6 @@ void ResourceFactoryXMLSoundFontV0::ParseInstruments(AudioSoundFont* soundFont, 
 }
 
 void ResourceFactoryXMLSoundFontV0::ParseSfxTable(AudioSoundFont* soundFont, tinyxml2::XMLElement* element) {
-    size_t count = element->IntAttribute("Count");
-
     element = element->FirstChildElement();
 
     while (element != nullptr) {

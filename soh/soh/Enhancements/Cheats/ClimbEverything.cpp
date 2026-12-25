@@ -39,7 +39,6 @@ static void RegisterClimbEverything() {
 
     COND_VB_SHOULD(VB_EN_DOOR_OFFER_OPEN, CVarGetInteger(CVAR_CHEAT("ClimbEverything"), false), {
         Vec3f playerPosRelToDoor = *va_arg(args, Vec3f*);
-        Player* player = GET_PLAYER(gPlayState);
 
         // Set higher y distance limit to offer open door
         if (fabsf(playerPosRelToDoor.y) < 50.0f && fabsf(playerPosRelToDoor.x) < 20.0f &&
@@ -49,7 +48,7 @@ static void RegisterClimbEverything() {
     });
 
     COND_VB_SHOULD(VB_BE_NEAR_DOOR_SHUTTER, CVarGetInteger(CVAR_CHEAT("ClimbEverything"), false), {
-        DoorShutter* doorShutter = va_arg(args, DoorShutter*);
+        [[maybe_unused]] DoorShutter* doorShutter = va_arg(args, DoorShutter*);
         Vec3f relPlayerPos = *va_arg(args, Vec3f*);
         f32* maxDistSides = va_arg(args, f32*);
 

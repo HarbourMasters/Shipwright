@@ -70,8 +70,6 @@ uint8_t BgIceTurara_RandomizerHoldsItem(Actor* actor) {
         return false;
     }
 
-    RandomizerCheck rc = icicleIdentity->randomizerCheck;
-
     // Don't pull randomized item if icicle isn't randomized or is already checked
     if (!IS_RANDO || Flags_GetRandomizerInf(icicleIdentity->randomizerInf) ||
         icicleIdentity->randomizerCheck == RC_UNKNOWN_CHECK) {
@@ -117,7 +115,6 @@ void RegisterShuffleIcicles() {
 
     COND_ID_HOOK(OnActorInit, ACTOR_BG_ICE_TURARA, shouldRegister, [](void* actorRef) {
         Actor* actor = static_cast<Actor*>(actorRef);
-        BgIceTurara* icicleActor = static_cast<BgIceTurara*>(actorRef);
 
         auto icicleIdentity = IdentifyIcicle(gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z);
         ObjectExtension::GetInstance().Set<CheckIdentity>(actor, std::move(icicleIdentity));

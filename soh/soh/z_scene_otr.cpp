@@ -153,7 +153,7 @@ bool Scene_CommandObjectList(PlayState* play, SOH::ISceneCommand* cmd) {
     s32 j;
     s32 k;
     // s16* objectEntry = SEGMENTED_TO_VIRTUAL(cmd->objectList.segment);
-    s16* objectEntry = (s16*)cmdObj->GetRawPointer();
+    [[maybe_unused]] s16* objectEntry = (s16*)cmdObj->GetRawPointer();
 
     k = 0;
     i = play->objectCtx.unk_09;

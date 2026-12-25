@@ -334,7 +334,8 @@ struct InterpolateCtx {
             res = (u16)(w * o + step * n);
         }
         if (os / 327 == ns / 327 && (s16)res / 327 != os / 327) {
-            int bp = 0;
+            // TODO: ???
+            [[maybe_unused]] int bp = 0;
         }
         return res;
     }

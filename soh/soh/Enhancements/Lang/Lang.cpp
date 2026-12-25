@@ -159,6 +159,11 @@ void LanguageCustomWidget(WidgetInfo& info) {
     }
 }
 
+// intentional unreachable code until everything can be reloaded at runtime
+#ifdef _MSC_VER
+#pragma warning(disable : 4702)
+#endif
+
 void RegisterLangWidgets() {
     return;
 

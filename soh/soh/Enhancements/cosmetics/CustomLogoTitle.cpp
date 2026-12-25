@@ -149,7 +149,7 @@ extern "C" void CustomLogoTitle_Main(TitleContext* titleContext) {
     CustomLogoTitle_Draw(titleContext, logoToDraw);
 
     if (titleContext->exit) {
-        gSaveContext.seqId = (u8)NA_BGM_DISABLED;
+        gSaveContext.seqId = static_cast<uint8_t>(NA_BGM_DISABLED);
         gSaveContext.natureAmbienceId = 0xFF;
         gSaveContext.gameMode = GAMEMODE_TITLE_SCREEN;
         titleContext->state.running = false;
@@ -206,7 +206,7 @@ static RegisterShipInitFunc registerCustomLogo(RegisterCustomLogoTitle);
 void OnZTitleUpdateSkipToFileSelect(void* gameState) {
     TitleContext* titleContext = (TitleContext*)gameState;
 
-    gSaveContext.seqId = (u8)NA_BGM_DISABLED;
+    gSaveContext.seqId = static_cast<uint8_t>(NA_BGM_DISABLED);
     gSaveContext.natureAmbienceId = 0xFF;
     gSaveContext.gameMode = GAMEMODE_FILE_SELECT;
     titleContext->state.running = false;

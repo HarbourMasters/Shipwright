@@ -32,7 +32,7 @@ enum AxisBinding {
     AXIS_BINDING_MAX,
 };
 
-constexpr int32_t BINDING_COUNT = SDL_CONTROLLER_BUTTON_MAX + AXIS_BINDING_MAX;
+constexpr int32_t BINDING_COUNT = SDL_CONTROLLER_BUTTON_MAX + static_cast<int32_t>(AXIS_BINDING_MAX);
 
 struct ExtendedBind {
     SDL_GameControllerBindType bindType;

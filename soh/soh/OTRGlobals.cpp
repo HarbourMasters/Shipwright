@@ -612,7 +612,6 @@ void OTRGlobals::RunExtract(int argc, char* argv[]) {
                 args.erase(args.begin());
                 extract = Extractor();
                 if (extract.RunFileStandalone(file)) {
-                    bool doExtract = true;
                     std::string archive = (extract.IsMasterQuest() ? "oot-mq.o2r" : "oot.o2r");
                     if (std::filesystem::exists(Ship::Context::GetAppDirectoryPath(appShortName) + "/" + archive)) {
                         std::string msg = "Archive for current ROM, " + archive + ", already exists.\nExtract again?";
@@ -633,7 +632,6 @@ void OTRGlobals::RunExtract(int argc, char* argv[]) {
                         });
                     }
                 } else {
-                    bool open = true;
                     std::string msg = "File\n" + std::string(file) + "\nis not a ROM or does not match supported ROMs.";
                     SohGui::RegisterPopup("SoH ROM Error", msg.c_str());
                 }
@@ -1493,7 +1491,6 @@ OTRVersion ReadPortVersionFromOTR(std::string otrPath) {
 // Checks the program version stored in the otr and compares the major value to soh
 // For Windows/Mac/Linux if the version doesn't match, offer to
 OTRVersion DetectOTRVersion(std::string fileName, bool isMQ) {
-    bool isOtrOld = false;
     std::string otrPath = Ship::Context::LocateFileAcrossAppDirs(fileName, appShortName);
 
     // Doesn't exist so nothing to do here
@@ -1995,7 +1992,6 @@ std::wstring StringToU16(const std::string& s) {
     while (i < s.size()) {
         unsigned long uni = '\1'; // skipped unless a valid encoding is matched below
         size_t nbytes = 0;
-        bool error = false;
         unsigned char c = s[i++];
         if (c < 0x80) { // ascii
             uni = c;
@@ -2571,5 +2567,4 @@ bool SoH_HandleConfigDrop(char* filePath) {
         gui->GetGameOverlay()->TextDrawNotification(30.0f, true, "Failed to load config file");
         return false;
     }
-    return false;
 }
