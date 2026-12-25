@@ -351,6 +351,14 @@
 * /assets/custom/objects/object_box/gBoxChestLockSkullTokenTex
 * /assets/custom/objects/object_box/gBoxChestLockSmallKeyTex
 * /assets/custom/objects/object_box/gBoxChestLockStrayFairyTex
+* /assets/custom/objects/object_cmc_sign/Sign_BossKey_tex
+* /assets/custom/objects/object_cmc_sign/Sign_General_tex
+* /assets/custom/objects/object_cmc_sign/Sign_Heart_tex
+* /assets/custom/objects/object_cmc_sign/Sign_Junk_tex
+* /assets/custom/objects/object_cmc_sign/Sign_Major_tex
+* /assets/custom/objects/object_cmc_sign/Sign_Minor_tex
+* /assets/custom/objects/object_cmc_sign/Sign_Skull_tex
+* /assets/custom/objects/object_cmc_sign/Sign_SmallKey_tex
 * /assets/custom/objects/object_housekey/gHouseKeyDL
 * /assets/custom/objects/object_housekey/gHouseKeyDL_vtx_0
 * /assets/custom/objects/object_housekey/gHouseKeyDL_vtx_1
@@ -828,6 +836,22 @@
 * /assets/custom/objects/object_box/mat_gChestLidMinorDL_MinorSides_layerOpaque
 * /assets/custom/objects/object_box/mat_gChestLidSmallKeyDL_SmallkeySides_layerOpaque
 * /assets/custom/objects/object_box/mat_gChestLidTokenDL_TokenSides_layerOpaque
+* /assets/custom/objects/object_cmc_sign/gCMCSignBossKeyDL
+* /assets/custom/objects/object_cmc_sign/gCMCSignBossKeyVtx
+* /assets/custom/objects/object_cmc_sign/gCMCSignHeartDL
+* /assets/custom/objects/object_cmc_sign/gCMCSignHeartVtx
+* /assets/custom/objects/object_cmc_sign/gCMCSignJunkDL
+* /assets/custom/objects/object_cmc_sign/gCMCSignJunkVtx
+* /assets/custom/objects/object_cmc_sign/gCMCSignMajorDL
+* /assets/custom/objects/object_cmc_sign/gCMCSignMajorVtx
+* /assets/custom/objects/object_cmc_sign/gCMCSignMinorDL
+* /assets/custom/objects/object_cmc_sign/gCMCSignMinorVtx
+* /assets/custom/objects/object_cmc_sign/gCMCSignRandomDL
+* /assets/custom/objects/object_cmc_sign/gCMCSignRandomVtx
+* /assets/custom/objects/object_cmc_sign/gCMCSignSmallKeyDL
+* /assets/custom/objects/object_cmc_sign/gCMCSignSmallKeyVtx
+* /assets/custom/objects/object_cmc_sign/gCMCSignTokenDL
+* /assets/custom/objects/object_cmc_sign/gCMCSignTokenVtx
 
 ### [krm01](https://github.com/krm01):
 * /assets/custom/objects/gameplay_keep/gPlayerAnim_link_rocs_feather_jump
