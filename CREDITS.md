@@ -884,6 +884,20 @@
 * /assets/custom/textures/parameter_static/gBossSoul.rgba32.png
 
 ### [nickel246](https://github.com/nickel246):
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraBossKeyDL
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraBossKeyVtx
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraHealthDL
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraHealthVtx
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraJunkDL
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraJunkVtx
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraLesserDL
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraLesserVtx
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraMajorDL
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraMajorVtx
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraSmallKeyDL
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraSmallKeyVtx
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraTokenDL
+* /assets/custom/objects/gameplay_field_keep/gFieldKakeraTokenVtx
 * /assets/custom/objects/object_gi_climb/gGiClimbDL
 * /assets/custom/objects/object_gi_climb/gGiClimbDL_layer_Opaque_tri_0
 * /assets/custom/objects/object_gi_climb/gGiClimbDL_layer_Opaque_vtx_0
