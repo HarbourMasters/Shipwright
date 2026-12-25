@@ -1083,6 +1083,8 @@ void Minimap_Draw(PlayState* play) {
         }
     }
 
+    GameInteractor_ExecuteOnMinimapDraw();
+
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
