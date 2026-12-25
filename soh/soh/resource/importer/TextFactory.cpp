@@ -53,7 +53,6 @@ ResourceFactoryXMLTextV0::ReadResource(std::shared_ptr<Ship::File> file,
             entry.msg += "\x2";
 
             txt->messages.push_back(entry);
-            int bp = 0;
         }
 
         child = child->NextSiblingElement();

@@ -70,19 +70,6 @@ RandomizerGet GetJunkItem() {
     return RandomElement(JunkPoolItems);
 }
 
-// Replace junk items in the pool with pending junk
-static void ReplaceMaxItem(const RandomizerGet itemToReplace, int max) {
-    int itemCount = 0;
-    for (size_t i = 0; i < itemPool.size(); i++) {
-        if (itemPool[i] == itemToReplace) {
-            if (itemCount >= max) {
-                itemPool[i] = RG_NONE;
-            }
-            itemCount++;
-        }
-    }
-}
-
 static void PlaceVanillaMapsAndCompasses() {
     auto ctx = Rando::Context::GetInstance();
     for (auto dungeon : ctx->GetDungeons()->GetDungeonList()) {
@@ -149,7 +136,7 @@ void GenerateItemPool() {
     junkPool.clear();
     plentifulPool.clear();
     lesserPool.clear();
-    int reservedSlots = 0;
+
     JunkPoolItems = { RG_BOMBS_5,       RG_BOMBS_10,       RG_BOMBS_20,    RG_DEKU_NUTS_5, RG_DEKU_STICK_1,
                       RG_DEKU_SEEDS_30, RG_RECOVERY_HEART, RG_ARROWS_5,    RG_ARROWS_10,   RG_ARROWS_30,
                       RG_BLUE_RUPEE,    RG_RED_RUPEE,      RG_DEKU_NUTS_10 };
@@ -937,7 +924,7 @@ void GenerateItemPool() {
     if (ctx->GetOption(RSK_SHUFFLE_SILVER).Is(RO_SHUFFLE_SILVER_ON) ||
         ctx->GetOption(RSK_SHUFFLE_SILVER).Is(RO_SHUFFLE_SILVER_WALLET)) {
         ctx->possibleIceTrapModels.insert(RG_SHADOW_SILVER_BLADES); // ice traps reroll this into a random silver rupee
-        bool isWallet = ctx->GetOption(RSK_SHUFFLE_SILVER).Is(RO_SHUFFLE_SILVER_WALLET);
+
         auto dungeons = ctx->GetDungeons();
 
         if (ctx->GetOption(RSK_SHUFFLE_SILVER).Is(RO_SHUFFLE_SILVER_ON)){

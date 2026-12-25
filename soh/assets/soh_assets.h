@@ -164,6 +164,30 @@ static const ALIGN_ASSET(2) char gRandoBushHeartDL[] = dgRandoBushHeartDL;
 #define dgRandoBushJunkDL "__OTR__objects/gameplay_field_keep/gFieldBushJunkDL"
 static const ALIGN_ASSET(2) char gRandoBushJunkDL[] = dgRandoBushJunkDL;
 
+#define dgFieldKakeraBossKeyDL "__OTR__objects/gameplay_field_keep/gFieldKakeraBossKeyDL"
+static const ALIGN_ASSET(2) char gFieldKakeraBossKeyDL[] = dgFieldKakeraBossKeyDL;
+
+#define dgFieldKakeraHealthDL "__OTR__objects/gameplay_field_keep/gFieldKakeraHealthDL"
+static const ALIGN_ASSET(2) char gFieldKakeraHealthDL[] = dgFieldKakeraHealthDL;
+
+#define dgFieldKakeraJunkDL "__OTR__objects/gameplay_field_keep/gFieldKakeraJunkDL"
+static const ALIGN_ASSET(2) char gFieldKakeraJunkDL[] = dgFieldKakeraJunkDL;
+
+#define dgFieldKakeraLesserDL "__OTR__objects/gameplay_field_keep/gFieldKakeraLesserDL"
+static const ALIGN_ASSET(2) char gFieldKakeraLesserDL[] = dgFieldKakeraLesserDL;
+
+#define dgFieldKakeraMajorDL "__OTR__objects/gameplay_field_keep/gFieldKakeraMajorDL"
+static const ALIGN_ASSET(2) char gFieldKakeraMajorDL[] = dgFieldKakeraMajorDL;
+
+#define dgFieldKakeraRandomDL "__OTR__objects/gameplay_field_keep/gFieldKakeraRandomDL"
+static const ALIGN_ASSET(2) char gFieldKakeraRandomDL[] = dgFieldKakeraRandomDL;
+
+#define dgFieldKakeraSmallKeyDL "__OTR__objects/gameplay_field_keep/gFieldKakeraSmallKeyDL"
+static const ALIGN_ASSET(2) char gFieldKakeraSmallKeyDL[] = dgFieldKakeraSmallKeyDL;
+
+#define dgFieldKakeraTokenDL "__OTR__objects/gameplay_field_keep/gFieldKakeraTokenDL"
+static const ALIGN_ASSET(2) char gFieldKakeraTokenDL[] = dgFieldKakeraTokenDL;
+
 #define dgRandoCuttableGrassRandomDL "__OTR__objects/gameplay_keep/gRandoCuttableGrassRandomDL"
 static const ALIGN_ASSET(2) char gRandoCuttableGrassDL[] = dgRandoCuttableGrassRandomDL;
 

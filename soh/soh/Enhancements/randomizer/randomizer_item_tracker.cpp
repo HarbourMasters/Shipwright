@@ -959,7 +959,6 @@ void DrawItem(ItemTrackerItem item) {
     bool hasItem = actualItemId != ITEM_NONE;
     bool hideMax = false;
     std::string itemName = "";
-    bool drawItem = true;
 
     if (item.kind == ITEM_KIND_ITEM) {
         switch (item.id) {
@@ -1017,7 +1016,7 @@ void DrawItem(ItemTrackerItem item) {
         if (Rando::StaticData::RandoGetToRandInf[item.id] != RAND_INF_MAX) {
             hasItem = Flags_GetRandomizerInf(static_cast<RandomizerInf>(Rando::StaticData::RandoGetToRandInf[item.id]));
         }
-        auto test = OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_SHUFFLE_SILVER);
+
         switch (item.id) {
             case RG_TRIFORCE_PIECE:
                 hasItem = IS_RANDO &&
@@ -1847,8 +1846,6 @@ void ItemTrackerWindow::Draw() {
 void ItemTrackerWindow::DrawElement() {
     UpdateVectors();
 
-    int iconSize = CVarGetInteger(CVAR_TRACKER_ITEM("IconSize"), 36);
-    int iconSpacing = CVarGetInteger(CVAR_TRACKER_ITEM("IconSpacing"), 12);
     int comboButton1Mask = buttons[CVarGetInteger(CVAR_TRACKER_ITEM("ComboButton1"), TRACKER_COMBO_BUTTON_L)];
     int comboButton2Mask = buttons[CVarGetInteger(CVAR_TRACKER_ITEM("ComboButton2"), TRACKER_COMBO_BUTTON_R)];
     OSContPad* buttonsPressed =

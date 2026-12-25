@@ -511,7 +511,7 @@ static void RegisterCustomEquipment() {
     COND_VB_SHOULD(VB_PLAYER_OVERRIDE_LIMB_DRAW_PAUSE, CVarGetInteger(CVAR_SETTING("AltAssets"), 1), {
         s32 limbIndex = va_arg(args, s32);
         Gfx** dList = va_arg(args, Gfx**);
-        Player* player = (Player*)va_arg(args, void*);
+        [[maybe_unused]] Player* player = (Player*)va_arg(args, void*);
         PlayState* play = va_arg(args, PlayState*);
 
         const bool isAdult = gSaveContext.linkAge == LINK_AGE_ADULT;

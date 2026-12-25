@@ -218,7 +218,7 @@ extern "C" void ResourceMgr_UnloadResource(const char* resName) {
     if (path.substr(0, 7) == "__OTR__") {
         path = path.substr(7);
     }
-    auto res = Ship::Context::GetRawInstance()->GetResourceManager()->UnloadResource(path);
+    [[maybe_unused]] auto res = Ship::Context::GetRawInstance()->GetResourceManager()->UnloadResource(path);
 }
 
 // OTRTODO: There is probably a more elegant way to go about this...
@@ -322,7 +322,6 @@ extern "C" char* ResourceMgr_LoadJPEG(char* data, size_t dataSize) {
 
     for (int y = 0; y < h; y++) {
         for (int x = 0; x < w; x++) {
-            uint16_t* bufferTest = (uint16_t*)finalBuffer;
             int pixelIdx = ((y * w) + x) * 4;
 
             uint8_t r = pixels[pixelIdx + 0] / 8;
