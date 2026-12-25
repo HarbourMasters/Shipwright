@@ -44,6 +44,30 @@ static const ALIGN_ASSET(2) char gChestBodyTokenDL[] = dgChestBodyTokenDL;
 #define dgChestLidTokenDL "__OTR__objects/object_box/gChestLidTokenDL"
 static const ALIGN_ASSET(2) char gChestLidTokenDL[] = dgChestLidTokenDL;
 
+#define dgCowNoseRingBossKeyDL "__OTR__objects/object_cow/gCowNoseRingBossKeyDL"
+static const ALIGN_ASSET(2) char gCowNoseRingBossKeyDL[] = dgCowNoseRingBossKeyDL;
+
+#define dgCowNoseRingHeartDL "__OTR__objects/object_cow/gCowNoseRingHeartDL"
+static const ALIGN_ASSET(2) char gCowNoseRingHeartDL[] = dgCowNoseRingHeartDL;
+
+#define dgCowNoseRingJunkDL "__OTR__objects/object_cow/gCowNoseRingJunkDL"
+static const ALIGN_ASSET(2) char gCowNoseRingJunkDL[] = dgCowNoseRingJunkDL;
+
+#define dgCowNoseRingLesserDL "__OTR__objects/object_cow/gCowNoseRingLesserDL"
+static const ALIGN_ASSET(2) char gCowNoseRingLesserDL[] = dgCowNoseRingLesserDL;
+
+#define dgCowNoseRingMajorDL "__OTR__objects/object_cow/gCowNoseRingMajorDL"
+static const ALIGN_ASSET(2) char gCowNoseRingMajorDL[] = dgCowNoseRingMajorDL;
+
+#define dgCowNoseRingRandomDL "__OTR__objects/object_cow/gCowNoseRingRandomDL"
+static const ALIGN_ASSET(2) char gCowNoseRingRandomDL[] = dgCowNoseRingRandomDL;
+
+#define dgCowNoseRingSmallKeyDL "__OTR__objects/object_cow/gCowNoseRingSmallKeyDL"
+static const ALIGN_ASSET(2) char gCowNoseRingSmallKeyDL[] = dgCowNoseRingSmallKeyDL;
+
+#define dgCowNoseRingTokenDL "__OTR__objects/object_cow/gCowNoseRingTokenDL"
+static const ALIGN_ASSET(2) char gCowNoseRingTokenDL[] = dgCowNoseRingTokenDL;
+
 #define dgPotBossKeyDL "__OTR__objects/object_tsubo/gPotBossKeyDL"
 static const ALIGN_ASSET(2) char gPotBossKeyDL[] = dgPotBossKeyDL;
 

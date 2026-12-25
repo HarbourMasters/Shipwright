@@ -884,6 +884,26 @@
 * /assets/custom/textures/parameter_static/gBossSoul.rgba32.png
 
 ### [nickel246](https://github.com/nickel246):
+* /assets/custom/objects/object_cow/gCowNoseRingBossKeyDL
+* /assets/custom/objects/object_cow/gCowNoseRingBossKeyVtx
+* /assets/custom/objects/object_cow/gCowNoseRingCMCTex
+* /assets/custom/objects/object_cow/gCowNoseRingHeartDL
+* /assets/custom/objects/object_cow/gCowNoseRingHeartTex
+* /assets/custom/objects/object_cow/gCowNoseRingHeartVtx
+* /assets/custom/objects/object_cow/gCowNoseRingJunkDL
+* /assets/custom/objects/object_cow/gCowNoseRingJunkTex
+* /assets/custom/objects/object_cow/gCowNoseRingJunkVtx
+* /assets/custom/objects/object_cow/gCowNoseRingLesserDL
+* /assets/custom/objects/object_cow/gCowNoseRingLesserVtx
+* /assets/custom/objects/object_cow/gCowNoseRingMajorDL
+* /assets/custom/objects/object_cow/gCowNoseRingMajorVtx
+* /assets/custom/objects/object_cow/gCowNoseRingRandomDL
+* /assets/custom/objects/object_cow/gCowNoseRingRandomVtx
+* /assets/custom/objects/object_cow/gCowNoseRingSkullTex
+* /assets/custom/objects/object_cow/gCowNoseRingSmallKeyDL
+* /assets/custom/objects/object_cow/gCowNoseRingSmallKeyVtx
+* /assets/custom/objects/object_cow/gCowNoseRingTokenDL
+* /assets/custom/objects/object_cow/gCowNoseRingTokenVtx
 * /assets/custom/objects/gameplay_field_keep/gFieldKakeraBossKeyDL
 * /assets/custom/objects/gameplay_field_keep/gFieldKakeraBossKeyVtx
 * /assets/custom/objects/gameplay_field_keep/gFieldKakeraHealthDL
