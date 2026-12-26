@@ -756,6 +756,11 @@ void SohMenu::AddMenuEnhancements() {
         .Options(CheckboxOptions().Tooltip(
             "Preserve the minimap visibility state when going between areas rather than default it to \"on\" "
             "when going through loading zones."));
+    AddWidget(path, "Show Minimaps in Market", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_ENHANCEMENT("MarketMinimap"))
+        .RaceDisable(false)
+        .Options(CheckboxOptions().Tooltip(
+            "Enables the minimap in the Market, Market Entrance, Back Alley, and Temple of Time Exterior."));
     AddWidget(path, "Visual Stone of Agony", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_ENHANCEMENT("VisualAgony"))
         .RaceDisable(false)

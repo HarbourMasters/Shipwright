@@ -739,6 +739,19 @@
 * /assets/custom/objects/object_tsubo/PotLip_standard
 * /assets/custom/objects/object_tsubo/PotLip_token
 
+### [Jam](https://github.com/Jameriquiah):
+* /assets/custom/textures/map_grand_static/gBackAlleyDayMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gBackAlleyNightMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gMarketDayMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gMarketEntranceDayMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gMarketEntranceNightMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gMarketEntranceRuinsMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gMarketNightMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gMarketRuinsMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gToTEntranceDayMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gToTEntranceNightMinimapTex.ia4.png
+* /assets/custom/textures/map_grand_static/gToTEntranceRuinsMinimapTex.ia4.png
+
 ### [Jepvid/Reppan](https://github.com/Jepvid):
 * /assets/custom/objects/object_box/gChestBodyFairyDL
 * /assets/custom/objects/object_box/gChestBodyFairyDL_tri_0
