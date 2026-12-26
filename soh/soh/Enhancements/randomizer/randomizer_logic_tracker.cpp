@@ -538,12 +538,7 @@ static bool HasExpressionChildren(ExpressionTable::ExpressionRow& row) {
                !row.Expression->GetChildren().empty()) {
         return true;
     }
-    for (auto& body : row.ConditionBodies) {
-        if (HasExpressionChildren(body)) {
-            return true;
-        }
-    }
-    return false;
+    return !row.ConditionBodies.empty();
 }
 
 static void DrawExpressionText(ExpressionTable::ExpressionRow& row, size_t startColorIndex) {
@@ -569,7 +564,7 @@ static void DrawExpressionChildren(const LogicTrackerNode& node, const Expressio
         }
     }
     for (auto& body : row.ConditionBodies) {
-        DrawExpressionChildren(node, table, body, level, startColorIndex);
+        DrawExpressionRow(node, table, body, level, startColorIndex);
     }
 }
 
@@ -1201,6 +1196,8 @@ void LogicTrackerUserGuideWindow::DrawElement() {
     ImGui::TextWrapped("This can significantly improve the readability of complex statements (nested brackets are VERY "
                        "hard to parse properly). Additionally, to aid readability, each sub-statement uses a different "
                        "color. For example, in the level 0 statement, each level 1 statement is a different color.");
+    ImGui::TextWrapped("An evaluated condition can also be expanded to show the expression it invoked. Conditions "
+                       "that were not evaluated have no invoked expression to show.");
     ImGui::Spacing();
     ImGui::TextWrapped("To reach this check, we need one of the following:");
     drawBullet(
