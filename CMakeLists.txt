@@ -197,6 +197,58 @@ add_compile_definitions(CONTROLLERBUTTONS_T=uint32_t)
 ################################################################################
 find_package(ZLIB REQUIRED)
 
+################################################################################
+# RandoLogicScript
+################################################################################
+
+set(
+    SHIPWRIGHT_RLS_LOGIC_DIR
+    "${CMAKE_CURRENT_SOURCE_DIR}/soh/soh/Enhancements/randomizer/logic"
+)
+
+set(
+    SHIPWRIGHT_RLS_COMPILER_DIR
+    "${SHIPWRIGHT_RLS_LOGIC_DIR}/RandoLogicScript"
+)
+
+set(
+    SHIPWRIGHT_RLS_GENERATED_DIR
+    "${SHIPWRIGHT_RLS_LOGIC_DIR}/generated/soh"
+    CACHE PATH
+    "Directory containing RLS-generated Shipwright logic"
+)
+
+if(NOT EXISTS "${SHIPWRIGHT_RLS_LOGIC_DIR}/cmake/RandoLogic.cmake")
+    message(FATAL_ERROR
+        "The ShipOfHarkinian-RandoLogic submodule is not initialized:\n"
+        "  ${SHIPWRIGHT_RLS_LOGIC_DIR}\n"
+        "\n"
+        "Run from the Shipwright repository:\n"
+        "  git submodule update --init --recursive"
+    )
+endif()
+
+include(
+    "${SHIPWRIGHT_RLS_LOGIC_DIR}/cmake/RandoLogic.cmake"
+)
+
+rls_add_logic_generation(
+    LOGIC_DIR
+        "${SHIPWRIGHT_RLS_LOGIC_DIR}"
+
+    COMPILER_DIR
+        "${SHIPWRIGHT_RLS_COMPILER_DIR}"
+
+    OUTPUT_DIR
+        "${SHIPWRIGHT_RLS_GENERATED_DIR}"
+
+    TRANSPILER
+        "soh"
+
+    TARGET_PREFIX
+        "shipwright-rls"
+)
+
 include(FetchContent)
 
 # spdlog runs fmt's consteval format check in every log macro, and clang >= 21 rejects it as
