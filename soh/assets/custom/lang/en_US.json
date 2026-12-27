@@ -183,6 +183,952 @@
                     "name": "Spawned Enemies Ignored Ingame"
                 }
             }
+        },
+        "gEnhancements": {
+            "Autosave": {
+                "name": "Autosave"
+            },
+            "AutosaveNotification": {
+                "name": "Notification on Autosave"
+            },
+            "RememberSaveLocation": {
+                "name": "Remember Save Location"
+            },
+            "BetterSaveMenu": {
+                "name": "Better Save Menu"
+            },
+            "ChestSizeAndTextureMatchContents": {
+                "name": "Containers Match Contents"
+            },
+            "ChestSizeDependsStoneOfAgony": {
+                "name": "Containers of Agony"
+            },
+            "NightGSAlwaysSpawn": {
+                "name": "Nighttime GS Always Spawn"
+            },
+            "DayGravePull": {
+                "name": "Pull Grave During the Day"
+            },
+            "DampeAllNight": {
+                "name": "Dampe Appears All Night"
+            },
+            "MarketSneak": {
+                "name": "Exit Market at Night"
+            },
+            "OpenAllHours": {
+                "name": "Shops and Games Always Open"
+            },
+            "PauseAnyCursor": {
+                "name": "Allow the Cursor to be on Any Slot"
+            },
+            "PauseWarp": {
+                "name": "Pause Warp"
+            },
+            "NaviOnL": {
+                "name": "Answer Navi Prompt with L Button"
+            },
+            "NoInputForCredits": {
+                "name": "Don't Require Input for Credits Sequence"
+            },
+            "IncludeHeldInputsBufferWindow": {
+                "name": "Include Held Inputs at the Start of Pause Buffer Input Window"
+            },
+            "PauseBufferWindow": {
+                "name": "Pause Buffer Input Window: %d frames"
+            },
+            "ReworkedTargeting": {
+                "Enabled": {
+                    "name": "Reworked Targeting"
+                },
+                "Btn": {
+                    "name": "Target Switch Button Combination:"
+                }
+            },
+            "InjectItemCounts": {
+                "GoldSkulltula": {
+                    "name": "Gold Skulltula Tokens"
+                },
+                "HeartPiece": {
+                    "name": "Pieces of Heart"
+                },
+                "HeartContainer": {
+                    "name": "Heart Containers"
+                }
+            },
+            "DisableCritWiggle": {
+                "name": "Disable Crit Wiggle"
+            },
+            "BetterOwl": {
+                "name": "Better Owl"
+            },
+            "EasyButterflyFairies": {
+                "name": "Easy Butterfly Fairies"
+            },
+            "DropThrowOnlyObjects": {
+                "name": "Allow Dropping Throw-Only Objects"
+            },
+            "QuitFishingAtDoor": {
+                "name": "Quit Fishing at Door"
+            },
+            "InstantPutaway": {
+                "name": "Instant Putaway"
+            },
+            "ResetNaviTimer": {
+                "name": "Navi Timer Resets on Scene Change"
+            },
+            "CowOfTime": {
+                "name": "Link's Cow in Both Time Periods"
+            },
+            "TimeSavers": {
+                "SleeplessWaterfall": {
+                    "name": "Play Zelda's Lullaby to Open Sleepless Waterfall"
+                },
+                "SkipJabuJabuFish": {
+                    "name": "Skip Feeding Jabu-Jabu"
+                },
+                "SkipCutscene": {
+                    "Intro": {
+                        "name": "Skip Intro"
+                    },
+                    "Entrances": {
+                        "name": "Skip Entrance Cutscenes"
+                    },
+                    "Story": {
+                        "name": "Skip Story Cutscenes"
+                    },
+                    "LearnSong": {
+                        "name": "Skip Song Cutscenes"
+                    },
+                    "BossIntro": {
+                        "name": "Skip Boss Introductions"
+                    },
+                    "QuickBossDeaths": {
+                        "name": "Quick Boss Deaths"
+                    },
+                    "OnePoint": {
+                        "name": "Skip One Point Cutscenes (Chests, Door Unlocks, etc.)"
+                    },
+                    "GlitchAiding": {
+                        "name": "Exclude Glitch-Aiding Cutscenes"
+                    }
+                },
+                "SkipOwlInteractions": {
+                    "name": "Skip Owl Interactions"
+                },
+                "SkipMiscInteractions": {
+                    "name": "Skip Misc Interactions"
+                },
+                "DisableTitleCard": {
+                    "name": "Disable Title Card"
+                },
+                "SkipForcedDialog": {
+                    "name": "Skip Forced Dialog"
+                },
+                "SkipChildStealth": {
+                    "name": "Skip Child Stealth##Enhancement"
+                },
+                "SkipTowerEscape": {
+                    "name": "Skip Tower Escape"
+                }
+            },
+            "WarpSongSkipAnimation": {
+                "name": "Skip Warp Cutscenes"
+            },
+            "FastBottles": {
+                "name": "Skip Bottle Pickup Messages"
+            },
+            "FastDrops": {
+                "name": "Skip Consumable Item Pickup Messages"
+            },
+            "SkipText": {
+                "name": "Skip Text"
+            },
+            "TextSpeed": {
+                "name": "Text Speed"
+            },
+            "SlowTextSpeed": {
+                "name": "Slow Text Speed: %dx"
+            },
+            "FasterHeavyBlockLift": {
+                "name": "Faster Heavy Block Lift"
+            },
+            "FasterShadowShip": {
+                "name": "Faster Shadow Ship"
+            },
+            "FastChests": {
+                "name": "Fast Chests"
+            },
+            "ImprovedRoll": {
+                "name": "Improved Roll"
+            },
+            "ImprovedRollSteering": {
+                "name": "Improved Roll Steering"
+            },
+            "SkipSwimDeepEndAnim": {
+                "name": "Skip Water Take Breath Animation"
+            },
+            "FasterBottleEmpty": {
+                "name": "Empty Bottles Faster"
+            },
+            "ClimbSpeed": {
+                "name": "Vine/Ladder Climb Speed +%d"
+            },
+            "FasterBlockPush": {
+                "name": "Block Pushing Speed +%d"
+            },
+            "CrawlSpeed": {
+                "name": "Crawl Speed %dx"
+            },
+            "GlitchAidingCrawlspaces": {
+                "name": "Exclude Glitch-Aiding Crawlspaces"
+            },
+            "MweepSpeed": {
+                "name": "King Zora Speed: %.2fx"
+            },
+            "FasterPauseMenu": {
+                "name": "Faster Pause Menu"
+            },
+            "InstantScarecrow": {
+                "name": "Skip Playing Scarecrow's Song"
+            },
+            "FasterRupeeAccumulator": {
+                "name": "Faster Rupee Accumulator"
+            },
+            "SkulltulaFreeze": {
+                "name": "No Skulltula Freeze"
+            },
+            "OneHitGoldSkulltulas": {
+                "name": "One-Hit Gold Skulltulas"
+            },
+            "SkipSaveConfirmation": {
+                "name": "Skip Save Confirmation"
+            },
+            "LinkDefaultName": {
+                "name": "Link as Default File Name"
+            },
+            "FasterBeanSkull": {
+                "name": "Spawn Bean Skulltula Faster"
+            },
+            "ForgeTime": {
+                "name": "Biggoron Forge Time: %d days"
+            },
+            "DisableBombBillboarding": {
+                "name": "Disable Bomb Billboarding"
+            },
+            "DisableGrottoRotation": {
+                "name": "Disable Grotto Fixed Rotation"
+            },
+            "DisableLinkSwordTrail": {
+                "name": "Disable Link's Sword Trail"
+            },
+            "3DSceneRender": {
+                "name": "Disable 2D Pre-Rendered Scenes"
+            },
+            "DisableFixedCamera": {
+                "name": "Disable Fixed Camera"
+            },
+            "TextSpacing": {
+                "name": "Ingame Text Spacing: %d"
+            },
+            "DisableLOD": {
+                "name": "Disable LOD"
+            },
+            "EnemyHealthBar": {
+                "name": "Enemy Health Bars"
+            },
+            "NewDrops": {
+                "name": "Enable 3D Dropped Items/Projectiles"
+            },
+            "PauseMenuAnimatedLink": {
+                "name": "Animated Link in Pause Menu"
+            },
+            "EquipmentAlwaysVisible": {
+                "name": "Show Age-Dependent Equipment"
+            },
+            "ScaleAdultEquipmentAsChild": {
+                "name": "Scale Adult Equipment as Child"
+            },
+            "FirstPersonGauntlets": {
+                "name": "Show Gauntlets in First-Person"
+            },
+            "ShowDoorLocksOnBothSides": {
+                "name": "Show Chains on Both Sides of Locked Doors"
+            },
+            "ToTMedallionsColors": {
+                "name": "Color Temple of Time's Medallions"
+            },
+            "MinimalUI": {
+                "name": "Minimal UI"
+            },
+            "DisableTunicWarningText": {
+                "name": "Disable Hot/Underwater Warning Text"
+            },
+            "RememberMapToggleState": {
+                "name": "Remember Minimap State Between Areas"
+            },
+            "VisualAgony": {
+                "name": "Visual Stone of Agony"
+            },
+            "NoHUDHeartAnimation": {
+                "name": "Disable HUD Heart Animations"
+            },
+            "DrawLineupTick": {
+                "name": "Glitch Line-up Tick"
+            },
+            "DisableBlackBars": {
+                "name": "Disable Black Bar Letterboxes"
+            },
+            "DynamicWalletIcon": {
+                "name": "Dynamic Wallet Icon"
+            },
+            "AlwaysShowDungeonMinimapIcon": {
+                "name": "Always Show Dungeon Entrances"
+            },
+            "BetterAmmoRendering": {
+                "name": "Better Ammo Rendering in Pause Menu"
+            },
+            "FileSelect": {
+                "MoreInfo": {
+                    "name": "More Info"
+                },
+                "TimeFlow": {
+                    "name": "Enable Passage of Time"
+                },
+                "HideNormalQuest": {
+                    "name": "Hide Original"
+                },
+                "HideMasterQuest": {
+                    "name": "Hide Master Quest"
+                },
+                "HideRandomizerQuest": {
+                    "name": "Hide Randomizer"
+                },
+                "HideBossRushQuest": {
+                    "name": "Hide Boss Rush"
+                },
+                "HideSpeedrunQuest": {
+                    "name": "Hide Speedrun"
+                },
+                "HideSpeedrunMasterQuest": {
+                    "name": "Hide Speedrun Master Quest"
+                }
+            },
+            "RemoveSpinAttackDarkness": {
+                "name": "Remove Spin Attack Darkness"
+            },
+            "DisableLinkSpinWithGoronPot": {
+                "name": "Disable Link Spinning With Goron Pot"
+            },
+            "DisableDrawDistance": {
+                "name": "Increase Actor Draw Distance: %dx"
+            },
+            "DisableKokiriDrawDistance": {
+                "name": "Disable Kokiri Fade"
+            },
+            "WidescreenActorCulling": {
+                "name": "Widescreen Actor Culling"
+            },
+            "ExtendedCullingExcludeGlitchActors": {
+                "name": "Cull Glitch Useful Actors"
+            },
+            "DpadEquips": {
+                "name": "Equip Items on Dpad"
+            },
+            "ItemUnequip": {
+                "name": "Allow unequipping Items"
+            },
+            "AssignableTunicsAndBoots": {
+                "name": "Assignable Shields, Tunics and Boots"
+            },
+            "EquipmentCanBeRemoved": {
+                "name": "Equipment Toggle"
+            },
+            "ToggleStrength": {
+                "name": "Allow Strength Equipment to be Toggled"
+            },
+            "UnsheatheWithoutSlashing": {
+                "name": "Unsheathe Sword Without Slashing"
+            },
+            "SwordToggle": {
+                "name": "Sword Toggle Options"
+            },
+            "AskToEquip": {
+                "name": "Ask to Equip New Items"
+            },
+            "DpadNoDropOcarinaInput": {
+                "name": "Prevent Dropped Ocarina Inputs"
+            },
+            "FastOcarinaPlayback": {
+                "name": "Fast Ocarina Playback"
+            },
+            "TimeTravel": {
+                "name": "Time Travel with Song of Time"
+            },
+            "PersistentMasks": {
+                "name": "Persistent Masks"
+            },
+            "HideBunnyHood": {
+                "name": "Invisible Bunny Hood"
+            },
+            "MaskSelect": {
+                "name": "Mask Select in Inventory"
+            },
+            "RemoteBombchu": {
+                "name": "Remote Bombchu"
+            },
+            "NutsExplodeBombs": {
+                "name": "Deku Nuts Explode Bombs"
+            },
+            "RemoveExplosiveLimit": {
+                "name": "Remove Explosive Limit"
+            },
+            "StaticExplosionRadius": {
+                "name": "Static Explosion Radius"
+            },
+            "DisableFirstPersonChus": {
+                "name": "Prevent Bombchus Forcing First-Person"
+            },
+            "BetterBombchuShopping": {
+                "name": "Better Bombchu Shopping"
+            },
+            "SeparateArrows": {
+                "name": "Equip Multiple Arrows at Once"
+            },
+            "SkipArrowAnimation": {
+                "name": "Skip Magic Arrow Equip Animation"
+            },
+            "BlueFireArrows": {
+                "name": "Blue Fire Arrows##Enhancement"
+            },
+            "SunlightArrows": {
+                "name": "Sunlight Arrows##Enhancement"
+            },
+            "BowSlingshotAmmoFix": {
+                "name": "Bow as Child/Slingshot as Adult"
+            },
+            "BowReticle": {
+                "name": "Aiming Reticle for the Bow/Slingshot"
+            },
+            "BowArrowCycle": {
+                "name": "Arrow Cycle"
+            },
+            "HookshotableReticle": {
+                "name": "Targetable Hookshot Reticle"
+            },
+            "FastBoomerang": {
+                "name": "Instant Boomerang Recall"
+            },
+            "BoomerangFirstPerson": {
+                "name": "Aim Boomerang in First-Person Mode"
+            },
+            "BoomerangReticle": {
+                "name": "Aiming Reticle for Boomerang"
+            },
+            "BetterFarore": {
+                "name": "Better Farore's Wind"
+            },
+            "FastFarores": {
+                "name": "Faster Farore's Wind"
+            },
+            "RebottleBlueFire": {
+                "name": "Rebottle Blue Fire"
+            },
+            "GravediggingTourFix": {
+                "name": "Fix the Gravedigging Tour Glitch"
+            },
+            "FixDampeGoingBackwards": {
+                "name": "Fix Dampé Going Backwards"
+            },
+            "FixKokiriForestQuestState": {
+                "name": "Fix Kokiri Forest Quest State"
+            },
+            "FixFloorSwitches": {
+                "name": "Fix Raised Floor Switches"
+            },
+            "FixZoraHintDialogue": {
+                "name": "Fix Zora Hint Dialogue"
+            },
+            "FixVineFall": {
+                "name": "Fix Falling from Vine Edges"
+            },
+            "BushDropFix": {
+                "name": "Fix Bush Item Drops"
+            },
+            "FixFlexDrops": {
+                "name": "Fix Flex Drops"
+            },
+            "EnemySpawnsOverWaterboxes": {
+                "name": "Fix Enemies not Spawning Near Water"
+            },
+            "FixSawSoftlock": {
+                "name": "Fix Poacher's Saw Softlock"
+            },
+            "AnubisFix": {
+                "name": "Fix Anubis Fireballs"
+            },
+            "GCDoorsAfterFireFix": {
+                "name": "Fix Goron City Doors After Fire Temple"
+            },
+            "MQWaterLockFix": {
+                "name": "Fix MQ Water 1F Lock"
+            },
+            "DekuNutUpgradeFix": {
+                "name": "Fix Deku Nut Upgrade"
+            },
+            "CrouchStabHammerFix": {
+                "name": "Fix Megaton Hammer Crouch Stab"
+            },
+            "CrouchStabFix": {
+                "name": "Remove Power Crouch Stab"
+            },
+            "FixBrokenGiantsKnife": {
+                "name": "Fix Broken Giant's Knife Bug"
+            },
+            "FixCameraDrift": {
+                "name": "Fix Camera Drift"
+            },
+            "FixCameraSwing": {
+                "name": "Fix Camera Swing"
+            },
+            "FixHangingLedgeSwingRate": {
+                "name": "Fix Hanging Ledge Swing Rate"
+            },
+            "FixMenuLR": {
+                "name": "Fix L&R Pause Menu"
+            },
+            "FixDungeonMinimapIcon": {
+                "name": "Fix Dungeon Entrances"
+            },
+            "TwoHandedIdle": {
+                "name": "Fix Two-Handed Idle Animations"
+            },
+            "NaviTextFix": {
+                "name": "Fix Navi Text HUD Position"
+            },
+            "GerudoWarriorClothingFix": {
+                "name": "Fix Gerudo Warrior's Clothing Colors"
+            },
+            "FixTexturesOOB": {
+                "name": "Fix Out of Bounds Textures"
+            },
+            "FixEyesOpenWhileSleeping": {
+                "name": "Fix Link's Eyes Open while Sleeping"
+            },
+            "FixHammerHand": {
+                "name": "Fix Hand Holding Hammer"
+            },
+            "SceneSpecificDirtPathFix": {
+                "name": "Fix Vanishing Paths"
+            },
+            "SilverRupeeJingleExtend": {
+                "name": "Fix Missing Jingle after 5 Silver Rupees"
+            },
+            "FixDaruniaDanceSpeed": {
+                "name": "Fix Darunia Dancing too Fast"
+            },
+            "CreditsFix": {
+                "name": "Fix Credits Timing (PAL)"
+            },
+            "RedGanonBlood": {
+                "name": "Red Ganon Blood"
+            },
+            "GSCutscene": {
+                "name": "Restore Old Gold Skulltula Cutscene"
+            },
+            "PulsateBossIcon": {
+                "name": "Pulsate Boss Icon"
+            },
+            "SariaGestureFriendsForever": {
+                "name": "Saria's Friends Forever Gesture"
+            },
+            "HoverFishing": {
+                "name": "Fish while Hovering"
+            },
+            "N64WeirdFrames": {
+                "name": "N64 Weird Frames"
+            },
+            "BombchusOOB": {
+                "name": "Bombchus Out of Bounds"
+            },
+            "QuickPutaway": {
+                "name": "Quick Putaway"
+            },
+            "QuickBongoKill": {
+                "name": "Quick Bongo Kill"
+            },
+            "EarlyEyeballFrog": {
+                "name": "1.0 King Zora"
+            },
+            "ChildHookshotSoftlock": {
+                "name": "Child Hookshot Softlock"
+            },
+            "GetItemManipulation": {
+                "name": "Get Item Manipulation"
+            },
+            "NGCKaleidoSwitcher": {
+                "name": "Fix L&Z Page Switch in Pause Menu"
+            },
+            "WideShutterDoorRange": {
+                "name": "Wide Door Ranges"
+            },
+            "GraveHoles": {
+                "name": "Grave Hole Jumps"
+            },
+            "PermanentHeartLoss": {
+                "name": "Permanent Heart Loss"
+            },
+            "DamageMult": {
+                "name": "Damage Multiplier"
+            },
+            "FallDamageMult": {
+                "name": "Fall Damage Multiplier"
+            },
+            "VoidDamageMult": {
+                "name": "Void Damage Multiplier"
+            },
+            "BonkDamageMult": {
+                "name": "Bonk Damage Multiplier"
+            },
+            "FullHealthSpawn": {
+                "name": "Spawn with Full Health"
+            },
+            "NoHeartDrops": {
+                "name": "No Heart Drops"
+            },
+            "NoRandomDrops": {
+                "name": "No Random Drops"
+            },
+            "EnableBombchuDrops": {
+                "name": "Enable Bombchu Drops"
+            },
+            "TreesDropSticks": {
+                "name": "Trees Drop Sticks"
+            },
+            "DampeDropRate": {
+                "name": "Dampe Drop Rate"
+            },
+            "DeleteFileOnDeath": {
+                "name": "Delete File on Death"
+            },
+            "SwitchTimerMultiplier": {
+                "name": "Switch Timer Multiplier"
+            },
+            "HazardTimerMin": {
+                "name": "Minimum Heat/Water Timer: %d seconds"
+            },
+            "GoronPot": {
+                "name": "Always Win Goron Pot"
+            },
+            "DampeWin": {
+                "name": "Always Win Dampe Digging Game"
+            },
+            "AllDogsRichard": {
+                "name": "All Dogs are Richard"
+            },
+            "CuccoStayDurationMult": {
+                "name": "Cuccos Stay Put Multiplier: %dx"
+            },
+            "CuccosToReturn": {
+                "name": "Cuccos Needed By Anju: %d"
+            },
+            "NayrusLoveDuration": {
+                "name": "Nayru's Love Duration: %d seconds"
+            },
+            "HyperBosses": {
+                "name": "Hyper Bosses"
+            },
+            "HyperEnemies": {
+                "name": "Hyper Enemies"
+            },
+            "LeeverSpawnRate": {
+                "name": "Leever Spawn Rate: %d seconds"
+            },
+            "CustomizeShootingGallery": {
+                "name": "Customize Behavior##Shooting"
+            },
+            "InstantShootingGalleryWin": {
+                "name": "Instant Win"
+            },
+            "ConstantAdultGallery": {
+                "name": "No Rupee Randomization"
+            },
+            "ShootingGalleryAmmoChild": {
+                "name": "Child Starting Ammunition: %d seeds"
+            },
+            "ShootingGalleryAmmoAdult": {
+                "name": "Adult Starting Ammunition: %d arrows"
+            },
+            "CustomizeBombchuBowling": {
+                "name": "Customize Behavior##Bowling"
+            },
+            "BombchuBowlingNoSmallCucco": {
+                "name": "Remove Small Cucco"
+            },
+            "BombchuBowlingNoBigCucco": {
+                "name": "Remove Big Cucco"
+            },
+            "BombchuBowlingAmmo": {
+                "name": "Bombchu Count: %d bombchus"
+            },
+            "BombchuBowlingFirstPrize": {
+                "name": "First Prize"
+            },
+            "CustomizeHorsebackArchery": {
+                "name": "Customize Behavior##HBA"
+            },
+            "InstantHorsebackArcheryWin": {
+                "name": "Instant Win##HBA"
+            },
+            "HorsebackArcheryAlwaysScore": {
+                "name": "Always Score 100##HBA"
+            },
+            "HorsebackArcheryAmmo": {
+                "name": "Arrow Count"
+            },
+            "CustomizeFrogsOcarinaGame": {
+                "name": "Customize Behavior##Frogs"
+            },
+            "InstantFrogsGameWin": {
+                "name": "Instant Win##Frogs"
+            },
+            "FrogsUnlimitedFailTime": {
+                "name": "Unlimited Playback Time##Frogs"
+            },
+            "FrogsModifyFailTime": {
+                "name": "Modify Note Timer: %dx"
+            },
+            "CustomizeOcarinaGame": {
+                "name": "Customize Behavior##LostWoods"
+            },
+            "InstantOcarinaGameWin": {
+                "name": "Instant Win##LostWoods"
+            },
+            "OcarinaUnlimitedFailTime": {
+                "name": "Unlimited Playback Time##LostWoods"
+            },
+            "OcarinaGame": {
+                "NoteSpeed": {
+                    "name": "Note Play Speed: %dx"
+                },
+                "StartingNotes": {
+                    "name": "Number of Starting Notes: %d notes"
+                },
+                "RoundOneNotes": {
+                    "name": "Round One Notes: %d notes"
+                },
+                "RoundTwoNotes": {
+                    "name": "Round Two Notes: %d notes"
+                },
+                "RoundThreeNotes": {
+                    "name": "Round Three Notes: %d notes"
+                }
+            },
+            "SkipAmyPuzzle": {
+                "name": "Solve Amy's Puzzle"
+            },
+            "IngoRaceOnce": {
+                "name": "Number of Races"
+            },
+            "DivingGame": {
+                "TimeLimit": {
+                    "name": "Time Limit: %d seconds"
+                }
+            },
+            "CustomizeFishing": {
+                "name": "Customize Behavior##Fishing"
+            },
+            "InstantFishing": {
+                "name": "Instant Fishing"
+            },
+            "GuaranteeFishingBite": {
+                "name": "Guarantee Bite"
+            },
+            "FishNeverEscape": {
+                "name": "Fish never Escape"
+            },
+            "LoachesAlwaysAppear": {
+                "name": "Loaches always Appear"
+            },
+            "SkipKeepConfirmation": {
+                "name": "Skip Keep Confirmation"
+            },
+            "AllHyruleLoaches": {
+                "name": "All Fish are Hyrule Loaches"
+            },
+            "MinimumFishWeightChild": {
+                "name": "Child Minimum Weight: %d lbs"
+            },
+            "MinimumFishWeightAdult": {
+                "name": "Adult Minimum Weight: %d lbs"
+            },
+            "FishingBlankB": {
+                "name": "Allow fishing with blank B"
+            },
+            "DampeBothPrizes": {
+                "name": "Dampe's Race"
+            },
+            "HorsebackArcheryBothPrizes": {
+                "name": "Horseback Archery"
+            },
+            "BounceOffWalls": {
+                "name": "Bounce off Walls"
+            },
+            "MirroredWorldMode": {
+                "name": "Mirrored World"
+            },
+            "IvanCoopModeEnabled": {
+                "name": "Ivan the Fairy (Coop Mode)"
+            },
+            "DogFollowsEverywhere": {
+                "name": "Dogs Follow You Everywhere"
+            },
+            "RupeeDash": {
+                "name": "Rupee Dash Mode"
+            },
+            "RupeeDashScaling": {
+                "name": "Rupee Dash Wallet Scaling"
+            },
+            "RupeeDashInterval": {
+                "name": "Rupee Dash Interval: %d seconds"
+            },
+            "ShadowTag": {
+                "name": "Shadow Tag Mode"
+            },
+            "HurtContainer": {
+                "name": "Hurt Container Mode"
+            },
+            "ExtraTraps": {
+                "Enabled": {
+                    "name": "Additional Traps"
+                },
+                "WeightedTraps": {
+                    "name": "Weighted Traps"
+                }
+            },
+            "GuardVision": {
+                "name": "Enable Visual Guard Vision"
+            },
+            "AdultMasks": {
+                "name": "Masks Equippable as Adult"
+            },
+            "MMBunnyHood": {
+                "name": "Bunny Hood Effect"
+            }
+        },
+        "gCheats": {
+            "InfiniteMoney": {
+                "name": "Money"
+            },
+            "InfiniteHealth": {
+                "name": "Health"
+            },
+            "InfiniteAmmo": {
+                "name": "Ammo"
+            },
+            "InfiniteMagic": {
+                "name": "Magic"
+            },
+            "InfiniteNayru": {
+                "name": "Nayru's Love"
+            },
+            "InfiniteEponaBoost": {
+                "name": "Epona Boost"
+            },
+            "TimelessEquipment": {
+                "name": "Timeless Equipment"
+            },
+            "NoRestrictItems": {
+                "name": "Unrestricted Items"
+            },
+            "SuperTunic": {
+                "name": "Super Tunic"
+            },
+            "FireproofDekuShield": {
+                "name": "Fireproof Deku Shield"
+            },
+            "ShieldTwoHanded": {
+                "name": "Shield with Two-Handed Weapons"
+            },
+            "DekuStick": {
+                "name": "Deku Sticks:"
+            },
+            "BombTimerMultiplier": {
+                "name": "Bomb Timer Multiplier: %.2fx"
+            },
+            "HookshotEverything": {
+                "name": "Hookshot Everything"
+            },
+            "HookshotReachMultiplier": {
+                "name": "Hookshot Reach Multiplier: %.2fx"
+            },
+            "NoClip": {
+                "name": "No Clip"
+            },
+            "ClimbEverything": {
+                "name": "Climb Everything"
+            },
+            "MoonJumpOnL": {
+                "name": "Moon Jump on L"
+            },
+            "NoRedeadFreeze": {
+                "name": "No ReDead/Gibdo Freeze"
+            },
+            "NoKeeseGuayTarget": {
+                "name": "Keese/Guay don't Target You"
+            },
+            "DisableSandstorm": {
+                "name": "Disable Haunted Wasteland Sandstorm"
+            },
+            "GSTargetable": {
+                "name": "Targetable Gold Skulltula"
+            },
+            "EasyFrameAdvance": {
+                "name": "Easy Frame Advancing with Pause"
+            },
+            "EasyISG": {
+                "name": "Easy ISG"
+            },
+            "EasyQPA": {
+                "name": "Easy QPA"
+            },
+            "DropsDontDie": {
+                "name": "Drops Don't Despawn"
+            },
+            "NoFishDespawn": {
+                "name": "Fish don't Despawn"
+            },
+            "NoBugsDespawn": {
+                "name": "Bugs don't Despawn"
+            },
+            "FreezeTime": {
+                "name": "Freeze Time"
+            },
+            "TimeSync": {
+                "name": "Time Sync"
+            },
+            "SpeedModifier": {
+                "SpeedToggle": {
+                    "name": "Toggle modifier instead of holding"
+                },
+                "DoesntChangeJump": {
+                    "name": "Don't affect jump distance/velocity"
+                },
+                "Value": {
+                    "name": "Multiplier:"
+                },
+                "Btn": {
+                    "name": "Button Combination:"
+                }
+            },
+            "SaveStatePromise": {
+                "name": "I promise I have read the warning"
+            },
+            "EnableBetaQuest": {
+                "name": "Enable Beta Quest"
+            },
+            "BetaQuestWorld": {
+                "name": "Beta Quest World: %d"
+            }
         }
     },
     "randomizer": {
