@@ -535,7 +535,7 @@ static bool HasExpressionChildren(ExpressionTable::ExpressionRow& row) {
             }
         }
     } else if (row.Expression && !dynamic_cast<const ConditionExpression*>(row.Expression) &&
-               !row.Expression->GetChildren().empty()) {
+               !dynamic_cast<const InvokeExpression*>(row.Expression) && !row.Expression->GetChildren().empty()) {
         return true;
     }
     return !row.ConditionBodies.empty();
@@ -554,13 +554,15 @@ static void DrawExpressionRow(const LogicTrackerNode& node, const ExpressionTabl
 static void DrawExpressionChildren(const LogicTrackerNode& node, const ExpressionTable& table,
                                    ExpressionTable::ExpressionRow& row, int level, size_t startColorIndex) {
     EnsureExpressionChildren(row);
-    for (size_t i = 0; i < row.Children.size(); ++i) {
-        auto& child = row.Children[i];
-        const auto childColorIndex = row.Expression->GetChildColorIndex(i, startColorIndex);
-        if (dynamic_cast<const ParameterExpression*>(row.Expression)) {
-            DrawExpressionChildren(node, table, child, level, childColorIndex);
-        } else {
-            DrawExpressionRow(node, table, child, level, childColorIndex);
+    if (!dynamic_cast<const InvokeExpression*>(row.Expression)) {
+        for (size_t i = 0; i < row.Children.size(); ++i) {
+            auto& child = row.Children[i];
+            const auto childColorIndex = row.Expression->GetChildColorIndex(i, startColorIndex);
+            if (dynamic_cast<const ParameterExpression*>(row.Expression)) {
+                DrawExpressionChildren(node, table, child, level, childColorIndex);
+            } else {
+                DrawExpressionRow(node, table, child, level, childColorIndex);
+            }
         }
     }
     for (auto& body : row.ConditionBodies) {
