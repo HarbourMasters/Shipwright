@@ -1,4 +1,5 @@
 #include "SohMenu.h"
+#include "soh/Network/Discord/DiscordRichPresence.h"
 #include "soh/Notification/Notification.h"
 #include "soh/Enhancements/enhancementTypes.h"
 #include "SohModals.h"
@@ -191,6 +192,14 @@ void SohMenu::AddMenuSettings() {
         .RaceDisable(false)
         .Options(CheckboxOptions().Tooltip(
             "Search input box gets autofocus when visible. Does not affect using other widgets."));
+#if defined(_WIN32) || defined(__linux__) || defined(__APPLE__)
+    AddWidget(path, "Discord Rich Presence", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_SETTING("DiscordRichPresence"))
+        .RaceDisable(false)
+        .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); })
+        .Options(CheckboxOptions().Tooltip(
+            "Displays your game activity on Discord. It shows your current game mode, location and Anchor activity."));
+#endif
     AddWidget(path, "Reset Button Combination:", WIDGET_CVAR_BTN_SELECTOR)
         .CVar("gSettings.ResetBtn")
         .Options(BtnSelectorOptions().DefaultValue(BTN_CUSTOM_MODIFIER2));
