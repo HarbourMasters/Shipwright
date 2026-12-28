@@ -1,0 +1,551 @@
+region RR_SHADOW_TEMPLE_MQ_BEGINNING {
+    name: "Shadow Temple MQ Beginning"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_ENTRYWAY:        (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                          (can_use(RG_HOVER_BOOTS) or can_use(RG_HOOKSHOT))
+        RR_SHADOW_TEMPLE_MQ_SPINNER_ROOM: can_use(RG_HOVER_BOOTS) or can_use(RG_HOOKSHOT)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_SPINNER_ROOM {
+    name: "Shadow Temple MQ Spinner Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_ENTRYWAY:                  always
+        RR_SHADOW_TEMPLE_MQ_FIRST_BEAMOS:           any_age(has(RG_POWER_BRACELET) and
+                                                            (can_use(RG_HOVER_BOOTS) or
+                                                             (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)))) and
+                                                    (can_use(RG_HOVER_BOOTS) or (is_adult() and bunny_hood()) or can_megajump() or
+                                                     any_age(can_use(RG_FIRE_ARROWS)) or
+                                                     (trick(RT_DAMAGE_BOOST_SIMPLE) and can_use(RG_BOMBCHU_5) and take_damage(DAMAGE_NO_FAIRY) and
+                                                      can_standing_shield()) or
+                                                     (trick(RT_SHADOW_MQ_GAP) and can_use(RG_LONGSHOT) and can_jumpslash_except_hammer()))
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_START: any_age(has_explosives()) and small_keys(SCENE_SHADOW_TEMPLE, 6) and
+                                                    (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH))
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_START {
+    name: "Shadow Temple MQ Whispering Walls Start"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_SPINNER_ROOM:          always
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_SIDE: trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_END:  (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                                   (is_child() or can_use(RG_SONG_OF_TIME))
+    }
+}
+
+# shares RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_START area with pots, but handles lens access for reaching door at start
+region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_SIDE {
+    name: "Shadow Temple MQ Whispering Walls Side"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_START:     trick(RT_LENS_SHADOW) or can_use(RG_LENS_OF_TRUTH)
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_SIDE_ROOM: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_END {
+    name: "Shadow Temple MQ Whispering Walls End"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_START:     (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                                        (is_child() or can_use(RG_SONG_OF_TIME))
+        # There's a shared flag tied to some glass here. eye target here and killing an enemy group later in the dungeon toggles. I'm building the logic as "intended", assuming the switch needs flipping
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_DEAD_HAND: can_hit_eye_targets()
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_SIDE_ROOM {
+    name: "Shadow Temple MQ Whispering Walls Side Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_SIDE: any_age(can_kill(RE_REDEAD))
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_DEAD_HAND {
+    name: "Shadow Temple MQ Whispering Walls Dead Hand"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_END: any_age(can_kill(RE_DEAD_HAND))
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_FIRST_BEAMOS {
+    name: "Shadow Temple MQ First Beamos"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_SPINNER_ROOM:           trick(RT_VISIBLE_COLLISION) and
+                                                    (can_use(RG_HOVER_BOOTS) or has_fire_source() or (is_adult() and bunny_hood()))
+        RR_SHADOW_TEMPLE_MQ_B2_GIBDO_ROOM:          always
+        RR_SHADOW_TEMPLE_MQ_B2_TO_B3_CORRIDOR_B2:   has_explosives() and small_keys(SCENE_SHADOW_TEMPLE, 2)
+        RR_SHADOW_TEMPLE_MQ_B2_SPINNING_BLADE_ROOM: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_B2_GIBDO_ROOM {
+    name: "Shadow Temple MQ B2 Gibdo Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FIRST_BEAMOS: any_age(can_kill(RE_GIBDO))
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_B2_SPINNING_BLADE_ROOM {
+    name: "Shadow Temple MQ B2 Spinning Blade Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_SHADOW_SILVER_BLADES: can_kill(RE_BIG_SKULLTULA) and
+                                    (can_use(RG_HOOKSHOT) or (can_megajump() and effective_health() > 12) or
+                                     (is_adult() and (can_use(RG_HOVER_BOOTS) or can_ground_jump() or bunny_hood())))
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FIRST_BEAMOS:  silver_puzzle_complete(RG_SHADOW_SILVER_BLADES)
+        RR_SHADOW_TEMPLE_MQ_SHORTCUT_PATH: can_pass(RE_BIG_SKULLTULA)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_SHORTCUT_PATH {
+    name: "Shadow Temple MQ Shortcut Path"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_B2_SPINNING_BLADE_ROOM: can_pass(RE_BIG_SKULLTULA)
+        RR_SHADOW_TEMPLE_MQ_DOCK:                   flag(LOGIC_SHADOW_SHORTCUT_BLOCK)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_B2_TO_B3_CORRIDOR_B2 {
+    name: "Shadow Temple MQ B2 to B3 Corridor B2"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FIRST_BEAMOS:   small_keys(SCENE_SHADOW_TEMPLE, 2)
+        RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_B2_TO_B3_CORRIDOR_B3 {
+    name: "Shadow Temple MQ B2 to B3 Corridor B3"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_B2_TO_B3_CORRIDOR_B3: can_use(RG_HOOKSHOT)
+        RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT:       always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT {
+    name: "Shadow Temple MQ Upper Huge Pit"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_SHADOW_MQ_PIT_STAIRS: has_fire_source() and (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH))
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT_DOOR_LEDGE: trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)
+        RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT:            flag(LOGIC_SHADOW_MQ_PIT_STAIRS) or trick(RT_SHADOW_MQ_HUGE_PIT) or bunny_hovers() or
+                                                       can_megajump() or can_recoil_hover(RECOIL_HAMMER)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT_DOOR_LEDGE {
+    name: "Shadow Temple MQ Upper Huge Pit Door Ledge"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT:        trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)
+        RR_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_ROOM: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_ROOM {
+    name: "Shadow Temple MQ Invisible Blades Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_SHADOW_MQ_SILVER_INVISIBLE_BLADES: (can_use(RG_SONG_OF_TIME) or
+                                                  (trick(RT_SHADOW_MQ_INVISIBLE_BLADES) and effective_health() > 8)) and
+                                                 (trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or
+                                                  can_use(RG_LENS_OF_TRUTH))
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT {
+    name: "Shadow Temple MQ Lower Huge Pit"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_SHADOW_SILVER_PIT: can_use(RG_LONGSHOT)
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_B2_TO_B3_CORRIDOR_B3:      can_use(RG_LONGSHOT)
+        RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT:            flag(LOGIC_SHADOW_MQ_PIT_STAIRS)
+        RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT_DOOR_LEDGE: (can_use(RG_HOVER_BOOTS) or (is_adult() and bunny_hood())) and
+                                                       (trick(RT_LENS_SHADOW_MQ_PLATFORM) or can_use(RG_LENS_OF_TRUTH))
+        RR_SHADOW_TEMPLE_MQ_STONE_UMBRELLA_ROOM:       any_age(can_jumpslash() or has_explosives() or can_use(RG_GIANTS_KNIFE) or
+                                                               (trick(RT_ITEM_EXTENSION) and (can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT))))
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT_DOOR_LEDGE {
+    name: "Shadow Temple MQ Lower Huge Pit Door Ledge"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT:      can_use(RG_HOVER_BOOTS) and
+                                                 (trick(RT_LENS_SHADOW_MQ_PLATFORM) or can_use(RG_LENS_OF_TRUTH)) and
+                                                 (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH))
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_S_DOOR: small_keys(SCENE_SHADOW_TEMPLE, 3)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_STONE_UMBRELLA_ROOM {
+    name: "Shadow Temple MQ Stone Umbrella Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT:       any_age(trick(RT_VISIBLE_COLLISION) or can_hit_switch())
+        # Assuming the known setup for RT_SHADOW_UMBRELLA, probably possible without sword + shield
+        RR_SHADOW_TEMPLE_MQ_UPPER_STONE_UMBRELLA: trick(RT_SHADOW_UMBRELLA_CLIP) or
+                                                  (trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY)) or
+                                                  (is_adult() and
+                                                   (has(RG_GORONS_BRACELET) or
+                                                    (trick(RT_SHADOW_UMBRELLA_HOVER) and can_use(RG_HOVER_BOOTS) and
+                                                     can_standing_shield() and can_use(RG_MASTER_SWORD))))
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_UPPER_STONE_UMBRELLA {
+    name: "Shadow Temple MQ Upper Stone Umbrella"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_STONE_UMBRELLA_ROOM: always
+    }
+}
+
+# For this room, logic assumes you can either take damage, wear passive spike resistance (Goron tunic or hovers) or see the spikes to navigate across the floor
+# As this only matters with 1 heart/OHKO logic, which is already a trick-level setting, using Hook and Longshot to reach rupees without moving is allowed
+region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_S_DOOR {
+    name: "Shadow Temple MQ Floor Spikes South Door"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT:         small_keys(SCENE_SHADOW_TEMPLE, 3)
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM:      trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
+                                                    can_use(RG_GORON_TUNIC) or take_damage()
+        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES) and
+                                                    (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_use(RG_LONGSHOT)
+    }
+}
+
+# Assumes logic for navigating around spikes is checked on entry
+region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM {
+    name: "Shadow Temple MQ Floor Spikes Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        # Events                                //(lens or trick) & (adult & hookshot) or longshot is always required for rupees below hookshot targets and the corner platform.
+        LOGIC_SHADOW_SILVER_SPIKES: (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                    can_use(is_adult() ? RG_LONGSHOT : RG_HOOKSHOT) and
+                                    (can_use(RG_LONGSHOT) or
+                                     ((any_age(can_kill(RE_REDEAD)) or can_middair_ground_jump()) and
+                                      (can_jumpslash() or can_use(RG_HOVER_BOOTS) or bunny_hood()))) and
+                                    (take_damage() or can_use(RG_HOVER_BOOTS) or can_use(RG_GORON_TUNIC))
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_S_DOOR:    always
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_W_DOOR:    always
+        RR_SHADOW_TEMPLE_MQ_SPIKES_CORNER_PLATFORM: (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                                    (can_use(RG_HOOKSHOT) or (is_adult() and can_middair_ground_jump()))
+        # if we have silvers, we can just hookshot (as adult) or longshot onto the platforms...
+        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: (silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES) and can_use(is_adult() ? RG_HOOKSHOT : RG_LONGSHOT))
+        # otherwise we have to use the hidden target and if we don't have longshot, spawn the chest. even if the glass platforms have spawned, this logic includes the above logic
+        RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM:   (((trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                                      can_use(is_adult() and any_age(can_kill(RE_REDEAD)) ? RG_HOOKSHOT : RG_LONGSHOT)) and
+                                                     (can_use(RG_HOVER_BOOTS) or (is_adult() and can_jumpslash()))) or
+                                                    ((trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and is_adult() and
+                                                     can_middair_ground_jump())
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_W_DOOR {
+    name: "Shadow Temple MQ Floor Spikes West Door"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM:      trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
+                                                    can_use(RG_GORON_TUNIC) or take_damage()
+        RR_SHADOW_TEMPLE_MQ_STALFOS_ROOM:           silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES)
+        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES) and can_use(RG_LONGSHOT)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_SPIKES_CORNER_PLATFORM {
+    name: "Shadow Temple MQ Spikes Corner Platform"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM:    trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
+                                                  can_use(RG_GORON_TUNIC) or take_damage()
+        RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM: can_megajump() or can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or can_use(RG_LONGSHOT)
+    }
+}
+
+# Assumes SHADOW_SPIKES_SILVER is checked on entry
+region RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS {
+    name: "Shadow Temple MQ Spikes Glass Platforms"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM:    trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
+                                                  can_use(RG_GORON_TUNIC) or take_damage()
+        RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM: can_use(RG_HOVER_BOOTS) or (is_adult() and can_jumpslash()) or bunny_hood()
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM {
+    name: "Shadow Temple MQ Spikes Door Platform"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        # (lens or trick) & (adult & hookshot) or longshot is always required for rupees below hookshot targets and lens for the corner platform.
+        LOGIC_SHADOW_SILVER_SPIKES: (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                    can_use(is_adult() ? RG_LONGSHOT : RG_HOOKSHOT) and
+                                    (can_use(RG_LONGSHOT) or can_jumpslash() or can_use(RG_HOVER_BOOTS) or
+                                     bunny_hood()) and (take_damage() or can_use(RG_HOVER_BOOTS) or can_use(RG_GORON_TUNIC))
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM:      trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
+                                                    can_use(RG_GORON_TUNIC) or take_damage()
+        RR_SHADOW_TEMPLE_MQ_SPIKES_CORNER_PLATFORM: (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                                    (can_use(RG_HOVER_BOOTS) or can_megajump())
+        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES) and
+                                                    (can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or bunny_hood())
+        RR_SHADOW_TEMPLE_MQ_UPPER_WIND_TUNNEL:      small_keys(SCENE_SHADOW_TEMPLE, 4)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_STALFOS_ROOM {
+    name: "Shadow Temple MQ Stalfos Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM: any_age(can_kill(RE_STALFOS, ED_CLOSE, true, 2))
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_UPPER_WIND_TUNNEL {
+    name: "Shadow Temple MQ Upper Wind Tunnel"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM: small_keys(SCENE_SHADOW_TEMPLE, 4)
+        RR_SHADOW_TEMPLE_MQ_LOWER_WIND_TUNNEL:    ((can_use(RG_HOVER_BOOTS) or bunny_hood()) and can_pass(RE_BIG_SKULLTULA)) or
+                                                  can_use(RG_HOOKSHOT)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_LOWER_WIND_TUNNEL {
+    name: "Shadow Temple MQ Lower Wind Tunnel"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_UPPER_WIND_TUNNEL:  can_use(RG_HOOKSHOT)
+        RR_SHADOW_TEMPLE_MQ_WIND_HINT_ROOM:     always
+        RR_SHADOW_TEMPLE_MQ_WIND_TUNNEL_ALCOVE: trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_WIND_HINT_ROOM {
+    name: "Shadow Temple MQ Wind Hint Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_LOWER_WIND_TUNNEL: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_WIND_TUNNEL_ALCOVE {
+    name: "Shadow Temple MQ Wind Tunnel Alcove"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        # child can make it using the wind strat
+        RR_SHADOW_TEMPLE_MQ_LOWER_WIND_TUNNEL: trick(RT_SHADOW_MQ_WINDY_WALKWAY) or can_use(RG_HOVER_BOOTS) or bunny_hood()
+        RR_SHADOW_TEMPLE_MQ_B4_GIBDO_ROOM:     always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_B4_GIBDO_ROOM {
+    name: "Shadow Temple MQ B4 Gibdo Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_NUT_ACCESS: can_break_pots()
+    }
+
+    exits {
+        # child can make it using the wind strat
+        RR_SHADOW_TEMPLE_MQ_WIND_TUNNEL_ALCOVE: always
+        RR_SHADOW_TEMPLE_MQ_DOCK:               small_keys(SCENE_SHADOW_TEMPLE, 5)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_DOCK {
+    name: "Shadow Temple MQ Dock"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_SHADOW_SHORTCUT_BLOCK: has(RG_GORONS_BRACELET)
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_SHORTCUT_PATH: flag(LOGIC_SHADOW_SHORTCUT_BLOCK) and has(RG_CLIMB)
+        RR_SHADOW_TEMPLE_MQ_B4_GIBDO_ROOM: small_keys(SCENE_SHADOW_TEMPLE, 5)
+        RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT:   ((is_adult() and
+                                             ((has(RG_GORONS_BRACELET) and has(RG_CLIMB)) or trick(RT_UNINTUITIVE_JUMPS))) or
+                                            can_use(RG_HOOKSHOT)) and can_use(RG_ZELDAS_LULLABY)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT {
+    name: "Shadow Temple MQ Beyond Boat"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_SHADOW_BRIDGE_BEYOND_BOAT_LOWERED: can_use(RG_FAIRY_BOW) or (trick(RT_SHADOW_STATUE) and can_use(RG_BOMBCHU_5))
+    }
+
+    exits {
+        # a less precise recoil off the broken statue into a jumpslash works.
+        RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM:   flag(LOGIC_SHADOW_BRIDGE_BEYOND_BOAT_LOWERED) or can_melee_recoil_hover(RECOIL_HAMMER_AND_SHIELD) or
+                                            can_bunny_mega_jumpslash() or
+                                            (flag(LOGIC_SHADOW_MQ_SWITCH_ACROSS_CHASM) and can_use(RG_LONGSHOT))
+        RR_SHADOW_TEMPLE_MQ_INVISIBLE_MAZE: flag(LOGIC_SHADOW_MQ_SWITCH_ACROSS_CHASM)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM {
+    name: "Shadow Temple MQ Across Chasm"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_SHADOW_BRIDGE_BEYOND_BOAT_LOWERED: can_detonate_upright_bomb_flower()
+        LOGIC_SHADOW_MQ_EYE_SWITCH_ACROSS_CHASM: can_hit_eye_targets() and (can_use(RG_SONG_OF_TIME) or trick(RT_ITEM_EXTENSION))
+    }
+
+    exits {
+        # child can use the statue with hovers, but needs to run around the side so it's unintuitive
+        RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT:   (flag(LOGIC_SHADOW_BRIDGE_BEYOND_BOAT_LOWERED) and
+                                            (is_adult() or
+                                             (trick(RT_SHADOW_BUNNY_STATUE) and bunny_hood() and can_jumpslash()))) or
+                                           can_melee_recoil_hover(RECOIL_HAMMER)
+        RR_SHADOW_TEMPLE_MQ_CHASM_SWITCH:  flag(LOGIC_SHADOW_MQ_EYE_SWITCH_ACROSS_CHASM) and can_use(RG_LONGSHOT)
+        RR_SHADOW_TEMPLE_MQ_PRE_BOSS_ROOM: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_CHASM_SWITCH {
+    name: "Shadow Temple MQ Chasm Switch"
+    scene: SCENE_SHADOW_TEMPLE
+
+    events {
+        LOGIC_SHADOW_MQ_SWITCH_ACROSS_CHASM: always
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT:  (can_megajump(true) or (can_jumpslash() and can_megajump())) or
+                                          can_recoil_hover(RECOIL_HAMMER)
+        RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_PRE_BOSS_ROOM {
+    name: "Shadow Temple MQ Pre Boss Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM: always
+        # child can make this jump with bunny, and it's not hard, but it's too inconsistent for unintuitive
+        RR_SHADOW_TEMPLE_MQ_BOSS_DOOR:    (can_use(RG_HOVER_BOOTS) or (bunny_hood() and is_adult())) and
+                                          (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH))
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_BOSS_DOOR {
+    name: "Shadow Temple MQ Boss Door"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_PRE_BOSS_ROOM: (can_use(RG_HOVER_BOOTS) or (bunny_hood() and is_adult())) and
+                                           (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH))
+        RR_SHADOW_TEMPLE_BOSS_ENTRYWAY:    always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_INVISIBLE_MAZE {
+    name: "Shadow Temple MQ Invisible Maze"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT:      always
+        RR_SHADOW_TEMPLE_MQ_X_CROSS:          always
+        RR_SHADOW_TEMPLE_MQ_THREE_SKULL_JARS: always
+        RR_SHADOW_TEMPLE_MQ_SPIKE_WALLS_ROOM: small_keys(SCENE_SHADOW_TEMPLE, 6)
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_X_CROSS {
+    name: "Shadow Temple MQ X-Cross"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_INVISIBLE_MAZE: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_THREE_SKULL_JARS {
+    name: "Shadow Temple MQ Three Skull Jars"
+    scene: SCENE_SHADOW_TEMPLE
+
+    locations {
+        RC_SHADOW_TEMPLE_MQ_FREESTANDING_KEY: always
+    }
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_INVISIBLE_MAZE: always
+    }
+}
+
+region RR_SHADOW_TEMPLE_MQ_SPIKE_WALLS_ROOM {
+    name: "Shadow Temple MQ Spike Walls Room"
+    scene: SCENE_SHADOW_TEMPLE
+
+    exits {
+        RR_SHADOW_TEMPLE_MQ_INVISIBLE_MAZE: small_keys(SCENE_SHADOW_TEMPLE, 6) and (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH))
+    }
+}

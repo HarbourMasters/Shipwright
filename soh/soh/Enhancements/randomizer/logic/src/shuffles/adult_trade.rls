@@ -1,0 +1,54 @@
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_SUMMIT {
+    locations {
+        RC_DMT_TRADE_BROKEN_SWORD: is_adult() and can_use(RG_BROKEN_SWORD)
+        RC_DMT_TRADE_EYEDROPS:     is_adult() and can_use(RG_EYEDROPS)
+    }
+}
+
+# overworld/gerudo_valley
+
+extend region RR_GV_FORTRESS_SIDE {
+    locations {
+        RC_GV_TRADE_SAW: is_adult() and can_use(RG_POACHERS_SAW)
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAKARIKO_VILLAGE {
+    locations {
+        RC_KAK_TRADE_POCKET_CUCCO: is_adult() and at_day() and (can_use(RG_POCKET_EGG) and flag(LOGIC_WAKE_UP_ADULT_TALON))
+    }
+}
+
+extend region RR_KAK_ODD_POTION_BUILDING {
+    locations {
+        RC_KAK_TRADE_ODD_MUSHROOM: is_adult() and can_use(RG_ODD_MUSHROOM)
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LH_LAB {
+    locations {
+        RC_LH_TRADE_FROG: is_adult() and can_use(RG_EYEBALL_FROG)
+    }
+}
+
+# overworld/lost_woods
+extend region RR_THE_LOST_WOODS {
+    locations {
+        RC_LW_TRADE_COJIRO:     is_adult() and can_use(RG_COJIRO)
+        RC_LW_TRADE_ODD_POTION: is_adult() and can_use(RG_ODD_POTION)
+    }
+}
+
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_TRADE_PRESCRIPTION: is_adult() and flag(LOGIC_KING_ZORA_THAWED) and can_use(RG_PRESCRIPTION)
+    }
+}

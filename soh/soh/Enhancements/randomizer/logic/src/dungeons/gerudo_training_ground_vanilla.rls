@@ -1,0 +1,188 @@
+define gtg_collect_slope_target():
+    can_use(is_adult() ? RG_HOOKSHOT : RG_LONGSHOT) or trick(RT_GTG_WITHOUT_HOOKSHOT)
+
+define gtg_cross_lava():
+    can_use(RG_HOVER_BOOTS) or bunny_hood() or can_use(RG_SONG_OF_TIME) or is_child()
+
+region RR_GERUDO_TRAINING_GROUND_LOBBY {
+    name: "Gerudo Training Ground Lobby"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_ENTRYWAY:     always
+        RR_GERUDO_TRAINING_GROUND_SAND_ROOM:    always
+        RR_GERUDO_TRAINING_GROUND_DINALFOS:     always
+        RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE: always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_SAND_ROOM {
+    name: "Gerudo Training Ground Sand Room"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_LOBBY:        always
+        RR_GERUDO_TRAINING_GROUND_BOULDER_ROOM: any_age(can_kill(RE_STALFOS, ED_CLOSE, true, 2, true))
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_BOULDER_ROOM {
+    name: "Gerudo Training Ground Boulder Room"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+
+    events {
+        LOGIC_GTG_SILVER_SLOPE: gtg_collect_slope_target()
+    }
+
+    exits {
+        RR_GERUDO_TRAINING_GROUND_SAND_ROOM:        always
+        RR_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_ROOM: silver_puzzle_complete(RG_GTG_SILVER_SLOPE)
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE {
+    name: "Gerudo Training Ground Central Maze"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_LOBBY:              always
+        RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE_RIGHT: small_keys(SCENE_GERUDO_TRAINING_GROUND, 9)
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE_RIGHT {
+    name: "Gerudo Training Ground Central Maze Right"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_LAVA_ROOM:             always
+        RR_GERUDO_TRAINING_GROUND_LAVA_ROOM_UPPER_LEDGE: can_use(RG_HOOKSHOT)
+        RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE:          small_keys(SCENE_GERUDO_TRAINING_GROUND, 9)
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_ROOM {
+    name: "Gerudo Training Ground Heavy Block Room"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    events {
+        LOGIC_GTG_PUSHED_HEAVY_BLOCK: can_use(RG_SILVER_GAUNTLETS)
+    }
+    exits {
+        RR_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_ROOM_UPPER: (trick(RT_LENS_GTG) or can_use(RG_LENS_OF_TRUTH)) and
+                                                          (can_use(RG_HOOKSHOT) or
+                                                           ((trick(RT_GTG_FAKE_WALL) or bunny_hood()) and is_adult() and can_use(RG_HOVER_BOOTS)) or
+                                                           (is_adult() and can_ground_jump()))
+        RR_GERUDO_TRAINING_GROUND_BEHIND_HEAVY_BLOCK:     flag(LOGIC_GTG_PUSHED_HEAVY_BLOCK)
+        RR_GERUDO_TRAINING_GROUND_BOULDER_ROOM:           always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_ROOM_UPPER {
+    name: "Gerudo Training Ground Heavy Block Room Upper"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    events {
+        LOGIC_GTG_UNLOCKED_DOOR_BEHIND_HEAVY_BLOCK: always
+    }
+    exits {
+        RR_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_ROOM: trick(RT_LENS_GTG) or can_use(RG_LENS_OF_TRUTH)
+        RR_GERUDO_TRAINING_GROUND_EYE_STATUE_UPPER: always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_BEHIND_HEAVY_BLOCK {
+    name: "Gerudo Training Ground Behind Heavy Block"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_ROOM: flag(LOGIC_GTG_PUSHED_HEAVY_BLOCK)
+        RR_GERUDO_TRAINING_GROUND_LIKE_LIKE_ROOM:   flag(LOGIC_GTG_UNLOCKED_DOOR_BEHIND_HEAVY_BLOCK)
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_LIKE_LIKE_ROOM {
+    name: "Gerudo Training Ground Like Like Room"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_BEHIND_HEAVY_BLOCK: always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_EYE_STATUE_UPPER {
+    name: "Gerudo Training Ground Eye Statue Upper"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_EYE_STATUE_LOWER:       always
+        RR_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_ROOM_UPPER: always
+        RR_GERUDO_TRAINING_GROUND_ABOVE_MAZE:             flag(LOGIC_GTG_CLEARED_EYE_STATUE)
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_ABOVE_MAZE {
+    name: "Gerudo Training Ground Above Eye"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_EYE_STATUE_UPPER: always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_EYE_STATUE_LOWER {
+    name: "Gerudo Training Ground Eye Statue Lower"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    events {
+        LOGIC_GTG_CLEARED_EYE_STATUE: can_use(RG_FAIRY_BOW)
+    }
+    exits {
+        RR_GERUDO_TRAINING_GROUND_HAMMER_ROOM: always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_HAMMER_ROOM {
+    name: "Gerudo Training Ground Hammer Room"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_EYE_STATUE_LOWER:      can_use(RG_MEGATON_HAMMER) and can_use(RG_FAIRY_BOW)
+        RR_GERUDO_TRAINING_GROUND_LAVA_ROOM_UPPER_LEDGE: always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_LAVA_ROOM {
+    name: "Gerudo Training Ground Lava Room"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    events {
+        LOGIC_GTG_SILVER_LAVA: can_use(RG_HOOKSHOT) and gtg_cross_lava()
+    }
+    exits {
+        RR_GERUDO_TRAINING_GROUND_DINALFOS:              always
+        RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE_RIGHT:    can_use(RG_SONG_OF_TIME) or is_child()
+        RR_GERUDO_TRAINING_GROUND_LAVA_ROOM_UPPER_LEDGE: can_use(RG_LONGSHOT) or
+                                                         (can_use(RG_HOOKSHOT) and (gtg_cross_lava() or (is_adult() and trick(RT_GTG_LAVA_JUMP))))
+        RR_GERUDO_TRAINING_GROUND_UNDERWATER:            silver_puzzle_complete(RG_GTG_SILVER_LAVA)
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_LAVA_ROOM_UPPER_LEDGE {
+    name: "Gerudo Training Ground Lava Room"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_LAVA_ROOM:          can_use(RG_HOOKSHOT) or gtg_cross_lava() or (is_adult() and trick(RT_GTG_LAVA_JUMP))
+        RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE_RIGHT: is_adult() and can_recoil_hover_from_actor(ARECOIL_SHORT)
+        RR_GERUDO_TRAINING_GROUND_HAMMER_ROOM:        always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_UNDERWATER {
+    name: "Gerudo Training Ground Underwater"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+
+    events {
+        LOGIC_GTG_SILVER_WATER: can_use(RG_SONG_OF_TIME) and can_use(RG_IRON_BOOTS) and has(RG_BRONZE_SCALE) and water_timer() >= 24
+    }
+
+    exits {
+        RR_GERUDO_TRAINING_GROUND_LAVA_ROOM: always
+    }
+}
+
+region RR_GERUDO_TRAINING_GROUND_DINALFOS {
+    name: "Gerudo Training Dinalfos"
+    scene: SCENE_GERUDO_TRAINING_GROUND
+    exits {
+        RR_GERUDO_TRAINING_GROUND_LOBBY:     always
+        RR_GERUDO_TRAINING_GROUND_LAVA_ROOM: any_age(can_kill(RE_BEAMOS) and can_kill(RE_DINOLFOS, ED_CLOSE, true, 2, true))
+    }
+}

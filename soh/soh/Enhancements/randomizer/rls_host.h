@@ -93,16 +93,6 @@ inline bool is_mq() {
     return ctx->GetDungeon(dungeonKey)->IsMQ();
 }
 
-inline bool dungeon_is_vanilla(SceneID scene) {
-    auto dungeonKey = GetDungeonKey(scene);
-    return ctx->GetDungeon(dungeonKey)->IsVanilla();
-}
-
-inline bool dungeon_is_mq(SceneID scene) {
-    auto dungeonKey = GetDungeonKey(scene);
-    return ctx->GetDungeon(dungeonKey)->IsMQ();
-}
-
 inline bool any_age(ConditionFnCap condition) {
     return AnyAgeTime(condition);
 }

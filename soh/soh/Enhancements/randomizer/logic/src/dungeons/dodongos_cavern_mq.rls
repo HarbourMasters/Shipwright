@@ -1,0 +1,381 @@
+region RR_DODONGOS_CAVERN_MQ_BEGINNING {
+    name: "Dodongos Cavern MQ Beginning"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_ENTRYWAY: always
+        RR_DODONGOS_CAVERN_MQ_LOBBY: any_age(can_break_mud_walls() or has(RG_GORONS_BRACELET))
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_LOBBY {
+    name: "Dodongos Cavern MQ Lobby"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_EYES_LIT:      (trick(RT_DC_EYES_CHU) and can_use(RG_BOMBCHU_5)) or
+                                (trick(RT_DC_EYES_BUNNYHOVERS) and has(RG_GORONS_BRACELET) and bunny_hovers())
+        LOGIC_DC_LIFT_PLATFORM: blast_or_smash() or has(RG_GORONS_BRACELET)
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_BEGINNING:         always
+        RR_DODONGOS_CAVERN_MQ_GOSSIP_STONE:      any_age(can_break_mud_walls() or has(RG_GORONS_BRACELET))
+        RR_DODONGOS_CAVERN_MQ_OUTSIDE_POES_ROOM: is_adult() or can_use(RG_HOOKSHOT) or can_ground_jump() or
+                                                 ((trick(RT_GROUND_JUMP_HARD) or bunny_hood()) and can_ground_jump(true))
+        RR_DODONGOS_CAVERN_MQ_MOUTH_SIDE_BRIDGE: flag(LOGIC_DC_LIFT_PLATFORM)
+        RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER:      any_age(blast_or_smash() or has(RG_GORONS_BRACELET))
+        RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE:  any_age(can_break_mud_walls() or (has(RG_GORONS_BRACELET) and bunny_hood()))
+        RR_DODONGOS_CAVERN_MQ_BEHIND_MOUTH:      flag(LOGIC_DC_EYES_LIT)
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_GOSSIP_STONE {
+    name: "Dodongos Cavern MQ Gossip Stone"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_FAIRY_ACCESS: call_gossip_fairy()
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOBBY: always
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_OUTSIDE_POES_ROOM {
+    name: "Dodongos Cavern MQ Outside Poes Room"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOBBY:     always
+        RR_DODONGOS_CAVERN_MQ_POES_ROOM: always
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_MOUTH_SIDE_BRIDGE {
+    name: "Dodongos Cavern MQ Mouth Side Bridge"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_CLEAR_UPPER_LOBBY_ROCKS: blast_or_smash() or can_use(RG_DINS_FIRE)
+        LOGIC_DC_EYES_LIT:                   has_explosives() or
+                                             (flag(LOGIC_DC_MQ_CLEAR_UPPER_LOBBY_ROCKS) and has(RG_GORONS_BRACELET) and
+                                              (bunny_hood() or (is_adult() and trick(RT_DC_MQ_ADULT_EYES)) or
+                                               (is_child() and trick(RT_DC_MQ_CHILD_EYES))))
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOBBY:              always
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER: flag(LOGIC_DC_MQ_CLEAR_UPPER_LOBBY_ROCKS)
+        RR_DODONGOS_CAVERN_MQ_OUTSIDE_POES_ROOM:  (flag(LOGIC_DC_LIFT_PLATFORM) and can_use(RG_HOVER_BOOTS)) or
+                                                  (trick(RT_DC_CHILD_LOBBY) and can_jumpslash_except_hammer() and take_damage()) or
+                                                  can_megajump(true) or
+                                                  (flag(LOGIC_DC_LIFT_PLATFORM) and can_megajump()) or
+                                                  (flag(LOGIC_DC_MQ_CLEAR_UPPER_LOBBY_ROCKS) and can_megajump(true, true)) or
+                                                  (flag(LOGIC_DC_LIFT_PLATFORM) and flag(LOGIC_DC_MQ_CLEAR_UPPER_LOBBY_ROCKS) and
+                                                   can_megajump(false, true))
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER {
+    name: "Dodongos Cavern MQ Stairs Lower"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOBBY:                always
+        RR_DODONGOS_CAVERN_MQ_STAIRS_UPPER:         any_age(has_explosives() or can_use(RG_DINS_FIRE) or
+                                                            (trick(RT_DC_STAIRS_WITH_BOW) and can_use(RG_FAIRY_BOW))) or
+                                                    (trick(RT_VISIBLE_COLLISION) and can_use(RG_HOOKSHOT))
+        RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_MUD_WALL: any_age(has(RG_GORONS_BRACELET) or can_break_mud_walls())
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_MUD_WALL {
+    name: "Dodongos Cavern MQ Stairs Past Mud Wall"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_STICK_ACCESS: can_get_deku_baba_sticks()
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_STAIRS_UPPER: has_explosives() or (has(RG_GORONS_BRACELET) and (can_use(RG_STICKS) or trick(RT_DC_MQ_STAIRS_WITH_ONLY_STRENGTH))) or can_use(RG_DINS_FIRE) or (trick(RT_DC_STAIRS_WITH_BOW) and can_use(RG_FAIRY_BOW))
+        RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER: always
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_STAIRS_UPPER {
+    name: "Dodongos Cavern MQ Stairs Upper"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DODONGOS_CAVERN_MQ_SILVER: (can_pass(RE_BIG_SKULLTULA) or can_use(RG_HOVER_BOOTS)) and has(RG_CLIMB) and
+                                         (can_break_crates() or (trick(RT_VISIBLE_COLLISION) and is_child()))
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER:               always
+        RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_BIG_SKULLTULAS: can_pass(RE_BIG_SKULLTULA) or can_use(RG_HOVER_BOOTS)
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_BIG_SKULLTULAS {
+    name: "Dodongos Cavern MQ Past Big Skulltulas"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_STAIRS_UPPER: can_pass(RE_BIG_SKULLTULA) or can_use(RG_HOVER_BOOTS)
+        RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER: take_damage()
+        RR_DODONGOS_CAVERN_MQ_DODONGO_ROOM: silver_puzzle_complete(RG_DODONGOS_CAVERN_MQ_SILVER)
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_DODONGO_ROOM {
+    name: "Dodongos Cavern MQ Dodongo Room"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_BIG_SKULLTULAS: always
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_LOWER:         any_age(can_kill(RE_DODONGO) or has(RG_GORONS_BRACELET))
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_LOWER {
+    name: "Dodongos Cavern MQ Torch Puzzle Lower"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_CLEAR_BIG_BLOCK_WEB: has_fire_source()
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_ENTRANCE_SIDE_BRIDGE: (is_adult() or has(RG_POWER_BRACELET)) or can_climb_ladder() or
+                                                    ((is_adult() or can_middair_ground_jump(true)) and bunny_hovers())
+        RR_DODONGOS_CAVERN_MQ_LARVAE_ROOM:          has_fire_source()
+        RR_DODONGOS_CAVERN_MQ_BIG_BLOCK_ROOM:       flag(LOGIC_DC_MQ_CLEAR_BIG_BLOCK_WEB)
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER:   (is_adult() and (has(RG_POWER_BRACELET) or trick(RT_UNINTUITIVE_JUMPS) or can_ground_jump())) or
+                                                    can_use(RG_HOOKSHOT) or can_middair_ground_jump() or can_megajump()
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_BIG_BLOCK_ROOM {
+    name: "Dodongos Cavern MQ Big Block Room"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_CLEAR_BIG_BLOCK_WEB: has_fire_source()
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_LOWER: can_pass(RE_BIG_SKULLTULA)
+        RR_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS:     (is_adult() or has(RG_POWER_BRACELET) or can_use(RG_HOVER_BOOTS) or can_megajump()) and
+                                                  ((has_fire_source() and has(RG_GORONS_BRACELET)) or can_break_mud_walls())
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_LARVAE_ROOM {
+    name: "Dodongos Cavern MQ Larvae Room"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_LOWER: always # implied can_kill(RE_GOHMA_LARVA) based on entry reqs with a trick to kill with nuts
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS {
+    name: "Dodongos Cavern MQ Before Upper Lizalfos"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        # Falling down gets you stuck with nothing there, not a useful exit for logic
+        RR_DODONGOS_CAVERN_MQ_BIG_BLOCK_ROOM: any_age(can_kill(RE_LIZALFOS))
+        RR_DODONGOS_CAVERN_MQ_TWO_FIRES_ROOM: any_age(can_kill(RE_LIZALFOS))
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_TWO_FIRES_ROOM {
+    name: "Dodongos Cavern MQ Two Fires Room"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_TWO_FIRES_BOULDER: blast_or_smash()
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS:     always
+        RR_DODONGOS_CAVERN_MQ_TWO_FIRES_FLOWER:   can_hit_switch() or bunny_hood() or can_use(RG_HOVER_BOOTS) or trick(RT_DC_SLINGSHOT_SKIP)
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER: is_adult() or trick(RT_UNINTUITIVE_JUMPS) or trick(RT_DC_SLINGSHOT_SKIP) or
+                                                  (flag(LOGIC_DC_MQ_TWO_FIRES_BOULDER) and can_hit_switch())
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER {
+    name: "Dodongos Cavern MQ Torch Puzzle Upper"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_CLEAR_UPPER_LOBBY_ROCKS: can_detonate_upright_bomb_flower() or can_use(RG_MEGATON_HAMMER)
+        LOGIC_DC_LIFT_PLATFORM:              has(RG_GORONS_BRACELET)
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_MOUTH_SIDE_BRIDGE:  flag(LOGIC_DC_MQ_CLEAR_UPPER_LOBBY_ROCKS)
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_LOWER: always
+        RR_DODONGOS_CAVERN_MQ_TWO_FIRES_ROOM:     always
+        # Implied drop to LOWER_RIGHT_SIDE
+        RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE:   has(RG_GORONS_BRACELET) and (can_standing_shield() or take_damage())
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE {
+    name: "Dodongos Cavern MQ Lower Right Side"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOBBY:                  always
+        RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE_SCRUB: can_break_mud_walls() or has(RG_GORONS_BRACELET)
+        RR_DODONGOS_CAVERN_MQ_LOWER_LIZALFOS:         any_age(can_detonate_bomb_flowers() or has(RG_GORONS_BRACELET) or trick(RT_BOULDER_COLLISION)) and
+                                                      can_hit_eye_targets()
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE_SCRUB {
+    name: "Dodongos Cavern MQ Lower Right Side Scrub"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE: always
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_LOWER_LIZALFOS {
+    name: "Dodongos Cavern MQ Lower Lizalfos"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE: any_age(can_kill(RE_LIZALFOS))
+        RR_DODONGOS_CAVERN_MQ_POES_ROOM:        any_age(can_kill(RE_LIZALFOS))
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_POES_ROOM {
+    name: "Dodongos Cavern MQ Poes Room"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_OUTSIDE_POES_ROOM: any_age(can_detonate_bomb_flowers() or has(RG_GORONS_BRACELET))
+        RR_DODONGOS_CAVERN_MQ_LOWER_LIZALFOS:    always
+        RR_DODONGOS_CAVERN_MQ_MAD_SCRUB_ROOM:    any_age(can_detonate_bomb_flowers() or has(RG_GORONS_BRACELET))
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_MAD_SCRUB_ROOM {
+    name: "Dodongos Cavern MQ Mad Scrub Room"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_POES_ROOM: any_age(can_kill(RE_FIRE_KEESE) and can_kill(RE_MAD_SCRUB))
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_BEHIND_MOUTH {
+    name: "Dodongos Cavern MQ Behind Mouth"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_SKULL_CHIN:        always
+        RR_DODONGOS_CAVERN_MQ_BACK_BEHIND_FIRE:  has(RG_POWER_BRACELET) or has_explosives() or
+                                                 (is_adult() and (can_use(RG_HOVER_BOOTS) or (trick(RT_UNINTUITIVE_JUMPS)) or bunny_hood()))
+        RR_DODONGOS_CAVERN_MQ_BACK_SWITCH_GRAVE: is_adult()
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_BACK_BEHIND_FIRE {
+    name: "Dodongos Cavern MQ Back Behind Fire"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_BEHIND_FIRE_SWITCH: can_detonate_bomb_flowers()
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_BEHIND_MOUTH:      can_hit_switch()
+        RR_DODONGOS_CAVERN_MQ_BACK_POE_ROOM:     always
+        # There's a trick N64 rolls into the child eyes trick for using armos blow up the bomb flowers when dieing, which would be killing an armos
+        RR_DODONGOS_CAVERN_MQ_BACK_SWITCH_GRAVE: (can_pass(RE_ARMOS) and (is_adult() or flag(LOGIC_DC_MQ_BEHIND_FIRE_SWITCH))) or can_use(RG_HOVER_BOOTS)
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_BACK_POE_ROOM {
+    name: "Dodongos Cavern MQ Back Poe Room"
+    scene: SCENE_DODONGOS_CAVERN
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_BACK_BEHIND_FIRE: any_age(can_kill(RE_POE))
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_BACK_SWITCH_GRAVE {
+    name: "Dodongos Cavern MQ Back Switch Grave"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_BEHIND_FIRE_SWITCH: has(RG_POWER_BRACELET) or can_hit_switch() or can_detonate_bomb_flowers()
+        LOGIC_FAIRY_ACCESS:             can_break_pots() or has(RG_GORONS_BRACELET)
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_BEHIND_MOUTH:     always
+        RR_DODONGOS_CAVERN_MQ_BACK_BEHIND_FIRE: always
+        RR_DODONGOS_CAVERN_BOSS_ENTRYWAY:       has(RG_POWER_BRACELET)
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_ENTRANCE_SIDE_BRIDGE {
+    name: "Dodongos Cavern MQ Entrance Side Bridge"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_CLEAR_UPPER_LOBBY_ROCKS: (((is_adult() or bunny_hood()) and
+                                               ((has(RG_POWER_BRACELET) and is_adult()) or trick(RT_UNINTUITIVE_JUMPS))) or
+                                              can_use(RG_HOVER_BOOTS)) and can_use(RG_STICKS)
+        LOGIC_DC_MQ_CLEAR_BIG_BLOCK_WEB:     can_use(RG_STICKS) and has(RG_POWER_BRACELET)
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOBBY:              take_damage()
+        RR_DODONGOS_CAVERN_MQ_OUTSIDE_POES_ROOM:  can_megajump(true)
+        RR_DODONGOS_CAVERN_MQ_DODONGO_ROOM:       always
+        RR_DODONGOS_CAVERN_MQ_LARVAE_ROOM:        can_use(RG_STICKS) and has(RG_POWER_BRACELET)
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER: ((is_adult() or bunny_hood()) and trick(RT_UNINTUITIVE_JUMPS)) or can_use(RG_HOVER_BOOTS) or can_midair_damage_boost()
+        RR_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS:     can_use(RG_STICKS) and has(RG_GORONS_BRACELET)
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_TWO_FIRES_FLOWER {
+    name: "Dodongos Cavern MQ Two Fires Nook"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_MQ_TWO_FIRES_BOULDER: has(RG_GORONS_BRACELET)
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_TWO_FIRES_ROOM:     always
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER: has(RG_GORONS_BRACELET) or can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or bunny_hovers() or can_megajump(false, true)
+    }
+}
+
+region RR_DODONGOS_CAVERN_MQ_SKULL_CHIN {
+    name: "Dodongos Cavern MQ Skull Chin"
+    scene: SCENE_DODONGOS_CAVERN
+
+    events {
+        LOGIC_DC_EYES_LIT: can_use(RG_BOMB_BAG)
+    }
+
+    exits {
+        RR_DODONGOS_CAVERN_MQ_LOBBY: always
+    }
+}

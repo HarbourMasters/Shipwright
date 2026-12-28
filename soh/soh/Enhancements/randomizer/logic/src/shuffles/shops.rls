@@ -1,0 +1,113 @@
+# overworld/goron_city
+
+extend region RR_GC_SHOP {
+    locations {
+        RC_GC_SHOP_ITEM_1: has(RG_SPEAK_GORON) and check_price() <= wallet_capacity()
+        RC_GC_SHOP_ITEM_2: has(RG_SPEAK_GORON) and check_price() <= wallet_capacity()
+        RC_GC_SHOP_ITEM_3: has(RG_SPEAK_GORON) and check_price() <= wallet_capacity()
+        RC_GC_SHOP_ITEM_4: has(RG_SPEAK_GORON) and check_price() <= wallet_capacity()
+        RC_GC_SHOP_ITEM_5: has(RG_SPEAK_GORON) and check_price() <= wallet_capacity()
+        RC_GC_SHOP_ITEM_6: has(RG_SPEAK_GORON) and check_price() <= wallet_capacity()
+        RC_GC_SHOP_ITEM_7: has(RG_SPEAK_GORON) and check_price() <= wallet_capacity()
+        RC_GC_SHOP_ITEM_8: has(RG_SPEAK_GORON) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAK_BAZAAR {
+    locations {
+        RC_KAK_BAZAAR_ITEM_1: has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_BAZAAR_ITEM_2: has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_BAZAAR_ITEM_3: has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_BAZAAR_ITEM_4: has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_BAZAAR_ITEM_5: has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_BAZAAR_ITEM_6: has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_BAZAAR_ITEM_7: has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_BAZAAR_ITEM_8: has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_KAK_POTION_SHOP {
+    locations {
+        RC_KAK_POTION_SHOP_ITEM_1: is_adult() and has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_POTION_SHOP_ITEM_2: is_adult() and has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_POTION_SHOP_ITEM_3: is_adult() and has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_POTION_SHOP_ITEM_4: is_adult() and has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_POTION_SHOP_ITEM_5: is_adult() and has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_POTION_SHOP_ITEM_6: is_adult() and has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_POTION_SHOP_ITEM_7: is_adult() and has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+        RC_KAK_POTION_SHOP_ITEM_8: is_adult() and has(RG_SPEAK_HYLIAN) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KF_KOKIRI_SHOP {
+    locations {
+        RC_KF_SHOP_ITEM_1: has(RG_SPEAK_KOKIRI) and check_price() <= wallet_capacity()
+        RC_KF_SHOP_ITEM_2: has(RG_SPEAK_KOKIRI) and check_price() <= wallet_capacity()
+        RC_KF_SHOP_ITEM_3: has(RG_SPEAK_KOKIRI) and check_price() <= wallet_capacity()
+        RC_KF_SHOP_ITEM_4: has(RG_SPEAK_KOKIRI) and check_price() <= wallet_capacity()
+        RC_KF_SHOP_ITEM_5: has(RG_SPEAK_KOKIRI) and check_price() <= wallet_capacity()
+        RC_KF_SHOP_ITEM_6: has(RG_SPEAK_KOKIRI) and check_price() <= wallet_capacity()
+        RC_KF_SHOP_ITEM_7: has(RG_SPEAK_KOKIRI) and check_price() <= wallet_capacity()
+        RC_KF_SHOP_ITEM_8: has(RG_SPEAK_KOKIRI) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/market
+
+extend region RR_MARKET_BAZAAR {
+    locations {
+        RC_MARKET_BAZAAR_ITEM_1: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BAZAAR_ITEM_2: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BAZAAR_ITEM_3: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BAZAAR_ITEM_4: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BAZAAR_ITEM_5: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BAZAAR_ITEM_6: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BAZAAR_ITEM_7: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BAZAAR_ITEM_8: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_MARKET_POTION_SHOP {
+    locations {
+        RC_MARKET_POTION_SHOP_ITEM_1: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_POTION_SHOP_ITEM_2: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_POTION_SHOP_ITEM_3: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_POTION_SHOP_ITEM_4: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_POTION_SHOP_ITEM_5: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_POTION_SHOP_ITEM_6: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_POTION_SHOP_ITEM_7: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_POTION_SHOP_ITEM_8: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_MARKET_BOMBCHU_SHOP {
+    locations {
+        RC_MARKET_BOMBCHU_SHOP_ITEM_1: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BOMBCHU_SHOP_ITEM_2: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BOMBCHU_SHOP_ITEM_3: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BOMBCHU_SHOP_ITEM_4: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BOMBCHU_SHOP_ITEM_5: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BOMBCHU_SHOP_ITEM_6: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BOMBCHU_SHOP_ITEM_7: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+        RC_MARKET_BOMBCHU_SHOP_ITEM_8: has(RG_SPEAK_HYLIAN)and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/zoras_domain
+
+extend region RR_ZD_SHOP {
+    locations {
+        RC_ZD_SHOP_ITEM_1: has(RG_SPEAK_ZORA) and check_price() <= wallet_capacity()
+        RC_ZD_SHOP_ITEM_2: has(RG_SPEAK_ZORA) and check_price() <= wallet_capacity()
+        RC_ZD_SHOP_ITEM_3: has(RG_SPEAK_ZORA) and check_price() <= wallet_capacity()
+        RC_ZD_SHOP_ITEM_4: has(RG_SPEAK_ZORA) and check_price() <= wallet_capacity()
+        RC_ZD_SHOP_ITEM_5: has(RG_SPEAK_ZORA) and check_price() <= wallet_capacity()
+        RC_ZD_SHOP_ITEM_6: has(RG_SPEAK_ZORA) and check_price() <= wallet_capacity()
+        RC_ZD_SHOP_ITEM_7: has(RG_SPEAK_ZORA) and check_price() <= wallet_capacity()
+        RC_ZD_SHOP_ITEM_8: has(RG_SPEAK_ZORA) and check_price() <= wallet_capacity()
+    }
+}

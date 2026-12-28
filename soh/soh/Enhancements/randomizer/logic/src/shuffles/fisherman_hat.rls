@@ -1,0 +1,7 @@
+# overworld/lake_hylia
+
+extend region RR_LH_FISHING_POND {
+    locations {
+        RC_FISHERMANS_HAT: can_use(RG_FISHING_POLE) and has(RG_SPEAK_HYLIAN) and is_adult()
+    }
+}

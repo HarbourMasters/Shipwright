@@ -1,0 +1,1589 @@
+# dungeons/bottom_of_the_well
+
+extend region RR_BOTW_PERIMETER {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_NEAR_ENTRANCE_POT_1: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_NEAR_ENTRANCE_POT_2: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_UNDERWATER_POT:      (can_break_pots() and flag(LOGIC_BOTW_LOWERED_WATER)) or can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_BOTW_HIDDEN_POTS {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_LEFT_SIDE_POT_1: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_LEFT_SIDE_POT_2: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_LEFT_SIDE_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_BOTW_HIDDEN_PITS_ROOM {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_FIRE_KEESE_POT_1: can_break_pots() and (trick(RT_LENS_BOTW) or can_use(RG_LENS_OF_TRUTH))
+    }
+}
+
+extend region RR_BOTW_B3_OOZE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_1:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_2:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_3:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_4:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_5:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_6:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_7:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_8:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_9:  can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_10: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_11: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_POT_12: can_break_pots()
+    }
+}
+
+extend region RR_BOTW_MQ_PERIMETER {
+    locations {
+        # Implies can_break_pots(). Hitting this with rang through the wall is possible but would be a trick.
+        # Instead of blowing up the boulder, you can aim through the lower left side with sling (either age)
+        # or as child with bow. Not even bow extension seems to get adult's bow to work; this would be a trick
+        RC_BOTTOM_OF_THE_WELL_MQ_OUTER_LOBBY_POT: (any_age(blast_or_smash()) and can_hit_eye_targets()) or
+                                                  (trick(RT_BOULDER_COLLISION) and is_child() ? can_hit_eye_targets() : can_use(RG_FAIRY_SLINGSHOT))
+    }
+}
+
+extend region RR_BOTW_MQ_MIDDLE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_INNER_LOBBY_POT_1: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_MQ_INNER_LOBBY_POT_2: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_MQ_INNER_LOBBY_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_BOTW_MQ_INVISIBLE_PATH {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_EAST_INNER_ROOM_POT_1: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_MQ_EAST_INNER_ROOM_POT_2: can_break_pots()
+        RC_BOTTOM_OF_THE_WELL_MQ_EAST_INNER_ROOM_POT_3: can_break_pots()
+    }
+}
+
+# dungeons/dodongos_cavern
+
+extend region RR_DODONGOS_CAVERN_SE_CORRIDOR {
+    locations {
+        RC_DODONGOS_CAVERN_SIDE_ROOM_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_SIDE_ROOM_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_SIDE_ROOM_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_SIDE_ROOM_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_LOWER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_LIZALFOS_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_LIZALFOS_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_LIZALFOS_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_LIZALFOS_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_DODONGO_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_TORCH_ROOM_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_TORCH_ROOM_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_TORCH_ROOM_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_TORCH_ROOM_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_STAIRS_UPPER {
+    locations {
+        RC_DODONGOS_CAVERN_STAIRCASE_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_STAIRCASE_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_STAIRCASE_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_STAIRCASE_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_FIRST_SLINGSHOT_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_SINGLE_EYE_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_SINGLE_EYE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_UPPER_LIZALFOS {
+    locations {
+        # This room is in different states based on what entrance you entered by,
+        # So it's simpler to treat them as separate regions with shared checks in both
+        RC_DODONGOS_CAVERN_LIZALFOS_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_LIZALFOS_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_LIZALFOS_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_LIZALFOS_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_SECOND_SLINGSHOT_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_DOUBLE_EYE_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_DOUBLE_EYE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BOMB_ROOM_UPPER {
+    locations {
+        RC_DODONGOS_CAVERN_BLADE_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_BLADE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BACK_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_BACK_ROOM_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_BACK_ROOM_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_BACK_ROOM_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_BACK_ROOM_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_STAIRCASE_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_STAIRCASE_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_STAIRCASE_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_STAIRCASE_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_MIDDLE_POT: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BIG_BLOCK_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_BIG_BLOCK_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_BIG_BLOCK_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_TWO_FIRES_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_TWO_FLAMES_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_TWO_FLAMES_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_CORNER_POT: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_MIDDLE_POT: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_RIGHT_SIDE_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_RIGHT_SIDE_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_RIGHT_SIDE_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_RIGHT_SIDE_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_POES_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_POE_ROOM_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_POE_ROOM_POT_2: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_POE_ROOM_POT_3: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_POE_ROOM_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BEHIND_MOUTH {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_BEFORE_BOSS_SW_POT: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_BEFORE_BOSS_NE_POT: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_ARMOS_ROOM_SE_POT:  can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_ARMOS_ROOM_SW_POT:  can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BACK_POE_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_BACKROOM_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_BACKROOM_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BACK_SWITCH_GRAVE {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_ARMOS_ROOM_NW_POT: can_break_pots() or has(RG_GORONS_BRACELET)
+        RC_DODONGOS_CAVERN_MQ_ARMOS_ROOM_NE_POT: can_break_pots() or has(RG_GORONS_BRACELET)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_NEAR_LOWER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_NEAR_LOWER_LIZALFOS_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_NEAR_LOWER_LIZALFOS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_ENTRANCE_SIDE_BRIDGE {
+    locations {
+        RC_DODONGOS_CAVERN_BLADE_POT_1: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BOMB_ROOM_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_BLADE_POT_2: can_use(RG_BOOMERANG)
+    }
+}
+
+# dungeons/fire_temple
+
+extend region RR_FIRE_TEMPLE_NEAR_BOSS_UPPER {
+    locations {
+        RC_FIRE_TEMPLE_NEAR_BOSS_POT_1: can_break_pots()
+        RC_FIRE_TEMPLE_NEAR_BOSS_POT_2: can_break_pots()
+        RC_FIRE_TEMPLE_NEAR_BOSS_POT_3: can_break_pots()
+        RC_FIRE_TEMPLE_NEAR_BOSS_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_BIG_LAVA_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_BIG_LAVA_POT_1: can_break_pots() and fire_timer() >= 32
+        RC_FIRE_TEMPLE_BIG_LAVA_POT_2: can_break_pots() and fire_timer() >= 32
+        RC_FIRE_TEMPLE_BIG_LAVA_POT_3: can_break_pots() and fire_timer() >= 32
+    }
+}
+
+extend region RR_FIRE_TEMPLE_FIRE_MAZE_MAIN {
+    locations {
+        RC_FIRE_TEMPLE_FLAME_MAZE_LEFT_POT_1: can_break_pots()
+        RC_FIRE_TEMPLE_FLAME_MAZE_LEFT_POT_2: can_break_pots()
+        RC_FIRE_TEMPLE_FLAME_MAZE_LEFT_POT_3: can_break_pots()
+        RC_FIRE_TEMPLE_FLAME_MAZE_LEFT_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_FIRE_MAZE_PAST_WALL {
+    locations {
+        RC_FIRE_TEMPLE_FLAME_MAZE_RIGHT_POT_1: can_break_pots()
+        RC_FIRE_TEMPLE_FLAME_MAZE_RIGHT_POT_2: can_break_pots()
+        RC_FIRE_TEMPLE_FLAME_MAZE_RIGHT_POT_3: can_break_pots()
+        RC_FIRE_TEMPLE_FLAME_MAZE_RIGHT_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_FOYER_LOWER {
+    locations {
+        RC_FIRE_TEMPLE_MQ_ENTRANCE_POT_1: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_ENTRANCE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LOOP_5_TILE_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_BEFORE_MINI_BOSS_POT_1: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_BEFORE_MINI_BOSS_POT_2: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_BEFORE_MINI_BOSS_POT_3: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_BEFORE_MINI_BOSS_POT_4: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_BEFORE_MINI_BOSS_POT_5: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_BEFORE_MINI_BOSS_POT_6: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_BEFORE_MINI_BOSS_POT_7: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_BEFORE_MINI_BOSS_POT_8: can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_TARGET {
+    locations {
+        RC_FIRE_TEMPLE_MQ_OUTSIDE_BOSS_POT_1: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_OUTSIDE_BOSS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_BIG_LAVA_ROOM {
+    locations {
+        #I'm currently assuming the oversight version of RT_FIRE_MQ_BK_CHEST for the fire timer logic
+        RC_FIRE_TEMPLE_MQ_LAVA_ROOM_NORTH_POT: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_LAVA_ROOM_HIGH_POT:  can_break_pots()
+        RC_FIRE_TEMPLE_MQ_LAVA_ROOM_SOUTH_POT: fire_timer() >= 40 and (can_use(RG_HOOKSHOT) or trick(RT_FIRE_MQ_BLOCKED_CHEST)) and
+                                               can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_BIG_LAVA_BLOCKED_DOOR {
+    locations {
+        RC_FIRE_TEMPLE_MQ_LAVA_ROOM_SOUTH_POT: can_break_pots() and fire_timer() >= 8
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_TORCH_FIREWALL_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_LAVA_TORCH_POT_1: hookshot_or_boomerang()
+        RC_FIRE_TEMPLE_MQ_LAVA_TORCH_POT_2: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_NARROW_PATH_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_ABOVE_LAVA_POT_1: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_ABOVE_LAVA_POT_2: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_ABOVE_LAVA_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_HIGH_TORCH_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_FLAME_WALL_POT_1: can_break_pots() and fire_timer() >= 24
+        RC_FIRE_TEMPLE_MQ_FLAME_WALL_POT_2: can_break_pots() and fire_timer() >= 24
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MAIN {
+    locations {
+        RC_FIRE_TEMPLE_MQ_SOUTH_FIRE_MAZE_WEST_POT: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_SOUTH_FIRE_MAZE_EAST_POT: can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MIDDLE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_PAST_FIRE_MAZE_SOUTH_POT: can_use(RG_BOOMERANG)
+        RC_FIRE_TEMPLE_MQ_FIRE_MAZE_NORTHMOST_POT:  can_break_pots()
+        RC_FIRE_TEMPLE_MQ_FIRE_MAZE_NORTHWEST_POT:  can_break_pots()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_PAST_WALL {
+    locations {
+        RC_FIRE_TEMPLE_MQ_PAST_FIRE_MAZE_SOUTH_POT: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_PAST_FIRE_MAZE_NORTH_POT: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_FIRE_MAZE_NORTHWEST_POT:  can_use(RG_BOOMERANG)
+    }
+}
+
+# dungeons/forest_temple
+
+extend region RR_FOREST_TEMPLE_LOBBY {
+    locations {
+        RC_FOREST_TEMPLE_LOBBY_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_LOBBY_POT_2: can_break_pots()
+        RC_FOREST_TEMPLE_LOBBY_POT_3: can_break_pots()
+        RC_FOREST_TEMPLE_LOBBY_POT_4: can_break_pots()
+        RC_FOREST_TEMPLE_LOBBY_POT_5: can_break_pots()
+        RC_FOREST_TEMPLE_LOBBY_POT_6: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_LOWER_STALFOS {
+    locations {
+        RC_FOREST_TEMPLE_LOWER_STALFOS_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_LOWER_STALFOS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_UPPER_STALFOS {
+    locations {
+        RC_FOREST_TEMPLE_UPPER_STALFOS_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_UPPER_STALFOS_POT_2: can_break_pots()
+        RC_FOREST_TEMPLE_UPPER_STALFOS_POT_3: can_break_pots()
+        RC_FOREST_TEMPLE_UPPER_STALFOS_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_BLUE_POE_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_BLUE_POE_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_BLUE_POE_POT_2: can_break_pots()
+        RC_FOREST_TEMPLE_BLUE_POE_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_FROZEN_EYE_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_FROZEN_EYE_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_FROZEN_EYE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_GREEN_POE_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_GREEN_POE_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_GREEN_POE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_LOBBY {
+    locations {
+        RC_FOREST_TEMPLE_MQ_LOBBY_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_LOBBY_POT_2: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_LOBBY_POT_3: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_LOBBY_POT_4: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_LOBBY_POT_5: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_LOBBY_POT_6: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_WOLFOS_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_WOLFOS_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_WOLFOS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_3_STALFOS_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_UPPER_STALFOS_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_UPPER_STALFOS_POT_2: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_UPPER_STALFOS_POT_3: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_UPPER_STALFOS_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_BETH_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_BLUE_POE_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_BLUE_POE_POT_2: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_BLUE_POE_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_AMY_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_GREEN_POE_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_GREEN_POE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_BASEMENT_POT_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_BASEMENT_POT_1: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_BASEMENT_POT_2: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_BASEMENT_POT_3: can_break_pots()
+        RC_FOREST_TEMPLE_MQ_BASEMENT_POT_4: can_break_pots()
+    }
+}
+
+# dungeons/ganons_castle
+
+extend region RR_GANONS_CASTLE_FOREST_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_FOREST_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_FOREST_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_FIRE_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_FIRE_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_FIRE_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_WATER_TRIAL_BLOCK_ROOM {
+    locations {
+        RC_GANONS_CASTLE_WATER_TRIAL_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_WATER_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_WATER_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_WATER_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_SHADOW_TRIAL_POTS_PLATFORM {
+    locations {
+        RC_GANONS_CASTLE_SHADOW_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_SHADOW_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_SHADOW_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_SHADOW_TRIAL_POT_3: can_break_pots()
+        RC_GANONS_CASTLE_SHADOW_TRIAL_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_SPIRIT_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_SPIRIT_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_SPIRIT_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_LIGHT_TRIAL_BOULDER_ROOM {
+    locations {
+        RC_GANONS_CASTLE_LIGHT_TRIAL_BOULDER_POT_1: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_LIGHT_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_LIGHT_TRIAL_POT_1: can_break_pots() and (trick(RT_LENS_GANON) or can_use(RG_LENS_OF_TRUTH))
+        RC_GANONS_CASTLE_LIGHT_TRIAL_POT_2: can_break_pots() and (trick(RT_LENS_GANON) or can_use(RG_LENS_OF_TRUTH))
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_FOREST_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_FOREST_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_MQ_FOREST_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_FIRE_TRIAL_FINAL_ROOM {
+    locations {
+        # There's no way back across the lava without glitches
+        RC_GANONS_CASTLE_MQ_FIRE_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_MQ_FIRE_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_WATER_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_WATER_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_MQ_WATER_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_SHADOW_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_MQ_SHADOW_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SPIRIT_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_LIGHT_TRIAL_FINAL_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_LIGHT_TRIAL_POT_1: can_break_pots()
+        RC_GANONS_CASTLE_MQ_LIGHT_TRIAL_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_GANONS_TOWER_POT_ROOM {
+    locations {
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_1:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_2:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_3:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_4:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_5:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_6:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_7:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_8:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_9:  can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_10: can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_11: can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_12: can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_13: can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_14: can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_15: can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_16: can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_17: can_break_pots()
+        RC_GANONS_CASTLE_GANONS_TOWER_POT_18: can_break_pots()
+    }
+}
+
+# dungeons/gerudo_training_ground
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_LOBBY {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_LOBBY_LEFT_POT_1:  can_break_pots()
+        RC_GERUDO_TRAINING_GROUND_MQ_LOBBY_LEFT_POT_2:  can_break_pots()
+        RC_GERUDO_TRAINING_GROUND_MQ_LOBBY_RIGHT_POT_1: can_break_pots()
+        RC_GERUDO_TRAINING_GROUND_MQ_LOBBY_RIGHT_POT_2: can_break_pots()
+    }
+}
+
+# dungeons/ice_cavern
+
+extend region RR_ICE_CAVERN_HUB {
+    locations {
+        RC_ICE_CAVERN_HALL_POT_1:           can_break_pots()
+        RC_ICE_CAVERN_HALL_POT_2:           can_break_pots()
+        RC_ICE_CAVERN_SPINNING_BLADE_POT_1: can_break_pots()
+        RC_ICE_CAVERN_SPINNING_BLADE_POT_2: can_break_pots()
+        RC_ICE_CAVERN_SPINNING_BLADE_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_ICE_CAVERN_MAP_ROOM {
+    locations {
+        # Bow extension is possible, but very precise: X = 403, Z = 2062-3, Rot = -11475, needs a setup and is its own trick
+        RC_ICE_CAVERN_FROZEN_POT_1: (can_break_pots() and blue_fire()) or has_explosives() or
+                                    (trick(RT_VISIBLE_COLLISION) and can_jumpslash()) or
+                                    (trick(RT_ITEM_EXTENSION) and can_use(RG_HOOKSHOT))
+    }
+}
+
+extend region RR_ICE_CAVERN_BEFORE_FINAL_ROOM {
+    locations {
+        RC_ICE_CAVERN_NEAR_END_POT_1: can_break_pots() and blue_fire()
+        RC_ICE_CAVERN_NEAR_END_POT_2: can_break_pots() and blue_fire()
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_BEGINNING {
+    locations {
+        RC_ICE_CAVERN_MQ_ENTRANCE_POT: can_break_pots()
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_HUB {
+    locations {
+        RC_ICE_CAVERN_MQ_FIRST_CRYSTAL_POT_1: can_break_pots()
+        RC_ICE_CAVERN_MQ_FIRST_CRYSTAL_POT_2: can_break_pots()
+        RC_ICE_CAVERN_MQ_EARLY_WOLFOS_POT_1:  can_break_pots()
+        RC_ICE_CAVERN_MQ_EARLY_WOLFOS_POT_2:  can_break_pots()
+        RC_ICE_CAVERN_MQ_EARLY_WOLFOS_POT_3:  can_break_pots()
+        RC_ICE_CAVERN_MQ_EARLY_WOLFOS_POT_4:  can_break_pots()
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_WEST_CORRIDOR {
+    locations {
+        RC_ICE_CAVERN_MQ_PUSH_BLOCK_POT_1: can_break_pots()
+        RC_ICE_CAVERN_MQ_PUSH_BLOCK_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_COMPASS_ROOM {
+    locations {
+        RC_ICE_CAVERN_MQ_COMPASS_POT_1: can_break_pots()
+        RC_ICE_CAVERN_MQ_COMPASS_POT_2: can_break_pots()
+    }
+}
+
+# dungeons/jabujabus_belly
+
+extend region RR_JABU_JABUS_BELLY_B1_JIGGLY {
+    locations {
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_1: can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_2: can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_3: can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_4: can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_5: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_B1_JIGGLY_POTS {
+    locations {
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_2: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_3: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_4: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_5: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_LEDGE {
+    locations {
+        RC_JABU_JABUS_BELLY_BASEMENT_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_BASEMENT_POT_2: can_break_pots()
+        RC_JABU_JABUS_BELLY_BASEMENT_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_ABOVE_BIGOCTO {
+    locations {
+        RC_JABU_JABUS_BELLY_ABOVE_BIG_OCTO_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_ABOVE_BIG_OCTO_POT_2: can_break_pots()
+        RC_JABU_JABUS_BELLY_ABOVE_BIG_OCTO_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_BEGINNING {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_ENTRANCE_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_MQ_ENTRANCE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_UNDERWATER_ALCOVE {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_GEYSER_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_MQ_GEYSER_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_ALCOVE {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_TIME_BLOCK_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_MQ_TIME_BLOCK_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_FORK_NORTH_EAST {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_LIKE_LIKES_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_MQ_LIKE_LIKES_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_NEAR_BOSS_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BEFORE_BOSS_POT_1: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_BOSS_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_BARINADE_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_2: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_3: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_4: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_5: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_6: can_break_pots()
+    }
+}
+
+# dungeons/shadow_temple
+
+extend region RR_SHADOW_TEMPLE_WHISPERING_WALLS_START {
+    locations {
+        RC_SHADOW_TEMPLE_WHISPERING_WALLS_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_WHISPERING_WALLS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_WHISPERING_WALLS_SIDE {
+    locations {
+        RC_SHADOW_TEMPLE_WHISPERING_WALLS_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_WHISPERING_WALLS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_WHISPERING_WALLS_END {
+    locations {
+        RC_SHADOW_TEMPLE_WHISPERING_WALLS_POT_3: can_break_pots()
+        RC_SHADOW_TEMPLE_WHISPERING_WALLS_POT_4: can_break_pots()
+        RC_SHADOW_TEMPLE_WHISPERING_WALLS_POT_5: can_break_pots()
+        RC_SHADOW_TEMPLE_NEAR_DEAD_HAND_POT_1:   can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_WHISPERING_WALLS_SIDE_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MAP_CHEST_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_MAP_CHEST_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_STONE_UMBRELLA {
+    locations {
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_POT_2: can_break_pots()
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_POT_3: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_STONE_UMBRELLA_UPPER {
+    locations {
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_POT_3: can_break_pots()
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_ROOM_TO_BOAT {
+    locations {
+        RC_SHADOW_TEMPLE_AFTER_WIND_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_AFTER_WIND_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_BEYOND_BOAT {
+    locations {
+        RC_SHADOW_TEMPLE_AFTER_BOAT_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_AFTER_BOAT_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_ACROSS_CHASM {
+    locations {
+        RC_SHADOW_TEMPLE_AFTER_BOAT_POT_3: can_break_pots()
+        RC_SHADOW_TEMPLE_AFTER_BOAT_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_X_CROSS {
+    locations {
+        RC_SHADOW_TEMPLE_FLOORMASTER_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_FLOORMASTER_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_WOODEN_SPIKES {
+    locations {
+        RC_SHADOW_TEMPLE_SPIKE_WALLS_POT_1: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_START {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_SIDE {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_SIDE_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_ENTRANCE_REDEAD_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_ENTRANCE_REDEAD_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_STONE_UMBRELLA_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_LOWER_UMBRELLA_WEST_POT:  can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_LOWER_UMBRELLA_EAST_POT:  can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_UPPER_UMBRELLA_SOUTH_POT: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_UPPER_STONE_UMBRELLA {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_UPPER_UMBRELLA_NORTH_POT: can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_UPPER_UMBRELLA_SOUTH_POT: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_B4_GIBDO_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_BEFORE_BOAT_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_BEFORE_BOAT_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_BEFORE_CHASM_WEST_POT: can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_BEFORE_CHASM_EAST_POT: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_AFTER_CHASM_WEST_POT: can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_AFTER_CHASM_EAST_POT: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_X_CROSS {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_DEAD_HAND_POT_1: can_break_pots()
+        RC_SHADOW_TEMPLE_MQ_DEAD_HAND_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_SPIKE_WALLS_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_SPIKE_BARICADE_POT: can_break_pots()
+    }
+}
+
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_FOYER {
+    locations {
+        RC_SPIRIT_TEMPLE_LOBBY_POT_1: can_break_pots()
+        RC_SPIRIT_TEMPLE_LOBBY_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_1F_ANUBIS {
+    locations {
+        RC_SPIRIT_TEMPLE_ANUBIS_POT_1: always
+        RC_SPIRIT_TEMPLE_ANUBIS_POT_2: always
+        RC_SPIRIT_TEMPLE_ANUBIS_POT_3: always
+        RC_SPIRIT_TEMPLE_ANUBIS_POT_4: always
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F {
+    locations {
+        RC_SPIRIT_TEMPLE_CHILD_CLIMB_POT_1: spirit_shared(RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F, can_break_pots())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_STATUE_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_CENTRAL_CHAMBER_POT_1: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM, can_break_pots())
+        RC_SPIRIT_TEMPLE_CENTRAL_CHAMBER_POT_2: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM, can_break_pots())
+        RC_SPIRIT_TEMPLE_CENTRAL_CHAMBER_POT_3: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM, can_break_pots())
+        RC_SPIRIT_TEMPLE_CENTRAL_CHAMBER_POT_4: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM, can_break_pots())
+        RC_SPIRIT_TEMPLE_CENTRAL_CHAMBER_POT_5: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM, can_break_pots())
+        RC_SPIRIT_TEMPLE_CENTRAL_CHAMBER_POT_6: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM, can_break_pots())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS {
+    locations {
+        RC_SPIRIT_TEMPLE_AFTER_SUN_BLOCK_POT_1: spirit_shared(RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS, can_break_pots())
+        RC_SPIRIT_TEMPLE_AFTER_SUN_BLOCK_POT_2: spirit_shared(RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS, can_break_pots())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_POT_STAIRS {
+    locations {
+        RC_SPIRIT_TEMPLE_BEAMOS_HALL_POT_1: can_break_pots()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_FOYER {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_POT_1: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_POT_2: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_POT_3: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_CHILD_SIDE_HUB {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_CHILD_SLUGMA_POT: can_break_pots()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_GIBDO_POTS {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_CHILD_GIBDO_POT_1: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_CHILD_GIBDO_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_TURNTABLE {
+    locations {
+        # implies can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_CHILD_STALFOS_POT_1: can_use(RG_BOOMERANG) or can_kill(RE_STALFOS)
+        RC_SPIRIT_TEMPLE_MQ_CHILD_STALFOS_POT_2: can_use(RG_BOOMERANG) or can_kill(RE_STALFOS)
+        RC_SPIRIT_TEMPLE_MQ_CHILD_STALFOS_POT_3: can_use(RG_BOOMERANG) or can_kill(RE_STALFOS)
+        RC_SPIRIT_TEMPLE_MQ_CHILD_STALFOS_POT_4: can_use(RG_BOOMERANG) or can_kill(RE_STALFOS)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_CHILD_LIKE_LIKE_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE, can_break_pots())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_POT_LEDGE {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_EAST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots(), false, RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG))
+        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_WEST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots(), false, RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, trick(RT_SPIRIT_WEST_LEDGE) and can_use(RG_BOOMERANG))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_EAST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG), false, RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots())
+        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_WEST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG) and
+                                                              trick(RT_SPIRIT_WEST_LEDGE), false, RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_STATUE_2F_CENTER_EAST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM, can_break_pots())
+        RC_SPIRIT_TEMPLE_MQ_STATUE_2F_WEST_POT:        spirit_shared(RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM, can_break_pots())
+        RC_SPIRIT_TEMPLE_MQ_STATUE_2F_EASTMOST_POT:    spirit_shared(RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM, can_break_pots())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_SUN_BLOCKS_POT_1: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM, can_break_pots())
+        RC_SPIRIT_TEMPLE_MQ_SUN_BLOCKS_POT_2: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM, can_break_pots())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BEHIND_GEYSER {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_EARLY_ADULT_POT_1: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_EARLY_ADULT_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BIG_WALL_BASE {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_LONG_CLIMB_POT_1: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_LONG_CLIMB_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_4F_CENTRAL {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_BEFORE_MIRROR_POT_1: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_BEFORE_MIRROR_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BIG_MIRROR_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_BIG_MIRROR_POT_1: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_BIG_MIRROR_POT_2: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_BIG_MIRROR_POT_3: can_break_pots()
+        RC_SPIRIT_TEMPLE_MQ_BIG_MIRROR_POT_4: can_break_pots()
+    }
+}
+
+# dungeons/water_temple
+
+extend region RR_WATER_TEMPLE_3F_CENTRAL_A {
+    locations {
+        RC_WATER_TEMPLE_MAIN_LEVEL_2_POT_1: can_use(RG_BOOMERANG) or (can_break_pots(ED_BOOMERANG, false, true) and has(RG_GOLDEN_SCALE))
+        RC_WATER_TEMPLE_MAIN_LEVEL_2_POT_2: can_use(RG_BOOMERANG) or (can_break_pots(ED_BOOMERANG, false, true) and has(RG_GOLDEN_SCALE))
+    }
+}
+
+extend region RR_WATER_TEMPLE_2F_CENTRAL_H {
+    locations {
+        RC_WATER_TEMPLE_MAIN_LEVEL_2_POT_1: can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MAIN_LEVEL_2_POT_2: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_2F_CENTRAL_LM {
+    locations {
+        RC_WATER_TEMPLE_MAIN_LEVEL_2_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MAIN_LEVEL_2_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_SIDE_TOWER_1F {
+    locations {
+        RC_WATER_TEMPLE_TORCH_POT_1: (water_level(WL_LOW) and can_break_pots()) or (can_use(RG_HOOKSHOT) and can_use(RG_IRON_BOOTS))
+        RC_WATER_TEMPLE_TORCH_POT_2: (water_level(WL_LOW) and can_break_pots()) or (can_use(RG_HOOKSHOT) and can_use(RG_IRON_BOOTS))
+    }
+}
+
+extend region RR_WATER_TEMPLE_BLOCK_ROOM_TARGET {
+    locations {
+        #from this door, we can get the pots swimless with irons if we have to
+        #using bombchus from this side is trickworthy due to awkward terrain
+        RC_WATER_TEMPLE_BASEMENT_BLOCK_PUZZLE_POT_1: can_break_pots(ED_HOOKSHOT, false, true) and can_use(RG_IRON_BOOTS) and water_timer() >= 8
+        RC_WATER_TEMPLE_BASEMENT_BLOCK_PUZZLE_POT_2: can_break_pots(ED_HOOKSHOT, false, true) and can_use(RG_IRON_BOOTS) and water_timer() >= 8
+    }
+}
+
+extend region RR_WATER_TEMPLE_BLOCK_ROOM {
+    locations {
+        RC_WATER_TEMPLE_BASEMENT_BLOCK_PUZZLE_POT_1: (can_break_pots(ED_LONGSHOT, true, true) and has(RG_BRONZE_SCALE)) or
+                                                     (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 8)
+        RC_WATER_TEMPLE_BASEMENT_BLOCK_PUZZLE_POT_2: (can_break_pots(ED_LONGSHOT, true, true) and has(RG_BRONZE_SCALE)) or
+                                                     (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 8)
+    }
+}
+
+extend region RR_WATER_TEMPLE_BOSS_KEY_ROOM {
+    locations {
+        RC_WATER_TEMPLE_BOSS_KEY_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_BOSS_KEY_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_GS_CAGE {
+    locations {
+        RC_WATER_TEMPLE_BEHIND_GATE_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_BEHIND_GATE_POT_2: can_break_pots()
+        RC_WATER_TEMPLE_BEHIND_GATE_POT_3: can_break_pots()
+        RC_WATER_TEMPLE_BEHIND_GATE_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_JET_CHEST_ROOM {
+    locations {
+        RC_WATER_TEMPLE_NEAR_COMPASS_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_NEAR_COMPASS_POT_2: can_break_pots()
+        RC_WATER_TEMPLE_NEAR_COMPASS_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_BLOCK_LOOP_BACK {
+    locations {
+        RC_WATER_TEMPLE_CENTRAL_BOW_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_CENTRAL_BOW_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_BLOCK_LOOP_3F_A {
+    locations {
+        RC_WATER_TEMPLE_MAIN_LEVEL_2_POT_1: can_use(RG_BOMBCHU_5) and (has(RG_GOLDEN_SCALE) or can_use(RG_IRON_BOOTS))
+        RC_WATER_TEMPLE_MAIN_LEVEL_2_POT_2: can_use(RG_BOMBCHU_5) and (has(RG_GOLDEN_SCALE) or can_use(RG_IRON_BOOTS))
+    }
+}
+
+extend region RR_WATER_TEMPLE_LIKE_LIKE_SPIKES {
+    locations {
+        RC_WATER_TEMPLE_LIKE_LIKE_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_LIKE_LIKE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_RIVER_PLATFORM {
+    locations {
+        RC_WATER_TEMPLE_RIVER_POT_1: can_use(RG_BOOMERANG)
+        RC_WATER_TEMPLE_RIVER_POT_2: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_WATER_TEMPLE_RIVER_POTS {
+    locations {
+        RC_WATER_TEMPLE_RIVER_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_RIVER_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_RISING_TARGET_LEDGE {
+    locations {
+        RC_WATER_TEMPLE_MAIN_LEVEL_1_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MAIN_LEVEL_1_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_SIDE_TOWER_1F {
+    locations {
+        RC_WATER_TEMPLE_MQ_LOWER_TORCHES_POT_1: (water_level(WL_LOW) and can_break_pots()) or
+                                                (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 16)
+        RC_WATER_TEMPLE_MQ_LOWER_TORCHES_POT_2: (water_level(WL_LOW) and can_break_pots()) or
+                                                (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 16)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_STORAGE_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_STORAGE_ROOM_A_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MQ_STORAGE_ROOM_A_POT_2: can_break_pots()
+        RC_WATER_TEMPLE_MQ_STORAGE_ROOM_A_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_HIDDEN_SWITCH_2F {
+    locations {
+        RC_WATER_TEMPLE_MQ_GS_STORAGE_ROOM_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MQ_GS_STORAGE_ROOM_POT_2: can_break_pots()
+        RC_WATER_TEMPLE_MQ_GS_STORAGE_ROOM_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_LIZALFOS_LOOP_A {
+    locations {
+        RC_WATER_TEMPLE_MQ_LIZALFOS_HALLWAY_WEST_POT:  can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_LIZALFOS_HALLWAY_SOUTH_POT: can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_LIZALFOS_HALLWAY_SE_POT:    can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_LIZALFOS_LOOP_LM {
+    locations {
+        RC_WATER_TEMPLE_MQ_LIZALFOS_HALLWAY_WEST_POT:  can_break_pots()
+        RC_WATER_TEMPLE_MQ_LIZALFOS_HALLWAY_SOUTH_POT: can_break_pots()
+        RC_WATER_TEMPLE_MQ_LIZALFOS_HALLWAY_SE_POT:    can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_LIZALFOS_CAGE {
+    locations {
+        RC_WATER_TEMPLE_MQ_LIZALFOS_CAGE_SOUTH_POT: can_break_pots()
+        RC_WATER_TEMPLE_MQ_LIZALFOS_CAGE_NORTH_POT: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_STALFOS_PIT_POTS {
+    locations {
+        RC_WATER_TEMPLE_MQ_STALFOS_PIT_SOUTH_POT:  can_break_pots()
+        RC_WATER_TEMPLE_MQ_STALFOS_PIT_MIDDLE_POT: can_break_pots()
+        RC_WATER_TEMPLE_MQ_STALFOS_PIT_NORTH_POT:  can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_STALFOS_PIT_UPPER {
+    locations {
+        RC_WATER_TEMPLE_MQ_BEFORE_DARK_LINK_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MQ_BEFORE_DARK_LINK_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_GATED_PIT {
+    locations {
+        RC_WATER_TEMPLE_MQ_AFTER_DARK_LINK_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MQ_AFTER_DARK_LINK_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_RIVER_POTS {
+    locations {
+        RC_WATER_TEMPLE_MQ_RIVER_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MQ_RIVER_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_RIVER_END {
+    locations {
+        RC_WATER_TEMPLE_MQ_RIVER_POT_1: can_use(RG_BOOMERANG)
+        RC_WATER_TEMPLE_MQ_RIVER_POT_2: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_BOSS_KEY_ROOM_SWITCH {
+    locations {
+        RC_WATER_TEMPLE_MQ_BOSS_KEY_POT: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_TRIANGLE_TORCH_CAGE {
+    locations {
+        RC_WATER_TEMPLE_MQ_LOWEST_GS_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MQ_LOWEST_GS_POT_2: can_break_pots()
+        RC_WATER_TEMPLE_MQ_LOWEST_GS_POT_3: can_break_pots()
+        RC_WATER_TEMPLE_MQ_LOWEST_GS_POT_4: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_FREESTANDING_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_STORAGE_ROOM_B_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MQ_STORAGE_ROOM_B_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_DODONGO_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_MINI_DODONGO_POT_1: can_break_pots()
+        RC_WATER_TEMPLE_MQ_MINI_DODONGO_POT_2: can_break_pots()
+    }
+}
+
+# overworld/castle_grounds
+
+extend region RR_HC_STORMS_GROTTO_BEHIND_WALLS {
+    locations {
+        RC_HC_STORMS_GROTTO_POT_1: can_break_pots()
+        RC_HC_STORMS_GROTTO_POT_2: can_break_pots()
+        RC_HC_STORMS_GROTTO_POT_3: can_break_pots()
+        RC_HC_STORMS_GROTTO_POT_4: can_break_pots()
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_POTS {
+    locations {
+        RC_DMC_NEAR_GC_POT_1: can_break_pots()
+        RC_DMC_NEAR_GC_POT_2: can_break_pots()
+        RC_DMC_NEAR_GC_POT_3: can_break_pots()
+        RC_DMC_NEAR_GC_POT_4: can_break_pots()
+    }
+}
+
+# overworld/goron_city
+
+extend region RR_GORON_CITY {
+    locations {
+        RC_GC_LOWER_STAIRCASE_POT_1: can_break_pots()
+        RC_GC_LOWER_STAIRCASE_POT_2: can_break_pots()
+        RC_GC_UPPER_STAIRCASE_POT_1: can_break_pots()
+        RC_GC_UPPER_STAIRCASE_POT_2: can_break_pots()
+        RC_GC_UPPER_STAIRCASE_POT_3: can_break_pots()
+    }
+}
+
+extend region RR_GC_MEDIGORON {
+    locations {
+        RC_GC_MEDIGORON_POT_1: can_break_pots()
+    }
+}
+
+extend region RR_GC_DARUNIAS_CHAMBER {
+    locations {
+        RC_GC_DARUNIA_POT_1: can_break_pots()
+        RC_GC_DARUNIA_POT_2: can_break_pots()
+        RC_GC_DARUNIA_POT_3: can_break_pots()
+    }
+}
+
+# overworld/graveyard
+
+extend region RR_GRAVEYARD_DAMPES_GRAVE {
+    locations {
+        RC_GY_DAMPES_GRAVE_POT_1: can_break_pots()
+        RC_GY_DAMPES_GRAVE_POT_2: can_break_pots()
+        RC_GY_DAMPES_GRAVE_POT_3: can_break_pots()
+        RC_GY_DAMPES_GRAVE_POT_4: can_break_pots()
+        RC_GY_DAMPES_GRAVE_POT_5: can_break_pots()
+        RC_GY_DAMPES_GRAVE_POT_6: can_break_pots()
+    }
+}
+
+# overworld/haunted_wasteland
+
+extend region RR_HAUNTED_WASTELAND {
+    locations {
+        RC_WASTELAND_NEAR_GS_POT_1: can_break_pots()
+        RC_WASTELAND_NEAR_GS_POT_2: can_break_pots()
+        RC_WASTELAND_NEAR_GS_POT_3: can_break_pots()
+        RC_WASTELAND_NEAR_GS_POT_4: can_break_pots()
+    }   
+}
+
+# overworld/hyrule_field
+
+extend region RR_HF_COW_GROTTO_BEHIND_WEBS {
+    locations {
+        RC_HF_COW_GROTTO_POT_1: can_break_pots()
+        RC_HF_COW_GROTTO_POT_2: can_break_pots()
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAKARIKO_VILLAGE {
+    locations {
+        RC_KAK_NEAR_POTION_SHOP_POT_1:  is_child() and can_break_pots()
+        RC_KAK_NEAR_POTION_SHOP_POT_2:  is_child() and can_break_pots()
+        RC_KAK_NEAR_POTION_SHOP_POT_3:  is_child() and can_break_pots()
+        RC_KAK_NEAR_IMPAS_HOUSE_POT_1:  is_child() and can_break_pots()
+        RC_KAK_NEAR_IMPAS_HOUSE_POT_2:  is_child() and can_break_pots()
+        RC_KAK_NEAR_IMPAS_HOUSE_POT_3:  is_child() and can_break_pots()
+        RC_KAK_NEAR_GUARDS_HOUSE_POT_1: is_child() and can_break_pots()
+        RC_KAK_NEAR_GUARDS_HOUSE_POT_2: is_child() and can_break_pots()
+        RC_KAK_NEAR_GUARDS_HOUSE_POT_3: is_child() and can_break_pots()
+    }
+}
+
+extend region RR_KAK_BACKYARD {
+    locations {
+        RC_KAK_NEAR_MEDICINE_SHOP_POT_1: is_child() and can_break_pots()
+        RC_KAK_NEAR_MEDICINE_SHOP_POT_2: is_child() and can_break_pots()
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KF_LINKS_HOUSE {
+    locations {
+        RC_KF_LINKS_HOUSE_POT: can_break_pots()
+    }
+}
+
+extend region RR_KF_HOUSE_OF_TWINS {
+    locations {
+        RC_KF_TWINS_HOUSE_POT_1: can_break_pots()
+        RC_KF_TWINS_HOUSE_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_KF_KNOW_IT_ALL_HOUSE {
+    locations {
+        RC_KF_BROTHERS_HOUSE_POT_1: can_break_pots()
+        RC_KF_BROTHERS_HOUSE_POT_2: can_break_pots()
+    }
+}
+
+# overworld/lon_lon_ranch
+
+extend region RR_LON_LON_RANCH {
+    locations {
+        RC_LLR_FRONT_POT_1:     is_child() and can_break_pots()
+        RC_LLR_FRONT_POT_2:     is_child() and can_break_pots()
+        RC_LLR_FRONT_POT_3:     is_child() and can_break_pots()
+        RC_LLR_FRONT_POT_4:     is_child() and can_break_pots()
+        RC_LLR_RAIN_SHED_POT_1: is_child() and can_break_pots()
+        RC_LLR_RAIN_SHED_POT_2: is_child() and can_break_pots()
+        RC_LLR_RAIN_SHED_POT_3: is_child() and can_break_pots()
+    }
+}
+
+extend region RR_LLR_TALONS_HOUSE {
+    locations {
+        RC_LLR_TALONS_HOUSE_POT_1: can_break_pots()
+        RC_LLR_TALONS_HOUSE_POT_2: can_break_pots()
+        RC_LLR_TALONS_HOUSE_POT_3: can_break_pots()
+    }
+}
+
+# overworld/market
+
+extend region RR_MARKET_GUARD_HOUSE {
+    locations {
+        RC_MK_GUARD_HOUSE_CHILD_POT_1:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_2:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_3:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_4:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_5:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_6:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_7:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_8:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_9:  is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_10: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_11: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_12: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_13: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_14: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_15: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_16: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_17: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_18: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_19: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_20: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_21: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_22: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_23: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_24: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_25: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_26: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_27: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_28: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_29: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_30: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_31: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_32: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_33: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_34: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_35: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_36: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_37: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_38: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_39: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_40: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_41: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_42: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_43: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_CHILD_POT_44: is_child() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_1:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_2:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_3:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_4:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_5:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_6:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_7:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_8:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_9:  is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_10: is_adult() and can_break_pots()
+        RC_MK_GUARD_HOUSE_ADULT_POT_11: is_adult() and can_break_pots()
+    }
+}
+
+extend region RR_MARKET_MAN_IN_GREEN_HOUSE {
+    locations {
+        RC_MK_BACK_ALLEY_HOUSE_POT_1: has(RG_POWER_BRACELET)
+        RC_MK_BACK_ALLEY_HOUSE_POT_2: has(RG_POWER_BRACELET)
+        RC_MK_BACK_ALLEY_HOUSE_POT_3: has(RG_POWER_BRACELET)
+    }
+}
+
+# overworld/thieves_hideout
+
+extend region RR_TH_1_TORCH_CELL {
+    locations {
+        RC_TH_1_TORCH_CELL_RIGHT_POT: can_break_pots()
+        RC_TH_1_TORCH_CELL_MID_POT:   can_break_pots()
+        RC_TH_1_TORCH_CELL_LEFT_POT:  can_break_pots()
+    }
+}
+
+extend region RR_TH_DOUBLE_CELL {
+    locations {
+        RC_TH_NEAR_DOUBLE_CELL_RIGHT_POT: can_break_pots()
+        RC_TH_NEAR_DOUBLE_CELL_MID_POT:   can_break_pots()
+        RC_TH_NEAR_DOUBLE_CELL_LEFT_POT:  can_break_pots()
+        RC_TH_RIGHTMOST_JAILED_POT:       can_break_pots()
+        RC_TH_RIGHT_MIDDLE_JAILED_POT:    can_break_pots()
+        RC_TH_LEFT_MIDDLE_JAILED_POT:     can_break_pots()
+        RC_TH_LEFTMOST_JAILED_POT:        can_break_pots()
+    }
+}
+
+extend region RR_TH_STEEP_SLOPE_CELL {
+    locations {
+        RC_TH_STEEP_SLOPE_RIGHT_POT: can_break_pots()
+        RC_TH_STEEP_SLOPE_LEFT_POT:  can_break_pots()
+    }
+}
+
+extend region RR_TH_KITCHEN_MAIN {
+    locations {
+        RC_TH_KITCHEN_POT_1: can_break_pots() and can_pass(RE_GERUDO_GUARD)
+        RC_TH_KITCHEN_POT_2: can_break_pots() and can_pass(RE_GERUDO_GUARD)
+    }
+}
+
+extend region RR_TH_KITCHEN_BY_CORRIDOR {
+    locations {
+        RC_TH_KITCHEN_POT_1: can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_break_pots(ED_BOMB_THROW))
+        RC_TH_KITCHEN_POT_2: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_TH_KITCHEN_OPPOSITE_CORRIDOR {
+    locations {
+        RC_TH_KITCHEN_POT_1: can_use(RG_BOOMERANG)
+        RC_TH_KITCHEN_POT_2: can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_break_pots(ED_BOMB_THROW))
+    }
+}
+
+extend region RR_TH_BREAK_ROOM {
+    locations {
+        RC_TH_BREAK_ROOM_FRONT_POT: (can_pass(RE_BREAK_ROOM_GUARD) and can_break_pots()) or (can_pass(RE_GERUDO_GUARD) and can_use(RG_BOOMERANG))
+        RC_TH_BREAK_ROOM_BACK_POT:  (can_pass(RE_BREAK_ROOM_GUARD) and can_break_pots()) or (can_pass(RE_GERUDO_GUARD) and can_use(RG_BOOMERANG))
+    }
+}
+
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_NEAR_SHOP_POT_1: can_break_pots()
+        RC_ZD_NEAR_SHOP_POT_2: can_break_pots()
+        RC_ZD_NEAR_SHOP_POT_3: can_break_pots()
+        RC_ZD_NEAR_SHOP_POT_4: can_break_pots()
+        RC_ZD_NEAR_SHOP_POT_5: can_break_pots()
+    }
+}
+
+# overworld/zoras_fountain
+
+extend region RR_ZORAS_FOUNTAIN {
+    locations {
+        RC_ZF_NEAR_JABU_POT_1: is_child() and can_break_pots()
+        RC_ZF_NEAR_JABU_POT_2: is_child() and can_break_pots()
+        RC_ZF_NEAR_JABU_POT_3: is_child() and can_break_pots()
+        RC_ZF_NEAR_JABU_POT_4: is_child() and can_break_pots()
+    }
+}
+
+extend region RR_ZF_HIDDEN_CAVE {
+    locations {
+        RC_ZF_HIDDEN_CAVE_POT_1: is_adult() and can_break_pots()
+        RC_ZF_HIDDEN_CAVE_POT_2: is_adult() and can_break_pots()
+        RC_ZF_HIDDEN_CAVE_POT_3: is_adult() and can_break_pots()
+    }
+}

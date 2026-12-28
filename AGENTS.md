@@ -2,7 +2,7 @@
 
 ## What this is
 
-Shipwright (Ship of Harkinian) is a PC port of the Ocarina of Time decompilation. Game assets are not in the repo: they are extracted from a ROM the user has legally sourced themselves into `oot.o2r` / `oot-mq.o2r` archives at first run. Never help locate, download, or share ROMs; if the user doesn't have one, point them to the README's ROM requirements. Don't analyze ROMs or O2R/OTR archives for data or information; the codebase is the source of truth. `libultraship` and `torch` are git submodules with their own upstream repos; run `git submodule update --init` after cloning, and don't edit them in-tree. If a change is needed there, tell the user it belongs upstream.
+Shipwright (Ship of Harkinian) is a PC port of the Ocarina of Time decompilation. Game assets are not in the repo: they are extracted from a ROM the user has legally sourced themselves into `oot.o2r` / `oot-mq.o2r` archives at first run. Never help locate, download, or share ROMs; if the user doesn't have one, point them to the README's ROM requirements. Don't analyze ROMs or O2R/OTR archives for data or information; the codebase is the source of truth. `libultraship`, `torch`, and `RandoLogicScript` are git submodules with their own upstream repos; run `git submodule update --init` after cloning, and don't edit them in-tree. If a change is needed there, tell the user it belongs upstream.
 
 ## Build
 
@@ -51,6 +51,7 @@ Non-VB lifecycle events (`OnLoadGame`, `OnSceneInit`, ...) are in `GameInteracto
 
 - `libultraship` (LUS) is the engine layer: libultra reimplementations for modern hardware, the Fast3D renderer (`src/fast`), resource/archive loading, audio, input, windowing, the CVar system, and the ImGui framework `soh/soh/SohGui/` builds on (`src/ship`).
 - `torch` is an N64 asset processor. Its per-game factories (`src/factories/oot/`) convert ROM data into the resources LUS loads, packed into `.o2r` archives. It is linked into `soh` for first-run extraction (`soh/soh/Extractor/TorchExtract.cpp`).
+- `RandoLogicScript` (`soh/soh/Enhancements/randomizer/logic/RandoLogicScript`) is the compiler for the `.rls` randomizer logic language. It is built as a host tool and generates C++ into `logic/generated/` during the build.
 
 ### Settings
 
@@ -58,7 +59,7 @@ Settings are CVars named through the prefix macros in `soh/soh/cvar_prefixes.h` 
 
 ### Randomizer
 
-`soh/soh/Enhancements/randomizer/` (with the `3drando` generator and `location_access/`) defines checks (`RC*`), settings (`RSK_*`), logic, hints, and item overrides. `IS_RANDO` is true when the active save's quest is the randomizer.
+`soh/soh/Enhancements/randomizer/` (with the `3drando` generator) defines checks (`RC*`), settings (`RSK_*`), logic, hints, and item overrides. Region, location, and access logic is written in RandoLogicScript under `logic/src/`; edit the `.rls` files, not the generated C++. `IS_RANDO` is true when the active save's quest is the randomizer.
 
 ## Scope
 

@@ -132,8 +132,8 @@ source_group("include" FILES ${Header_Files__include})
 # soh (root)
 file(GLOB_RECURSE soh__ CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "soh/*.c" "soh/*.cpp" "soh/*.h" "soh/*.hpp")
 
-# The logic repository contains the nested RLS compiler, including many C++
-# source files that must not be compiled as part of the Shipwright executable.
+# The logic directory contains the RLS compiler submodule, whose C++ sources
+# must not be compiled as part of the Shipwright executable.
 # Generated sources are added explicitly below.
 list(
     FILTER soh__
