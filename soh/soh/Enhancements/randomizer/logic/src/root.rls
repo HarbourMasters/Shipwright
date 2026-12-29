@@ -1,0 +1,147 @@
+define starts_with_unshuffled_zeldas_letter():
+    setting(RSK_STARTING_ZELDAS_LETTER) and not setting(RSK_SHUFFLE_ZELDAS_LETTER)
+
+define skips_talon_at_castle():
+    setting(RSK_SHUFFLE_WEIRD_EGG) is RO_WEIRD_EGG_SKIP_TALON
+
+region RR_ROOT {
+    name: "Root"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    events {
+        LOGIC_KAKARIKO_GATE_OPEN:                  setting(RSK_STARTING_ZELDAS_LETTER)
+        LOGIC_TH_COULD_FREE_1_TORCH_CARPENTER:     setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE
+        LOGIC_TH_COULD_FREE_DOUBLE_CELL_CARPENTER: setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE or setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FAST
+        LOGIC_TH_COULD_FREE_DEAD_END_CARPENTER:    setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE or setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FAST
+        LOGIC_TH_COULD_FREE_SLOPE_CARPENTER:       setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE or setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FAST
+        LOGIC_TH_RESCUED_ALL_CARPENTERS:           setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE
+        LOGIC_FREED_EPONA:                         setting(RSK_SKIP_EPONA_RACE)
+        LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD:        setting(RSK_FOREST) is RO_CLOSED_FOREST_OFF
+        LOGIC_MET_ZELDA:                           starts_with_unshuffled_zeldas_letter()
+        LOGIC_MALON_RETURNED_FROM_CASTLE:          skips_talon_at_castle()
+        LOGIC_TALON_RETURNED_FROM_CASTLE:         skips_talon_at_castle()
+    }
+
+    locations {
+        RC_LINKS_POCKET:      always
+        RC_GANONS_BOSS_KEY:   can_trigger_gbk()
+        RC_GANON_SOUL:        can_trigger_ganons_soul()
+        RC_WINCON:            can_trigger_wincon()
+        RC_HC_MALON_EGG:      skips_talon_at_castle()
+        RC_HC_ZELDAS_LETTER: starts_with_unshuffled_zeldas_letter()
+        RC_TOT_MASTER_SWORD: setting(RSK_SELECTED_STARTING_AGE) is RO_AGE_ADULT
+    }
+
+    exits {
+        RR_ROOT_EXITS: always
+    }
+}
+
+region RR_ROOT_EXITS {
+    name: "Root Exits"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_CHILD_SPAWN: is_child()
+        RR_ADULT_SPAWN: is_adult()
+
+        RR_MINUET_OF_FOREST_WARP:   can_use(RG_MINUET_OF_FOREST)
+        RR_BOLERO_OF_FIRE_WARP:     can_use(RG_BOLERO_OF_FIRE)
+        RR_SERENADE_OF_WATER_WARP:  can_use(RG_SERENADE_OF_WATER)
+        RR_NOCTURNE_OF_SHADOW_WARP: can_use(RG_NOCTURNE_OF_SHADOW)
+        RR_REQUIEM_OF_SPIRIT_WARP:  can_use(RG_REQUIEM_OF_SPIRIT)
+        RR_PRELUDE_OF_LIGHT_WARP:   can_use(RG_PRELUDE_OF_LIGHT)
+    }
+}
+
+region RR_CHILD_SPAWN {
+    name: "Child Spawn"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_KF_LINKS_HOUSE: always
+    }
+}
+
+region RR_ADULT_SPAWN {
+    name: "Adult Spawn"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_TEMPLE_OF_TIME: always
+    }
+}
+
+region RR_MINUET_OF_FOREST_WARP {
+    name: "Minuet of Forest Warp"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_SACRED_FOREST_MEADOW: always
+    }
+}
+
+region RR_BOLERO_OF_FIRE_WARP {
+    name: "Bolero of Fire Warp"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_DMC_PAD_ENTRY: always
+    }
+}
+
+region RR_SERENADE_OF_WATER_WARP {
+    name: "Serenade of Water Warp"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_LAKE_HYLIA: always
+    }
+}
+
+region RR_REQUIEM_OF_SPIRIT_WARP {
+    name: "Requiem of Spirit Warp"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_DESERT_COLOSSUS: always
+    }
+}
+
+region RR_NOCTURNE_OF_SHADOW_WARP {
+    name: "Nocturne of Shadow Warp"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_GRAVEYARD_WARP_PAD_REGION: always
+    }
+}
+
+region RR_PRELUDE_OF_LIGHT_WARP {
+    name: "Prelude of Light Warp"
+    scene: SCENE_ID_MAX
+    timePasses: TimePasses.No
+    areas: [RA_LINKS_POCKET]
+
+    exits {
+        RR_TEMPLE_OF_TIME: always
+    }
+}

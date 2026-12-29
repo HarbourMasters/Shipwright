@@ -1,0 +1,65 @@
+# overworld/castle_grounds
+
+extend region RR_HC_PAST_GATE {
+    locations {
+        RC_HC_NEAR_WALL_BUTTERFLY_FAIRY:         can_use(RG_STICKS)
+        RC_HC_NEAR_STAIRS_BUTTERFLY_FAIRY:       can_use(RG_STICKS)
+        RC_HC_NEAR_BOULDER_PATH_BUTTERFLY_FAIRY: can_use(RG_STICKS)
+        RC_HC_NEAR_ARCHWAY_BUTTERFLY_FAIRY:      can_use(RG_STICKS)
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_UPPER_GROTTO {
+    locations {
+        RC_DMC_UPPER_BOULDER_GROTTO_BUTTERFLY_FAIRY: can_use(RG_STICKS)
+    }
+}
+
+# overworld/death_mountain_trail
+
+extend region RR_DMT_STORMS_GROTTO {
+    locations {
+        RC_DMT_STORMS_GROTTO_BUTTERFLY_FAIRY: can_use(RG_STICKS)
+    }
+}
+
+# overworld/graveyard
+
+extend region RR_THE_GRAVEYARD {
+    locations {
+        RC_GY_NEAR_HUT_GRAVE_BUTTERFLY_FAIRY: is_child() and at_day() and can_use(RG_STICKS)
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LAKE_HYLIA {
+    locations {
+        RC_LH_SCARECROW_BUTTERFLY_FAIRY: is_child() and can_use(RG_STICKS)
+    }
+}
+
+# overworld/zoras_fountain
+
+extend region RR_ZORAS_FOUNTAIN {
+    locations {
+        RC_ZF_LOG_BUTTERFLY_FAIRY: is_child() and at_day() and can_use(RG_STICKS)
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_NEAR_ROCK_CIRCLE_BUTTERFLY_FAIRY: is_child() and can_use(RG_STICKS)
+        RC_ZR_WATERFALL_BUTTERFLY_FAIRY:        is_child() and can_use(RG_STICKS)
+    }
+}
+
+extend region RR_ZR_OPEN_GROTTO {
+    locations {
+        RC_ZR_OPEN_GROTTO_BUTTERFLY_FAIRY: can_use(RG_STICKS)
+    }
+}

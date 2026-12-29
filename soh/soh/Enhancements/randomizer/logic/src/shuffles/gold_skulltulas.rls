@@ -1,0 +1,1110 @@
+# dungeons/bottom_of_the_well
+
+extend region RR_BOTW_LOCKED_CAGE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_GS_LIKE_LIKE_CAGE: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_BOTW_SKULL_WALL_ROOM {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_GS_WEST_INNER_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_BOTW_INVISIBLE_PATH {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_GS_EAST_INNER_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_BOTW_MQ_GRAVE_ROOM {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_GS_WEST_INNER_ROOM: (take_damage() or can_use(RG_NUTS)) and
+                                                     (has(RG_POWER_BRACELET) or trick(RT_VISIBLE_COLLISION)) and
+                                                     can_kill(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_BOTW_MQ_CRYPT {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_GS_COFFIN_ROOM: can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_BOTW_MQ_B3 {
+    locations {
+        # Behind invisible big skulltulas, but with navi spotting it's easy to avoid them,
+        # or at worst, tank your way through as they do not block the path
+        RC_BOTTOM_OF_THE_WELL_MQ_GS_BASEMENT: can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+# dungeons/deku_tree
+
+extend region RR_DEKU_TREE_COMPASS_ROOM {
+    locations {
+        RC_DEKU_TREE_GS_COMPASS_ROOM: can_attack()
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_LOWER {
+    locations {
+        RC_DEKU_TREE_GS_BASEMENT_GATE:  can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH)
+        RC_DEKU_TREE_GS_BASEMENT_VINES: can_kill(RE_GOLD_SKULLTULA, trick(RT_DEKU_MQ_COMPASS_GS) ? ED_SHORT_JUMPSLASH : ED_BOMB_THROW) and
+                                        (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_BOOMERANG))
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_BACK_ROOM {
+    locations {
+        RC_DEKU_TREE_GS_BASEMENT_BACK_ROOM: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_2F {
+    locations {
+        RC_DEKU_TREE_MQ_GS_LOBBY: (can_break_crates() or trick(RT_VISIBLE_COLLISION)) and can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_PAST_BOULDER_VINES {
+    locations {
+        RC_DEKU_TREE_MQ_GS_PAST_BOULDER_VINES: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_GRAVE_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_GS_BASEMENT_GRAVES_ROOM: can_use(RG_LONGSHOT) or (can_use(RG_SONG_OF_TIME) and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG))
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_BACK_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_GS_BASEMENT_BACK_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+# dungeons/dodongos_cavern
+
+extend region RR_DODONGOS_CAVERN_SE_CORRIDOR {
+    locations {
+        RC_DODONGOS_CAVERN_GS_SCARECROW: reach_scarecrow() or (is_adult() and can_use(RG_LONGSHOT)) or (trick(RT_DC_SCARECROW_GS) and has(RG_POWER_BRACELET) and can_get_drop(RE_GOLD_SKULLTULA))
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_SE_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_GS_SIDE_ROOM_NEAR_LOWER_LIZALFOS: can_attack()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_STAIRS_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_GS_ALCOVE_ABOVE_STAIRS: trick(RT_DC_ALCOVE_GS) and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT)
+        RC_DODONGOS_CAVERN_GS_VINES_ABOVE_STAIRS:  trick(RT_DC_VINES_GS) and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_STAIRS_UPPER {
+    locations {
+        RC_DODONGOS_CAVERN_GS_ALCOVE_ABOVE_STAIRS: can_get_drop(RE_GOLD_SKULLTULA, flag(LOGIC_DC_LIFT_PLATFORM) ? ED_BOOMERANG : ED_LONGSHOT)
+        RC_DODONGOS_CAVERN_GS_VINES_ABOVE_STAIRS:  (has(RG_CLIMB) and has(RG_POWER_BRACELET)) or can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BACK_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_GS_BACK_ROOM: can_attack()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_MUD_WALL {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_GS_SONG_OF_TIME_BLOCK_ROOM: can_use(RG_SONG_OF_TIME) and can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_LARVAE_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_GS_LARVAE_ROOM: can_break_crates() # implied can_kill(RE_GOLD_SKULTULLA) based on entry reqs. Add crate logic when BONKO is added
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_GS_LIZALFOS_ROOM: blast_or_smash() # Implied can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_MAD_SCRUB_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_GS_SCRUB_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG, true) # Implies you can avoid/kill the enemies with what you use on the skull, if this assumption is broken, add
+                                             # and (any_age(can_kill(RE_FIRE_KEESE) and can_kill(RE_MAD_SCRUB)) or (can_avoid(RE_FIRE_KEESE) and can_avoid(RE_MAD_SCRUB)))
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BEHIND_MOUTH {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_GS_BACK_AREA: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                            (is_adult() and has(RG_POWER_BRACELET) and
+                                             (can_pass(RE_ARMOS) or can_use(RG_HOVER_BOOTS) or (trick(RT_UNINTUITIVE_JUMPS)) or bunny_hood()))
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BACK_BEHIND_FIRE {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_GS_BACK_AREA: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BACK_SWITCH_GRAVE {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_GS_BACK_AREA: can_get_drop(RE_GOLD_SKULLTULA) or has(RG_GORONS_BRACELET)
+    }
+}
+
+# dungeons/fire_temple
+
+extend region RR_FIRE_TEMPLE_LOOP_5_TILE_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_GS_BOSS_KEY_LOOP: can_kill(RE_GOLD_SKULLTULA, ED_CLOSE)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_8_TILE_ROOM {
+    locations {
+        #it's also possible to use the like like trick to grab this as child, but there's no generic version of that yet
+        RC_FIRE_TEMPLE_GS_SONG_OF_TIME_ROOM: can_get_drop(RE_GOLD_SKULLTULA, is_adult() ? ED_CLOSE : ED_BOOMERANG) or can_ground_jumpslash()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_BOULDER_MAZE_LOWER {
+    locations {
+        RC_FIRE_TEMPLE_GS_BOULDER_MAZE: has_explosives() and (is_adult() or hookshot_or_boomerang() or can_ground_jumpslash())
+    }
+}
+
+extend region RR_FIRE_TEMPLE_GS_CLIMB_4F {
+    locations {
+        RC_FIRE_TEMPLE_GS_SCARECROW_CLIMB: can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_GS_CLIMB_5F {
+    locations {
+        RC_FIRE_TEMPLE_GS_SCARECROW_CLIMB: can_kill(RE_GOLD_SKULLTULA, has(RG_CLIMB) ? ED_SHORT_JUMPSLASH : ED_BOMB_THROW)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_5F_RUINS {
+    locations {
+        RC_FIRE_TEMPLE_GS_SCARECROW_TOP: can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_GS_GORON_CAGE {
+    locations {
+        #implies CanGetEnemyDrop(RE_GOLD_SKULLTULA)
+        RC_FIRE_TEMPLE_MQ_GS_BIG_LAVA_ROOM_OPEN_DOOR: can_use(RG_MEGATON_HAMMER)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_BURNING_BLOCK {
+    locations {
+        RC_FIRE_TEMPLE_MQ_GS_SKULL_ON_FIRE: ((can_use(RG_MEGATON_HAMMER) and can_use(RG_HOOKSHOT)) or
+                                             (bunny_hood() and can_kill(RE_GOLD_SKULLTULA))) and
+                                            (has(RG_POWER_BRACELET) or trick(RT_VISIBLE_COLLISION))
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MAIN {
+    locations {
+        RC_FIRE_TEMPLE_MQ_GS_FIRE_WALL_MAZE_CENTER: has_explosives()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_2_FIRE_WALLS_LOWER {
+    locations {
+        RC_FIRE_TEMPLE_MQ_GS_FIRE_WALL_MAZE_CENTER: has_explosives() and (is_adult() or can_ground_jump())
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_GS_LIZALFOS_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_GS_FIRE_WALL_MAZE_SIDE_ROOM: can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_ABOVE_FIRE_MAZE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_GS_ABOVE_FIRE_MAZE: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+# dungeons/forest_temple
+
+extend region RR_FOREST_TEMPLE_TREES {
+    locations {
+        RC_FOREST_TEMPLE_GS_FIRST_ROOM: (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and
+                                        (can_kill(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                         ((is_adult() or trick(RT_BOMB_DETONATION)) and can_use(RG_BOMB_BAG)) or
+                                         (trick(RT_FOREST_FIRST_GS) and can_jumpslash_except_hammer()))
+    }
+}
+
+extend region RR_FOREST_TEMPLE_LOBBY {
+    locations {
+        RC_FOREST_TEMPLE_GS_LOBBY: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_NW_COURTYARD_LOWER {
+    locations {
+        RC_FOREST_TEMPLE_GS_LEVEL_ISLAND_COURTYARD: can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_NW_COURTYARD_UPPER {
+    locations {
+        RC_FOREST_TEMPLE_GS_LEVEL_ISLAND_COURTYARD: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_NE_COURTYARD_LOWER {
+    locations {
+        RC_FOREST_TEMPLE_GS_RAISED_ISLAND_COURTYARD: can_use(RG_HOOKSHOT) or (trick(RT_FOREST_COURTYARD_EAST_GS) and can_use(RG_BOOMERANG))
+    }
+}
+
+extend region RR_FOREST_TEMPLE_NE_COURTYARD_SWITCH {
+    locations {
+        RC_FOREST_TEMPLE_GS_RAISED_ISLAND_COURTYARD: can_kill(RE_GOLD_SKULLTULA, ED_FAR) and
+                                                     ((can_megajump(true) or (can_jumpslash() and can_megajump())) or can_recoil_hover(RECOIL_MAX))
+    }
+}
+
+extend region RR_FOREST_TEMPLE_NE_COURTYARD_SCARECROW_LEDGE {
+    locations {
+        RC_FOREST_TEMPLE_GS_RAISED_ISLAND_COURTYARD: can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT) or can_use(RG_DINS_FIRE) or has_explosives()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_BASEMENT {
+    locations {
+        RC_FOREST_TEMPLE_GS_BASEMENT: has(RG_POWER_BRACELET) and hookshot_or_boomerang()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_OVERGROWN_HALLWAY_UPPER {
+    locations {
+        RC_FOREST_TEMPLE_MQ_GS_FIRST_HALLWAY: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_BLOCK_PUZZLE_FLOOR {
+    locations {
+        RC_FOREST_TEMPLE_MQ_GS_BLOCK_PUSH_ROOM: can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NW_COURTYARD {
+    locations {
+        RC_FOREST_TEMPLE_MQ_GS_WELL: (can_use(RG_IRON_BOOTS) and water_timer() >= 8 and can_use(RG_HOOKSHOT))
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NW_COURTYARD_WELL_LEDGE {
+    locations {
+        RC_FOREST_TEMPLE_MQ_GS_LEVEL_ISLAND_COURTYARD: can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NE_COURTYARD {
+    locations {
+        RC_FOREST_TEMPLE_MQ_GS_RAISED_ISLAND_COURTYARD: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+        RC_FOREST_TEMPLE_MQ_GS_WELL:                    flag(LOGIC_FOREST_DRAINED_WELL) or
+                                                        (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 16)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NE_COURTYARD_DOORFRAME {
+    locations {
+        RC_FOREST_TEMPLE_MQ_GS_RAISED_ISLAND_COURTYARD: can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) or can_use(RG_MEGATON_HAMMER) or
+                                                        (can_standing_shield() and (can_use(RG_STICKS) or can_use(RG_BIGGORON_SWORD) or can_use(RG_MASTER_SWORD) or (is_child() and can_use(RG_KOKIRI_SWORD))))
+    }
+}
+
+# dungeons/ice_cavern
+
+extend region RR_ICE_CAVERN_HUB {
+    locations {
+        RC_ICE_CAVERN_GS_SPINNING_SCYTHE_ROOM: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_ICE_CAVERN_COMPASS_ROOM {
+    locations {
+        RC_ICE_CAVERN_GS_HEART_PIECE_ROOM: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_ICE_CAVERN_BLOCK_ROOM {
+    locations {
+        # trick involves backflip, could be merged into general trick
+        RC_ICE_CAVERN_GS_PUSH_BLOCK_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                          (can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) and
+                                           ((trick(RT_ICE_BLOCK_GS) and is_adult() and can_use(RG_HOVER_BOOTS)) or
+                                            (is_adult() ? can_megajump() : can_megajump(true))))
+    }
+}
+
+extend region RR_ICE_CAVERN_AFTER_BLOCK_ROOM {
+    locations {
+        # Assumes RR_ICE_CAVERN_BLOCK_ROOM access
+        RC_ICE_CAVERN_GS_PUSH_BLOCK_ROOM: trick(RT_ICE_BLOCK_GS) and is_adult() and can_use(RG_HOVER_BOOTS) and blue_fire() and has(RG_POWER_BRACELET)
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_SCARECROW_ROOM {
+    locations {
+        # Implies being able to kill the skull if you hit the switch
+        RC_ICE_CAVERN_MQ_GS_ICE_BLOCK: (blue_fire() and has(RG_POWER_BRACELET) and can_kill(RE_GOLD_SKULLTULA)) or
+                                       (is_adult() ? can_hit_switch(ED_LONG_JUMPSLASH) : can_hit_switch(ED_BOMB_THROW))
+        RC_ICE_CAVERN_MQ_GS_SCARECROW: (is_adult() or can_use(RG_HOVER_BOOTS)) and can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_SCARECROW_NOOK {
+    locations {
+        RC_ICE_CAVERN_MQ_GS_SCARECROW: can_kill(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_COMPASS_ROOM {
+    locations {
+        RC_ICE_CAVERN_MQ_GS_RED_ICE: (can_use(RG_BOTTLE_WITH_BLUE_FIRE) and (can_use(RG_SONG_OF_TIME) or (is_adult() and trick(RT_ICE_MQ_RED_ICE_GS))) and can_get_drop(RE_GOLD_SKULLTULA)) or
+                                     (setting(RSK_BLUE_FIRE_ARROWS) and can_use(RG_ICE_ARROWS)) or (trick(RT_ITEM_EXTENSION) and can_use(RG_SONG_OF_TIME) and can_use(RG_HOOKSHOT))
+    }
+}
+
+# dungeons/jabujabus_belly
+
+extend region RR_JABU_JABUS_BELLY_HOLES_BASEMENT {
+    locations {
+        RC_JABU_JABUS_BELLY_GS_LOBBY_BASEMENT_LOWER: hookshot_or_boomerang()
+        RC_JABU_JABUS_BELLY_GS_LOBBY_BASEMENT_UPPER: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_NORTH {
+    locations {
+        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                                  ((can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) or flag(LOGIC_JABU_RUTO_IN_1F)) and
+                                                   (can_megajump() or (is_adult() and can_use(RG_HOVER_BOOTS))))
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_SOUTH {
+    locations {
+        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                                  ((can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) or flag(LOGIC_JABU_RUTO_IN_1F)) and
+                                                   (can_megajump() or (is_adult() and can_use(RG_HOVER_BOOTS))))
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_LEDGE {
+    locations {
+        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: has(RG_POWER_BRACELET) and (has(RG_BRONZE_SCALE) or (is_adult() and can_use(RG_HOVER_BOOTS))) or can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_BIGOCTO_LEDGE {
+    locations {
+        RC_JABU_JABUS_BELLY_GS_LOBBY_BASEMENT_UPPER: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH)
+        RC_JABU_JABUS_BELLY_GS_LOBBY_BASEMENT_LOWER: is_adult() and can_megajump(true) and
+                                                     can_kill(RE_GOLD_SKULLTULA, trick(RT_BOMB_DETONATION) ? ED_BOMB_THROW : ED_BOOMERANG)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_NEAR_BOSS_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_GS_NEAR_BOSS: can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and (has(RG_CLIMB) or hookshot_or_boomerang())
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_GS_BOOMERANG_CHEST_ROOM: (can_use(RG_SONG_OF_TIME) and can_get_drop(RE_GOLD_SKULLTULA)) or
+                                                        (trick(RT_JABU_MQ_SOT_GS) and can_use(RG_BOOMERANG))
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_GS_BOOMERANG_CHEST_ROOM: (can_use(RG_SONG_OF_TIME) and can_get_drop(RE_GOLD_SKULLTULA)) or
+                                                        (trick(RT_JABU_MQ_SOT_GS) and can_use(RG_BOOMERANG))
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_FORK_NORTH_WEST {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_GS_TAILPASARAN_ROOM: any_age(blast_or_smash()) and
+                                                    (can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or can_use(RG_SONG_OF_TIME) or
+                                                     (is_adult() and can_megajump()))
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_INVISIBLE_KEESE_ROOM {
+    locations {
+        # Fire Arrows burn the web for a Longshot pickup; otherwise cross the gap.
+        # Killing the enemies raises the platform across ages, but adult cannot swim across from it.
+        RC_JABU_JABUS_BELLY_MQ_GS_INVISIBLE_ENEMIES_ROOM: can_use(RG_FIRE_ARROWS) and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT) or
+                                                          ((can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or (is_adult() and can_ground_jumpslash())) and
+                                                           ((can_use(RG_HOVER_BOOTS) or can_megajump() or
+                                                             any_age((trick(RT_LENS_JABU_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                                                     can_kill(RE_STINGER, ED_BOOMERANG, false, 2, false, true) and
+                                                                     (can_kill(RE_KEESE, ED_LONGSHOT, false) or
+                                                                      (trick(RT_LENS_JABU_MQ) and can_use(RG_HOOKSHOT) and can_use(RG_IRON_BOOTS))))) and
+                                                            ((is_child() and has(RG_BRONZE_SCALE)) or (is_adult() and can_use(RG_IRON_BOOTS)) or
+                                                             (bunny_hood() and can_jumpslash()))))
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_NEAR_BOSS_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_GS_NEAR_BOSS: (has(RG_CLIMB) and (can_use(RG_BOOMERANG) or
+                                                                 (trick(RT_JABU_NEAR_BOSS_RANGED) and can_use(RG_HOOKSHOT)))) or
+                                             (trick(RT_JABU_NEAR_BOSS_RANGED) and can_use(RG_LONGSHOT))
+    }
+}
+
+# dungeons/shadow_temple
+
+extend region RR_SHADOW_TEMPLE_STONE_UMBRELLA {
+    locations {
+        RC_SHADOW_TEMPLE_GS_FALLING_SPIKES_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or (is_adult() and can_ground_jumpslash())
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_STONE_UMBRELLA_UPPER {
+    locations {
+        # Assuming the known setup for RT_SHADOW_UMBRELLA_HOVER and RT_SHADOW_UMBRELLA_GS, probably possible without sword + shield.
+        RC_SHADOW_TEMPLE_GS_FALLING_SPIKES_ROOM: trick(RT_SHADOW_UMBRELLA_GS) and can_use(RG_HOVER_BOOTS) and can_standing_shield() and
+                                                 can_use(RG_MASTER_SWORD)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_INVISIBLE_SPINNING_BLADES {
+    locations {
+        RC_SHADOW_TEMPLE_GS_LIKE_LIKE_ROOM: any_age(can_kill(RE_LIKE_LIKE) and can_kill(RE_KEESE)) and
+                                            ((is_adult() and can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH)) or
+                                             can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG))
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_SKULL_JAR {
+    locations {
+        RC_SHADOW_TEMPLE_GS_SINGLE_GIANT_POT: can_kill(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_DOCK {
+    locations {
+        RC_SHADOW_TEMPLE_GS_NEAR_SHIP: can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_THREE_SKULL_JARS {
+    locations {
+        RC_SHADOW_TEMPLE_GS_TRIPLE_GIANT_POT: has(RG_GORONS_BRACELET) or can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_STONE_UMBRELLA_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_GS_FALLING_SPIKES_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or (is_adult() and can_ground_jumpslash())
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_UPPER_STONE_UMBRELLA {
+    locations {
+        # Assuming the known setup for RT_SHADOW_UMBRELLA_HOVER and RT_SHADOW_UMBRELLA_GS, probably possible without sword + shield.
+        RC_SHADOW_TEMPLE_MQ_GS_FALLING_SPIKES_ROOM: trick(RT_SHADOW_UMBRELLA_GS) and can_use(RG_HOVER_BOOTS) and can_standing_shield() and
+                                                    can_use(RG_MASTER_SWORD)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_WIND_HINT_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_GS_WIND_HINT_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_B4_GIBDO_ROOM {
+    locations {
+        # The various methods for this can be a bit specific, might be worthy of its own trick when it becomes relevant with dungeon shortcut settings.
+        RC_SHADOW_TEMPLE_MQ_GS_AFTER_WIND: has_explosives() or (trick(RT_VISIBLE_COLLISION) and can_get_drop(RE_GOLD_SKULLTULA))
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT {
+    locations {
+        # hilariously, you can hit this with a pot before you bring down statue, but the statue's collision is very inconvenient afterwards and knocking it down cannot be undone
+        RC_SHADOW_TEMPLE_MQ_GS_AFTER_SHIP: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                           (can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and (trick(RT_VOIDOUT_COLLECTION) and can_void()))
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_BOSS_DOOR {
+    locations {
+        # you can drop onto this and the respawn is reasonable
+        RC_SHADOW_TEMPLE_MQ_GS_NEAR_BOSS: (hookshot_or_boomerang() or
+                                           ((can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) or can_use(RG_MEGATON_HAMMER)) and
+                                            (trick(RT_VOIDOUT_COLLECTION) and can_void()))) and
+                                          (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH))
+    }
+}
+
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_RUPEE_BRIDGE_NORTH {
+    locations {
+        # possible to collect by climbing around token without lowering fence, should be a trick. boomerang can grab through fence
+        RC_SPIRIT_TEMPLE_GS_METAL_FENCE: silver_puzzle_complete(RG_SPIRIT_SILVER_CHILD) and can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and
+                                         has(RG_CLIMB)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_RUPEE_BRIDGE_SOUTH {
+    locations {
+        # if you try to walk over with hover boots you fall down, but recoil momentum seems to make you stick.
+        RC_SPIRIT_TEMPLE_GS_METAL_FENCE: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                         (can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and has(RG_CLIMB) and
+                                          (can_megajump() or can_recoil_hover(RECOIL_MAX) or
+                                           can_recoil_hover_from_actor(ARECOIL_SHORT)))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F {
+    locations {
+        RC_SPIRIT_TEMPLE_GS_SUN_ON_FLOOR_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F, can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG), false,
+                                                             RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F, (take_damage() ? can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) : can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW)))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F {
+    locations {
+        RC_SPIRIT_TEMPLE_GS_SUN_ON_FLOOR_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F, (take_damage() ? can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) : can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW)), false,
+                                                             RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F, can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_BOULDERS {
+    locations {
+        RC_SPIRIT_TEMPLE_GS_BOULDER_ROOM: can_use(RG_SONG_OF_TIME) and can_kill(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD {
+    locations {
+        RC_SPIRIT_TEMPLE_GS_LOBBY: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD, can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT), false,
+                                                 RR_SPIRIT_TEMPLE_INNER_WEST_HAND, can_get_drop(RE_GOLD_SKULLTULA, trick(RT_SPIRIT_WEST_LEDGE) ? ED_BOOMERANG : ED_HOOKSHOT),
+                                                 RR_SPIRIT_TEMPLE_GS_LEDGE, can_kill(RE_GOLD_SKULLTULA))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_INNER_WEST_HAND {
+    locations {
+        # You can hit the skull with normal hookshot from a specific spot on the forearm, which is in logic on N64 and 3DS, pretty questionable though
+        RC_SPIRIT_TEMPLE_GS_LOBBY: spirit_shared(RR_SPIRIT_TEMPLE_INNER_WEST_HAND, can_get_drop(RE_GOLD_SKULLTULA, trick(RT_SPIRIT_WEST_LEDGE) ? ED_BOOMERANG : ED_HOOKSHOT), false,
+                                                 RR_SPIRIT_TEMPLE_GS_LEDGE, can_kill(RE_GOLD_SKULLTULA),
+                                                 RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD, can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_GS_LEDGE {
+    locations {
+        RC_SPIRIT_TEMPLE_GS_LOBBY: spirit_shared(RR_SPIRIT_TEMPLE_GS_LEDGE, can_kill(RE_GOLD_SKULLTULA), false,
+                                                 RR_SPIRIT_TEMPLE_INNER_WEST_HAND, can_get_drop(RE_GOLD_SKULLTULA, trick(RT_SPIRIT_WEST_LEDGE) ? ED_BOOMERANG : ED_HOOKSHOT),
+                                                 RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD, can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS {
+    locations {
+        RC_SPIRIT_TEMPLE_GS_HALL_AFTER_SUN_BLOCK_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS, can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM {
+    locations {
+        # RT_SPIRIT_MQ_SUN_BLOCK_GS should probably be expanded to cover all ground based methods, as it can be hit with longshot because the skull hitbox is larger than the model
+        RC_SPIRIT_TEMPLE_MQ_GS_SUN_BLOCK_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM, (can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) and (has(RG_POWER_BRACELET) or sunlight_arrows())) or
+                                                                                                 (trick(RT_SPIRIT_MQ_SUN_BLOCK_GS) and can_use(RG_BOOMERANG)))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SAND_PIT {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_GS_LEEVER_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SKULLTULA_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_GS_SYMPHONY_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_9_THRONES_ROOM {
+    locations {
+        # These skulls rely on the iron knuckle existing without a trick to shoot through the chairs
+        RC_SPIRIT_TEMPLE_MQ_GS_NINE_THRONES_ROOM_WEST:  can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+        RC_SPIRIT_TEMPLE_MQ_GS_NINE_THRONES_ROOM_NORTH: can_get_drop(RE_GOLD_SKULLTULA)
+    }
+}
+
+# dungeons/water_temple
+
+extend region RR_WATER_TEMPLE_BOULDERS_SOUTH {
+    locations {
+        RC_WATER_TEMPLE_GS_NEAR_BOSS_KEY_CHEST: can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_CANAL_ALCOVE {
+    locations {
+        RC_WATER_TEMPLE_GS_NEAR_BOSS_KEY_CHEST: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                                (((is_adult() and can_use(RG_HOVER_BOOTS)) or bunny_hovers() or
+                                                  can_middair_ground_jump() or can_megajump() or can_recoil_hover(RECOIL_SWORD_AND_SHIELD)) and
+                                                 (has(RG_BRONZE_SCALE) or (trick(RT_VOIDOUT_COLLECTION) and can_void())) and
+                                                 ((has(RG_BRONZE_SCALE) and
+                                                   (is_adult() or can_use(RG_HOVER_BOOTS) or bunny_hood())) ?
+                                                  can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) :
+                                                  can_kill(RE_GOLD_SKULLTULA, is_adult() ? ED_BOMB_THROW : ED_BOOMERANG)))
+    }
+}
+
+extend region RR_WATER_TEMPLE_BOULDER_CANAL {
+    locations {
+        RC_WATER_TEMPLE_GS_NEAR_BOSS_KEY_CHEST: (is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)) or
+                                                (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT))
+    }
+}
+
+extend region RR_WATER_TEMPLE_BEHIND_CANAL {
+    locations {
+        RC_WATER_TEMPLE_GS_NEAR_BOSS_KEY_CHEST: can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 8
+    }
+}
+
+extend region RR_WATER_TEMPLE_GS_CAGE {
+    locations {
+        RC_WATER_TEMPLE_GS_BEHIND_GATE: (is_adult() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))) or
+                                        can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or can_ground_jumpslash()
+    }
+}
+
+extend region RR_WATER_TEMPLE_PILLAR_2F {
+    locations {
+        RC_WATER_TEMPLE_GS_CENTRAL_PILLAR: can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_PILLAR_H {
+    locations {
+        RC_WATER_TEMPLE_GS_CENTRAL_PILLAR: has(RG_BRONZE_SCALE) and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_WATER_TEMPLE_WATERFALL {
+    locations {
+        RC_WATER_TEMPLE_GS_FALLING_PLATFORM_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT) or
+                                                  (trick(RT_WATER_RANG_FALLING_PLATFORM_GS) and can_use(RG_BOOMERANG)) or
+                                                  (trick(RT_WATER_HOOKSHOT_FALLING_PLATFORM_GS) and is_adult() and can_use(RG_HOOKSHOT))
+    }
+}
+
+extend region RR_WATER_TEMPLE_RIVER {
+    locations {
+        RC_WATER_TEMPLE_GS_RIVER: (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 8)
+    }
+}
+
+extend region RR_WATER_TEMPLE_RIVER_PLATFORM {
+    locations {
+        RC_WATER_TEMPLE_GS_RIVER: trick(RT_WATER_RIVER_GS) and is_adult() and can_kill(RE_GOLD_SKULLTULA, ED_FAR) and
+                                  can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_HIDDEN_SWITCH_3F {
+    locations {
+        #Boxes can kill Gold Skulltulas.
+        RC_WATER_TEMPLE_MQ_GS_BEFORE_UPPER_WATER_SWITCH: (can_break_crates() and has(RG_POWER_BRACELET)) or
+                                                         ((can_break_crates() or trick(RT_VISIBLE_COLLISION)) and can_kill(RE_GOLD_SKULLTULA))
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_LIZALFOS_CAGE {
+    locations {
+        #Technically hidden within a crate, but the act of opening the cage kills it and spawns the token on top so it's exempt from RT_VISUAL_COLLISION
+        RC_WATER_TEMPLE_MQ_GS_LIZALFOS_HALLWAY: can_kill(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_RIVER_SKULL {
+    locations {
+        RC_WATER_TEMPLE_MQ_GS_RIVER: can_use(RG_LONGSHOT) or (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT)) or
+                                     (is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG))
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_TRIANGLE_TORCH_CAGE {
+    locations {
+        RC_WATER_TEMPLE_MQ_GS_TRIPLE_WALL_TORCH: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_CRATE_VORTEX_CAGE {
+    locations {
+        RC_WATER_TEMPLE_MQ_GS_FREESTANDING_KEY_AREA: can_get_drop(RE_GOLD_SKULLTULA) and (can_break_crates() or trick(RT_VISIBLE_COLLISION))
+    }
+}
+
+# overworld/castle_grounds
+
+extend region RR_HC_GATE {
+    locations {
+        RC_HC_GS_TREE: can_bonk_trees() and can_kill(RE_GOLD_SKULLTULA, ED_CLOSE)
+    }
+}
+
+extend region RR_HC_STORMS_GROTTO {
+    locations {
+        RC_HC_GS_STORMS_GROTTO: can_use(RG_BOOMERANG) and trick(RT_HC_STORMS_GS)
+    }
+}
+
+extend region RR_HC_STORMS_GROTTO_BEHIND_WALLS {
+    locations {
+        RC_HC_GS_STORMS_GROTTO: hookshot_or_boomerang()
+    }
+}
+
+extend region RR_GANONS_CASTLE_GROUNDS {
+    locations {
+        RC_OGC_GS: hookshot_or_boomerang() or
+                    ((can_jumpslash_except_hammer() or can_use_projectile() or
+                      (can_shield() and can_use(RG_MEGATON_HAMMER)) or can_use(RG_DINS_FIRE)) and
+                     trick(RT_VOIDOUT_COLLECTION) and can_void())
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_CRATE {
+    locations {
+        RC_DMC_GS_CRATE: is_child() and can_kill(RE_GOLD_SKULLTULA) and can_break_crates()
+    }
+}
+
+extend region RR_DMC_CENTRAL {
+    locations {
+        RC_DMC_GS_BEAN_PATCH: can_spawn_soil_skull(RG_DEATH_MOUNTAIN_CRATER_BEAN_SOUL) and can_kill(RE_GOLD_SKULLTULA)
+    }
+}
+
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_TRAIL {
+    locations {
+        RC_DMT_GS_BEAN_PATCH:            can_spawn_soil_skull(RG_DEATH_MOUNTAIN_TRAIL_BEAN_SOUL) and
+                                         (has_explosives() or has(RG_GORONS_BRACELET) or
+                                          (trick(RT_DMT_SOIL_GS) and (take_damage() or can_use(RG_HOVER_BOOTS)) and can_use(RG_BOOMERANG)))
+        RC_DMT_GS_NEAR_KAK:              blast_or_smash() and (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_BOOMERANG))
+        RC_DMT_GS_ABOVE_DODONGOS_CAVERN: is_adult() and can_get_night_time_gs() and
+                                         ((can_use(RG_MEGATON_HAMMER) or (trick(RT_ITEM_EXTENSION) and can_use(RG_HOOKSHOT)) or
+                                           (trick(RT_BOULDER_COLLISION) and can_use(RG_LONGSHOT)) or
+                                           (trick(RT_DMT_JS_LOWER_GS) and can_jumpslash())) or
+                                          (((trick(RT_DMT_BEAN_LOWER_GS) and bean_planted(LOGIC_PLANT_DEATH_MOUNTAIN_TRAIL_BEAN)) or
+                                            (trick(RT_DMT_HOVERS_LOWER_GS) and can_use(RG_HOVER_BOOTS)) or
+                                            (can_megajump() and effective_health() > 16)) and
+                                           (has_explosives() or can_use(RG_DINS_FIRE) or can_jumpslash() or
+                                            ((trick(RT_BOULDER_COLLISION) or trick(RT_ITEM_EXTENSION)) and
+                                             (can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT))))))
+    }
+}
+
+extend region RR_DEATH_MOUNTAIN_ROCKFALL {
+    locations {
+        RC_DMT_GS_FALLING_ROCKS_PATH: is_adult() and can_get_night_time_gs() and
+                                      (can_use(RG_MEGATON_HAMMER) or (trick(RT_BOULDER_COLLISION) and can_use(RG_LONGSHOT)) or
+                                       (trick(RT_ITEM_EXTENSION) and can_use(RG_HOOKSHOT)) or
+                                       (trick(RT_DMT_UPPER_GS) and
+                                        (can_jumpslash() or can_use(RG_DINS_FIRE) or has_explosives() or
+                                         (trick(RT_ITEM_EXTENSION) and can_use(RG_FAIRY_SLINGSHOT)) or
+                                         (trick(RT_BOULDER_COLLISION) and can_kill(RE_GOLD_SKULLTULA, ED_LONGSHOT)))))
+    }
+}
+
+# overworld/desert_colossus
+
+extend region RR_DESERT_COLOSSUS {
+    locations {
+        RC_COLOSSUS_GS_BEAN_PATCH: can_spawn_soil_skull(RG_DESERT_COLOSSUS_BEAN_SOUL) and can_attack()
+        RC_COLOSSUS_GS_TREE:       is_adult() and hookshot_or_boomerang() and can_get_night_time_gs()
+        RC_COLOSSUS_GS_HILL:       is_adult() and
+                                   ((bean_planted(LOGIC_PLANT_DESERT_COLOSSUS_BEAN) and can_attack()) or
+                                    can_use(RG_LONGSHOT) or (trick(RT_COLOSSUS_GS) and can_use(RG_HOOKSHOT))) and
+                                   can_get_night_time_gs()
+    }
+}
+
+# overworld/gerudo_valley
+
+extend region RR_GERUDO_VALLEY {
+    locations {
+        RC_GV_GS_SMALL_BRIDGE: is_child() and hookshot_or_boomerang() and can_get_night_time_gs()
+    }
+}
+
+extend region RR_GV_UPPER_STREAM {
+    locations {
+        RC_GV_GS_BEAN_PATCH: can_spawn_soil_skull(RG_GERUDO_VALLEY_BEAN_SOUL) and can_attack()
+    }
+}
+
+extend region RR_GV_FORTRESS_SIDE {
+    locations {
+        RC_GV_GS_BEHIND_TENT: is_adult() and hookshot_or_boomerang() and can_get_night_time_gs()
+        RC_GV_GS_PILLAR:      is_adult() and hookshot_or_boomerang() and can_get_night_time_gs()
+    }
+}
+
+# overworld/gerudo_fortress
+
+extend region RR_GF_NEAR_GS {
+    locations {
+        RC_GF_GS_TOP_FLOOR: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and can_get_night_time_gs()
+    }
+}
+
+extend region RR_GF_TOP_OF_UPPER_VINES {
+    locations {
+        RC_GF_GS_TOP_FLOOR: is_adult() and can_get_night_time_gs() and can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) and 
+                            (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_BOOMERANG) or trick(RT_UNINTUITIVE_JUMPS))
+    }
+}
+
+extend region RR_GF_NEAR_CHEST {
+    locations {
+        RC_GF_GS_TOP_FLOOR: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) and can_get_night_time_gs()
+    }
+}
+
+extend region RR_GF_BELOW_GS {
+    locations {
+        RC_GF_GS_TOP_FLOOR: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT) and can_get_night_time_gs()
+    }
+}
+
+extend region RR_GF_HBA_RANGE {
+    locations {
+        RC_GF_HBA_RANGE_GS: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) and can_get_night_time_gs()
+    }
+}
+
+# overworld/goron_city
+
+extend region RR_GORON_CITY {
+    locations {
+        RC_GC_GS_BOULDER_MAZE:    is_child() and blast_or_smash()
+        RC_GC_GS_CENTER_PLATFORM: is_adult() and can_attack()
+    }
+}
+
+# overworld/graveyard
+
+extend region RR_THE_GRAVEYARD {
+    locations {
+        RC_GRAVEYARD_GS_WALL:       is_child() and hookshot_or_boomerang() and at_night() and can_get_night_time_gs()
+        RC_GRAVEYARD_GS_BEAN_PATCH: can_spawn_soil_skull(RG_GRAVEYARD_BEAN_SOUL) and can_attack()
+    }
+}
+
+# overworld/haunted_wasteland
+
+extend region RR_HAUNTED_WASTELAND {
+    locations {
+        RC_WASTELAND_GS: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or (is_adult() and can_ground_jumpslash())
+    }
+}
+
+# overworld/hyrule_field
+
+extend region RR_HF_COW_GROTTO_BEHIND_WEBS {
+    locations {
+        RC_HF_GS_COW_GROTTO: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+    }
+}
+
+extend region RR_HF_NEAR_KAK_GROTTO {
+    locations {
+        RC_HF_GS_NEAR_KAK_GROTTO: hookshot_or_boomerang()
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAKARIKO_VILLAGE {
+    locations {
+        RC_KAK_GS_HOUSE_UNDER_CONSTRUCTION: is_child() and can_get_night_time_gs() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))
+        RC_KAK_GS_SKULLTULA_HOUSE:          is_child() and can_get_night_time_gs() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))
+        RC_KAK_GS_GUARDS_HOUSE:             is_child() and can_get_night_time_gs() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))
+        RC_KAK_GS_TREE:                     is_child() and can_get_night_time_gs() and can_bonk_trees() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))
+        RC_KAK_GS_WATCHTOWER:               is_child() and has(RG_CLIMB) and
+                                            (can_kill(RE_GOLD_SKULLTULA, ED_LONGSHOT) or (trick(RT_KAK_TOWER_GS) and can_jumpslash_except_hammer())) and
+                                            can_get_night_time_gs()
+    }
+}
+
+extend region RR_KAK_IMPAS_ROOFTOP {
+    locations {
+        RC_KAK_GS_ABOVE_IMPAS_HOUSE: is_adult() and can_get_night_time_gs() and can_kill(RE_GOLD_SKULLTULA)
+    }
+}
+
+extend region RR_KAK_WATCHTOWER {
+    locations {
+        RC_KAK_GS_WATCHTOWER: is_child() and can_use(RG_DINS_FIRE) and can_get_night_time_gs()
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_KF_GS_KNOW_IT_ALL_HOUSE: is_child() and can_kill(RE_GOLD_SKULLTULA, ED_CLOSE) and can_get_night_time_gs()
+        RC_KF_GS_BEAN_PATCH:        can_spawn_soil_skull(RG_KOKIRI_FOREST_BEAN_SOUL) and can_kill(RE_GOLD_SKULLTULA, ED_CLOSE)
+        RC_KF_GS_HOUSE_OF_TWINS:    is_adult() and can_get_night_time_gs() and
+                                    (can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                     (((trick(RT_KF_ADULT_GS) and can_use(RG_HOVER_BOOTS)) or
+                                       (trick(RT_DAMAGE_BOOST_SIMPLE) and has_explosives() and take_damage(DAMAGE_NO_FAIRY))) and
+                                      can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH)))
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LAKE_HYLIA {
+    locations {
+        RC_LH_GS_BEAN_PATCH:   can_spawn_soil_skull(RG_LAKE_HYLIA_BEAN_SOUL) and can_get_drop(RE_GOLD_SKULLTULA)
+        RC_LH_GS_LAB_WALL:     is_child() and (can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                               (trick(RT_LH_LAB_WALL_GS) and can_jumpslash_except_hammer())) and
+                               can_get_night_time_gs()
+        RC_LH_GS_SMALL_ISLAND: is_child() and can_get_drop(RE_GOLD_SKULLTULA) and can_get_night_time_gs() and has(RG_BRONZE_SCALE)
+        RC_LH_GS_TREE:         is_adult() and can_use(RG_LONGSHOT) and can_get_night_time_gs()
+    }
+}
+
+extend region RR_LH_LAB_UNDERWATER {
+    locations {
+        RC_LH_GS_LAB_CRATE: can_use(RG_HOOKSHOT) and can_break_crates()
+    }
+}
+
+# overworld/lon_lon_ranch
+
+extend region RR_LON_LON_RANCH {
+    locations {
+        RC_LLR_GS_TREE:         is_child() and can_bonk_trees() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))
+        RC_LLR_GS_RAIN_SHED:    is_child() and can_get_night_time_gs() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))
+        RC_LLR_GS_HOUSE_WINDOW: is_child() and hookshot_or_boomerang() and can_get_night_time_gs()
+        RC_LLR_GS_BACK_WALL:    is_child() and hookshot_or_boomerang() and can_get_night_time_gs()
+    }
+}
+
+# overworld/lost_woods
+
+extend region RR_THE_LOST_WOODS {
+    locations {
+        RC_LW_GS_BEAN_PATCH_NEAR_BRIDGE: can_spawn_soil_skull(RG_LOST_WOODS_BRIDGE_BEAN_SOUL) and can_attack()
+    }
+}
+
+extend region RR_LW_BEYOND_MIDO {
+    locations {
+        RC_LW_GS_ABOVE_THEATER:           is_adult() and
+                                          ((bean_planted(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN) and can_get_drop(RE_GOLD_SKULLTULA)) or
+                                           (trick(RT_LW_GS_BEAN) and can_use(RG_HOOKSHOT) and
+                                            (can_use(RG_LONGSHOT) or can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT) or
+                                             can_use(RG_BOMBCHU_5) or can_use(RG_DINS_FIRE)))) and can_get_night_time_gs()
+        RC_LW_GS_BEAN_PATCH_NEAR_THEATER: can_spawn_soil_skull(RG_LOST_WOODS_BEAN_SOUL) and (can_get_drop(RE_GOLD_SKULLTULA) or (setting(RSK_SHUFFLE_SCRUBS) is RO_SCRUBS_OFF and can_reflect_nuts()))
+    }
+}
+
+# overworld/market
+
+extend region RR_MARKET_GUARD_HOUSE {
+    locations {
+        RC_MARKET_GS_GUARD_HOUSE: is_child() and can_break_crates() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))
+    }
+}
+
+# overworld/sacred_forest_meadow
+
+extend region RR_SFM_ABOVE_MAZE {
+    locations {
+        RC_SFM_GS: is_adult() and hookshot_or_boomerang() and can_get_night_time_gs()
+    }
+}
+
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_GS_FROZEN_WATERFALL: is_adult() and can_get_night_time_gs() and
+            can_kill(RE_GOLD_SKULLTULA, (can_use(RG_MAGIC_SINGLE) or trick(RT_ZD_GS)) ? ED_SHORT_JUMPSLASH : ED_BOOMERANG,
+                     true, 1, false, true)
+    }
+}
+
+# overworld/zoras_fountain
+
+extend region RR_ZORAS_FOUNTAIN {
+    locations {
+        RC_ZF_GS_TREE:          is_child() and can_bonk_trees() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))
+        RC_ZF_GS_ABOVE_THE_LOG: is_child() and hookshot_or_boomerang() and can_get_night_time_gs()
+    }
+}
+
+extend region RR_ZF_HIDDEN_LEDGE {
+    locations {
+        RC_ZF_GS_HIDDEN_CAVE: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and can_get_night_time_gs()
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZR_FRONT {
+    locations {
+        RC_ZR_GS_TREE: is_child() and can_kill(RE_GOLD_SKULLTULA, ED_CLOSE) and can_bonk_trees()
+    }
+}
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_GS_LADDER:              is_child() and can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) and can_get_night_time_gs()
+        RC_ZR_GS_NEAR_RAISED_GROTTOS: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT) and can_get_night_time_gs()
+        RC_ZR_GS_ABOVE_BRIDGE:        is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_HOOKSHOT) and can_get_night_time_gs()
+    }
+}
+
+extend region RR_ZR_ATOP_LADDER {
+    locations {
+        RC_ZR_GS_NEAR_RAISED_GROTTOS: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) and can_get_night_time_gs()
+    }
+}

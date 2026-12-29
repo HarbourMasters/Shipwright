@@ -1,0 +1,1675 @@
+# dungeons/bottom_of_the_well
+
+extend region RR_BOTW_PERIMETER {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_FRONT_LEFT_FAKE_WALL_CHEST:   (trick(RT_LENS_BOTW) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_RIGHT_BOTTOM_FAKE_WALL_CHEST: (trick(RT_LENS_BOTW) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_FRONT_CENTER_BOMBABLE_CHEST:  has_explosives() and has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_BACK_LEFT_BOMBABLE_CHEST:     has_explosives() and (trick(RT_LENS_BOTW) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_UNDERWATER_FRONT_CHEST:       (flag(LOGIC_BOTW_LOWERED_WATER) and has(RG_OPEN_CHEST)) or can_open_underwater_chest()
+        RC_BOTTOM_OF_THE_WELL_UNDERWATER_LEFT_CHEST:        (flag(LOGIC_BOTW_LOWERED_WATER) and has(RG_OPEN_CHEST)) or can_open_underwater_chest()
+    }
+}
+
+extend region RR_BOTW_MIDDLE {
+    locations {
+        # You can just barely pass the spider on the right side without damage or items,
+        # but it's probably tight enough to count as a trick
+        RC_BOTTOM_OF_THE_WELL_CENTER_SKULLTULA_CHEST: (can_pass(RE_BIG_SKULLTULA) or take_damage()) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_BOTW_HIDDEN_PITS_ROOM {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_FIRE_KEESE_CHEST: (trick(RT_LENS_BOTW) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_BOTW_LOCKED_CAGE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_LIKE_LIKE_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_BOTW_PIT_CAGE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_COMPASS_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_BOTW_BEHIND_MOAT {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_UNDERWATER_LEFT_CHEST: (flag(LOGIC_BOTW_LOWERED_WATER) and has(RG_OPEN_CHEST)) or can_open_underwater_chest()
+    }
+}
+
+extend region RR_BOTW_DEAD_HAND_ROOM {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_LENS_OF_TRUTH_CHEST: can_kill(RE_DEAD_HAND) and can_open_large_chest()
+        RC_BOTTOM_OF_THE_WELL_INVISIBLE_CHEST:     (trick(RT_LENS_BOTW) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_BOTW_B3_CHEST_AREA {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MAP_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_BOTW_MQ_MIDDLE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_MAP_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_BOTW_MQ_DEAD_HAND_ROOM {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_COMPASS_CHEST: can_kill(RE_DEAD_HAND) and can_open_large_chest()
+    }
+}
+
+extend region RR_BOTW_MQ_B3_PLATFORM {
+    locations {
+        # Assumes RR_BOTW_MQ_B3 access
+        RC_BOTTOM_OF_THE_WELL_MQ_LENS_OF_TRUTH_CHEST: can_pass(RE_REDEAD) and can_open_large_chest()
+    }
+}
+
+# dungeons/deku_tree
+
+extend region RR_DEKU_TREE_LOBBY_2F {
+    locations {
+        RC_DEKU_TREE_MAP_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_DEKU_TREE_SLINGSHOT_ROOM {
+    locations {
+        RC_DEKU_TREE_SLINGSHOT_CHEST:           can_open_large_chest()
+        RC_DEKU_TREE_SLINGSHOT_ROOM_SIDE_CHEST: (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or (is_adult() and can_megajump())) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DEKU_TREE_COMPASS_ROOM {
+    locations {
+        RC_DEKU_TREE_COMPASS_CHEST:           can_open_large_chest()
+        RC_DEKU_TREE_COMPASS_ROOM_SIDE_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_LOWER {
+    locations {
+        RC_DEKU_TREE_BASEMENT_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_2F {
+    locations {
+        RC_DEKU_TREE_MQ_MAP_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_SLINGSHOT_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_SLINGSHOT_CHEST:           can_kill(RE_DEKU_BABA) and can_open_large_chest()
+        RC_DEKU_TREE_MQ_SLINGSHOT_ROOM_BACK_CHEST: (has_fire_source_with_torch() or (is_adult() and can_use(RG_FAIRY_BOW))) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_COMPASS_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_COMPASS_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_CHEST: (has_fire_source_with_torch() or can_use(RG_FAIRY_BOW)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_FRONT {
+    locations {
+        RC_DEKU_TREE_MQ_BEFORE_SPINNING_LOG_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_BACK {
+    locations {
+        # it blocks the chest while stunned unless you stun it from afar while it's slightly off the ground
+        RC_DEKU_TREE_MQ_AFTER_SPINNING_LOG_CHEST: can_use(RG_SONG_OF_TIME) and can_pass(RE_BIG_SKULLTULA) and has(RG_OPEN_CHEST)
+    }
+}
+
+# dungeons/dodongos_cavern
+
+extend region RR_DODONGOS_CAVERN_LOBBY {
+    locations {
+        RC_DODONGOS_CAVERN_MAP_CHEST: (can_break_mud_walls() or has(RG_GORONS_BRACELET)) and can_open_large_chest()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_COMPASS_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_COMPASS_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BOMB_ROOM_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_BOMB_FLOWER_PLATFORM_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BOMB_ROOM_UPPER {
+    locations {
+        RC_DODONGOS_CAVERN_BOMB_BAG_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_FAR_BRIDGE {
+    locations {
+        RC_DODONGOS_CAVERN_END_OF_BRIDGE_CHEST: can_break_mud_walls() and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BOSS_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_BOSS_ROOM_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_LOBBY {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_MAP_CHEST: (can_break_mud_walls() or has(RG_GORONS_BRACELET)) and can_open_large_chest()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_OUTSIDE_POES_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_BOMB_BAG_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_DODONGO_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_COMPASS_CHEST: (can_kill(RE_DODONGO) or (has(RG_GORONS_BRACELET) and can_climb_ladder())) and can_open_large_chest()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_LARVAE_ROOM {
+    locations {
+        # implied can_kill(RE_GOHMA_LARVA) based on entry reqs with a trick to kill with nuts
+        RC_DODONGOS_CAVERN_MQ_LARVAE_ROOM_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_ROOM_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BACK_POE_ROOM {
+    locations {
+        # the chest is in a grave, but you can open it through it
+        RC_DODONGOS_CAVERN_MQ_UNDER_GRAVE_CHEST: (trick(RT_VISIBLE_COLLISION) or has(RG_POWER_BRACELET)) and has(RG_OPEN_CHEST)
+    }
+}
+
+# dungeons/fire_temple
+
+extend region RR_FIRE_TEMPLE_NEAR_BOSS_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_NEAR_BOSS_CHEST: fire_timer() >= 16 and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_LOOP_FLARE_DANCER {
+    locations {
+        RC_FIRE_TEMPLE_FLARE_DANCER_CHEST: any_age(can_kill(RE_FLARE_DANCER)) and
+                                           (is_adult() or can_ground_jump() or can_use(RG_HOOKSHOT)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_LOOP_GORON_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_BOSS_KEY_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_1F_CURVED_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_BIG_LAVA_ROOM_LOWER_OPEN_DOOR_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_STRAIGHTFORWARD_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_BIG_LAVA_ROOM_BLOCKED_DOOR_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_SHORTCUT_CLIMB {
+    locations {
+        RC_FIRE_TEMPLE_BOULDER_MAZE_SHORTCUT_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_BOULDER_MAZE_LOWER {
+    locations {
+        RC_FIRE_TEMPLE_BOULDER_MAZE_LOWER_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_3F_CURVED_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_BOULDER_MAZE_SIDE_ROOM_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_FIRE_WALL_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MAP_CHEST: fire_timer() >= 8 and can_open_large_chest()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_BOULDER_MAZE_UPPER {
+    locations {
+        RC_FIRE_TEMPLE_BOULDER_MAZE_UPPER_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_5F_RUINS {
+    locations {
+        RC_FIRE_TEMPLE_SCARECROW_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_CAGELESS_CHEST_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_COMPASS_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_SOT_CAGE_SWITCH {
+    locations {
+        RC_FIRE_TEMPLE_HIGHEST_GORON_CHEST: (can_use(RG_SONG_OF_TIME) or trick(RT_VISIBLE_COLLISION)) and can_use(RG_MEGATON_HAMMER) and
+                                            has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_NARROW_STAIRS {
+    locations {
+        RC_FIRE_TEMPLE_MEGATON_HAMMER_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LOOP_CAGE_FOYER_SIDE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_MAP_ROOM_SIDE_CHEST: can_kill(RE_LIKE_LIKE) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LOOP_FLARE_DANCER {
+    locations {
+        RC_FIRE_TEMPLE_MQ_MEGATON_HAMMER_CHEST: (is_adult() or can_use(RG_HOOKSHOT) or can_ground_jump()) and
+                                                any_age(can_kill(RE_FLARE_DANCER)) and can_open_large_chest()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LOOP_GORON_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_MAP_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_ROOM {
+    locations {
+        #If we're using the south torch as the initial torch, or using FAs, we either have to cross to the north to remove the crate, or use a trick to ignore it
+        RC_FIRE_TEMPLE_MQ_NEAR_BOSS_CHEST: fire_timer() >= 24 and trick(RT_FIRE_MQ_NEAR_BOSS) and
+                                           (can_use(RG_FIRE_ARROWS) or
+                                            (is_adult() and can_use(RG_DINS_FIRE) and can_use(RG_FAIRY_BOW))) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_TARGET {
+    locations {
+        RC_FIRE_TEMPLE_MQ_NEAR_BOSS_CHEST: can_use(RG_DINS_FIRE) and has(RG_OPEN_CHEST) and
+                                           (can_use(RG_HOVER_BOOTS) or can_use(RG_LONGSHOT) or can_megajump() or
+                                            (is_adult() and (can_use(RG_FAIRY_BOW) or can_use(RG_GORON_TUNIC) or bunny_hood() or
+                                                             effective_health() > 12 or (can_use(RG_NAYRUS_LOVE) and can_use(RG_STICKS)))))
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_ROOM_UPPER {
+    locations {
+        #If we have FAs, we can just remove the crate and use those to light the torches.
+        #otherwise, with Dins, we first light them with dins and then use a bow shot 
+        RC_FIRE_TEMPLE_MQ_NEAR_BOSS_CHEST: (can_use(RG_FIRE_ARROWS) or (can_use(RG_DINS_FIRE) and can_use(RG_FAIRY_BOW))) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_TORCH_LOCKED_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_BIG_LAVA_ROOM_BLOCKED_DOOR_CHEST: has_fire_source() and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_TORCH_FIREWALL_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_BOSS_KEY_CHEST: can_use(RG_HOOKSHOT) and can_open_large_chest()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_3F_CURVED_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_LIZALFOS_MAZE_SIDE_ROOM_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_MAZE_CRATE_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_LIZALFOS_MAZE_LOWER_CHEST: has(RG_OPEN_CHEST) and (trick(RT_VISIBLE_COLLISION) or can_break_crates())
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_MAZE_BOX_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_LIZALFOS_MAZE_UPPER_CHEST: has(RG_OPEN_CHEST) and (trick(RT_VISIBLE_COLLISION) or can_break_crates())
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_SHORTCUT_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_COMPASS_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_NARROW_STAIRS_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_CHEST_ON_FIRE: (is_adult() or bunny_hood() or reach_scarecrow()) and has(RG_OPEN_CHEST)
+    }
+}
+
+# dungeons/forest_temple
+
+extend region RR_FOREST_TEMPLE_TREES {
+    locations {
+        RC_FOREST_TEMPLE_FIRST_ROOM_CHEST: (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_LOWER_STALFOS {
+    locations {
+        RC_FOREST_TEMPLE_FIRST_STALFOS_CHEST: flag(LOGIC_FOREST_CLEAR_BETWEEN_JOELLE_AND_BETH) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_NE_COURTYARD_ISLAND {
+    locations {
+        RC_FOREST_TEMPLE_RAISED_ISLAND_COURTYARD_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MAP_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MAP_CHEST: can_kill(RE_BLUE_BUBBLE) and can_open_large_chest()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_SEWER {
+    locations {
+        RC_FOREST_TEMPLE_WELL_CHEST: can_open_underwater_chest() and water_timer() >= 8
+    }
+}
+
+extend region RR_FOREST_TEMPLE_DRAINED_SEWER {
+    locations {
+        RC_FOREST_TEMPLE_WELL_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_FLOORMASTER_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_FLOORMASTER_CHEST: can_damage() and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MIDDLE_BLOCK_PUSH_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_EYE_SWITCH_CHEST: can_hit_eye_targets() and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_NW_HALLWAY_STRAIGHTENED {
+    locations {
+        RC_FOREST_TEMPLE_BOSS_KEY_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_RED_POE_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_RED_POE_CHEST: flag(LOGIC_FOREST_JOELLE) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_UPPER_STALFOS {
+    locations {
+        RC_FOREST_TEMPLE_BOW_CHEST: flag(LOGIC_FOREST_CLEAR_BETWEEN_JOELLE_AND_BETH) and
+                                    can_kill(RE_STALFOS, ED_CLOSE, true, 3) and can_open_large_chest()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_BLUE_POE_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_BLUE_POE_CHEST: flag(LOGIC_FOREST_BETH) and can_open_large_chest()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_FALLING_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_FALLING_CEILING_ROOM_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_BASEMENT {
+    locations {
+        RC_FOREST_TEMPLE_BASEMENT_CHEST: has(RG_POWER_BRACELET) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_TREES {
+    locations {
+        RC_FOREST_TEMPLE_MQ_FIRST_ROOM_CHEST: (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and
+                                              (can_pass(RE_BIG_SKULLTULA, ED_SHORT_JUMPSLASH, false) or can_use(RG_HOVER_BOOTS) or
+                                               bunny_hood()) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_WOLFOS_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_WOLFOS_CHEST: flag(LOGIC_FOREST_CLEAR_BETWEEN_JOELLE_AND_BETH) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_STRAIGHT_HALLWAY {
+    locations {
+        RC_FOREST_TEMPLE_MQ_BOSS_KEY_CHEST: small_keys(SCENE_FOREST_TEMPLE, 3) and can_open_large_chest()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_REDEAD_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_REDEAD_CHEST: can_kill(RE_REDEAD) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NE_COURTYARD {
+    locations {
+        RC_FOREST_TEMPLE_MQ_WELL_CHEST: (flag(LOGIC_FOREST_DRAINED_WELL) and has(RG_OPEN_CHEST)) or
+                                        (can_open_underwater_chest() and water_timer() >= 8)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_COURTYARD_TOP_CHEST {
+    locations {
+        RC_FOREST_TEMPLE_MQ_RAISED_ISLAND_COURTYARD_UPPER_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NE_COURTYARD_ISLAND {
+    locations {
+        RC_FOREST_TEMPLE_MQ_RAISED_ISLAND_COURTYARD_LOWER_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_JOELLE_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_MAP_CHEST: flag(LOGIC_FOREST_JOELLE) and can_open_large_chest()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_3_STALFOS_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_BOW_CHEST: flag(LOGIC_FOREST_CLEAR_BETWEEN_JOELLE_AND_BETH) and
+                                       can_kill(RE_STALFOS, ED_CLOSE, true, 3) and can_open_large_chest()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_BETH_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_COMPASS_CHEST: flag(LOGIC_FOREST_BETH) and can_open_large_chest()
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_FALLING_ROOM {
+    locations {
+        RC_FOREST_TEMPLE_MQ_FALLING_CEILING_ROOM_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_BASEMENT {
+    locations {
+        RC_FOREST_TEMPLE_MQ_BASEMENT_CHEST: has(RG_POWER_BRACELET) and has(RG_OPEN_CHEST)
+    }
+}
+
+# dungeons/ganons_castle
+
+extend region RR_GANONS_CASTLE_FOREST_TRIAL_WOLFOS_ROOM {
+    locations {
+        RC_GANONS_CASTLE_FOREST_TRIAL_CHEST: can_kill(RE_WOLFOS) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_WATER_TRIAL_BLUE_FIRE_ROOM {
+    locations {
+        RC_GANONS_CASTLE_WATER_TRIAL_LEFT_CHEST:  has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_WATER_TRIAL_RIGHT_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_SHADOW_TRIAL_SOT_PLATFORM {
+    locations {
+        RC_GANONS_CASTLE_SHADOW_TRIAL_FRONT_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_SHADOW_TRIAL_CHEST_PLATFORM {
+    locations {
+        RC_GANONS_CASTLE_SHADOW_TRIAL_GOLDEN_GAUNTLETS_CHEST: flag(LOGIC_SHADOW_TRIAL_LATE_CHEST) and can_open_large_chest()
+    }
+}
+
+extend region RR_GANONS_CASTLE_SPIRIT_TRIAL_BEFORE_SWITCH {
+    locations {
+        RC_GANONS_CASTLE_SPIRIT_TRIAL_CRYSTAL_SWITCH_CHEST: (can_jumpslash() or has_explosives() or can_use(RG_GIANTS_KNIFE)) and
+                                                            has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_SPIRIT_TRIAL_AFTER_SWITCH {
+    locations {
+        RC_GANONS_CASTLE_SPIRIT_TRIAL_CRYSTAL_SWITCH_CHEST: can_hit_switch() and has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_SPIRIT_TRIAL_INVISIBLE_CHEST:      (trick(RT_LENS_GANON) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_LIGHT_TRIAL_CHESTS_ROOM {
+    locations {
+        RC_GANONS_CASTLE_LIGHT_TRIAL_FIRST_LEFT_CHEST:        has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_LIGHT_TRIAL_SECOND_LEFT_CHEST:       has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_LIGHT_TRIAL_THIRD_LEFT_CHEST:        has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_LIGHT_TRIAL_FIRST_RIGHT_CHEST:       has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_LIGHT_TRIAL_SECOND_RIGHT_CHEST:      has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_LIGHT_TRIAL_THIRD_RIGHT_CHEST:       has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_LIGHT_TRIAL_INVISIBLE_ENEMIES_CHEST: (trick(RT_LENS_GANON) or can_use(RG_LENS_OF_TRUTH)) and
+                                                              (can_kill(RE_BIG_SKULLTULA) and can_kill(RE_KEESE, ED_CLOSE, true, 3)) and
+                                                              has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_LIGHT_TRIAL_TRIFORCE_ROOM {
+    locations {
+        RC_GANONS_CASTLE_LIGHT_TRIAL_LULLABY_CHEST: can_use(RG_ZELDAS_LULLABY) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_FOREST_TRIAL_BEAMOS_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_FOREST_TRIAL_EYE_SWITCH_CHEST: flag(LOGIC_FOREST_TRIAL_MQ_SPAWN_BEAMOS_CHEST) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_FOREST_TRIAL_BEAMOS_ROOM_MIDDLE {
+    locations {
+        RC_GANONS_CASTLE_MQ_FOREST_TRIAL_FROZEN_EYE_SWITCH_CHEST: has_fire_source() and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_WATER_TRIAL_GEYSER_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_WATER_TRIAL_CHEST: blue_fire() and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_CHEST_PLATFORM {
+    locations {
+        RC_GANONS_CASTLE_MQ_SHADOW_TRIAL_BOMB_FLOWER_CHEST: flag(LOGIC_SHADOW_TRIAL_FIRST_CHEST) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_BEAMOS_CHEST {
+    locations {
+        RC_GANONS_CASTLE_MQ_SHADOW_TRIAL_EYE_SWITCH_CHEST: flag(LOGIC_SHADOW_TRIAL_LATE_CHEST) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SPIRIT_TRIAL_BEFORE_SWITCH {
+    locations {
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_FIRST_CHEST: can_pass(RE_GREEN_BUBBLE) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SPIRIT_TRIAL_AFTER_SWITCH {
+    locations {
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_INVISIBLE_CHEST:        (trick(RT_LENS_GANON_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_FRONT_LEFT_CHEST:   ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or
+                                                                  (setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS))) and
+                                                                 has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_BACK_LEFT_CHEST:    ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or
+                                                                  (setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS))) and
+                                                                 has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_GOLDEN_GAUNTLETS_CHEST: ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or
+                                                                  (setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS))) and
+                                                                 can_open_large_chest()
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_BACK_RIGHT_CHEST:   ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or
+                                                                  (setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS))) and
+                                                                 has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_LIGHT_TRIAL_TRIFORCE_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_LIGHT_TRIAL_LULLABY_CHEST: can_use(RG_ZELDAS_LULLABY) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_TOWER_FLOOR_2 {
+    locations {
+        RC_GANONS_TOWER_BOSS_KEY_CHEST: can_kill(RE_STALFOS, ED_CLOSE, true, 2) and can_open_large_chest()
+    }
+}
+
+# dungeons/gerudo_training_ground
+
+extend region RR_GERUDO_TRAINING_GROUND_LOBBY {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_LOBBY_LEFT_CHEST:  can_hit_eye_targets() and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_LOBBY_RIGHT_CHEST: can_hit_eye_targets() and has(RG_OPEN_CHEST)
+    }
+}
+extend region RR_GERUDO_TRAINING_GROUND_SAND_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_STALFOS_CHEST: can_kill(RE_STALFOS, ED_CLOSE, true, 2, true) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_HIDDEN_CEILING_CHEST:   small_keys(SCENE_GERUDO_TRAINING_GROUND, 3) and (trick(RT_LENS_GTG) or can_use(RG_LENS_OF_TRUTH)) and (can_use(RG_HOOKSHOT) or has(RG_CLIMB)) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MAZE_PATH_FIRST_CHEST:  small_keys(SCENE_GERUDO_TRAINING_GROUND, 4) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MAZE_PATH_SECOND_CHEST: small_keys(SCENE_GERUDO_TRAINING_GROUND, 6) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MAZE_PATH_THIRD_CHEST:  small_keys(SCENE_GERUDO_TRAINING_GROUND, 7) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MAZE_PATH_FINAL_CHEST:  small_keys(SCENE_GERUDO_TRAINING_GROUND, 9) and can_open_large_chest()
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE_RIGHT {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MAZE_RIGHT_CENTRAL_CHEST: has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MAZE_RIGHT_SIDE_CHEST:    has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_BEFORE_HEAVY_BLOCK_CHEST: can_kill(RE_WOLFOS, ED_CLOSE, true, 4, true) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_LIKE_LIKE_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_FIRST_CHEST:  can_kill(RE_LIKE_LIKE) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_SECOND_CHEST: can_kill(RE_LIKE_LIKE) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_THIRD_CHEST:  (trick(RT_LENS_GTG) or can_use(RG_LENS_OF_TRUTH)) and can_pass(RE_LIKE_LIKE) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_HEAVY_BLOCK_FOURTH_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_ABOVE_MAZE {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_NEAR_SCARECROW_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_EYE_STATUE_LOWER {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_EYE_STATUE_CHEST: flag(LOGIC_GTG_CLEARED_EYE_STATUE) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_HAMMER_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_HAMMER_ROOM_CLEAR_CHEST:  can_attack() and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_HAMMER_ROOM_SWITCH_CHEST: (can_use(RG_MEGATON_HAMMER) or (take_damage() and trick(RT_FIRE_RINGS))) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_UNDERWATER {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_UNDERWATER_SILVER_RUPEE_CHEST: silver_puzzle_complete(RG_GTG_SILVER_WATER) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_DINALFOS {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_BEAMOS_CHEST: can_kill(RE_BEAMOS) and can_kill(RE_DINOLFOS, ED_CLOSE, true, 2, true) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_LOBBY {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_LOBBY_LEFT_CHEST:  has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MQ_LOBBY_RIGHT_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_MAZE_BY_LOBBY {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_MAZE_PATH_FIRST_CHEST:  has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MQ_MAZE_PATH_SECOND_CHEST: has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MQ_HIDDEN_CEILING_CHEST:   (trick(RT_LENS_GTG_MQ) or can_use(RG_LENS_OF_TRUTH)) and (has(RG_CLIMB) or can_use(RG_HOOKSHOT)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_MAZE_FIRST_LOCK {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_MAZE_PATH_THIRD_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_SAND_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_FIRST_IRON_KNUCKLE_CHEST: can_kill(RE_IRON_KNUCKLE) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_STALFOS_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_BEFORE_HEAVY_BLOCK_CHEST: can_kill(RE_STALFOS, ED_CLOSE, true, 2, true) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_ROOM_BEHIND_BLOCK {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_HEAVY_BLOCK_CHEST: can_kill(RE_FREEZARD) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_MAGENTA_FIRE_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_ICE_ARROWS_CHEST: flag(LOGIC_GTG_MQ_MAZE_SWITCH) and can_open_large_chest()
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_STATUE_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_EYE_STATUE_CHEST: can_use(RG_FAIRY_BOW) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_TORCH_SLUG_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_SECOND_IRON_KNUCKLE_CHEST: can_kill(RE_IRON_KNUCKLE) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MQ_FLAME_CIRCLE_CHEST:        can_hit_switch(ED_BOMB_THROW) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_UNDERWATER {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_UNDERWATER_SILVER_RUPEE_CHEST: silver_puzzle_complete(RG_GTG_SILVER_WATER) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_MAZE_RIGHT {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_MAZE_RIGHT_CENTRAL_CHEST: has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MQ_MAZE_RIGHT_SIDE_CHEST:    has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_DINOLFOS_ROOM {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_DINOLFOS_CHEST: gtg_mq_clear_dinolfos_room() and has(RG_OPEN_CHEST)
+    }
+}
+
+# dungeons/ice_cavern
+
+extend region RR_ICE_CAVERN_MAP_ROOM {
+    locations {
+        RC_ICE_CAVERN_MAP_CHEST: blue_fire() and can_open_large_chest()
+    }
+}
+
+extend region RR_ICE_CAVERN_COMPASS_ROOM {
+    locations {
+        RC_ICE_CAVERN_COMPASS_CHEST: (is_child() or can_clear_stalagmite() or trick(RT_ICE_STALAGMITE_CLIP)) and
+                                     blue_fire() and can_open_large_chest()
+    }
+}
+
+extend region RR_ICE_CAVERN_FINAL_ROOM {
+    locations {
+        RC_ICE_CAVERN_IRON_BOOTS_CHEST: any_age(can_kill(RE_WOLFOS)) and can_open_large_chest()
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_MAP_ROOM {
+    locations {
+        RC_ICE_CAVERN_MQ_MAP_CHEST: blue_fire() and any_age(can_hit_switch()) and can_open_large_chest()
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_COMPASS_ROOM {
+    locations {
+        RC_ICE_CAVERN_MQ_COMPASS_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_STALFOS_ROOM {
+    locations {
+        RC_ICE_CAVERN_MQ_IRON_BOOTS_CHEST: can_kill(RE_STALFOS) and can_open_large_chest()
+    }
+}
+
+# dungeons/jabujabus_belly
+
+extend region RR_JABU_JABUS_BELLY_FORK_WEST {
+    locations {
+        RC_JABU_JABUS_BELLY_MAP_CHEST: flag(LOGIC_JABU_WEST_TENTACLE) and can_open_large_chest()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_FORK_NORTH_WEST {
+    locations {
+        # Ruto could clear the room, but she doesn't respawn with Link if the timer runs out.
+        RC_JABU_JABUS_BELLY_COMPASS_CHEST: can_kill(RE_SHABOM, ED_CLOSE, false, 9) and can_open_large_chest()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_FORK_EAST {
+    locations {
+        # Ruto can kill the Stingers.
+        RC_JABU_JABUS_BELLY_BOOMERANG_CHEST: (flag(LOGIC_JABU_RUTO_IN_1F) or can_kill(RE_STINGER, ED_CLOSE, true, 4)) and can_open_large_chest()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_BEGINNING {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_MAP_CHEST:             blast_or_smash() and can_open_large_chest()
+        RC_JABU_JABUS_BELLY_MQ_FIRST_ROOM_SIDE_CHEST: can_use(RG_FAIRY_SLINGSHOT) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_LIFT_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_SECOND_ROOM_LOWER_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_UNDERWATER_ALCOVE {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_COMPASS_CHEST: (can_hit_switch(ED_HOOKSHOT, true) or
+                                               (trick(RT_JABU_MQ_RANG_JUMP) and can_use(RG_BOOMERANG) and has(RG_BRONZE_SCALE))) and
+                                              can_open_large_chest()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_HOLES_BASEMENT {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BASEMENT_NEAR_VINES_CHEST:    can_use(RG_FAIRY_SLINGSHOT) and has(RG_OPEN_CHEST)
+        RC_JABU_JABUS_BELLY_MQ_BASEMENT_NEAR_SWITCHES_CHEST: can_use(RG_FAIRY_SLINGSHOT) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BOOMERANG_ROOM_SMALL_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_ALCOVE {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BOOMERANG_CHEST: flag(LOGIC_JABU_MQ_WATER_SWITCH_LIFT_ACCESS) and can_open_large_chest()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BOOMERANG_CHEST: (is_adult() or has(RG_CLIMB)) and can_kill(RE_LIZALFOS) and can_open_large_chest()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_FORK_NORTH_EAST {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_FALLING_LIKE_LIKE_ROOM_CHEST: can_use(RG_FAIRY_SLINGSHOT) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_LIFT_ROOM_EAST_LEDGE {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_SECOND_ROOM_UPPER_CHEST: flag(LOGIC_JABU_MQ_LIFT_ROOM_COW) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_NEAR_BOSS_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_NEAR_BOSS_CHEST: can_use(RG_FAIRY_SLINGSHOT) and has(RG_OPEN_CHEST)
+    }
+}
+
+# dungeons/shadow_temple
+
+extend region RR_SHADOW_TEMPLE_WHISPERING_WALLS_SIDE_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MAP_CHEST: can_kill(RE_REDEAD) and can_kill(RE_KEESE) and can_open_large_chest()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_DEAD_HAND {
+    locations {
+        RC_SHADOW_TEMPLE_HOVER_BOOTS_CHEST: can_kill(RE_DEAD_HAND) and can_open_large_chest()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_COMPASS_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_COMPASS_CHEST: can_kill(RE_GIBDO) and can_open_large_chest()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_SPINNING_BLADES {
+    locations {
+        RC_SHADOW_TEMPLE_EARLY_SILVER_RUPEE_CHEST: silver_puzzle_complete(RG_SHADOW_SILVER_BLADES) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_STONE_UMBRELLA {
+    locations {
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_LOWER_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_STONE_UMBRELLA_UPPER {
+    locations {
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_UPPER_CHEST:  has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_SWITCH_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_INVISIBLE_SPINNING_BLADES {
+    locations {
+        RC_SHADOW_TEMPLE_INVISIBLE_BLADES_VISIBLE_CHEST:   can_kill(RE_LIKE_LIKE) and can_kill(RE_KEESE) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_INVISIBLE_BLADES_INVISIBLE_CHEST: can_kill(RE_LIKE_LIKE) and can_kill(RE_KEESE) and
+                                                           (trick(RT_LENS_SHADOW) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_FLOOR_SPIKES_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_INVISIBLE_SPIKES_CHEST: can_kill(RE_REDEAD) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_WIND_TUNNEL_HINT_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_WIND_HINT_CHEST: can_kill(RE_REDEAD) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_ROOM_TO_BOAT {
+    locations {
+        RC_SHADOW_TEMPLE_AFTER_WIND_ENEMY_CHEST:  can_kill(RE_GIBDO, ED_CLOSE, true, 2) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_AFTER_WIND_HIDDEN_CHEST: (trick(RT_LENS_SHADOW) or can_use(RG_LENS_OF_TRUTH)) and has_explosives() and
+                                                  has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_X_CROSS {
+    locations {
+        RC_SHADOW_TEMPLE_INVISIBLE_FLOORMASTER_CHEST: (trick(RT_LENS_SHADOW) or can_use(RG_LENS_OF_TRUTH)) and can_kill(RE_FLOORMASTER) and
+                                                      has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_WOODEN_SPIKES {
+    locations {
+        RC_SHADOW_TEMPLE_SPIKE_WALLS_LEFT_CHEST: can_use(RG_DINS_FIRE) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_BOSS_KEY_CHEST:         can_use(RG_DINS_FIRE) and can_open_large_chest()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_SIDE_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_COMPASS_CHEST: can_kill(RE_REDEAD) and can_open_large_chest()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_DEAD_HAND {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_HOVER_BOOTS_CHEST: can_kill(RE_DEAD_HAND) and can_open_large_chest()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_B2_GIBDO_ROOM {
+    locations {
+        # Doing this sets the shared flag for the glass in RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS, but doesn't seem to affect the chest
+        RC_SHADOW_TEMPLE_MQ_EARLY_GIBDOS_CHEST: can_kill(RE_GIBDO) and (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                                has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_B2_SPINNING_BLADE_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_MAP_CHEST: can_pass(RE_BIG_SKULLTULA) and silver_puzzle_complete(RG_SHADOW_SILVER_BLADES) and can_open_large_chest()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_SHORTCUT_PATH {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_NEAR_SHIP_INVISIBLE_CHEST: (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_ROOM {
+    locations {
+        # RT_SHADOW_MQ_INVISIBLE_BLADES does not work with NL as like-likes will not swallow you, likewise like-likes will not spit you with a fairy revive
+        # you take half a heart from a spit out
+        # Child is too small to get hit by the blades doesn't need the trick or lens for dodging them
+        RC_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_VISIBLE_CHEST:   silver_puzzle_complete(RG_SHADOW_MQ_SILVER_INVISIBLE_BLADES) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_INVISIBLE_CHEST: silver_puzzle_complete(RG_SHADOW_MQ_SILVER_INVISIBLE_BLADES) and
+                                                              (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_BEAMOS_SILVER_RUPEES_CHEST: silver_puzzle_complete(RG_SHADOW_SILVER_PIT) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_STONE_UMBRELLA_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_FALLING_SPIKES_LOWER_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_UPPER_STONE_UMBRELLA {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_FALLING_SPIKES_UPPER_CHEST:  has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_MQ_FALLING_SPIKES_SWITCH_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_INVISIBLE_SPIKES_CHEST: can_kill(RE_REDEAD) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_STALFOS_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_STALFOS_ROOM_CHEST: can_kill(RE_STALFOS, ED_CLOSE, true, 2) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_WIND_HINT_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_WIND_HINT_CHEST: (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_pass(RE_REDEAD) and
+                                             has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_B4_GIBDO_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_AFTER_WIND_ENEMY_CHEST:  can_kill(RE_GIBDO) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_MQ_AFTER_WIND_HIDDEN_CHEST: has_explosives() and (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
+                                                     has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_X_CROSS {
+    locations {
+        # don't use CanDetonateUprightBombFlower as blue fire logic would need to account for player having multiple bottles & taking damage multiple times
+        RC_SHADOW_TEMPLE_MQ_BOMB_FLOWER_CHEST: (can_use(RG_LENS_OF_TRUTH) or trick(RT_LENS_SHADOW_MQ_DEADHAND)) and
+                                               can_kill(RE_DEAD_HAND) and (can_detonate_bomb_flowers() or has(RG_GORONS_BRACELET)) and
+                                               has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_SPIKE_WALLS_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_SPIKE_WALLS_LEFT_CHEST: can_use(RG_DINS_FIRE) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_MQ_BOSS_KEY_CHEST:         can_use(RG_DINS_FIRE) and can_open_large_chest()
+    }
+}
+
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_SWITCH_BRIDGE_NORTH {
+    locations {
+        RC_SPIRIT_TEMPLE_CHILD_BRIDGE_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_RUPEE_BRIDGE_NORTH {
+    locations {
+        RC_SPIRIT_TEMPLE_CHILD_EARLY_TORCHES_CHEST: flag(LOGIC_SPIRIT_SILVER_RUPEE_BRIDGE_TORCHES) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F {
+    locations {
+        RC_SPIRIT_TEMPLE_CHILD_CLIMB_NORTH_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F, can_hit_switch(ED_BOMB_THROW) and has(RG_OPEN_CHEST))
+        RC_SPIRIT_TEMPLE_CHILD_CLIMB_EAST_CHEST:  spirit_shared(RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F, can_hit_switch(ED_BOMB_THROW) and has(RG_OPEN_CHEST))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SAND_PIT {
+    locations {
+        # bunnyhovers works as adult if you run against the wall, but it's unintuitive
+        RC_SPIRIT_TEMPLE_COMPASS_CHEST: can_use(RG_ZELDAS_LULLABY) and can_open_large_chest() and
+                                        (can_use(RG_HOOKSHOT) or can_recoil_hover(RECOIL_HAMMER) or can_megajump(true))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_PAST_BOULDERS {
+    locations {
+        RC_SPIRIT_TEMPLE_EARLY_ADULT_RIGHT_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_FIRST_MIRROR_LEFT_CHEST:  spirit_shared(RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM, has(RG_OPEN_CHEST) and (has(RG_POWER_BRACELET) or sunlight_arrows()))
+        RC_SPIRIT_TEMPLE_FIRST_MIRROR_RIGHT_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM, has(RG_OPEN_CHEST) and (has(RG_POWER_BRACELET) or sunlight_arrows()))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD {
+    locations {
+        # Assumes RR_SPIRIT_TEMPLE_STATUE_ROOM access
+        RC_SPIRIT_TEMPLE_MAP_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD, has_fire_source_with_torch() or (trick(RT_SPIRIT_MAP_CHEST) and can_use(RG_FAIRY_BOW)), false,
+                                                  RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT, has_fire_source_with_torch(),
+                                                  RR_SPIRIT_TEMPLE_STATUE_ROOM, has_fire_source()) and
+                                    can_open_large_chest()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_STATUE_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MAP_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM, has_fire_source(), false,
+                                                  RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD, has_fire_source_with_torch() or (trick(RT_SPIRIT_MAP_CHEST) and can_use(RG_FAIRY_BOW))) and
+                                    can_open_large_chest()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE {
+    locations {
+        # Spawning the chest to get here is accounted for in movement logic, so we only need to confirm it can be spawned here
+        RC_SPIRIT_TEMPLE_SUN_BLOCK_ROOM_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE, has_fire_source() or
+                                                                                                     (silver_puzzle_complete(RG_SPIRIT_SILVER_SUN) and
+                                                                                                      (can_use(RG_STICKS) or (trick(RT_SPIRIT_SUN_CHEST) and can_use(RG_FAIRY_BOW))))) and
+                                               has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND {
+    locations {
+        RC_SPIRIT_TEMPLE_SILVER_GAUNTLETS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND, can_open_large_chest())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_INNER_LEFT_HAND {
+    locations {
+        # Assumes RR_SPIRIT_TEMPLE_INNER_WEST_HAND access via RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD and RR_SPIRIT_TEMPLE_STATUE_ROOM.
+        # If entering via the statue's head, there's a scenario where RC_SPIRIT_TEMPLE_STATUE_ROOM_HAND_CHEST can be reached without being able to go from 1 hand to the other
+        # This involves using limited means to reach the left hand, playing ZL, dying, then on respawn jumping to the other hand for the chest
+        # Both reloading a save and using FW reload the temp flags and despawn the chest.
+        # In addition to being obtuse however there is no reliable, itemless way to die in this room, as the only enemies that can be reached with no items are pots that do 1 hit, break and likely give you a heart to replace it
+        # because of all of this, it would be a trick
+        RC_SPIRIT_TEMPLE_STATUE_ROOM_HAND_CHEST:      spirit_shared(RR_SPIRIT_TEMPLE_INNER_LEFT_HAND, can_use(RG_ZELDAS_LULLABY) and
+                                                                    has(RG_OPEN_CHEST) and
+                                                                    (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_bunny_mega_jumpslash() or
+                                                                     can_recoil_hover_from_actor(ARECOIL_SHORT) or
+                                                                     (can_recoil_hover(RECOIL_MAX) and can_jumpslash())))
+        RC_SPIRIT_TEMPLE_STATUE_ROOM_NORTHEAST_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_INNER_LEFT_HAND, can_use(RG_ZELDAS_LULLABY) and
+                                                                    has(RG_OPEN_CHEST) and
+                                                                    ((is_adult() and (trick(RT_SPIRIT_STATUE_JUMP) or bunny_hood())) or
+                                                                     can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS)))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_4_ARMOS_SIDE_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_NEAR_FOUR_ARMOS_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_CHEST_STAIRS {
+    locations {
+        RC_SPIRIT_TEMPLE_HALLWAY_LEFT_INVISIBLE_CHEST:  (trick(RT_LENS_SPIRIT) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_HALLWAY_RIGHT_INVISIBLE_CHEST: (trick(RT_LENS_SPIRIT) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_OUTER_LEFT_HAND {
+    locations {
+        RC_SPIRIT_TEMPLE_MIRROR_SHIELD_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_FAKE_DOORS_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_BOSS_KEY_CHEST: ((take_damage() and trick(RT_FIRE_RINGS)) or
+                                          (any_age(can_hit_eye_targets() and can_avoid(RE_TORCH_SLUG, true, 4)) and
+                                           can_use(RG_HOOKSHOT))) and can_open_large_chest()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_BIG_MIRROR_CAVE {
+    locations {
+        RC_SPIRIT_TEMPLE_TOPMOST_CHEST: ((is_adult() and can_use(RG_MIRROR_SHIELD)) or sunlight_arrows()) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_FOYER {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_FRONT_LEFT_CHEST:  has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_BACK_LEFT_CHEST:   has(RG_OPEN_CHEST) and
+                                                        ((any_age(blast_or_smash()) and can_hit_eye_targets()) or
+                                                         (trick(RT_BOULDER_COLLISION) and is_child() ? can_hit_eye_targets() :
+                                                          can_use(RG_FAIRY_SLINGSHOT)))
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_BACK_RIGHT_CHEST:  can_hit_switch(ED_BOOMERANG) and has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_FRONT_RIGHT_CHEST: silver_puzzle_complete(RG_SPIRIT_MQ_SILVER_LOBBY) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_CHILD_SIDE_HUB {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_CHILD_HAMMER_SWITCH_CHEST: flag(LOGIC_SPIRIT_MQ_TIME_TRAVEL_CHEST) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_ANUBIS_BRIDGE_GRAVE {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_MAP_ROOM_ENEMY_CHEST: flag(LOGIC_SPIRIT_MQ_MAP_ROOM_ENEMIES) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_ANUBIS_BRIDGE_CHEST {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_MAP_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR {
+    locations {
+        # Implies CanKillEnemy(RE_LIKE_LIKE)
+        RC_SPIRIT_TEMPLE_MQ_CHILD_CLIMB_NORTH_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR, can_kill(RE_BEAMOS) and has(RG_OPEN_CHEST))
+        # Sunlights only temp spawn this chest, which is unintuitive/a bug.
+        RC_SPIRIT_TEMPLE_MQ_CHILD_CLIMB_SOUTH_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR, (has_explosives() or sunlight_arrows()) and can_use(RG_HOOKSHOT) and has(RG_OPEN_CHEST))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_COMPASS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM, can_hit_eye_targets() and
+                                                         can_open_large_chest())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM, has(RG_POWER_BRACELET) and has(RG_OPEN_CHEST))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND {
+    locations {
+        RC_SPIRIT_TEMPLE_SILVER_GAUNTLETS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND, can_open_large_chest())
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR {
+    locations {
+        # Hard child locked because pushing the block is a permanent flag that blocks the eye target and cannot be undone
+        # but it resets as Child as a rando QoL feature
+        RC_SPIRIT_TEMPLE_MQ_SILVER_BLOCK_HALLWAY_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR, is_child() and can_hit_eye_targets() and has(RG_OPEN_CHEST))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_INNER_LEFT_HAND {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_STATUE_ROOM_LULLABY_CHEST: can_use(RG_ZELDAS_LULLABY) and can_break_crates() and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_CHEST_LEDGE {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_STATUE_ROOM_INVISIBLE_CHEST: (trick(RT_LENS_SPIRIT_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SAND_PIT {
+    locations {
+        # bunnyhovers works as adult if you run against the wall, but it's unintuitive
+        RC_SPIRIT_TEMPLE_MQ_LEEVER_ROOM_CHEST: can_kill(RE_PURPLE_LEEVER) and has(RG_OPEN_CHEST) and
+                                               (can_use(RG_HOOKSHOT) or can_recoil_hover(RECOIL_HAMMER) or can_megajump(true))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SKULLTULA_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_SYMPHONY_ROOM_CHEST: can_pass(RE_BIG_SKULLTULA) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BEAMOS_PITS {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_BEAMOS_ROOM_CHEST: can_kill(RE_BEAMOS) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SOT_SUN_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_CHEST_SWITCH_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_OUTER_LEFT_HAND {
+    locations {
+        RC_SPIRIT_TEMPLE_MIRROR_SHIELD_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_3F_GIBDO_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_BOSS_KEY_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BIG_MIRROR_CAVE {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_MIRROR_PUZZLE_INVISIBLE_CHEST: (trick(RT_LENS_SPIRIT_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
+    }
+}
+
+# dungeons/water_temple
+
+extend region RR_WATER_TEMPLE_4_SPIKES_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MAP_CHEST: any_age(can_kill(RE_SPIKE, ED_CLOSE, true, 4)) and can_open_large_chest()
+    }
+}
+
+extend region RR_WATER_TEMPLE_CRACKED_WALL {
+    locations {
+        RC_WATER_TEMPLE_CRACKED_WALL_CHEST: (water_level(WL_LOW_OR_MID) or can_open_underwater_chest()) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_WATER_TEMPLE_TORCH_ROOM {
+    locations {
+        RC_WATER_TEMPLE_TORCHES_CHEST: any_age((water_level(WL_LOW) and can_kill(RE_SHELL_BLADE, ED_CLOSE, true, 3) and
+                                                has(RG_OPEN_CHEST)) or can_open_underwater_chest())
+    }
+}
+
+extend region RR_WATER_TEMPLE_BOSS_KEY_ROOM {
+    locations {
+        RC_WATER_TEMPLE_BOSS_KEY_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_WATER_TEMPLE_DRAGON_ROOM {
+    locations {
+        RC_WATER_TEMPLE_DRAGON_CHEST: has(RG_BRONZE_SCALE) and has(RG_OPEN_CHEST) and
+                                      ((can_use(RG_HOOKSHOT) and can_use(RG_IRON_BOOTS)) or
+                                       (((is_adult() and trick(RT_WATER_ADULT_DRAGON)) or
+                                         (is_child() and trick(RT_WATER_CHILD_DRAGON))) and
+                                        can_hit_switch(ED_BOOMERANG, true) and
+                                        (has(RG_SILVER_SCALE) or (can_use(RG_IRON_BOOTS) and water_timer() >= 8))))
+    }
+}
+
+extend region RR_WATER_TEMPLE_PILLAR_B1 {
+    locations {
+        RC_WATER_TEMPLE_CENTRAL_PILLAR_CHEST: can_use(RG_HOOKSHOT) and has(RG_BRONZE_SCALE) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_WATER_TEMPLE_JET_CHEST_ROOM {
+    locations {
+        RC_WATER_TEMPLE_COMPASS_CHEST: can_use_projectile() and can_open_large_chest()
+    }
+}
+
+extend region RR_WATER_TEMPLE_BLOCK_LOOP_BACK {
+    locations {
+        RC_WATER_TEMPLE_CENTRAL_BOW_TARGET_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_WATER_TEMPLE_SOT_PIT_ROOM {
+    locations {
+        RC_WATER_TEMPLE_LONGSHOT_CHEST: can_open_large_chest()
+    }
+}
+
+extend region RR_WATER_TEMPLE_ABOVE_DRAGON {
+    locations {
+        RC_WATER_TEMPLE_RIVER_CHEST:  has(RG_OPEN_CHEST)
+        RC_WATER_TEMPLE_DRAGON_CHEST: is_adult() and can_hit_switch(ED_LONGSHOT) and has(RG_BRONZE_SCALE) and
+                                      has(RG_OPEN_CHEST) and ((trick(RT_WATER_ADULT_DRAGON) and
+                                                               (has(RG_SILVER_SCALE) or (can_use(RG_IRON_BOOTS) and water_timer() >= 8))) or
+                                                              trick(RT_WATER_DRAGON_JUMP_DIVE))
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_SIDE_TOWER_2F {
+    locations {
+        RC_WATER_TEMPLE_MQ_LONGSHOT_CHEST: can_use(RG_HOOKSHOT) and (water_level(WL_MID) or can_open_underwater_chest()) and
+                                           can_open_large_chest()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_3_STALFOS_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_MAP_CHEST: can_use(RG_HOOKSHOT) and can_open_large_chest()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_TOWER_TARGET_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_COMPASS_CHEST: flag(LOGIC_WATER_MQ_SIDE_TOWER_TARGETS) and can_open_large_chest()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_PILLAR_B1_FINAL {
+    locations {
+        RC_WATER_TEMPLE_MQ_CENTRAL_PILLAR_CHEST: can_use(RG_HOOKSHOT) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_BOSS_KEY_ROOM_CHEST {
+    locations {
+        RC_WATER_TEMPLE_MQ_BOSS_KEY_CHEST: can_open_large_chest()
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_UPPER_GROTTO {
+    locations {
+        RC_DMC_UPPER_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_TRAIL {
+    locations {
+        RC_DMT_CHEST: (blast_or_smash() or (is_child() and (trick(RT_DMT_BOMBABLE) or bunny_hood()) and has(RG_GORONS_BRACELET))) and
+                       has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_DMT_STORMS_GROTTO {
+    locations {
+        RC_DMT_STORMS_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/gerudo_valley
+
+extend region RR_GV_FORTRESS_SIDE {
+    locations {
+        RC_GV_CHEST: is_adult() and (can_use(RG_MEGATON_HAMMER) or (trick(RT_BOULDER_COLLISION) and can_use(RG_LONGSHOT))) and has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/gerudo_fortress
+
+extend region RR_GF_NEAR_CHEST {
+    locations {
+        RC_GF_CHEST: can_open_large_chest()
+    }   
+}
+
+# overworld/goron_city
+
+extend region RR_GORON_CITY {
+    locations {
+        RC_GC_MAZE_LEFT_CHEST:   (can_use(RG_MEGATON_HAMMER) or can_use(RG_SILVER_GAUNTLETS) or
+                                  (trick(RT_GC_LEFTMOST) and has_explosives() and can_use(RG_HOVER_BOOTS))) and has(RG_OPEN_CHEST)
+        RC_GC_MAZE_CENTER_CHEST: (blast_or_smash() or can_use(RG_SILVER_GAUNTLETS)) and has(RG_OPEN_CHEST)
+        RC_GC_MAZE_RIGHT_CHEST:  (blast_or_smash() or can_use(RG_SILVER_GAUNTLETS)) and has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/graveyard
+
+extend region RR_GRAVEYARD_SHIELD_GRAVE {
+    locations {
+        RC_GRAVEYARD_SHIELD_GRAVE_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GRAVEYARD_HEART_PIECE_GRAVE {
+    locations {
+        RC_GRAVEYARD_HEART_PIECE_GRAVE_CHEST: can_use(RG_SUNS_SONG) and can_open_large_chest()
+    }
+}
+
+extend region RR_GRAVEYARD_COMPOSERS_GRAVE {
+    locations {
+        RC_GRAVEYARD_ROYAL_FAMILYS_TOMB_CHEST: has_fire_source() and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GRAVEYARD_DAMPES_GRAVE {
+    locations {
+        RC_GRAVEYARD_HOOKSHOT_CHEST: has(RG_SPEAK_HYLIAN) and can_open_large_chest()
+    }
+}
+
+# overworld/haunted_wasteland
+
+extend region RR_HAUNTED_WASTELAND {
+    locations {
+        RC_WASTELAND_CHEST: has_fire_source() and has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/hyrule_field
+
+extend region RR_HF_SOUTHEAST_GROTTO {
+    locations {
+        RC_HF_SOUTHEAST_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_HF_OPEN_GROTTO {
+    locations {
+        RC_HF_OPEN_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_HF_NEAR_MARKET_GROTTO {
+    locations {
+        RC_HF_NEAR_MARKET_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAK_REDEAD_GROTTO {
+    locations {
+        RC_KAK_REDEAD_GROTTO_CHEST: can_kill(RE_REDEAD, ED_CLOSE, true, 2) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_KAK_OPEN_GROTTO {
+    locations {
+        RC_KAK_OPEN_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KF_BOULDER_LOOP {
+    locations {
+        RC_KF_KOKIRI_SWORD_CHEST: is_child() and can_open_large_chest()
+    }
+}
+
+extend region RR_KF_MIDOS_HOUSE {
+    locations {
+        RC_KF_MIDOS_TOP_LEFT_CHEST:     has(RG_OPEN_CHEST)
+        RC_KF_MIDOS_TOP_RIGHT_CHEST:    has(RG_OPEN_CHEST)
+        RC_KF_MIDOS_BOTTOM_LEFT_CHEST:  has(RG_OPEN_CHEST)
+        RC_KF_MIDOS_BOTTOM_RIGHT_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_KF_STORMS_GROTTO {
+    locations {
+        RC_KF_STORMS_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/lost_woods
+
+extend region RR_LW_NEAR_SHORTCUTS_GROTTO {
+    locations {
+        RC_LW_NEAR_SHORTCUTS_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/sacred_forest_meadow
+
+extend region RR_SFM_WOLFOS_GROTTO {
+    locations {
+        RC_SFM_WOLFOS_GROTTO_CHEST: can_kill(RE_WOLFOS, ED_CLOSE, true, 2) and has(RG_OPEN_CHEST)
+    }
+}
+
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_CHEST: is_child() and can_use(RG_STICKS) and can_open_large_chest()
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZR_OPEN_GROTTO {
+    locations {
+        RC_ZR_OPEN_GROTTO_CHEST: has(RG_OPEN_CHEST)
+    }
+}

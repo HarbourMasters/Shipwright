@@ -1,0 +1,164 @@
+define kf_bean_sprout_fairy():
+    is_child() and bean_planted(LOGIC_PLANT_KOKIRI_FOREST_BEAN) and can_use(RG_SONG_OF_STORMS)
+
+region RR_KOKIRI_FOREST {
+    name: "Kokiri Forest"
+    scene: SCENE_KOKIRI_FOREST
+
+    events {
+        LOGIC_PLANT_KOKIRI_FOREST_BEAN:     can_plant_bean(RG_KOKIRI_FOREST_BEAN_SOUL)
+        LOGIC_FAIRY_ACCESS:                 kf_bean_sprout_fairy()
+        LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD: is_child() and has(RG_SPEAK_KOKIRI) and can_use(RG_KOKIRI_SWORD) and can_use(RG_DEKU_SHIELD)
+    }
+
+    exits {
+        RR_KF_BOULDER_LOOP:       can_use(RG_CRAWL)
+        RR_KF_LINKS_PORCH:        has(RG_CLIMB) or can_use(RG_HOVER_BOOTS) or can_megajump() or
+                                 ((is_child() or can_kill(RE_DEKU_BABA) or flag(LOGIC_FOREST_TEMPLE_CLEAR)) and can_climb_ladder())
+        RR_KF_MIDOS_HOUSE:        always
+        RR_KF_SARIAS_HOUSE:       always
+        RR_KF_HOUSE_OF_TWINS:     always
+        RR_KF_KNOW_IT_ALL_HOUSE:  always
+        RR_KF_KOKIRI_SHOP:        always
+        RR_KF_OUTSIDE_DEKU_TREE:  (is_adult() and (can_pass(RE_BIG_SKULLTULA) or flag(LOGIC_FOREST_TEMPLE_CLEAR))) or
+                                 flag(LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD)
+        RR_KF_OUTSIDE_LOST_WOODS: has(RG_CLIMB) or
+                                 can_use(RG_HOOKSHOT) or
+                                 (is_adult() and (bean_planted(LOGIC_PLANT_KOKIRI_FOREST_BEAN) or trick(RT_UNINTUITIVE_JUMPS)))
+        RR_KF_RUPEE_ALCOVE:       is_adult() and bean_planted(LOGIC_PLANT_KOKIRI_FOREST_BEAN)
+        RR_LW_BRIDGE_FROM_FOREST: is_adult() or setting(RSK_FOREST) is not RO_CLOSED_FOREST_ON or flag(LOGIC_DEKU_TREE_CLEAR)
+    }
+}
+
+region RR_KF_BOULDER_LOOP {
+    name: "KF Boulder Loop"
+    scene: SCENE_KOKIRI_FOREST
+    
+    exits {
+        RR_KOKIRI_FOREST: can_use(RG_CRAWL)
+    }
+}
+
+region RR_KF_OUTSIDE_DEKU_TREE {
+    name: "KF Outside Deku Tree"
+    scene: SCENE_KOKIRI_FOREST
+
+    events {
+        LOGIC_STICK_ACCESS:                 can_get_deku_baba_sticks()
+        LOGIC_NUT_ACCESS:                   can_get_deku_baba_nuts()
+        LOGIC_FAIRY_ACCESS:                 call_gossip_fairy_except_suns()
+        LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD: is_child() and has(RG_SPEAK_KOKIRI) and can_use(RG_KOKIRI_SWORD) and can_use(RG_DEKU_SHIELD)
+    }
+
+    exits {
+        RR_DEKU_TREE_ENTRYWAY: is_child() or
+                               (setting(RSK_SHUFFLE_DUNGEON_ENTRANCES) is not RO_DUNGEON_ENTRANCE_SHUFFLE_OFF and
+                                (setting(RSK_FOREST) is RO_CLOSED_FOREST_OFF or flag(LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD)))
+        RR_KOKIRI_FOREST:      (is_adult() and (can_pass(RE_BIG_SKULLTULA) or flag(LOGIC_DEKU_TREE_CLEAR))) or
+                               setting(RSK_FOREST) is RO_CLOSED_FOREST_OFF or flag(LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD)
+    }
+}
+
+region RR_KF_LINKS_PORCH {
+    name: "KF Link's Porch"
+    scene: SCENE_KOKIRI_FOREST
+
+    exits {
+        RR_KOKIRI_FOREST:  always
+        RR_KF_LINKS_HOUSE: always
+    }
+}
+
+region RR_KF_LINKS_HOUSE {
+    name: "KF Link's House"
+    scene: SCENE_LINKS_HOUSE
+
+    exits {
+        RR_KF_LINKS_PORCH: always
+    }
+}
+
+region RR_KF_MIDOS_HOUSE {
+    name: "KF Mido's House"
+    scene: SCENE_MIDOS_HOUSE
+    
+    exits {
+        RR_KOKIRI_FOREST: always
+    }
+}
+
+region RR_KF_SARIAS_HOUSE {
+    name: "KF Saria's House"
+    scene: SCENE_SARIAS_HOUSE
+
+    exits {
+        RR_KOKIRI_FOREST: always
+    }
+}
+
+region RR_KF_HOUSE_OF_TWINS {
+    name: "KF House of Twins"
+    scene: SCENE_TWINS_HOUSE
+
+    exits {
+        RR_KOKIRI_FOREST: always
+    }
+}
+
+region RR_KF_KNOW_IT_ALL_HOUSE {
+    name: "KF Know It All House"
+    scene: SCENE_KNOW_IT_ALL_BROS_HOUSE
+
+    exits {
+        RR_KOKIRI_FOREST: always
+    }
+}
+
+region RR_KF_KOKIRI_SHOP {
+    name: "KF Kokiri Shop"
+    scene: SCENE_KOKIRI_SHOP
+
+    exits {
+        RR_KOKIRI_FOREST: always
+    }
+}
+
+region RR_KF_OUTSIDE_LOST_WOODS {
+    name: "KF Outside Lost Woods"
+    scene: SCENE_KOKIRI_FOREST
+
+    events {
+        LOGIC_FAIRY_ACCESS: call_gossip_fairy_except_suns()
+    }
+
+    exits {
+        RR_KOKIRI_FOREST:    always
+        RR_THE_LOST_WOODS:   always
+        RR_KF_RUPEE_ALCOVE:  (is_adult() and can_use(RG_HOVER_BOOTS)) or can_middair_ground_jump() or can_megajump()
+        RR_KF_STORMS_GROTTO: can_open_storms_grotto()
+    }
+}
+
+region RR_KF_RUPEE_ALCOVE {
+    name: "KF Alcove"
+    scene: SCENE_KOKIRI_FOREST
+
+    exits {
+        RR_KOKIRI_FOREST: always
+    }
+}
+
+region RR_KF_STORMS_GROTTO {
+    name: "KF Storms Grotto"
+    scene: SCENE_GROTTOS
+
+    events {
+        LOGIC_FAIRY_ACCESS: call_gossip_fairy() or can_use(RG_STICKS)
+        LOGIC_BUG_ACCESS:   can_cut_shrubs()
+        LOGIC_FISH_ACCESS:  always
+    }
+
+    exits {
+        RR_KF_OUTSIDE_LOST_WOODS: always
+    }
+}

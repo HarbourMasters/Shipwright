@@ -1,0 +1,77 @@
+# overworld/hyrule_field
+
+extend region RR_HYRULE_FIELD {
+    locations {
+        RC_HF_BUSH_NEAR_LAKE_1:       always
+        RC_HF_BUSH_NEAR_LAKE_2:       always
+        RC_HF_BUSH_NEAR_LAKE_3:       always
+        RC_HF_BUSH_NEAR_LAKE_4:       always
+        RC_HF_BUSH_NEAR_LAKE_5:       always
+        RC_HF_BUSH_NEAR_LAKE_6:       always
+        RC_HF_BUSH_NEAR_LAKE_7:       always
+        RC_HF_BUSH_NEAR_LAKE_8:       always
+        RC_HF_BUSH_NEAR_LAKE_9:       always
+        RC_HF_BUSH_NEAR_LAKE_10:      always
+        RC_HF_BUSH_NEAR_LAKE_11:      always
+        RC_HF_NORTHERN_BUSH_1:        always
+        RC_HF_NORTHERN_BUSH_2:        always
+        RC_HF_NORTHERN_BUSH_3:        always
+        RC_HF_NORTHERN_BUSH_4:        always
+        RC_HF_NORTHERN_BUSH_5:        always
+        RC_HF_NORTHERN_BUSH_6:        always
+        RC_HF_CHILD_NORTHERN_BUSH_1:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_2:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_3:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_4:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_5:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_6:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_7:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_8:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_9:  is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_10: is_child()
+        RC_HF_CHILD_NORTHERN_BUSH_11: is_child()
+        RC_HF_BUSH_BY_ROCKY_PATH_1:   always
+        RC_HF_BUSH_BY_ROCKY_PATH_2:   always
+        RC_HF_BUSH_BY_ROCKY_PATH_3:   always
+        RC_HF_BUSH_BY_ROCKY_PATH_4:   always
+        RC_HF_BUSH_BY_ROCKY_PATH_5:   always
+        RC_HF_BUSH_BY_ROCKY_PATH_6:   always
+        RC_HF_SOUTHERN_BUSH_1:        always
+        RC_HF_SOUTHERN_BUSH_2:        always
+        RC_HF_SOUTHERN_BUSH_3:        always
+        RC_HF_SOUTHERN_BUSH_4:        always
+        RC_HF_SOUTHERN_BUSH_5:        always
+        RC_HF_SOUTHERN_BUSH_6:        always
+        RC_HF_SOUTHERN_BUSH_7:        always
+        RC_HF_SOUTHERN_BUSH_8:        always
+        RC_HF_SOUTHERN_BUSH_9:        always
+        RC_HF_SOUTHERN_BUSH_10:       always
+        RC_HF_SOUTHERN_BUSH_11:       always
+        RC_HF_SOUTHERN_BUSH_12:       always
+        RC_HF_CHILD_SOUTHERN_BUSH_1:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_2:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_3:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_4:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_5:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_6:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_7:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_8:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_9:  is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_10: is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_11: is_child()
+        RC_HF_CHILD_SOUTHERN_BUSH_12: is_child()
+    }
+}
+
+# overworld/zoras_fountain
+
+extend region RR_ZORAS_FOUNTAIN {
+    locations {
+        RC_ZF_BUSH_1: is_child()
+        RC_ZF_BUSH_2: is_child()
+        RC_ZF_BUSH_3: is_child()
+        RC_ZF_BUSH_4: is_child()
+        RC_ZF_BUSH_5: is_child()
+        RC_ZF_BUSH_6: is_child()
+    }
+}

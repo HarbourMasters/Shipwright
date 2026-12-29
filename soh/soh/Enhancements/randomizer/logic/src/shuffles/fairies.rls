@@ -1,0 +1,648 @@
+# dungeons/bottom_of_the_well
+
+extend region RR_BOTW_B3_OOZE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_BOTW_MQ_MIDDLE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_CELL_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_BOTW_MQ_B3 {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_BASEMENT_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+# dungeons/dodongos_cavern
+
+extend region RR_DODONGOS_CAVERN_LOBBY {
+    locations {
+        RC_DODONGOS_CAVERN_GOSSIP_STONE_FAIRY:     any_age(can_break_mud_walls() or has(RG_GORONS_BRACELET)) and call_gossip_fairy()
+        RC_DODONGOS_CAVERN_GOSSIP_STONE_FAIRY_BIG: any_age(can_break_mud_walls() or has(RG_GORONS_BRACELET)) and can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_GOSSIP_STONE {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_DODONGOS_CAVERN_MQ_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# dungeons/fire_temple
+
+extend region RR_FIRE_TEMPLE_MQ_LOOP_HEXAGON_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_LOOP_STALFOS_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LOOP_5_TILE_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_LOOP_KNUCKLE_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+# dungeons/ganons_castle
+
+extend region RR_GANONS_CASTLE_DEKU_SCRUBS {
+    locations {
+        RC_GANONS_CASTLE_SCRUBS_FAIRY_1: always
+        RC_GANONS_CASTLE_SCRUBS_FAIRY_2: always
+        RC_GANONS_CASTLE_SCRUBS_FAIRY_3: always
+        RC_GANONS_CASTLE_SCRUBS_FAIRY_4: always
+        RC_GANONS_CASTLE_SCRUBS_FAIRY_5: always
+        RC_GANONS_CASTLE_SCRUBS_FAIRY_6: always
+        RC_GANONS_CASTLE_SCRUBS_FAIRY_7: always
+        RC_GANONS_CASTLE_SCRUBS_FAIRY_8: always
+    }
+}
+
+extend region RR_GANONS_CASTLE_SPIRIT_TRIAL_BEAMOS_ROOM {
+    locations {
+        RC_GANONS_CASTLE_SPIRIT_TRIAL_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_DEKU_SCRUBS {
+    locations {
+        RC_GANONS_CASTLE_MQ_SCRUBS_FAIRY_1: always
+        RC_GANONS_CASTLE_MQ_SCRUBS_FAIRY_2: always
+        RC_GANONS_CASTLE_MQ_SCRUBS_FAIRY_3: always
+        RC_GANONS_CASTLE_MQ_SCRUBS_FAIRY_4: always
+        RC_GANONS_CASTLE_MQ_SCRUBS_FAIRY_5: always
+        RC_GANONS_CASTLE_MQ_SCRUBS_FAIRY_6: always
+        RC_GANONS_CASTLE_MQ_SCRUBS_FAIRY_7: always
+        RC_GANONS_CASTLE_MQ_SCRUBS_FAIRY_8: always
+    }
+}
+
+# dungeons/gerudo_training_ground
+
+extend region RR_GERUDO_TRAINING_GROUND_LOBBY {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_ENTRANCE_STORMS_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# dungeons/ice_cavern
+
+extend region RR_ICE_CAVERN_BEGINNING {
+    locations {
+        RC_ICE_CAVERN_ENTRANCE_STORMS_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# dungeons/shadow_temple
+
+extend region RR_SHADOW_TEMPLE_FIRST_BEAMOS {
+    locations {
+        RC_SHADOW_TEMPLE_BEAMOS_STORM_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_UPPER_HUGE_PIT {
+    locations {
+        RC_SHADOW_TEMPLE_PIT_STORM_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_WIND_TUNNEL_HINT_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_WIND_HINT_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_FIRST_BEAMOS {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_BEAMOS_STORM_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_PIT_STORM_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_WIND_HINT_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_WIND_HINT_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_PAST_BOULDERS {
+    locations {
+        RC_SPIRIT_TEMPLE_BOULDER_ROOM_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_4_ARMOS {
+    locations {
+        RC_SPIRIT_TEMPLE_ARMOS_ROOM_SUN_FAIRY: has_explosives() and can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_SOT_SUN_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_DINALFOS_ROOM_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+# dungeons/water_temple
+
+extend region RR_WATER_TEMPLE_MQ_STALFOS_PIT_POTS {
+    locations {
+        RC_WATER_TEMPLE_MQ_DARK_LINK_PILAR_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_STALFOS_PIT_UPPER {
+    locations {
+        RC_WATER_TEMPLE_MQ_DARK_LINK_LEFT_STORM_FAIRY: can_use(RG_SONG_OF_STORMS)
+        RC_WATER_TEMPLE_MQ_DARK_LINK_RIGHT_SUN_FAIRY:  can_use(RG_SUNS_SONG)
+    }
+}
+
+# overworld/castle_grounds
+
+extend region RR_HC_ABOVE_VINE {
+    locations {
+        RC_HC_MALON_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_HC_MALON_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_HC_ABOVE_CLIMBABLE_ROCKS {
+    locations {
+        RC_HC_ROCK_WALL_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_HC_ROCK_WALL_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_HC_STORMS_GROTTO_BEHIND_WALLS {
+    locations {
+        RC_HC_STORMS_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_HC_STORMS_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_CRACKED_WALL {
+    locations {
+        RC_DMC_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns() and has_explosives()
+        RC_DMC_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS) and has_explosives()
+    }
+}
+
+extend region RR_DMC_CENTRAL {
+    locations {
+        RC_DMC_BEAN_SPROUT_FAIRY_1: dmc_bean_sprout_fairy()
+        RC_DMC_BEAN_SPROUT_FAIRY_2: dmc_bean_sprout_fairy()
+        RC_DMC_BEAN_SPROUT_FAIRY_3: dmc_bean_sprout_fairy()
+    }
+}
+
+extend region RR_DMC_UPPER_GROTTO {
+    locations {
+        RC_DMC_UPPER_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_DMC_UPPER_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_TRAIL {
+    locations {
+        RC_DMT_BEAN_SPROUT_FAIRY_1: can_call_dmt_bean_fairies()
+        RC_DMT_BEAN_SPROUT_FAIRY_2: can_call_dmt_bean_fairies()
+        RC_DMT_BEAN_SPROUT_FAIRY_3: can_call_dmt_bean_fairies()
+        RC_DMT_FLAG_SUN_FAIRY:      can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_DEATH_MOUNTAIN_SUMMIT {
+    locations {
+        RC_DMT_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_DMT_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_DMT_COW_GROTTO {
+    locations {
+        RC_DMT_COW_GROTTO_STORMS_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_DMT_STORMS_GROTTO {
+    locations {
+        RC_DMT_STORMS_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_DMT_STORMS_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# overworld/desert_colossus
+
+extend region RR_DESERT_COLOSSUS {
+    locations {
+        RC_COLOSSUS_BEAN_SPROUT_FAIRY_1:    is_child() and bean_planted(LOGIC_PLANT_DESERT_COLOSSUS_BEAN) and can_use(RG_SONG_OF_STORMS)
+        RC_COLOSSUS_BEAN_SPROUT_FAIRY_2:    is_child() and bean_planted(LOGIC_PLANT_DESERT_COLOSSUS_BEAN) and can_use(RG_SONG_OF_STORMS)
+        RC_COLOSSUS_BEAN_SPROUT_FAIRY_3:    is_child() and bean_planted(LOGIC_PLANT_DESERT_COLOSSUS_BEAN) and can_use(RG_SONG_OF_STORMS)
+        RC_COLOSSUS_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_COLOSSUS_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_DESERT_COLOSSUS_OASIS {
+    locations {
+        RC_COLOSSUS_OASIS_FAIRY_1: always
+        RC_COLOSSUS_OASIS_FAIRY_2: always
+        RC_COLOSSUS_OASIS_FAIRY_3: always
+        RC_COLOSSUS_OASIS_FAIRY_4: always
+        RC_COLOSSUS_OASIS_FAIRY_5: always
+        RC_COLOSSUS_OASIS_FAIRY_6: always
+        RC_COLOSSUS_OASIS_FAIRY_7: always
+        RC_COLOSSUS_OASIS_FAIRY_8: always
+    }
+}
+
+# overworld/gerudo_valley
+
+extend region RR_GV_UPPER_STREAM {
+    locations {
+        RC_GV_BEAN_SPROUT_FAIRY_1:    gv_bean_sprout_fairy()
+        RC_GV_BEAN_SPROUT_FAIRY_2:    gv_bean_sprout_fairy()
+        RC_GV_BEAN_SPROUT_FAIRY_3:    gv_bean_sprout_fairy()
+        RC_GV_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_GV_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# overworld/gerudo_fortress
+
+extend region RR_GF_STORMS_GROTTO {
+    locations {
+        RC_GF_FAIRY_GROTTO_FAIRY_1: always
+        RC_GF_FAIRY_GROTTO_FAIRY_2: always
+        RC_GF_FAIRY_GROTTO_FAIRY_3: always
+        RC_GF_FAIRY_GROTTO_FAIRY_4: always
+        RC_GF_FAIRY_GROTTO_FAIRY_5: always
+        RC_GF_FAIRY_GROTTO_FAIRY_6: always
+        RC_GF_FAIRY_GROTTO_FAIRY_7: always
+        RC_GF_FAIRY_GROTTO_FAIRY_8: always
+    }
+}
+
+# overworld/goron_city
+
+extend region RR_GORON_CITY {
+    locations {
+        RC_GC_MAZE_GOSSIP_STONE_FAIRY:     (blast_or_smash() or can_use(RG_SILVER_GAUNTLETS)) and call_gossip_fairy_except_suns()
+        RC_GC_MAZE_GOSSIP_STONE_FAIRY_BIG: (blast_or_smash() or can_use(RG_SILVER_GAUNTLETS)) and can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_GC_MEDIGORON {
+    locations {
+        RC_GC_MEDIGORON_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_GC_MEDIGORON_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# overworld/graveyard
+
+extend region RR_THE_GRAVEYARD {
+    locations {
+        RC_GRAVEYARD_BEAN_SPROUT_FAIRY_1: is_child() and bean_planted(LOGIC_PLANT_GRAVEYARD_BEAN) and can_use(RG_SONG_OF_STORMS)
+        RC_GRAVEYARD_BEAN_SPROUT_FAIRY_2: is_child() and bean_planted(LOGIC_PLANT_GRAVEYARD_BEAN) and can_use(RG_SONG_OF_STORMS)
+        RC_GRAVEYARD_BEAN_SPROUT_FAIRY_3: is_child() and bean_planted(LOGIC_PLANT_GRAVEYARD_BEAN) and can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_GRAVEYARD_SHIELD_GRAVE_BACK {
+    locations {
+        RC_GRAVEYARD_SHIELD_GRAVE_FAIRY_1: always
+        RC_GRAVEYARD_SHIELD_GRAVE_FAIRY_2: always
+        RC_GRAVEYARD_SHIELD_GRAVE_FAIRY_3: always
+        RC_GRAVEYARD_SHIELD_GRAVE_FAIRY_4: always
+        RC_GRAVEYARD_SHIELD_GRAVE_FAIRY_5: always
+        RC_GRAVEYARD_SHIELD_GRAVE_FAIRY_6: always
+        RC_GRAVEYARD_SHIELD_GRAVE_FAIRY_7: always
+        RC_GRAVEYARD_SHIELD_GRAVE_FAIRY_8: always
+    }
+}
+
+extend region RR_GRAVEYARD_COMPOSERS_GRAVE {
+    locations {
+        RC_GRAVEYARD_ROYAL_FAMILYS_TOMB_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+extend region RR_GRAVEYARD_WARP_PAD_REGION {
+    locations {
+        RC_GRAVEYARD_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_GRAVEYARD_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# overworld/hyrule_field
+
+extend region RR_HYRULE_FIELD {
+    locations {
+        RC_HF_POND_STORMS_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_HF_SOUTHEAST_GROTTO {
+    locations {
+        RC_HF_SOUTHEAST_GROTTO_GOSSIP_STONE_FAIRY:      call_gossip_fairy()
+        RC_HF_SOUTHEAST_GROTTO_GOSSIP_STONE_FAIRY_BIG:  can_use(RG_SONG_OF_STORMS)
+        RC_HF_SOUTHEAST_BOULDER_GROTTO_BUTTERFLY_FAIRY: can_use(RG_STICKS)
+    }
+}
+
+extend region RR_HF_OPEN_GROTTO {
+    locations {
+        RC_HF_OPEN_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_HF_OPEN_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_HF_OPEN_GROTTO_BUTTERFLY_FAIRY:        can_use(RG_STICKS)
+    }
+}
+
+extend region RR_HF_INSIDE_FENCE_GROTTO {
+    locations {
+        RC_HF_FENCE_GROTTO_STORMS_FAIRY: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_HF_COW_GROTTO_BEHIND_WEBS {
+    locations {
+        RC_HF_COW_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_HF_COW_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_HF_NEAR_MARKET_GROTTO {
+    locations {
+        RC_HF_NEAR_MARKET_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_HF_NEAR_MARKET_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_HF_NEAR_MARKET_GROTTO_BUTTERFLY_FAIRY:        can_use(RG_STICKS)
+    }
+}
+
+extend region RR_HF_FAIRY_GROTTO {
+    locations {
+        RC_HF_FAIRY_GROTTO_FAIRY_1: always
+        RC_HF_FAIRY_GROTTO_FAIRY_2: always
+        RC_HF_FAIRY_GROTTO_FAIRY_3: always
+        RC_HF_FAIRY_GROTTO_FAIRY_4: always
+        RC_HF_FAIRY_GROTTO_FAIRY_5: always
+        RC_HF_FAIRY_GROTTO_FAIRY_6: always
+        RC_HF_FAIRY_GROTTO_FAIRY_7: always
+        RC_HF_FAIRY_GROTTO_FAIRY_8: always
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAK_WATCHTOWER {
+    locations {
+        RC_KAK_WATCHTOWER_BUTTERFLY_FAIRY: is_child() and at_day() and can_use(RG_STICKS)
+    }
+}
+
+extend region RR_KAK_OPEN_GROTTO {
+    locations {
+        RC_KAK_OPEN_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_KAK_OPEN_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_KAK_OPEN_GROTTO_BUTTERFLY_FAIRY:        can_use(RG_STICKS)
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_KF_BEAN_SPROUT_FAIRY_1: kf_bean_sprout_fairy()
+        RC_KF_BEAN_SPROUT_FAIRY_2: kf_bean_sprout_fairy()
+        RC_KF_BEAN_SPROUT_FAIRY_3: kf_bean_sprout_fairy()
+    }
+}
+
+extend region RR_KF_OUTSIDE_DEKU_TREE {
+    locations {
+        RC_KF_DEKU_TREE_LEFT_GOSSIP_STONE_FAIRY:      call_gossip_fairy_except_suns()
+        RC_KF_DEKU_TREE_LEFT_GOSSIP_STONE_FAIRY_BIG:  can_use(RG_SONG_OF_STORMS)
+        RC_KF_DEKU_TREE_RIGHT_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_KF_DEKU_TREE_RIGHT_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_KF_OUTSIDE_LOST_WOODS {
+    locations {
+        RC_KF_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_KF_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_KF_STORMS_GROTTO {
+    locations {
+        RC_KF_STORMS_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_KF_STORMS_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_KF_STORMS_GROTTO_BUTTERFLY_FAIRY:        can_use(RG_STICKS)
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LAKE_HYLIA {
+    locations {
+        RC_LH_BEAN_SPROUT_FAIRY_1:              lh_bean_sprout_fairy()
+        RC_LH_BEAN_SPROUT_FAIRY_2:              lh_bean_sprout_fairy()
+        RC_LH_BEAN_SPROUT_FAIRY_3:              lh_bean_sprout_fairy()
+        RC_LH_LAB_GOSSIP_STONE_FAIRY:           call_gossip_fairy()
+        RC_LH_LAB_GOSSIP_STONE_FAIRY_BIG:       can_use(RG_SONG_OF_STORMS)
+        #You can walk along the edge of the lake to get these without swimming, the fairy is created going backwards, which is convenient here
+        RC_LH_SOUTHEAST_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_LH_SOUTHEAST_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_LH_SOUTHWEST_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_LH_SOUTHWEST_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_LH_ISLAND_SUN_FAIRY:                 can_use(RG_SUNS_SONG) and ((has(RG_BRONZE_SCALE) and (is_child() or flag(LOGIC_WATER_TEMPLE_CLEAR))) or reach_distant_scarecrow())
+
+    }
+}
+
+# overworld/lost_woods
+
+extend region RR_THE_LOST_WOODS {
+    locations {
+        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_1: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN)
+        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_2: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN)
+        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_3: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN)
+        RC_LW_SHORTCUT_STORMS_FAIRY:           can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_LW_UNDER_BRIDGE {
+    locations {
+        RC_LW_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_LW_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_LW_BEYOND_MIDO {
+    locations {
+        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_1: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN)
+        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_2: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN)
+        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_3: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN)
+        RC_LW_MEADOW_BUTTERFLY_FAIRY:           is_child() and can_use(RG_STICKS)
+    }
+}
+
+extend region RR_LW_NEAR_SHORTCUTS_GROTTO {
+    locations {
+        RC_LW_NEAR_SHORTCUTS_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_LW_NEAR_SHORTCUTS_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_LW_TUNNEL_GROTTO_BUTTERFLY_FAIRY:                can_use(RG_STICKS)
+    }
+}
+
+extend region RR_LW_SCRUBS_GROTTO {
+    locations {
+        RC_LW_DEKU_SCRUB_GROTTO_SUN_FAIRY: can_use(RG_SUNS_SONG)
+    }
+}
+
+# overworld/sacred_forest_meadow
+
+extend region RR_SFM_ABOVE_MAZE {
+    locations {
+        RC_SFM_MAZE_LOWER_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_SFM_MAZE_LOWER_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_SFM_MAZE_UPPER_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_SFM_MAZE_UPPER_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_SACRED_FOREST_MEADOW {
+    locations {
+        RC_SFM_SARIA_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_SFM_SARIA_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_SFM_FAIRY_GROTTO {
+    locations {    
+        RC_SFM_FAIRY_GROTTO_FAIRY_1: always
+        RC_SFM_FAIRY_GROTTO_FAIRY_2: always
+        RC_SFM_FAIRY_GROTTO_FAIRY_3: always
+        RC_SFM_FAIRY_GROTTO_FAIRY_4: always
+        RC_SFM_FAIRY_GROTTO_FAIRY_5: always
+        RC_SFM_FAIRY_GROTTO_FAIRY_6: always
+        RC_SFM_FAIRY_GROTTO_FAIRY_7: always
+        RC_SFM_FAIRY_GROTTO_FAIRY_8: always
+    }
+}
+
+# overworld/temple_of_time
+
+extend region RR_TOT_ENTRANCE {
+    locations {
+        RC_TOT_LEFTMOST_GOSSIP_STONE_FAIRY:         call_gossip_fairy_except_suns() or (can_use(RG_SUNS_SONG) and is_adult())
+        RC_TOT_LEFTMOST_GOSSIP_STONE_FAIRY_BIG:     can_use(RG_SONG_OF_STORMS)
+        RC_TOT_LEFT_CENTER_GOSSIP_STONE_FAIRY:      call_gossip_fairy_except_suns() or (can_use(RG_SUNS_SONG) and is_adult())
+        RC_TOT_LEFT_CENTER_GOSSIP_STONE_FAIRY_BIG:  can_use(RG_SONG_OF_STORMS)
+        RC_TOT_RIGHT_CENTER_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns() or (can_use(RG_SUNS_SONG) and is_adult())
+        RC_TOT_RIGHT_CENTER_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_TOT_RIGHTMOST_GOSSIP_STONE_FAIRY:        call_gossip_fairy_except_suns() or (can_use(RG_SUNS_SONG) and is_adult())
+        RC_TOT_RIGHTMOST_GOSSIP_STONE_FAIRY_BIG:    can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# overworld/thieves_hideout
+
+extend region RR_TH_KITCHEN_MAIN {
+    locations {
+        RC_TH_KITCHEN_SUN_FAIRY: can_pass(RE_GERUDO_GUARD) and can_use(RG_SUNS_SONG)
+    }
+}
+
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_ZD_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_ZD_STORMS_GROTTO {
+    locations {
+        RC_ZD_FAIRY_GROTTO_FAIRY_1: always
+        RC_ZD_FAIRY_GROTTO_FAIRY_2: always
+        RC_ZD_FAIRY_GROTTO_FAIRY_3: always
+        RC_ZD_FAIRY_GROTTO_FAIRY_4: always
+        RC_ZD_FAIRY_GROTTO_FAIRY_5: always
+        RC_ZD_FAIRY_GROTTO_FAIRY_6: always
+        RC_ZD_FAIRY_GROTTO_FAIRY_7: always
+        RC_ZD_FAIRY_GROTTO_FAIRY_8: always
+    }
+}
+
+# overworld/zoras_fountain
+
+extend region RR_ZORAS_FOUNTAIN {
+    locations {
+        RC_ZF_FAIRY_GOSSIP_STONE_FAIRY:     call_gossip_fairy_except_suns()
+        RC_ZF_FAIRY_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_ZF_JABU_GOSSIP_STONE_FAIRY:      call_gossip_fairy_except_suns()
+        RC_ZF_JABU_GOSSIP_STONE_FAIRY_BIG:  can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_BEAN_SPROUT_FAIRY_1:                zr_bean_sprout_fairy()
+        RC_ZR_BEAN_SPROUT_FAIRY_2:                zr_bean_sprout_fairy()
+        RC_ZR_BEAN_SPROUT_FAIRY_3:                zr_bean_sprout_fairy()
+        RC_ZR_NEAR_DOMAIN_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_ZR_NEAR_DOMAIN_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_ZR_ATOP_LADDER {
+    locations {
+        RC_ZR_NEAR_GROTTOS_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_ZR_NEAR_GROTTOS_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_ZR_OPEN_GROTTO {
+    locations {
+        RC_ZR_OPEN_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
+        RC_ZR_OPEN_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+    }
+}
+
+extend region RR_ZR_FAIRY_GROTTO {
+    locations {
+        RC_ZR_FAIRY_GROTTO_FAIRY_1: always
+        RC_ZR_FAIRY_GROTTO_FAIRY_2: always
+        RC_ZR_FAIRY_GROTTO_FAIRY_3: always
+        RC_ZR_FAIRY_GROTTO_FAIRY_4: always
+        RC_ZR_FAIRY_GROTTO_FAIRY_5: always
+        RC_ZR_FAIRY_GROTTO_FAIRY_6: always
+        RC_ZR_FAIRY_GROTTO_FAIRY_7: always
+        RC_ZR_FAIRY_GROTTO_FAIRY_8: always
+    }
+}

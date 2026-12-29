@@ -1,0 +1,169 @@
+# overworld/death_mountain_crater
+
+extend region RR_DMC_UPPER_GROTTO {
+    locations {
+        RC_DMC_UPPER_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_DMC_UPPER_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+extend region RR_DMC_SCRUB_GROTTO {
+    locations {
+        RC_DMC_HAMMER_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}
+
+# overworld/death_mountain_trail
+
+extend region RR_DMT_COW_GROTTO {
+    locations {
+        RC_DMT_COW_GROTTO_BEEHIVE: can_break_lower_beehives()
+    }
+}
+
+extend region RR_DMT_STORMS_GROTTO {
+    locations {
+        RC_DMT_STORMS_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_DMT_STORMS_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+# overworld/desert_colossus
+
+extend region RR_COLOSSUS_GROTTO {
+    locations {
+        RC_COLOSSUS_DEKU_SCRUB_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}
+
+# overworld/gerudo_valley
+
+extend region RR_GV_STORMS_GROTTO {
+    locations {
+        RC_GV_DEKU_SCRUB_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}
+
+# overworld/goron_city
+
+extend region RR_GC_GROTTO {
+    locations {
+        RC_GC_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}
+
+# overworld/hyrule_field
+
+extend region RR_HF_SOUTHEAST_GROTTO {
+    locations {
+        RC_HF_SOUTHEAST_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_HF_SOUTHEAST_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+extend region RR_HF_OPEN_GROTTO {
+    locations {
+        RC_HF_OPEN_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_HF_OPEN_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+extend region RR_HF_INSIDE_FENCE_GROTTO {
+    locations {
+        RC_HF_INSIDE_FENCE_GROTTO_BEEHIVE: can_break_lower_beehives()
+    }
+}
+
+extend region RR_HF_NEAR_MARKET_GROTTO {
+    locations {
+        RC_HF_NEAR_MARKET_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_HF_NEAR_MARKET_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAK_OPEN_GROTTO {
+    locations {
+        RC_KAK_OPEN_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_KAK_OPEN_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KF_STORMS_GROTTO {
+    locations {
+        RC_KF_STORMS_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_KF_STORMS_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LH_GROTTO {
+    locations {
+        RC_LH_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}
+
+# overworld/lon_lon_ranch
+
+extend region RR_LLR_GROTTO {
+    locations {
+        RC_LLR_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}
+
+# overworld/lost_woods
+
+extend region RR_LW_NEAR_SHORTCUTS_GROTTO {
+    locations {
+        RC_LW_NEAR_SHORTCUTS_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_LW_NEAR_SHORTCUTS_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+extend region RR_LW_SCRUBS_GROTTO {
+    locations {
+        RC_LW_DEKU_SCRUB_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}
+
+# overworld/sacred_forest_meadow
+
+extend region RR_SFM_STORMS_GROTTO {
+    locations {
+        RC_SFM_DEKU_SCRUB_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}
+
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_IN_FRONT_OF_KING_ZORA_BEEHIVE_LEFT:  is_child() and can_break_upper_beehives()
+        RC_ZD_IN_FRONT_OF_KING_ZORA_BEEHIVE_RIGHT: is_child() and can_break_upper_beehives()
+    }
+}
+
+extend region RR_ZD_BEHIND_KING_ZORA {
+    locations {
+        RC_ZD_BEHIND_KING_ZORA_BEEHIVE: is_child() and can_break_upper_beehives()
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZR_OPEN_GROTTO {
+    locations {
+        RC_ZR_OPEN_GROTTO_BEEHIVE_LEFT:  can_break_lower_beehives()
+        RC_ZR_OPEN_GROTTO_BEEHIVE_RIGHT: can_break_lower_beehives()
+    }
+}
+
+extend region RR_ZR_STORMS_GROTTO {
+    locations {
+        RC_ZR_DEKU_SCRUB_GROTTO_BEEHIVE: can_break_upper_beehives()
+    }
+}

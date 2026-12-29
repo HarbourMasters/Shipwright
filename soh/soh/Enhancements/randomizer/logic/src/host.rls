@@ -1,0 +1,104 @@
+# Builtin type extensions
+extern enum Region { RR_* }
+extern enum Location { RC_* }
+extern enum Event { LOGIC_* }
+
+# SoH specific enums
+extern enum Item { RG_* }
+extern enum Enemy { RE_* }
+extern enum Distance { ED_* }
+extern enum Trick { RT_* }
+extern enum Scene { SCENE_* }
+extern enum Dungeon { DUNGEON_* }
+extern enum Area { RA_* }
+extern enum Trial { TK_* }
+extern enum Setting { RSK_*, RO_* }
+
+enum TimePasses {
+    Auto,
+    Yes,
+    No
+}
+
+enum WaterLevel {
+    WL_LOW,
+    WL_MID,
+    WL_HIGH,
+    WL_LOW_OR_MID,
+    WL_HIGH_OR_MID
+}
+
+enum HasProjectileAge {
+    Child,
+    Adult,
+    Both,
+    Either
+}
+
+enum RecoilRequirements {
+    RECOIL_SWORD,
+    RECOIL_SWORD_AND_SHIELD,
+    RECOIL_HAMMER,
+    RECOIL_HAMMER_AND_SHIELD,
+    RECOIL_MAX
+}
+
+enum ActorRecoilRequirements {
+    ARECOIL_SHORT,
+    ARECOIL_MASTER,
+    ARECOIL_LONG,
+    ARECOIL_LONG_AND_SHIELD,
+    ARECOIL_MAX
+}
+
+enum DamageAllowance {
+    DAMAGE_ANY,
+    DAMAGE_NO_FAIRY,
+    DAMAGE_MAX
+}
+
+extern define setting(key: Setting) -> Int
+extern define has(item: Item) -> Bool
+extern define item_use_allowed(item: Item) -> Bool
+extern define flag(key: Event) -> Bool
+extern define trick(key: Trick) -> Bool
+
+extern define is_child() -> Bool
+extern define is_adult() -> Bool
+extern define at_day() -> Bool
+extern define at_night() -> Bool
+
+extern define as_age(child: Bool, adult: Bool, condition: Condition) -> Bool
+
+extern define is_vanilla() -> Bool
+extern define is_mq() -> Bool
+
+extern define any_age(condition: Condition) -> Bool
+extern define region_any_age(reg: Region, condition: Condition) -> Bool
+extern define region_reachable_as_child(reg: Region) -> Bool
+extern define region_reachable_as_adult(reg: Region) -> Bool
+
+extern define can_plant_bean(bean: Item) -> Bool
+extern define bean_planted(event: Event) -> Bool
+extern define can_void() -> Bool
+extern define bottle_count() -> Int
+extern define ocarina_buttons() -> Int
+extern define bombchus_enabled() -> Bool
+extern define effective_health() -> Int
+extern define hearts() -> Int
+extern define stone_count() -> Int
+extern define fire_timer() -> Int
+extern define water_timer() -> Int
+extern define get_gs_count() -> Int
+extern define get_big_poe_count() -> Int
+extern define check_price(check: Location = RC_UNKNOWN_CHECK) -> Int
+
+extern define trial_skipped(trial: Trial) -> Bool
+
+extern define can_build_rainbow_bridge() -> Bool
+extern define can_trigger_gbk() -> Bool
+extern define can_trigger_ganons_soul() -> Bool
+extern define can_trigger_wincon() -> Bool
+extern define small_keys(scene: Scene, requiredAmount: Int) -> Bool
+# Large chests require the second Open Chest upgrade when shuffled progressively.
+extern define can_open_large_chest() -> Bool

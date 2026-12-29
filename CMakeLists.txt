@@ -218,16 +218,6 @@ set(
     "Directory containing RLS-generated Shipwright logic"
 )
 
-if(NOT EXISTS "${SHIPWRIGHT_RLS_LOGIC_DIR}/cmake/RandoLogic.cmake")
-    message(FATAL_ERROR
-        "The ShipOfHarkinian-RandoLogic submodule is not initialized:\n"
-        "  ${SHIPWRIGHT_RLS_LOGIC_DIR}\n"
-        "\n"
-        "Run from the Shipwright repository:\n"
-        "  git submodule update --init --recursive"
-    )
-endif()
-
 include(
     "${SHIPWRIGHT_RLS_LOGIC_DIR}/cmake/RandoLogic.cmake"
 )

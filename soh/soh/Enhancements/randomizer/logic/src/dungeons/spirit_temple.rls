@@ -1,0 +1,367 @@
+# using normal bunny megajumps needs 2 of them, plus fall damage
+define can_jump_from_spirit_hand_to_arch():
+    (can_jumpslash() and can_megajump(true) and effective_health() > 24) or can_bunny_mega_jumpslash()
+
+define spirit_hand_to_arch(mq: Bool):
+    can_jump_from_spirit_hand_to_arch() and
+    (mq ? (can_hit_switch() and outer_west_hand_mq_logic() and
+           (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)) : outer_west_hand_logic())
+
+# * This logic covers checks that exist in the shared areas of Spirit
+# * This code will fail if any glitch allows Adult to go in the Child spirit door first or vice versa as it relies on
+#   specific ages
+# 
+# * In order to pass a check, we must either determine that Access is certain,
+# or that it is always possible to get a check somehow.
+# 
+# * But first I have to talk about parallel universes.
+# 
+# * In the first universe, the player enters spirit as child, and spends as many keys as they can to lock adult out
+# * In the second, they enter as adult and spend as many keys as they can to lock child out.
+# 
+# * Additionally, if it is possible to enter spirit in reverse, there are 2 more universes:
+# * In the third universe, adult enters in reverse, and wastes all the keys so noone can enter through the front
+# * In the forth, child manages to do the same, and lock people out of the front
+# * However all access from the boss door in Statue Room and adjacent areas is Certain, so this is not usually relevant
+# 
+# * While other universes exist, such as both ages entering in reverse or
+#   child using their key, getting stuck, then coming back to do the dungeon as adult, these
+#   are all sub-possibilities of these 4 universes
+# 
+# * As we do not know which universe we are in until the player chooses one in-game,
+#   we must be able to collect the check in all universes
+# 
+# * When an Age can no longer be kept out in any universe, that age is said to have Certain Access to a region
+# * If both ages have potential access to a region with a certain number of keys, but there is no Certain Access,
+# * then a check is only in logic if all possible universes can collect the check independently
+# 
+# * The universes converge when the player has all the keys, giving both ages Certain Access everywhere.
+# 
+# * We must check for these universes manually as we set access vairables to true with minimum keys for
+# * technical reasons as otherwise the logic code will never run
+# 
+# * The 1st and 3rd column list how many keys are needed for each age to have Certain Access from the front
+# * the 2nd and 4th column list how many keys are needed for each age to have Certain Access from the boss door
+# * Sometimes, we may check for a higher number of keys in the condition, this happens in cases where the number of keys
+# * for Certain Access depends on a certain condition, the listed number is the lowest possible to make sure the
+#   condition is checked.
+# 
+# * The 1st condition is the combined conditions needed to move from the 1F child lock to the area being checks
+# * the 2nd condition is the same for adult 1F lock, and the 3rd is the access from the boss door.
+
+# The minimum number of keys that guarantees Child can reach this region
+define spirit_child_keys(reg: Region):
+    match reg {
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F:       5
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F:       5
+        RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM:        5
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD:     5
+        RR_SPIRIT_TEMPLE_INNER_WEST_HAND:       5
+        RR_SPIRIT_TEMPLE_GS_LEDGE:              5
+        RR_SPIRIT_TEMPLE_STATUE_ROOM:           5
+        RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE: 5
+        RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS:      5
+        RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND:      5
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT:     5
+        RR_SPIRIT_TEMPLE_INNER_LEFT_HAND:       5
+        RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH:       5
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT:    5
+        RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE:    7
+        RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR:       7
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:  7
+        RR_SPIRIT_TEMPLE_MQ_POT_LEDGE:          7
+        RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND:   7
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM:        7
+        RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM:     7
+        RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND:   7
+        RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR:    7
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: 7
+    }
+
+# The minimum number of keys that guarantees Child can reach this region if they have reverse access
+define spirit_child_rev_keys(reg: Region):
+    match reg {
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F:       0
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F:       0
+        RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM:        0
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD:     0
+        RR_SPIRIT_TEMPLE_INNER_WEST_HAND:       0
+        RR_SPIRIT_TEMPLE_GS_LEDGE:              0
+        RR_SPIRIT_TEMPLE_STATUE_ROOM:           0
+        RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE: 0
+        RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS:      0
+        RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND:      5
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT:     0
+        RR_SPIRIT_TEMPLE_INNER_LEFT_HAND:       0
+        RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH:       0
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT:    5
+        RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE:    6
+        RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR:       6
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:  0
+        RR_SPIRIT_TEMPLE_MQ_POT_LEDGE:          0
+        RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND:   0
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM:        0
+        RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM:     0
+        RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND:   7
+        RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR:    0
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: 7
+    }
+
+# The minimum number of keys that guarantees Adult can reach this region
+define spirit_adult_keys(reg: Region):
+    match reg {
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F:       3
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F:       3
+        RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM:        3
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD:     3
+        RR_SPIRIT_TEMPLE_INNER_WEST_HAND:       3
+        RR_SPIRIT_TEMPLE_GS_LEDGE:              3
+        RR_SPIRIT_TEMPLE_STATUE_ROOM:           3
+        RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE: 3
+        RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS:      3
+        RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND:      3
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT:     3
+        RR_SPIRIT_TEMPLE_INNER_LEFT_HAND:       3
+        RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH:       3
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT:    3
+        RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE:    7
+        RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR:       7
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:  0
+        RR_SPIRIT_TEMPLE_MQ_POT_LEDGE:          0
+        RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND:   0
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM:        0
+        RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM:     0
+        RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND:   4
+        RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR:    0
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: 4
+    }
+
+# The minimum number of keys that guarantees Adult can reach this region with reverse entry
+define spirit_adult_rev_keys(reg: Region):
+    match reg {
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F:       0
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F:       0
+        RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM:        0
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD:     0
+        RR_SPIRIT_TEMPLE_INNER_WEST_HAND:       0
+        RR_SPIRIT_TEMPLE_GS_LEDGE:              0
+        RR_SPIRIT_TEMPLE_STATUE_ROOM:           0
+        RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE: 0
+        RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS:      0
+        RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND:      3
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT:     0
+        RR_SPIRIT_TEMPLE_INNER_LEFT_HAND:       0
+        RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH:       0
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT:    3
+        RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE:    7
+        RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR:       7
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:  0
+        RR_SPIRIT_TEMPLE_MQ_POT_LEDGE:          0
+        RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND:   0
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM:        0
+        RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM:     0
+        RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND:   4
+        RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR:    0
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: 4
+    }
+
+# The area access condition to reach this region as Child, from the first lock,
+# including the minimum number of keys for ambiguous access
+# 1 key is always assumed to be required
+define spirit_child_access(reg: Region):
+    match reg {
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F:       always
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F:       has(RG_CLIMB) or can_use(RG_LONGSHOT)
+        RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM:        never
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD:     spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_INNER_WEST_HAND:       spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_GS_LEDGE:              spirit_explosive_key_logic() and spirit_west_to_skull() and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_STATUE_ROOM:           spirit_explosive_key_logic()
+        RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE: spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS:      spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND:      outer_west_hand_logic()
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT:     spirit_explosive_key_logic() and can_use(RG_HOOKSHOT) and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_INNER_LEFT_HAND:       spirit_explosive_key_logic() and can_use(RG_HOOKSHOT) and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH:       spirit_explosive_key_logic() and can_use(RG_HOOKSHOT) and spirit_east_to_switch()
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT:    spirit_hand_to_arch(false)
+        RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE:    statue_room_mq_key_logic()
+        RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR:       statue_room_mq_key_logic() and can_hit_switch(ED_CLOSE, never) and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:  can_hit_switch(ED_CLOSE, never) and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_MQ_POT_LEDGE:          can_hit_switch(ED_CLOSE, never) and mq_spirit_west_to_pots() and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND:   can_hit_switch(ED_CLOSE, never) and mq_spirit_west_to_pots() and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM:        can_hit_switch(ED_CLOSE, never) and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM:     can_hit_switch(ED_CLOSE, never) and mq_spirit_statue_to_sun_block() and (has(RG_CLIMB) or can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND:   can_hit_switch(ED_CLOSE, never) and outer_west_hand_mq_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR:    can_hit_switch(ED_CLOSE, never) and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and region_any_age(RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR, mq_spirit_statue_south_door())
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: spirit_hand_to_arch(true)
+    }
+
+# The area access condition to reach this region as Adult, from the first lock
+# including the minimum number of keys for ambiguous access
+# 1 key is always assumed to be required on vanilla
+define spirit_adult_access(reg: Region):
+    match reg {
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F:       spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F:       spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM:        has(RG_CLIMB) or can_use(RG_LONGSHOT)
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD:     spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_INNER_WEST_HAND:       spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_GS_LEDGE:              spirit_explosive_key_logic() and spirit_west_to_skull() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_STATUE_ROOM:           spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE: spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS:      spirit_explosive_key_logic() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND:      outer_west_hand_logic()
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT:     (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_INNER_LEFT_HAND:       (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH:       spirit_east_to_switch() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET)
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT:    spirit_hand_to_arch(false)
+        RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE:    small_keys(SCENE_SPIRIT_TEMPLE, 6) and can_hit_switch(ED_CLOSE, never) and (has(RG_CLIMB) or can_use(RG_HOOKSHOT))
+        RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR:       small_keys(SCENE_SPIRIT_TEMPLE, 6) and (has(RG_CLIMB) or can_use(RG_HOOKSHOT))
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:  has(RG_CLIMB) or can_use(RG_HOOKSHOT)
+        RR_SPIRIT_TEMPLE_MQ_POT_LEDGE:          mq_spirit_west_to_pots() and (has(RG_CLIMB) or can_use(RG_HOOKSHOT))
+        RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND:   mq_spirit_west_to_pots() and (has(RG_CLIMB) or can_use(RG_HOOKSHOT))
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM:        always
+        RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM:     mq_spirit_statue_to_sun_block() and (has(RG_CLIMB) or can_use(RG_HOOKSHOT))
+        RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND:   outer_west_hand_mq_logic() and (has(RG_CLIMB) or can_use(RG_HOOKSHOT))
+        RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR:    always
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: spirit_hand_to_arch(true)
+    }
+
+# The area access condition to reach this region from the boss door
+define spirit_reverse_access(reg: Region):
+    match reg {
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F:       has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult())
+        RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F:       has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult())
+        RR_SPIRIT_TEMPLE_2F_MIRROR_ROOM:        can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult())
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD:     has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult())
+        RR_SPIRIT_TEMPLE_INNER_WEST_HAND:       has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult())
+        RR_SPIRIT_TEMPLE_GS_LEDGE:              spirit_west_to_skull() and (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult()))
+        RR_SPIRIT_TEMPLE_STATUE_ROOM:           always
+        RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE: (((has(RG_CLIMB) or can_use(RG_HOOKSHOT)) or can_use(RG_HOVER_BOOTS)) and has(RG_POWER_BRACELET)) or (can_kill(RE_BEAMOS, ED_CLOSE, always, 1, never, never) and can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS:      (((has(RG_CLIMB) or can_use(RG_HOOKSHOT)) or can_use(RG_HOVER_BOOTS)) and has(RG_POWER_BRACELET)) or (can_kill(RE_BEAMOS, ED_CLOSE, always, 1, never, never) and can_use(RG_LONGSHOT))
+        RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND:      outer_west_hand_logic()
+        RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT:     can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult())
+        RR_SPIRIT_TEMPLE_INNER_LEFT_HAND:       can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult())
+        RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH:       spirit_east_to_switch() and (can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult()))
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT:    spirit_hand_to_arch(false)
+        RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE:    statue_room_mq_key_logic() and can_hit_switch(ED_CLOSE, never) and ((has(RG_CLIMB) or can_use(RG_HOOKSHOT)) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult()))
+        RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR:       statue_room_mq_key_logic() and ((has(RG_CLIMB) or can_use(RG_HOOKSHOT)) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult()))
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:  has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult())
+        RR_SPIRIT_TEMPLE_MQ_POT_LEDGE:          can_use(RG_HOVER_BOOTS) or ((has(RG_CLIMB) or can_use(RG_HOOKSHOT) or (bunny_hood() and can_jumpslash() and is_adult())) and mq_spirit_west_to_pots())
+        RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND:   can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult()) or ((has(RG_CLIMB) or can_use(RG_HOOKSHOT)) and (is_adult() or can_jumpslash() or bunny_hood()))
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM:        always
+        RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM:     mq_spirit_statue_to_sun_block() and (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult()))
+        RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND:   outer_west_hand_mq_logic() and (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or (bunny_hood() and can_jumpslash() and is_adult()))
+        RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR:    region_any_age(RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_DOOR, mq_spirit_statue_south_door())
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: spirit_hand_to_arch(true)
+    }
+
+# If we have enough keys that an age cannot be kept out, we have Certain Access
+# otherwise if we have entered in reverse and can reach from the face, we have Certain Access
+define spirit_certain_access(reg: Region):
+    is_child() ?
+    spirit_certain_access_internal(LOGIC_FORWARDS_SPIRIT_CHILD, spirit_child_keys(reg), spirit_child_access(reg),
+                                   LOGIC_REVERSE_SPIRIT_CHILD, spirit_child_rev_keys(reg), spirit_reverse_access(reg)) :
+    spirit_certain_access_internal(LOGIC_FORWARDS_SPIRIT_ADULT, spirit_adult_keys(reg), spirit_adult_access(reg),
+                                   LOGIC_REVERSE_SPIRIT_ADULT, spirit_adult_rev_keys(reg), spirit_reverse_access(reg))
+
+define spirit_certain_access_internal(forward_flag: Event, forward_keys: Int, forward_condition: Condition,
+                                      reverse_flag: Event, reverse_keys: Int, reverse_condition: Condition):
+    (((flag(forward_flag) or not is_reverse_access_possible()) and forward_condition()) and small_keys(SCENE_SPIRIT_TEMPLE, forward_keys)) or
+    ((flag(reverse_flag) and reverse_condition()) and small_keys(SCENE_SPIRIT_TEMPLE, reverse_keys)) or
+    (forward_condition() and reverse_condition() and small_keys(SCENE_SPIRIT_TEMPLE, forward_keys > reverse_keys ? forward_keys : reverse_keys))
+
+# Spirit Shared can take up to 3 regions, this is because checks can exist in many regions at the same time
+# and the logic needs to be able to check the access logic from those regions to check the other universes properly.
+#
+# any_age is equivalent to a self referencing any_age_time, used for events and any check where that is relevant.
+define spirit_shared(first_region: Region, first_condition: Condition, any_age: Bool = false,
+                     second_region: Region = RR_NONE, second_condition: Condition = false,
+                     third_region: Region = RR_NONE, third_condition: Condition = false):
+    spirit_shared_internal(as_age(true, false, spirit_certain_access(first_region)),
+                           as_age(false, true, spirit_certain_access(first_region)),
+                           first_region, first_condition, any_age,
+                           second_region, second_condition,
+                           third_region, third_condition)
+
+define spirit_shared_internal(child_certain_access: Condition, adult_certain_access: Condition,
+                              first_region: Region, condition: Condition, any_age: Bool = false,
+                              second_region: Region = RR_NONE, second_condition: Condition = false,
+                              third_region: Region = RR_NONE, third_condition: Condition = false):
+    # If we are any_age and have any certain_access, then we can check those ages
+    # we don't need to check ambiguity here as if this fails, then 1 of the ages has failed
+    any_age and (child_certain_access() or adult_certain_access()) ? (
+        # Select before changing context; with both ages certain, enable both flags together.
+        child_certain_access() ?
+            (adult_certain_access() ? as_age(true, true, condition) : as_age(true, false, condition)) :
+            as_age(false, true, condition)
+    ) :
+    
+    # otherwise, we have to check the current age and...
+    region_reachable_as_child(first_region) and is_child() ? (
+        as_age(true, false, condition) and
+        # If we have Certain Access, we just run the condition.
+        # Otherwise, if we have the keys to know either age can reach, we need to see if we could reach as Adult
+        # and if needed, in reverse
+        (child_certain_access() or as_age(false, true,
+            # If Adult can get there and get the check, we can get the check in logic
+            # If reverse spirit is also possible, we need to make sure Adult can get it via reverse entry too
+            (spirit_adult_access(first_region) and (not is_reverse_access_possible() or spirit_reverse_access(first_region)) and condition()) or
+            (second_region is not RR_NONE and (spirit_adult_access(second_region) and (not is_reverse_access_possible() or spirit_reverse_access(second_region)) and second_condition())) or
+            (third_region is not RR_NONE and (spirit_adult_access(third_region) and (not is_reverse_access_possible() or spirit_reverse_access(third_region)) and third_condition()))))
+    ) :
+    region_reachable_as_adult(first_region) and is_adult() ? (
+        as_age(false, true, condition) and
+        # if we have enough keys to have Certain Access, we just run the condition
+        # Alternatively, if we have entered in reverse and can reach from the face, we have Certain Access
+        # Otherwise, if we have the keys to know either age can reach, we need to see if we could reach as Child
+        # and if needed, in reverse
+        (adult_certain_access() or as_age(true, false,
+            # If Child can get there and get the check, we can get the check in logic
+            # If reverse spirit is also possible, we need to make sure Child can get it via reverse entry too
+            (spirit_child_access(first_region) and (not is_reverse_access_possible() or spirit_reverse_access(first_region)) and condition()) or
+            (second_region is not RR_NONE and (spirit_child_access(second_region) and (not is_reverse_access_possible() or spirit_reverse_access(second_region)) and second_condition())) or
+            (third_region is not RR_NONE and (spirit_child_access(third_region) and (not is_reverse_access_possible() or spirit_reverse_access(third_region)) and third_condition()))))
+    ) :
+    false
+
+region RR_SPIRIT_TEMPLE_ENTRYWAY {
+    name: "Spirit Temple Entryway"
+    scene: SCENE_SPIRIT_TEMPLE
+
+    exits {
+        RR_SPIRIT_TEMPLE_FOYER:            is_vanilla()
+        RR_SPIRIT_TEMPLE_MQ_FOYER:         is_mq()
+        RR_DESERT_COLOSSUS_OUTSIDE_TEMPLE: always
+    }
+}
+
+region RR_SPIRIT_TEMPLE_BOSS_ENTRYWAY {
+    name: "Spirit Temple Boss Entryway"
+    scene: SCENE_SPIRIT_TEMPLE
+
+    exits {
+        RR_SPIRIT_TEMPLE_STATUE_HEAD:    is_vanilla()
+        RR_SPIRIT_TEMPLE_MQ_STATUE_HEAD: is_mq()
+        RR_SPIRIT_TEMPLE_BOSS_ROOM:      has(RG_SPIRIT_TEMPLE_BOSS_KEY)
+    }
+}
+
+region RR_SPIRIT_TEMPLE_BOSS_ROOM {
+    name: "Spirit Temple Boss Room"
+    scene: SCENE_SPIRIT_TEMPLE_BOSS
+
+    events {
+        LOGIC_SPIRIT_TEMPLE_CLEAR: (has(RG_CLIMB) or can_use(RG_HOOKSHOT)) and can_kill(RE_TWINROVA)
+    }
+
+    locations {
+        RC_SPIRIT_TEMPLE_TWINROVA_HEART: flag(LOGIC_SPIRIT_TEMPLE_CLEAR)
+        RC_TWINROVA:                     flag(LOGIC_SPIRIT_TEMPLE_CLEAR)
+    }
+
+    exits {
+        RR_SPIRIT_TEMPLE_BOSS_ENTRYWAY: never
+        RR_DESERT_COLOSSUS:             flag(LOGIC_SPIRIT_TEMPLE_CLEAR)
+    }
+}
