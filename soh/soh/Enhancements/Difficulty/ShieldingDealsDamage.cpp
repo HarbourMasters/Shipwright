@@ -7,6 +7,8 @@ extern "C" {
 #include "z64.h"
 #include "functions.h"
 extern PlayState* gPlayState;
+void CollisionCheck_ApplyDamage(PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider,
+                                ColliderInfo* info);
 }
 
 static constexpr int32_t CVAR_SHIELDING_DEALS_DAMAGE_DEFAULT = 0;
