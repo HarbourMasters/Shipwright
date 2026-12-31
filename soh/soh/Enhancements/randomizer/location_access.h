@@ -116,27 +116,6 @@ class Entrance;
 enum class EntranceType;
 } // namespace Rando
 
-struct SpiritLogicData {
-    // the minimum number of keys that guarantees Child can reach this region
-    uint8_t childKeys;
-    // The minimum number of keys that guarantees Child can reach this region if they have reverse access
-    uint8_t childRevKeys;
-    // the minimum number of keys that guarantees Adult can reach this region
-    uint8_t adultKeys;
-    // the minimum number of keys that guarantees Adult can reach this region with reverse entry
-    uint8_t adultRevKeys;
-    // The area access condition to reach this region as Child, from the first lock,
-    // including the minimum number of keys for ambiguous access
-    // 1 key is always assumed to be required
-    ConditionFn childAccess;
-    // The area access condition to reach this region as Adult, from the first lock
-    // including the minimum number of keys for ambiguous access
-    // 1 key is always assumed to be required on vanilla
-    ConditionFn adultAccess;
-    // The area access condition to reach this region from the boss door,
-    ConditionFn reverseAccess;
-};
-
 class Region {
   public:
     Region();
@@ -247,17 +226,11 @@ class Region {
     void ResetVariables();
 
     void printAgeTimeAccess();
-    static std::map<RandomizerRegion, SpiritLogicData> spiritLogicData;
 };
 
 extern std::array<Region, RR_MAX> areaTable;
 
 bool AnyAgeTime(ConditionFnCap condition);
-bool SpiritShared(
-    RandomizerRegion region, ConditionFnCap condition, bool anyAge = false, RandomizerRegion otherRegion = RR_NONE,
-    ConditionFnCap otherCondition = [] { return false; }, RandomizerRegion thirdRegion = RR_NONE,
-    ConditionFnCap thirdCondition = [] { return false; });
-bool SpiritCertainAccess(RandomizerRegion region);
 bool CanPlantBean(RandomizerGet bean);
 
 namespace Regions {
