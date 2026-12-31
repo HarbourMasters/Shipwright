@@ -100,11 +100,6 @@ struct LogicTrackerNode {
     bool IsExample = false;
 };
 
-struct RandomizerEventInfo {
-    std::string ConditionStr;
-    RandomizerRegion RandomizerRegion = RR_NONE;
-};
-
 struct RegionAccessFlags {
     bool ChildDay = false;
     bool ChildNight = false;
@@ -197,7 +192,7 @@ static std::vector<RegionAccessFlags> CalculateAccessFromRoot(RandomizerRegion e
     return access;
 }
 
-std::unordered_map<std::string, std::vector<RandomizerEventInfo>> randomizerEventMap;
+std::unordered_map<std::string_view, std::vector<RandomizerRegion>> randomizerEventMap;
 
 bool expandingNode = false;
 size_t expandNodeId = -1;
@@ -500,20 +495,20 @@ static void CalculateShowRandomizerEvent() {
     node.NodeName = "Event: " + showEvent;
     node.NodeId = nodes.size();
 
-    for (const auto& eventInfo : events->second) {
-        logic->CurrentRegionKey = eventInfo.RandomizerRegion;
-        const auto& region = areaTable[eventInfo.RandomizerRegion];
+    for (const auto& eventRandomizerRegion : events->second) {
+        logic->CurrentRegionKey = eventRandomizerRegion;
+        const auto& region = areaTable[eventRandomizerRegion];
 
         LogicTrackerNode::Connection connection;
         connection.ParentName = "Region: " + region.regionName;
-        connection.ParentRandomizerRegion = eventInfo.RandomizerRegion;
+        connection.ParentRandomizerRegion = eventRandomizerRegion;
         connection.ChildDayAccess = region.childDay;
         connection.ChildNightAccess = region.childNight;
         connection.AdultDayAccess = region.adultDay;
         connection.AdultNightAccess = region.adultNight;
 
         PopulateConnectionExpression(connection,
-                                     { LogicRootKind::Event, EnumToString(eventInfo.RandomizerRegion), showEvent });
+                                     { LogicRootKind::Event, EnumToString(eventRandomizerRegion), showEvent });
 
         node.Connections.emplace_back(std::move(connection));
         logic->CurrentRegionKey = RR_NONE;
@@ -921,19 +916,12 @@ static void DrawNode(LogicTrackerNode& node) {
 }
 
 static void PopulateRandomizerEventMap() {
-    if (!randomizerEventMap.empty()) {
-        return;
-    }
-    for (int i = RR_NONE; i < RR_MAX; i++) {
-        for (const auto& event : areaTable[i].events) {
-            const auto& eventStr = event.GetEventStr();
-            auto it = randomizerEventMap.find(eventStr);
-            auto eventInfo = RandomizerEventInfo{ event.GetConditionStr(), RandomizerRegion(i) };
-            if (it != randomizerEventMap.end()) {
-                it->second.emplace_back(std::move(eventInfo));
-            } else {
-                randomizerEventMap.emplace(eventStr, std::vector<RandomizerEventInfo>{ std::move(eventInfo) });
-            }
+    for (const auto& root : GetLogicRoots()) {
+        if (root.first.Kind == LogicRootKind::Event) {
+            auto region = StringToEnum<RandomizerRegion>(root.first.OwnerRegion);
+            assert(region != std::nullopt);
+            auto& vec = randomizerEventMap.try_emplace(root.first.Entry, std::vector<RandomizerRegion>{}).first->second;
+            vec.push_back(region.value());
         }
     }
 }
@@ -961,10 +949,10 @@ void LogicTrackerWindow::DrawElement() {
 }
 
 void LogicTrackerWindow::InitElement() {
+    PopulateRandomizerEventMap();
 }
 
 void LogicTrackerWindow::UpdateElement() {
-    PopulateRandomizerEventMap();
     CalculateShowRandomizerCheck();
     CalculateShowRandomizerRegion();
     CalculateShowRandomizerEvent();

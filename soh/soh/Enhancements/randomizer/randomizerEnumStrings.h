@@ -2,6 +2,7 @@
 
 #include <string>
 #include <string_view>
+#include <optional>
 
 #include "randomizerEnums.h"
 
@@ -15,6 +16,17 @@
 #define RANDO_ENUM_BEGIN(EnumName)                 \
     std::string_view EnumToString(EnumName value); \
     std::string format_as(EnumName value);
+#define RANDO_ENUM_ITEM(...)
+#define RANDO_ENUM_END(...)
+#include "randomizerEnumList.h"
+#undef RANDO_ENUM_BEGIN
+#undef RANDO_ENUM_ITEM
+#undef RANDO_ENUM_END
+
+template <typename T> std::optional<T> StringToEnum(std::string_view valueStr);
+
+#define RANDO_ENUM_BEGIN(EnumName) \
+    template <> std::optional<EnumName> StringToEnum<EnumName>(std::string_view valueStr);
 #define RANDO_ENUM_ITEM(...)
 #define RANDO_ENUM_END(...)
 #include "randomizerEnumList.h"
