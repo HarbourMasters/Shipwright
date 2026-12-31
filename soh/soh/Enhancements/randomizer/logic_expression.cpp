@@ -720,14 +720,6 @@ std::string FunctionCallExpression::ToString() const {
     return str;
 }
 
-static ImVec4 ScaleRGB(ImVec4 color, float scale) {
-    auto scaled = color;
-    scaled.x *= scale;
-    scaled.y *= scale;
-    scaled.z *= scale;
-    return scaled;
-}
-
 size_t FunctionCallExpression::GetChildColorIndex(size_t childIndex, size_t startColorIndex) const {
     return LogicExpression::GetChildColorIndex(childIndex < _parameterCount ? childIndex + 1 : 0, startColorIndex);
 }
@@ -741,8 +733,6 @@ std::vector<std::pair<ImVec4, std::string>> FunctionCallExpression::GetDrawingSe
     for (size_t i = 0; i < _parameterCount; i++) {
         auto parameter = dynamic_cast<ParameterExpression*>(children[i]);
         const auto colorIndex = GetChildColorIndex(i, startColorIndex);
-        /*segments.emplace_back(ScaleRGB(fontColors[colorIndex], 0.5f),
-                              std::string(parameter->_parameterName) + ": ");*/
         segments.emplace_back(expressionDisabledTextColor, std::string(parameter->_parameterName) + ": ");
         segments.emplace_back(fontColors[colorIndex], parameter->GetChildren()[0]->ToString());
         if (i < _parameterCount - 1) {
