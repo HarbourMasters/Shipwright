@@ -188,8 +188,8 @@ bool Button(const char* label, const ButtonOptions& options) {
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     return dirty;
 }
@@ -204,10 +204,14 @@ bool WindowButton(const char* label, const char* cvarName, std::shared_ptr<Ship:
     } else {
         buttonText = ICON_FA_EXTERNAL_LINK_SQUARE " " + buttonText;
     }
-    if (Button(buttonText.c_str(), { { options.tooltip, options.disabled, options.disabledTooltip },
-                                     options.size,
-                                     options.padding,
-                                     options.color })) {
+
+    if (Button(buttonText.c_str(), ButtonOptions()
+                                       .Tooltip(options.GetTooltip())
+                                       .Disabled(options.disabled)
+                                       .DisabledTooltip(options.disabledTooltip.c_str())
+                                       .Size(options.size)
+                                       .Padding(options.padding)
+                                       .Color(options.color))) {
         windowPtr->ToggleVisibility();
         dirty = true;
     }
@@ -382,8 +386,8 @@ bool Checkbox(const char* _label, bool* value, const CheckboxOptions& options) {
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     return pressed;
 }
@@ -614,8 +618,8 @@ bool SliderInt(const char* label, int32_t* value, const IntSliderOptions& option
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     ImGui::PopID();
     return dirty;
@@ -747,8 +751,8 @@ bool SliderFloat(const char* label, float* value, const FloatSliderOptions& opti
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     ImGui::PopID();
     return dirty;
@@ -823,8 +827,8 @@ bool InputString(const char* label, std::string* value, const InputOptions& opti
     } else if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
                !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     ImGui::PopID();
     return dirty;
@@ -874,8 +878,8 @@ bool InputInt(const char* label, int32_t* value, const InputOptions& options) {
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     ImGui::PopID();
     return dirty;
@@ -921,10 +925,10 @@ bool CVarColorPicker(const char* label, const char* cvarName, Color_RGBA8 defaul
     if (showReset) {
         ImGui::SameLine();
         std::string uniqueTag = "Reset##" + std::string(label);
-        if (UIWidgets::Button(uniqueTag.c_str(),
-                              UIWidgets::ButtonOptions({ { .tooltip = "Resets this color to its default value" } })
-                                  .Color(themeColor)
-                                  .Size(UIWidgets::Sizes::Inline))) {
+        if (UIWidgets::Button(uniqueTag.c_str(), UIWidgets::ButtonOptions()
+                                                     .Tooltip("Resets this color to its default value")
+                                                     .Color(themeColor)
+                                                     .Size(UIWidgets::Sizes::Inline))) {
             // TODO: Remove for next minor or major version, temporary fix for already migrated configs to 3 for 9.0.0
             CVarClear((std::string(cvarName) + ".R").c_str());
             CVarClear((std::string(cvarName) + ".G").c_str());
@@ -938,10 +942,10 @@ bool CVarColorPicker(const char* label, const char* cvarName, Color_RGBA8 defaul
     if (showRandom) {
         ImGui::SameLine();
         std::string uniqueTag = "Random##" + std::string(label);
-        if (UIWidgets::Button(uniqueTag.c_str(),
-                              UIWidgets::ButtonOptions({ { .tooltip = "Generates a random color value to use" } })
-                                  .Color(themeColor)
-                                  .Size(UIWidgets::Sizes::Inline))) {
+        if (UIWidgets::Button(uniqueTag.c_str(), UIWidgets::ButtonOptions()
+                                                     .Tooltip("Generates a random color value to use")
+                                                     .Color(themeColor)
+                                                     .Size(UIWidgets::Sizes::Inline))) {
             colorVec = GetRandomValue();
             color.r = static_cast<u8>(fmin(fmax(colorVec.x * 255, 0), 255));
             color.g = static_cast<u8>(fmin(fmax(colorVec.y * 255, 0), 255));
@@ -956,11 +960,10 @@ bool CVarColorPicker(const char* label, const char* cvarName, Color_RGBA8 defaul
         ImGui::SameLine();
         std::string uniqueTag = "Rainbow##" + std::string(cvarName) + "Rainbow";
 
-        UIWidgets::CVarCheckbox(
-            uniqueTag.c_str(), rainbowCVar.c_str(),
-            UIWidgets::CheckboxOptions(
-                { { .tooltip = "Cycles through colors on a timer\nOverwrites previously chosen color" } })
-                .Color(themeColor));
+        UIWidgets::CVarCheckbox(uniqueTag.c_str(), rainbowCVar.c_str(),
+                                UIWidgets::CheckboxOptions()
+                                    .Tooltip("Cycles through colors on a timer\nOverwrites previously chosen color")
+                                    .Color(themeColor));
     }
     ImGui::EndDisabled();
     if (showLock) {
@@ -969,7 +972,7 @@ bool CVarColorPicker(const char* label, const char* cvarName, Color_RGBA8 defaul
 
         UIWidgets::CVarCheckbox(
             uniqueTag.c_str(), lockedCVar.c_str(),
-            UIWidgets::CheckboxOptions({ { .tooltip = "Prevents this color from being changed" } }).Color(themeColor));
+            UIWidgets::CheckboxOptions().Tooltip("Prevents this color from being changed").Color(themeColor));
     }
     if (changed) {
         color.r = (uint8_t)(colorVec.x * 255.0f);
@@ -1060,8 +1063,8 @@ bool CVarRadioButton(const char* text, const char* cvarName, int32_t id, const R
     ImGui::SameLine();
     ImGui::Text("%s", text);
     PopStyleCheckbox();
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
 
     return ret;
@@ -1244,7 +1247,8 @@ bool BtnSelector(const char* label, int32_t* value, const BtnSelectorOptions& op
             ImGui::SameLine();
         }
     }
-    if (UIWidgets::Button("+", UIWidgets::ButtonOptions({ { .tooltip = "Add a button to the combination" } })
+    if (UIWidgets::Button("+", UIWidgets::ButtonOptions()
+                                   .Tooltip("Add a button to the combination")
                                    .Size(UIWidgets::Sizes::Inline)
                                    .Color(options.color))) {
         ImGui::OpenPopup("Add Button");

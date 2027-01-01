@@ -21,6 +21,12 @@ static std::unordered_map<std::string, nlohmann::json> langs;
 
 static std::unordered_map<std::string, std::string> cache;
 
+/*
+ * Languages are represented by an
+ * IETF language tag (https://en.wikipedia.org/wiki/IETF_language_tag)
+ * with all dashes replaced with underscores
+ */
+
 #define LANGUAGE_CVAR CVAR_SETTING("Language")
 #define DEFAULT_LANGUAGE "en_US"
 

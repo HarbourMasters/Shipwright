@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <variant>
 
 #include "UIWidgetOptions.hpp"
@@ -98,7 +99,18 @@ using OptionsVariant = std::variant<UIWidgets::ButtonOptions, UIWidgets::Checkbo
 // `isHidden` just prevents the widget from being drawn under whatever circumstances you specify in the `preFunc`
 // `sameLine` allows for specifying that the widget should be on the same line as the previous widget
 struct WidgetInfo {
+  private:
     std::string name; // Used by all widgets
+    bool fromCVar;
+
+    WidgetInfo(std::string _name, WidgetType _type, std::shared_ptr<UIWidgets::WidgetOptions> _options, bool _fromCVar)
+        : name(_name), type(_type), options(_options), fromCVar(_fromCVar) {
+    }
+
+  public:
+    WidgetInfo() {
+    }
+
     const char* cVar; // Used by all widgets except
     WidgetType type;
     std::shared_ptr<UIWidgets::WidgetOptions> options;
@@ -114,7 +126,27 @@ struct WidgetInfo {
     bool raceDisable = true;
     bool hideInSearch = false;
 
+    static WidgetInfo New(std::string name, WidgetType type,
+                          std::shared_ptr<UIWidgets::WidgetOptions> options = nullptr) {
+        return WidgetInfo(name, type, options, false);
+    }
+
+    static WidgetInfo FromCVar(const char* cvar, WidgetType type,
+                               std::shared_ptr<UIWidgets::WidgetOptions> options = nullptr) {
+        WidgetInfo widgetInfo = WidgetInfo("", type, options, true);
+        widgetInfo.cVar = cvar;
+        return widgetInfo;
+    }
+
+    void SetName(std::string name) {
+        this->name = name;
+    }
+
+    const std::string& GetName() const;
+
     WidgetInfo& CVar(const char* cVar_) {
+        assert(!fromCVar);
+
         cVar = cVar_;
         return *this;
     }
@@ -165,11 +197,21 @@ struct WidgetInfo {
             default:
                 options = std::make_shared<UIWidgets::WidgetOptions>(std::get<UIWidgets::WidgetOptions>(options_));
         }
+
+        if (this->fromCVar) {
+            options->TooltipFromCVar(this->cVar);
+        }
+
         return *this;
     }
 
     WidgetInfo& Options(std::shared_ptr<UIWidgets::WidgetOptions> options_) {
         options = options_;
+
+        if (this->fromCVar) {
+            options->TooltipFromCVar(this->cVar);
+        }
+
         return *this;
     }
 

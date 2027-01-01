@@ -1870,11 +1870,11 @@ void SohInputEditorWindow::DrawElement() {
 }
 
 void RegisterInputEditorWidgets() {
-    dpadOcarina = { .name = "Dpad Ocarina Playback", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    dpadOcarina = WidgetInfo::New("Dpad Ocarina Playback", WidgetType::WIDGET_CVAR_CHECKBOX);
     dpadOcarina.CVar(CVAR_SETTING("CustomOcarina.Dpad")).Options(CheckboxOptions().Color(THEME_COLOR));
     SohGui::mSohMenu->AddSearchWidget({ dpadOcarina, "Settings", "Controls", "Ocarina Controls", "" });
 
-    freeLook = { .name = "Free Look", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    freeLook = WidgetInfo::New("Free Look", WidgetType::WIDGET_CVAR_CHECKBOX);
     freeLook.CVar(CVAR_SETTING("FreeLook.Enabled"))
         .Options(
             CheckboxOptions()
@@ -1886,7 +1886,7 @@ void RegisterInputEditorWidgets() {
                     "Scene reload may be necessary to enable."));
     SohGui::mSohMenu->AddSearchWidget({ freeLook, "Settings", "Controls", "Camera Controls" });
 
-    mouseControl = { .name = "Enable Mouse Controls", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    mouseControl = WidgetInfo::New("Enable Mouse Controls", WidgetType::WIDGET_CVAR_CHECKBOX);
     mouseControl.CVar(CVAR_SETTING("EnableMouse"))
         .Callback([](WidgetInfo& info) {
             bool enabled =
@@ -1902,7 +1902,7 @@ void RegisterInputEditorWidgets() {
                          "Press F2 to toggle mouse capture manually."));
     SohGui::mSohMenu->AddSearchWidget({ mouseControl, "Settings", "Controls", "Camera Controls" });
 
-    mouseAutoCapture = { .name = "Auto Capture Mouse Input", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    mouseAutoCapture = WidgetInfo::New("Auto Capture Mouse Input", WidgetType::WIDGET_CVAR_CHECKBOX);
     mouseAutoCapture.CVar(CVAR_SETTING("AutoCaptureMouse"))
         .Callback([](WidgetInfo& info) {
             bool enabled =
@@ -1917,8 +1917,7 @@ void RegisterInputEditorWidgets() {
                               "and capture mouse input when closing the menu."));
     SohGui::mSohMenu->AddSearchWidget({ mouseAutoCapture, "Settings", "Controls", "Camera Controls" });
 
-    mouseDisableThirdPerson = { .name = "Disable Third-Person Mouse Controls",
-                                .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    mouseDisableThirdPerson = WidgetInfo::New("Disable Third-Person Mouse Controls", WidgetType::WIDGET_CVAR_CHECKBOX);
     mouseDisableThirdPerson.CVar(CVAR_SETTING("DisableThirdPersonMouse"))
         .PreFunc([](WidgetInfo& info) {
             info.options->disabled = !CVarGetInteger(CVAR_SETTING("EnableMouse"), 0);
@@ -1930,11 +1929,11 @@ void RegisterInputEditorWidgets() {
                               "while still allowing mouse control for first-person aiming and the shield."));
     SohGui::mSohMenu->AddSearchWidget({ mouseDisableThirdPerson, "Settings", "Controls", "Camera Controls" });
 
-    rightStickOcarina = { .name = "Right Stick Ocarina Playback", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    rightStickOcarina = WidgetInfo::New("Right Stick Ocarina Playback", WidgetType::WIDGET_CVAR_CHECKBOX);
     rightStickOcarina.CVar(CVAR_SETTING("CustomOcarina.RightStick")).Options(CheckboxOptions().Color(THEME_COLOR));
     SohGui::mSohMenu->AddSearchWidget({ rightStickOcarina, "Settings", "Controls", "Ocarina Controls" });
 
-    dpadPause = { .name = "D-pad Support on Pause Screen", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    dpadPause = WidgetInfo::New("D-pad Support on Pause Screen", WidgetType::WIDGET_CVAR_CHECKBOX);
     dpadPause.CVar(CVAR_SETTING("DPadOnPause"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
@@ -1942,7 +1941,7 @@ void RegisterInputEditorWidgets() {
                               "C-Up to equip instead of navigate"));
     SohGui::mSohMenu->AddSearchWidget({ dpadPause, "Settings", "Controls", "Dpad Controls" });
 
-    dpadText = { .name = "D-pad Support in Text Boxes", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    dpadText = WidgetInfo::New("D-pad Support in Text Boxes", WidgetType::WIDGET_CVAR_CHECKBOX);
     dpadText.CVar(CVAR_SETTING("DpadInText"))
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)

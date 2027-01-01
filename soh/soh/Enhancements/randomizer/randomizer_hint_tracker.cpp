@@ -396,12 +396,11 @@ static void DrawHintList() {
 
     if (showExpandCollapse) {
         if (Button("Collapse All",
-                   ButtonOptions({ { .tooltip = "Collapse all areas" } }).Color(THEME_COLOR).Size(Sizes::Inline))) {
+                   ButtonOptions().Tooltip("Collapse all areas").Color(THEME_COLOR).Size(Sizes::Inline))) {
             nextTreeState = 1;
         }
         ImGui::SameLine();
-        if (Button("Expand All",
-                   ButtonOptions({ { .tooltip = "Expand all areas" } }).Color(THEME_COLOR).Size(Sizes::Inline))) {
+        if (Button("Expand All", ButtonOptions().Tooltip("Expand all areas").Color(THEME_COLOR).Size(Sizes::Inline))) {
             nextTreeState = 2;
         }
     }
@@ -409,8 +408,7 @@ static void DrawHintList() {
         if (showExpandCollapse) {
             ImGui::SameLine();
         }
-        if (Button("Clear",
-                   ButtonOptions({ { .tooltip = "Clear the search field" } }).Color(THEME_COLOR).Size(Sizes::Inline))) {
+        if (Button("Clear", ButtonOptions().Tooltip("Clear the search field").Color(THEME_COLOR).Size(Sizes::Inline))) {
             hintSearch.Clear();
         }
 
@@ -779,13 +777,13 @@ void HintTrackerSettingsWindow::DrawElement() {
 }
 
 void RegisterHintTrackerWidgets() {
-    backgroundColorWidget = { .name = "Background Color##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    backgroundColorWidget = WidgetInfo::New("Background Color##HintTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     backgroundColorWidget.CVar(CVAR_TRACKER_HINT("BgColor"))
         .Options(
             ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Bg_Default).UseAlpha().ShowReset().ShowRandom());
     SohGui::GetSohMenu()->AddSearchWidget({ backgroundColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    windowTypeWidget = { .name = "Window Type##HintTracker", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
+    windowTypeWidget = WidgetInfo::New("Window Type##HintTracker", WidgetType::WIDGET_CVAR_COMBOBOX);
     windowTypeWidget.CVar(CVAR_TRACKER_HINT("WindowType"))
         .Options(ComboboxOptions()
                      .DefaultIndex(TRACKER_WINDOW_WINDOW)
@@ -795,56 +793,55 @@ void RegisterHintTrackerWidgets() {
                      .ComboMap(windowType));
     SohGui::GetSohMenu()->AddSearchWidget({ windowTypeWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    readTextColorWidget = { .name = "Read Hint Text##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    readTextColorWidget = WidgetInfo::New("Read Hint Text##HintTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     readTextColorWidget.CVar(CVAR_TRACKER_HINT("ReadTextColor"))
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_ReadText_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ readTextColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    unreadColorWidget = { .name = "Unread (?\?\?)##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    unreadColorWidget = WidgetInfo::New("Unread (?\?\?)##HintTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     unreadColorWidget.CVar(CVAR_TRACKER_HINT("UnreadColor"))
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Unread_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ unreadColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    wothColorWidget = { .name = "Way of the Hero##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    wothColorWidget = WidgetInfo::New("Way of the Hero##HintTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     wothColorWidget.CVar(CVAR_TRACKER_HINT("WothColor"))
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Woth_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ wothColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    foolishColorWidget = { .name = "Foolish##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    foolishColorWidget = WidgetInfo::New("Foolish##HintTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     foolishColorWidget.CVar(CVAR_TRACKER_HINT("FoolishColor"))
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Foolish_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ foolishColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    foundColorWidget = { .name = "Found (collected)##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
+    foundColorWidget = WidgetInfo::New("Found (collected)##HintTracker", WidgetType::WIDGET_CVAR_COLOR_PICKER);
     foundColorWidget.CVar(CVAR_TRACKER_HINT("FoundColor"))
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Found_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ foundColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    draggableWidget = { .name = "Enable Dragging##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    draggableWidget = WidgetInfo::New("Enable Dragging##HintTracker", WidgetType::WIDGET_CVAR_CHECKBOX);
     draggableWidget.CVar(CVAR_TRACKER_HINT("Draggable")).Options(CheckboxOptions().Color(THEME_COLOR));
     SohGui::GetSohMenu()->AddSearchWidget({ draggableWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    showOnlyPausedWidget = { .name = "Only Enable While Paused##HintTracker",
-                             .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    showOnlyPausedWidget = WidgetInfo::New("Only Enable While Paused##HintTracker", WidgetType::WIDGET_CVAR_CHECKBOX);
     showOnlyPausedWidget.CVar(CVAR_TRACKER_HINT("ShowOnlyPaused")).Options(CheckboxOptions().Color(THEME_COLOR));
     SohGui::GetSohMenu()->AddSearchWidget({ showOnlyPausedWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    expandCollapseWidget = { .name = "Expand/Collapse Buttons##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    expandCollapseWidget = WidgetInfo::New("Expand/Collapse Buttons##HintTracker", WidgetType::WIDGET_CVAR_CHECKBOX);
     expandCollapseWidget.CVar(CVAR_TRACKER_HINT("ExpandCollapseButtonsVisible"))
         .Options(CheckboxOptions().Color(THEME_COLOR).DefaultValue(true));
     SohGui::GetSohMenu()->AddSearchWidget({ expandCollapseWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    searchInputWidget = { .name = "Search Input##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    searchInputWidget = WidgetInfo::New("Search Input##HintTracker", WidgetType::WIDGET_CVAR_CHECKBOX);
     searchInputWidget.CVar(CVAR_TRACKER_HINT("SearchInputVisible"))
         .Options(CheckboxOptions().Color(THEME_COLOR).DefaultValue(true));
     SohGui::GetSohMenu()->AddSearchWidget({ searchInputWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    hintTotalsWidget = { .name = "Hint Totals##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    hintTotalsWidget = WidgetInfo::New("Hint Totals##HintTracker", WidgetType::WIDGET_CVAR_CHECKBOX);
     hintTotalsWidget.CVar(CVAR_TRACKER_HINT("HintTotalsVisible"))
         .Options(CheckboxOptions().Color(THEME_COLOR).DefaultValue(true));
     SohGui::GetSohMenu()->AddSearchWidget({ hintTotalsWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
-    hideFoundWidget = { .name = "Hide Found Items##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
+    hideFoundWidget = WidgetInfo::New("Hide Found Items##HintTracker", WidgetType::WIDGET_CVAR_CHECKBOX);
     hideFoundWidget.CVar(CVAR_TRACKER_HINT("HideFound"))
         .Options(CheckboxOptions()
                      .Tooltip("Removes hints whose item you have already collected from the Journal, instead of "

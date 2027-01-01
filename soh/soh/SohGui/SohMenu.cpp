@@ -21,6 +21,65 @@ void SohMenu::AddSidebarEntry(std::string sectionName, std::string sidebarName, 
     menuEntries.at(sectionName).sidebarOrder.push_back(sidebarName);
 }
 
+WidgetInfo& SohMenu::AddWidgetFromCVar(WidgetPath& pathInfo, const char* cVar, WidgetType widgetType) {
+    assert(cVar != nullptr);                            // Must be unique
+    assert(menuEntries.contains(pathInfo.sectionName)); // Section/header must already exist
+    assert(menuEntries.at(pathInfo.sectionName).sidebars.contains(pathInfo.sidebarName)); // Sidebar must already exist
+    std::unordered_map<std::string, SidebarEntry>& sidebar = menuEntries.at(pathInfo.sectionName).sidebars;
+    uint8_t column = pathInfo.column;
+    if (sidebar.contains(pathInfo.sidebarName)) {
+        while (sidebar.at(pathInfo.sidebarName).columnWidgets.size() < static_cast<size_t>(column) + 1) {
+            sidebar.at(pathInfo.sidebarName).columnWidgets.push_back({});
+        }
+    }
+    SidebarEntry& entry = sidebar.at(pathInfo.sidebarName);
+    entry.columnWidgets.at(column).push_back(WidgetInfo::FromCVar(cVar, widgetType));
+    WidgetInfo& widget = entry.columnWidgets.at(column).back();
+    switch (widgetType) {
+        case WIDGET_CHECKBOX:
+        case WIDGET_CVAR_CHECKBOX:
+            widget.options = std::make_shared<CheckboxOptions>();
+            break;
+        case WIDGET_SLIDER_FLOAT:
+        case WIDGET_CVAR_SLIDER_FLOAT:
+            widget.options = std::make_shared<FloatSliderOptions>();
+            break;
+        case WIDGET_CVAR_BTN_SELECTOR:
+            widget.options = std::make_shared<BtnSelectorOptions>();
+            break;
+        case WIDGET_SLIDER_INT:
+        case WIDGET_CVAR_SLIDER_INT:
+            widget.options = std::make_shared<IntSliderOptions>();
+            break;
+        case WIDGET_COMBOBOX:
+        case WIDGET_CVAR_COMBOBOX:
+        case WIDGET_AUDIO_BACKEND:
+        case WIDGET_VIDEO_BACKEND:
+            widget.options = std::make_shared<ComboboxOptions>();
+            break;
+        case WIDGET_BUTTON:
+            widget.options = std::make_shared<ButtonOptions>();
+            break;
+        case WIDGET_WINDOW_BUTTON:
+            widget.options = std::make_shared<WindowButtonOptions>();
+            break;
+        case WIDGET_CVAR_COLOR_PICKER:
+        case WIDGET_COLOR_PICKER:
+            widget.options = std::make_shared<ColorPickerOptions>();
+            break;
+        case WIDGET_SEPARATOR_TEXT:
+        case WIDGET_TEXT:
+            widget.options = std::make_shared<TextOptions>();
+            break;
+        case WIDGET_SEARCH:
+        case WIDGET_SEPARATOR:
+        default:
+            widget.options = std::make_shared<WidgetOptions>();
+    }
+    widget.options->TooltipFromCVar(cVar);
+    return widget;
+}
+
 WidgetInfo& SohMenu::AddWidget(WidgetPath& pathInfo, std::string widgetName, WidgetType widgetType) {
     assert(!widgetName.empty());                        // Must be unique
     assert(menuEntries.contains(pathInfo.sectionName)); // Section/header must already exist
@@ -33,7 +92,7 @@ WidgetInfo& SohMenu::AddWidget(WidgetPath& pathInfo, std::string widgetName, Wid
         }
     }
     SidebarEntry& entry = sidebar.at(pathInfo.sidebarName);
-    entry.columnWidgets.at(column).push_back({ .name = widgetName, .type = widgetType });
+    entry.columnWidgets.at(column).push_back(WidgetInfo::New(widgetName, widgetType));
     WidgetInfo& widget = entry.columnWidgets.at(column).back();
     switch (widgetType) {
         case WIDGET_CHECKBOX:

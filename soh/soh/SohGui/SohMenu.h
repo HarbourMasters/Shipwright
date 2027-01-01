@@ -37,6 +37,7 @@ class SohMenu : public Ship::Menu {
 
     void AddSidebarEntry(std::string sectionName, std::string sidbarName, uint32_t columnCount);
     WidgetInfo& AddWidget(WidgetPath& pathInfo, std::string widgetName, WidgetType widgetType);
+    WidgetInfo& AddWidgetFromCVar(WidgetPath& pathInfo, const char* cVar, WidgetType widgetType);
     void AddMenuElements();
     void AddMenuSettings();
     void AddMenuEnhancements();
