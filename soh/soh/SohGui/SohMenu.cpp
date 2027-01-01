@@ -76,6 +76,7 @@ WidgetInfo& SohMenu::AddWidgetFromCVar(WidgetPath& pathInfo, const char* cVar, W
         default:
             widget.options = std::make_shared<WidgetOptions>();
     }
+    widget.options->TooltipFromCVar(cVar);
     return widget;
 }
 

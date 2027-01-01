@@ -129,8 +129,6 @@ public:
     static WidgetInfo FromCVar(const char* cvar, WidgetType type, std::shared_ptr<UIWidgets::WidgetOptions> options = nullptr) {
         WidgetInfo widgetInfo = WidgetInfo("", type, options, true);
         widgetInfo.cVar = cvar;
-        options = std::make_shared<UIWidgets::WidgetOptions>(UIWidgets::WidgetOptions());
-        options->TooltipFromCVar(cvar);
         return widgetInfo;
     }
 
