@@ -562,7 +562,7 @@ static void DrawValue(std::optional<value_t> value) {
     if (value.has_value()) {
         ImGui::TextUnformatted(ToString(value.value()).c_str());
     } else {
-        ImGui::PushStyleColor(ImGuiCol_Text, {0.5f, 0.5f, 0.5f, 1.0f});
+        ImGui::PushStyleColor(ImGuiCol_Text, { 0.5f, 0.5f, 0.5f, 1.0f });
         ImGui::TextUnformatted("N/E");
         ImGui::PopStyleColor();
         if (ImGui::IsItemHovered()) {
