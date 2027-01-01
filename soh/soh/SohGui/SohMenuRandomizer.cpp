@@ -730,46 +730,23 @@ void SohMenu::AddMenuRandomizer() {
 
     // Enhancements
     AddWidget(path, "Enhancements", WIDGET_SEPARATOR_TEXT);
-    AddWidget(path, "These enhancements are only useful in the Randomizer mode but do not affect the randomizer logic.",
-              WIDGET_TEXT)
+    AddWidget(path, "These enhancements are only useful in the Randomizer mode but do not affect the randomizer logic.", WIDGET_TEXT)
         .Options(TextOptions().Color(UIWidgets::Colors::Gray));
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("RandoRelevantNavi"), WIDGET_CVAR_CHECKBOX)
-        .Options(CheckboxOptions()
-                     .Tooltip("Replace Navi's overworld quest hints with rando-related gameplay hints.")
-                     .DefaultValue(true));
+        .Options(CheckboxOptions().DefaultValue(true));
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("RandomizeRupeeNames"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false)
-        .Options(CheckboxOptions()
-                     .Tooltip("When obtaining Rupees, randomize what the Rupee is called in the textbox.")
-                     .DefaultValue(true));
+        .Options(CheckboxOptions().DefaultValue(true));
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("ColoredMapsAndCompasses"), WIDGET_CVAR_CHECKBOX)
-        .Options(
-            CheckboxOptions()
-                .Tooltip("Matches the color of maps & compasses to the dungeon they belong to. "
-                         "This helps identify maps & compasses from afar and adds a little bit of flair.\n\nThis only "
-                         "applies to seeds with maps & compasses shuffled to \"Any Dungeon\", \"Overworld\", or "
-                         "\"Anywhere\".")
-                .DefaultValue(true));
+        .Options(CheckboxOptions().DefaultValue(true));
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("GenericJabberNutModel"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false)
-        .Options(CheckboxOptions()
-                     .Tooltip("With Shuffle Speak, the jabber nut model & color will be generic.")
-                     .DefaultValue(true));
+        .Options(CheckboxOptions().DefaultValue(true));
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("QuestItemFanfares"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip(
-            "Play unique fanfares when obtaining quest items (medallions/stones/songs). Note that these "
-            "fanfares can be longer than usual."));
-    AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("MysteriousShuffle"), WIDGET_CVAR_CHECKBOX)
-        .Options(CheckboxOptions().Tooltip(
-            "Displays a \"Mystery Item\" model in place of any freestanding/GS/shop items that were shuffled, "
-            "and replaces item names for them and scrubs and merchants, regardless of hint settings, "
-            "so you never know what you're getting."));
+        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("MysteriousShuffle"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("SimplerBossSoulModels"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip(
-            "When shuffling boss souls, they'll appear as a simpler model instead of showing the bosses' models. "
-            "This might make boss souls more distinguishable from a distance, and can help with performance."));
+        .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("TimeSavers.SkipGetItemAnimation"), WIDGET_CVAR_COMBOBOX)
         .Options(ComboboxOptions().ComboMap(skipGetItemAnimationOptions).DefaultIndex(SGIA_JUNK));
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("TimeSavers.SkipGetItemAnimationScale"), WIDGET_CVAR_SLIDER_FLOAT)
@@ -779,10 +756,8 @@ void SohMenu::AddMenuRandomizer() {
             info.options->disabledTooltip =
                 "This slider only applies when using the \"Skip Get Item Animations\" option.";
         })
-        .Options(FloatSliderOptions().Min(5.0f).Max(15.0f).Format("%.2f").DefaultValue(10.0f).Tooltip(
-            "The size of the item when it is picked up."));
-    AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("EntrancesOnSigns"), WIDGET_CVAR_CHECKBOX)
-        .Options(CheckboxOptions().Tooltip("If enabled, signs near loading zones will tell you where they lead."));
+        .Options(FloatSliderOptions().Min(5.0f).Max(15.0f).Format("%.2f").DefaultValue(10.0f));
+    AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("EntrancesOnSigns"), WIDGET_CVAR_CHECKBOX);
 
     auto randoSettings = Rando::Settings::GetInstance();
     randoSettings->CreateOptions();

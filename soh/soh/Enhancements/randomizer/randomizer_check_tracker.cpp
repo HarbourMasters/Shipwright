@@ -1344,9 +1344,8 @@ void CheckTrackerWindow::DrawElement() {
         if (CVarGetInteger(CVAR_TRACKER_CHECK("HiddenItemsToggleVisible"), 1) &&
             UIWidgets::CVarCheckbox(
                 "Show Hidden Items", CVAR_TRACKER_CHECK("ShowHidden"),
-                UIWidgets::CheckboxOptions(
-                    { { .tooltip =
-                            "When active, items will show hidden checks by default when updated to this state." } })
+                UIWidgets::CheckboxOptions()
+                    .Tooltip("When active, items will show hidden checks by default when updated to this state.")
                     .Color(THEME_COLOR))) {
             doAreaScroll = true;
             showHidden = CVarGetInteger(CVAR_TRACKER_CHECK("ShowHidden"), 0);
@@ -1355,7 +1354,7 @@ void CheckTrackerWindow::DrawElement() {
         if (enableAvailableChecks && CVarGetInteger(CVAR_TRACKER_CHECK("AvailableChecksToggleVisible"), 1)) {
             if (UIWidgets::CVarCheckbox(
                     "Only Show Available Checks", CVAR_TRACKER_CHECK("OnlyShowAvailable"),
-                    UIWidgets::CheckboxOptions({ { .tooltip = "When active, unavailable checks will be hidden." } })
+                    UIWidgets::CheckboxOptions().Tooltip("When active, unavailable checks will be hidden.")
                         .Color(THEME_COLOR))) {
                 doAreaScroll = true;
                 RecalculateAllAreaTotals();
@@ -2423,9 +2422,8 @@ void ImGuiDrawTwoColorPickerSection(const char* text, const char* cvarMainName, 
             ImGui::PushID(label.c_str());
             UIWidgets::CVarCheckbox(
                 "Hidden", cvarHideName,
-                UIWidgets::CheckboxOptions(
-                    { { .tooltip = "When active, checks will hide by default when updated to this state. Can "
-                                   "be overridden with the \"Show Hidden Items\" option." } })
+                UIWidgets::CheckboxOptions()
+                    .Tooltip("When active, checks will hide by default when updated to this state. Can be overridden with the \"Show Hidden Items\" option.")
                     .Color(theme));
             ImGui::PopID();
         }

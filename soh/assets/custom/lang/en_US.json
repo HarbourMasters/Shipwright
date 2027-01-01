@@ -1,33 +1,47 @@
 {
     "language_name": "English (US)",
     "options": {
-        "!!!comment!!!": "Tooltips don't work yet, they will be added later",
         "gSettings": {
             "Menu": {
                 "Popout": {
-                    "name": "Popout Menu"
+                    "name": "Popout Menu",
+                    "tooltip": "Changes the menu display from overlay to windowed."
                 },
                 "Theme": {
-                    "name": "Menu Theme"
+                    "name": "Menu Theme",
+                    "tooltip": "Changes the Theme of the Menu Widgets."
                 },
                 "BackgroundOpacity": {
-                    "name": "Menu Background Opacity"
+                    "name": "Menu Background Opacity",
+                    "tooltip": "Sets the opacity of the background of the port menu."
                 },
                 "SidebarSearch": {
-                    "name": "Search In Sidebar"
+                    "name": "Search In Sidebar",
+                    "tooltip": "Displays the Search menu as a sidebar entry in Settings instead of in the header."
                 },
                 "SearchAutofocus": {
-                    "name": "Search Input Autofocus"
+                    "name": "Search Input Autofocus",
+                    "tooltip": "Search input box gets autofocus when visible. Does not affect using other widgets."
                 }
             },
             "CursorVisibility": {
-                "name": "Cursor Always Visible"
+                "name": "Cursor Always Visible",
+                "tooltip": "Makes the cursor always visible, even in full screen."
             },
             "ResetBtn": {
                 "name": "Reset Button Combination:"
             },
             "BootSequence": {
-                "name": "Boot Sequence"
+                "name": "Boot Sequence",
+                "tooltip": [
+                    "Configure what happens when starting or resetting the game.\n",
+                    "\n",
+                    "Default: LUS logo -> N64 logo\n",
+                    "Authentic: N64 logo only\n",
+                    "File Select: Skip to file select menu\n",
+                    "Debug Warp Screen: Skip to the debug warp screen\n",
+                    "Warp Point: Skip to active warp point (if set), see Dev Tools -> General"
+                ]
             },
             "TitleScreenTranslation": {
                 "name": "Translate Title Screen"
@@ -36,31 +50,40 @@
                 "name": "Language"
             },
             "A11yTTS": {
-                "name": "Text to Speech"
+                "name": "Text to Speech",
+                "tooltip": "Enables text to speech for in-game dialogue"
             },
             "A11yTTSRate": {
-                "name": "Speech Rate: %d%%"
+                "name": "Speech Rate: %d%%",
+                "tooltip": "Speaking speed, as a percentage of the speech engine's normal rate."
             },
             "A11yTTSVolume": {
-                "name": "Speech Volume: %d%%"
+                "name": "Speech Volume: %d%%",
+                "tooltip": "Speech volume. The speech engine plays outside the game's mixer, so this is separate from the volume sliders above."
             },
             "A11yTTSPitch": {
-                "name": "Speech Pitch: %d"
+                "name": "Speech Pitch: %d",
+                "tooltip": "Base pitch of the speaking voice. 50 is the engine's normal pitch."
             },
             "A11yDisableIdleCam": {
-                "name": "Disable Idle Camera Re-Centering"
+                "name": "Disable Idle Camera Re-Centering",
+                "tooltip": "Disables the automatic re-centering of the camera when idle."
             },
             "A11yNoScreenFlashForFinishingBlow": {
-                "name": "Disable Screen Flash for Finishing Blow"
+                "name": "Disable Screen Flash for Finishing Blow",
+                "tooltip": "Disables the white screen flash on enemy kill."
             },
             "A11yNoJabuWobble": {
-                "name": "Disable Jabu Wobble"
+                "name": "Disable Jabu Wobble",
+                "tooltip": "Disable the geometry wobble and camera distortion inside Jabu."
             },
             "A11yNoHeatHaze": {
-                "name": "Disable Heat Haze"
+                "name": "Disable Heat Haze",
+                "tooltip": "Disable the heat haze distortion effect in Death Mountain / Fire Temple."
             },
             "ImGuiScale": {
-                "name": "ImGui Menu Scaling"
+                "name": "ImGui Menu Scaling",
+                "tooltip": "Changes the scaling of the ImGui menu elements."
             },
             "Volume": {
                 "Master": {
@@ -83,29 +106,39 @@
                 "name": "Current FPS"
             },
             "MatchRefreshRate": {
-                "name": "Match Refresh Rate"
+                "name": "Match Refresh Rate",
+                "tooltip": "Matches interpolation value to the refresh rate of your display."
             },
             "Notifications": {
                 "Position": {
-                    "name": "Position"
+                    "name": "Position",
+                    "tooltip": "Which corner of the screen notifications appear in."
                 },
                 "Duration": {
-                    "name": "Duration (seconds):"
+                    "name": "Duration (seconds):",
+                    "tooltip": "How long notifications are displayed for."
                 },
                 "BgOpacity": {
-                    "name": "Background Opacity"
+                    "name": "Background Opacity",
+                    "tooltip": "How opaque the background of notifications is."
                 },
                 "Size": {
-                    "name": "Size:"
+                    "name": "Size:",
+                    "tooltip": "How large notifications are."
                 },
                 "Mute": {
-                    "name": "Mute Notification Sound"
+                    "name": "Mute Notification Sound",
+                    "tooltip": "Prevent notifications from playing a sound."
                 }
             }
         },
         "gDeveloperTools": {
             "DebugEnabled": {
-                "name": "Debug Mode"
+                "name": "Debug Mode",
+                "tooltip": [
+                    "Enables Debug Mode, allowing you to select maps with L + R + Z, noclip ",
+                    "with L + D-pad Right, and open the debug menu with L on the pause screen."
+                ]
             },
             "MapSelectBtn": {
                 "name": "Map Select Button Combination:"
@@ -114,25 +147,41 @@
                 "name": "No Clip Button Combination:"
             },
             "RegEditEnabled": {
-                "name": "OoT Registry Editor"
+                "name": "OoT Registry Editor",
+                "tooltip": "Enables the registry editor."
             },
             "DebugSaveFileMode": {
-                "name": "Debug Save File Mode"
+                "name": "Debug Save File Mode",
+                "tooltip": [
+                    "Changes the behavior of debug file select creation (creating a save file on slot 1 with debug mode on):\n",
+                    "- Off: The debug save file will be a normal savefile.\n",
+                    "- Vanilla: The debug save file will be the debug save file from the original game.\n",
+                    "- Maxed: The debug save file will be a save file with all of the items & upgrades."
+                ]
             },
             "SkulltulaDebugEnabled": {
-                "name": "OoT Skulltula Debug"
+                "name": "OoT Skulltula Debug",
+                "tooltip": [
+                    "Enables Skulltula Debug, when moving the cursor in the menu above various map icons ",
+                    "(boss key, compass, map screen locations, etc.) will set the GS bits in that area.\n",
+                    "USE WITH CAUTION AS IT DOES NOT UPDATE THE GS COUNT!"
+                ]
             },
             "ResourceLogging": {
-                "name": "Resource Logging"
+                "name": "Resource Logging",
+                "tooltip": "Logs some resources as XML when they're loaded in binary format."
             },
             "LogLevel": {
-                "name": "Log Level"
+                "name": "Log Level",
+                "tooltip": "The log level determines which messages are printed to the console. This does not affect the log file output"
             },
             "BetterDebugWarpScreen": {
-                "name": "Better Debug Warp Screen"
+                "name": "Better Debug Warp Screen",
+                "tooltip": "Optimized Debug Warp Screen, with the added ability to choose entrances and time of day."
             },
             "DebugWarpScreenTranslation": {
-                "name": "Debug Warp Screen Translation"
+                "name": "Debug Warp Screen Translation",
+                "tooltip": "Translate the Debug Warp Screen based on the game language."
             }
         },
         "gRandoSettings": {
@@ -142,106 +191,178 @@
         },
         "gRandoEnhancements": {
             "RandoRelevantNavi": {
-                "name": "Rando-Relevant Navi Hints"
+                "name": "Rando-Relevant Navi Hints",
+                "tooltip": "Replace Navi's overworld quest hints with rando-related gameplay hints."
             },
             "RandomizeRupeeNames": {
-                "name": "Random Rupee Names"
+                "name": "Random Rupee Names",
+                "tooltip": "When obtaining Rupees, randomize what the Rupee is called in the textbox."
             },
             "ColoredMapsAndCompasses": {
-                "name": "Map & Compass Colors Match Dungeon"
+                "name": "Map & Compass Colors Match Dungeon",
+                "tooltip": [
+                    "Matches the color of maps & compasses to the dungeon they belong to. ",
+                    "This helps identify maps & compasses from afar and adds a little bit of flair.\n",
+                    "\n",
+                    "This only applies to seeds with maps & compasses shuffled to \"Any Dungeon\", \"Overworld\", or \"Anywhere\"."
+                ]
             },
             "GenericJabberNutModel": {
-                "name": "Jabber Nut Colors Match Kind"
+                "name": "Jabber Nut Colors Match Kind",
+                "tooltip": "With Shuffle Speak, the jabber nut model & color will be generic."
             },
             "QuestItemFanfares": {
-                "name": "Quest Item Fanfares"
+                "name": "Quest Item Fanfares",
+                "tooltip": "Play unique fanfares when obtaining quest items (medallions/stones/songs). Note that these fanfares can be longer than usual."
             },
             "MysteriousShuffle": {
-                "name": "Mysterious Shuffled Items"
+                "name": "Mysterious Shuffled Items",
+                "tooltip": [
+                    "Displays a \"Mystery Item\" model in place of any freestanding/GS/shop items that were shuffled, ",
+                    "and replaces item names for them and scrubs and merchants, regardless of hint settings, ",
+                    "so you never know what you're getting."
+                ]
             },
             "SimplerBossSoulModels": {
-                "name": "Simpler Boss Soul Models"
+                "name": "Simpler Boss Soul Models",
+                "tooltip": [
+                    "When shuffling boss souls, they'll appear as a simpler model instead of showing the bosses' models. ",
+                    "This might make boss souls more distinguishable from a distance, and can help with performance."
+                ]
             },
             "EntrancesOnSigns": {
-                "name": "Signs Hint Entrances"
+                "name": "Signs Hint Entrances",
+                "tooltip": "If enabled, signs near loading zones will tell you where they lead."
             },
             "TimeSavers": {
                 "SkipGetItemAnimation": {
                     "name": "Skip Get Item Animations"
                 },
                 "SkipGetItemAnimationScale": {
-                    "name": "Item Scale: %.2f"
+                    "name": "Item Scale: %.2f",
+                    "tooltip": "The size of the item when it is picked up."
                 }
             }
         },
         "gRemote": {
             "CrowdControl": {
                 "EnemyNameTags": {
-                    "name": "Enemy Name Tags"
+                    "name": "Enemy Name Tags",
+                    "tooltip": "When viewers spawn enemies, the enemy will have a name tag above them with the viewer's name."
                 },
                 "SpawnedEnemiesIgnoredIngame": {
-                    "name": "Spawned Enemies Ignored Ingame"
+                    "name": "Spawned Enemies Ignored Ingame",
+                    "tooltip": [
+                        "Enemies spawned by CrowdControl won't be considered for \"clear enemy rooms\", ",
+                        "so they don't need to be killed to complete these rooms."
+                    ]
                 }
             }
         },
         "gEnhancements": {
             "Autosave": {
-                "name": "Autosave"
+                "name": "Autosave",
+                "tooltip": [
+                    "Save the game automatically on a 3 minute interval and when soft-resetting the game. The interval ",
+                    "autosave will wait if the game is paused in any way (dialogue, pause screen up, cutscenes, etc.).\n",
+                    "\n",
+                    "The soft-reset save will *not* trigger in cutscene maps like the Chamber of Sages!"
+                ]
             },
             "AutosaveNotification": {
-                "name": "Notification on Autosave"
+                "name": "Notification on Autosave",
+                "tooltip": "Show a notification when the game is autosaved."
             },
             "RememberSaveLocation": {
-                "name": "Remember Save Location"
+                "name": "Remember Save Location",
+                "tooltip": [
+                    "When loading a save, places Link at the last entrance he went through.\n",
+                    "This doesn't work if the save was made in grottos, fairy fountains, or dungeons."
+                ]
             },
             "BetterSaveMenu": {
-                "name": "Better Save Menu"
+                "name": "Better Save Menu",
+                "tooltip": [
+                    "Replaces the authentic save menu with a textbox that asks Yes or No for saving,\n",
+                    "then asks if you want to Continue, Reset, or Reset to Spawn."
+                ]
             },
             "ChestSizeAndTextureMatchContents": {
-                "name": "Containers Match Contents"
+                "name": "Containers Match Contents",
+                "tooltip": [
+                    "Toggle to change container textures to match their contents in randomizer games.\n",
+                    "Categories: Major items, Lesser items, Junk items, Small keys, Boss keys, Skulltula Tokens."
+                ]
             },
             "ChestSizeDependsStoneOfAgony": {
-                "name": "Containers of Agony"
+                "name": "Containers of Agony",
+                "tooltip": "Only change the texture of containers if you have the Stone of Agony."
             },
             "NightGSAlwaysSpawn": {
-                "name": "Nighttime GS Always Spawn"
+                "name": "Nighttime GS Always Spawn",
+                "tooltip": "Nighttime Skulltulas will spawn during both day and night."
             },
             "DayGravePull": {
-                "name": "Pull Grave During the Day"
+                "name": "Pull Grave During the Day",
+                "tooltip": "Allows graves to be pulled when child during the day."
             },
             "DampeAllNight": {
-                "name": "Dampe Appears All Night"
+                "name": "Dampe Appears All Night",
+                "tooltip": "Makes Dampe appear anytime during the night, not just his usual working hours."
             },
             "MarketSneak": {
-                "name": "Exit Market at Night"
+                "name": "Exit Market at Night",
+                "tooltip": "Allows exiting Hyrule Castle Market Town to Hyrule Field at night by speaking to the guard next to the gate."
             },
             "OpenAllHours": {
-                "name": "Shops and Games Always Open"
+                "name": "Shops and Games Always Open",
+                "tooltip": "Shops and Minigames are open both day and night. Requires a scene reload to take effect."
             },
             "PauseAnyCursor": {
-                "name": "Allow the Cursor to be on Any Slot"
+                "name": "Allow the Cursor to be on Any Slot",
+                "tooltip": "Allows the cursor on the pause menu to be over any slot. Sometimes required in Randomizer to select certain items."
             },
             "PauseWarp": {
-                "name": "Pause Warp"
+                "name": "Pause Warp",
+                "tooltip": "Selection of warp song in pause menu initiates a warp. Disables song playback."
             },
             "NaviOnL": {
-                "name": "Answer Navi Prompt with L Button"
+                "name": "Answer Navi Prompt with L Button",
+                "tooltip": "Speak to Navi with L but enter First-Person Camera with C-Up."
             },
             "NoInputForCredits": {
-                "name": "Don't Require Input for Credits Sequence"
+                "name": "Don't Require Input for Credits Sequence",
+                "tooltip": "Removes the Input Requirement on Text boxes after defeating Ganon, allowing the Credits Sequence to continue to progress."
             },
             "IncludeHeldInputsBufferWindow": {
-                "name": "Include Held Inputs at the Start of Pause Buffer Input Window"
+                "name": "Include Held Inputs at the Start of Pause Buffer Input Window",
+                "tooltip": [
+                    "Typically, inputs that are held prior to the buffer window are not included in the buffer. ",
+                    "This setting changes that behavior to include them. This may cause some inputs to be re-triggered ",
+                    "undesireably, for instance Z-Targeting something you might not want to."
+                ]
             },
             "PauseBufferWindow": {
-                "name": "Pause Buffer Input Window: %d frames"
+                "name": "Pause Buffer Input Window: %d frames",
+                "tooltip": [
+                    "Adds back in a delay after unpausing before the game resumes playing again, ",
+                    "where inputs can be held prematurely to be input immediately after the game resumes. ",
+                    "This essentially brings back behaviour from console releases which are lost on default ",
+                    "because SoH isn't limited to N64 hardware."
+                ]
             },
             "ReworkedTargeting": {
                 "Enabled": {
-                    "name": "Reworked Targeting"
+                    "name": "Reworked Targeting",
+                    "tooltip": [
+                        "Reworks targeting functionality\n",
+                        "- Press Z while locked always untargets (in Toggle mode)\n",
+                        "- Use the configured button combo to switch between targets"
+                    ]
                 },
                 "Btn": {
-                    "name": "Target Switch Button Combination:"
+                    "name": "Target Switch Button Combination:",
+                    "tooltip": "Buttons to activate target switching."
                 }
             },
             "InjectItemCounts": {
@@ -256,35 +377,59 @@
                 }
             },
             "DisableCritWiggle": {
-                "name": "Disable Crit Wiggle"
+                "name": "Disable Crit Wiggle",
+                "tooltip": "Disable Random Camera Wiggle at Low Health."
             },
             "BetterOwl": {
-                "name": "Better Owl"
+                "name": "Better Owl",
+                "tooltip": "The default response to Kaepora Gaebora is always that you understood what he said."
             },
             "EasyButterflyFairies": {
-                "name": "Easy Butterfly Fairies"
+                "name": "Easy Butterfly Fairies",
+                "tooltip": [
+                    "Butterflies will transform into a fairy as soon as you approach them with a Deku Stick, ",
+                    "skipping the need to stand still and let the butterfly land on your stick."
+                ]
             },
             "DropThrowOnlyObjects": {
-                "name": "Allow Dropping Throw-Only Objects"
+                "name": "Allow Dropping Throw-Only Objects",
+                "tooltip": [
+                    "Allows normally throw-only objects (such as Cuccos, pots, grass, and small ",
+                    "rocks) to be dropped by pressing A while standing still. Can be toggled ",
+                    "while holding an object."
+                ]
             },
             "QuitFishingAtDoor": {
-                "name": "Quit Fishing at Door"
+                "name": "Quit Fishing at Door",
+                "tooltip": "Fisherman asks if you want to quit at the door if you try to leave the Fishing Pond while still holding the Fishing Rod."
             },
             "InstantPutaway": {
-                "name": "Instant Putaway"
+                "name": "Instant Putaway",
+                "tooltip": "Allow Link to put items away without having to wait around."
             },
             "ResetNaviTimer": {
-                "name": "Navi Timer Resets on Scene Change"
+                "name": "Navi Timer Resets on Scene Change",
+                "tooltip": [
+                    "Resets the Navi timer on scene change. If you have already talked to her, ",
+                    "she will try and talk to you again, instead of needing a save warp or death."
+                ]
             },
             "CowOfTime": {
-                "name": "Link's Cow in Both Time Periods"
+                "name": "Link's Cow in Both Time Periods",
+                "tooltip": "Allows the Lon Lon Ranch Obstacle Course reward to be shared across time periods."
             },
             "TimeSavers": {
                 "SleeplessWaterfall": {
-                    "name": "Play Zelda's Lullaby to Open Sleepless Waterfall"
+                    "name": "Play Zelda's Lullaby to Open Sleepless Waterfall",
+                    "tooltip": [
+                        "Always: Link must always play Zelda's Lullaby to open the waterfall entrance to Zora's Domain.\n",
+                        "Once: Link only needs to play Zelda's Lullaby once to open the waterfall; after that, it stays open permanently.\n",
+                        "Never: Link never needs to play Zelda's Lullaby to open the waterfall. He only needs to have learned it and have an Ocarina."
+                    ]
                 },
                 "SkipJabuJabuFish": {
-                    "name": "Skip Feeding Jabu-Jabu"
+                    "name": "Skip Feeding Jabu-Jabu",
+                    "tooltip": "Allow Link to enter Jabu-Jabu without feeding him a fish."
                 },
                 "SkipCutscene": {
                     "Intro": {
@@ -309,7 +454,13 @@
                         "name": "Skip One Point Cutscenes (Chests, Door Unlocks, etc.)"
                     },
                     "GlitchAiding": {
-                        "name": "Exclude Glitch-Aiding Cutscenes"
+                        "name": "Exclude Glitch-Aiding Cutscenes",
+                        "tooltip": [
+                            "Don't skip cutscenes that are associated with useful glitches. Currently, it is ",
+                            "only the Fire Temple Darunia CS, Forest Temple Poe Sisters CS, Dodongo Boss ",
+                            "Door Switch CS, Water Temple Dragon Switch CS, the Box Skip One Point in Jabu, ",
+                            "Early Hammer Switch CS in MQ Spirit, and Cow Switch Chest CS in MQ Jabu."
+                        ]
                     }
                 },
                 "SkipOwlInteractions": {
@@ -322,53 +473,68 @@
                     "name": "Disable Title Card"
                 },
                 "SkipForcedDialog": {
-                    "name": "Skip Forced Dialog"
+                    "name": "Skip Forced Dialog",
+                    "tooltip": "Prevent forced conversations with Navi and/or other NPCs."
                 },
                 "SkipChildStealth": {
-                    "name": "Skip Child Stealth##Enhancement"
+                    "name": "Skip Child Stealth##Enhancement",
+                    "tooltip": "The crawlspace into Hyrule Castle goes straight to Zelda, skipping the guards."
                 },
                 "SkipTowerEscape": {
-                    "name": "Skip Tower Escape"
+                    "name": "Skip Tower Escape",
+                    "tooltip": "Skip the tower escape sequence between Ganondorf and Ganon."
                 }
             },
             "WarpSongSkipAnimation": {
-                "name": "Skip Warp Cutscenes"
+                "name": "Skip Warp Cutscenes",
+                "tooltip": "Warp songs skip the departure and arrival cutscenes, fading immediately to the destination."
             },
             "FastBottles": {
-                "name": "Skip Bottle Pickup Messages"
+                "name": "Skip Bottle Pickup Messages",
+                "tooltip": "Skip Pickup Messages for Bottle Swipes."
             },
             "FastDrops": {
-                "name": "Skip Consumable Item Pickup Messages"
+                "name": "Skip Consumable Item Pickup Messages",
+                "tooltip": "Skip Pickup Messages for new Consumable Items."
             },
             "SkipText": {
-                "name": "Skip Text"
+                "name": "Skip Text",
+                "tooltip": "Holding down B skips text."
             },
             "TextSpeed": {
                 "name": "Text Speed"
             },
             "SlowTextSpeed": {
-                "name": "Slow Text Speed: %dx"
+                "name": "Slow Text Speed: %dx",
+                "tooltip": "Changes the speed of sections of text that normally are paced slower than the text surrounding it."
             },
             "FasterHeavyBlockLift": {
-                "name": "Faster Heavy Block Lift"
+                "name": "Faster Heavy Block Lift",
+                "tooltip": "Speeds up lifting Silver Rocks and Obelisks."
             },
             "FasterShadowShip": {
-                "name": "Faster Shadow Ship"
+                "name": "Faster Shadow Ship",
+                "tooltip": "Speeds up ship in Shadow Temple."
             },
             "FastChests": {
-                "name": "Fast Chests"
+                "name": "Fast Chests",
+                "tooltip": "Makes Link always kick the chest to open it, instead of doing the longer chest opening animation for major items."
             },
             "ImprovedRoll": {
-                "name": "Improved Roll"
+                "name": "Improved Roll",
+                "tooltip": "Allows Link to chain a new roll by pressing A during a roll, maintaining maximum roll speed."
             },
             "ImprovedRollSteering": {
-                "name": "Improved Roll Steering"
+                "name": "Improved Roll Steering",
+                "tooltip": "Allows slight directional steering with the control stick while rolling. Steering is automatically disabled while Z is held, preserving Z-target roll glitch setups."
             },
             "SkipSwimDeepEndAnim": {
-                "name": "Skip Water Take Breath Animation"
+                "name": "Skip Water Take Breath Animation",
+                "tooltip": "Skips Link's taking breath animation after coming up from water. This setting does not interfere with getting items from underwater."
             },
             "FasterBottleEmpty": {
-                "name": "Empty Bottles Faster"
+                "name": "Empty Bottles Faster",
+                "tooltip": "Speeds up emptying animation when dumping out the contents of a bottle."
             },
             "ClimbSpeed": {
                 "name": "Vine/Ladder Climb Speed +%d"
@@ -380,554 +546,794 @@
                 "name": "Crawl Speed %dx"
             },
             "GlitchAidingCrawlspaces": {
-                "name": "Exclude Glitch-Aiding Crawlspaces"
+                "name": "Exclude Glitch-Aiding Crawlspaces",
+                "tooltip": [
+                    "Don't increase crawl speed when exiting glitch-useful crawlspaces.\n",
+                    "Currently it is only the BOTW crawlspace to a locked door."
+                ]
             },
             "MweepSpeed": {
-                "name": "King Zora Speed: %.2fx"
+                "name": "King Zora Speed: %.2fx",
+                "tooltip": "Increase the speed of King Zora's move animation (\"mweep\")"
             },
             "FasterPauseMenu": {
-                "name": "Faster Pause Menu"
+                "name": "Faster Pause Menu",
+                "tooltip": "Speeds up animation of the pause menu, similar to Majora's Mask"
             },
             "InstantScarecrow": {
-                "name": "Skip Playing Scarecrow's Song"
+                "name": "Skip Playing Scarecrow's Song",
+                "tooltip": [
+                    "Pierre appears when an Ocarina is pulled out. Requires learning the Scarecrow's Song first.\n",
+                    "Without the randomizer option \"Start with Scarecrow's Song\" enabled for a seed, this still ",
+                    "requires you to teach the scarecrow the song as both ages before summoning."
+                ]
             },
             "FasterRupeeAccumulator": {
-                "name": "Faster Rupee Accumulator"
+                "name": "Faster Rupee Accumulator",
+                "tooltip": "Causes your Wallet to fill and empty faster when you gain or lose money."
             },
             "SkulltulaFreeze": {
-                "name": "No Skulltula Freeze"
+                "name": "No Skulltula Freeze",
+                "tooltip": "Stops the game from freezing the player when picking up Gold Skulltula Tokens. Does not apply in randomizer savefiles."
             },
             "OneHitGoldSkulltulas": {
-                "name": "One-Hit Gold Skulltulas"
+                "name": "One-Hit Gold Skulltulas",
+                "tooltip": "Gold Skulltulas die in a single hit from any attack."
             },
             "SkipSaveConfirmation": {
-                "name": "Skip Save Confirmation"
+                "name": "Skip Save Confirmation",
+                "tooltip": "Skip the \"Game Saved\" confirmation screen."
             },
             "LinkDefaultName": {
-                "name": "Link as Default File Name"
+                "name": "Link as Default File Name",
+                "tooltip": "Allows you to have \"Link\" as a premade file name."
             },
             "FasterBeanSkull": {
-                "name": "Spawn Bean Skulltula Faster"
+                "name": "Spawn Bean Skulltula Faster",
+                "tooltip": "Makes Gold Skulltulas come out of bean patches faster after bugs dig into the center."
             },
             "ForgeTime": {
-                "name": "Biggoron Forge Time: %d days"
+                "name": "Biggoron Forge Time: %d days",
+                "tooltip": "Allows you to change the number of days it takes for Biggoron to forge the Biggoron's Sword."
             },
             "DisableBombBillboarding": {
-                "name": "Disable Bomb Billboarding"
+                "name": "Disable Bomb Billboarding",
+                "tooltip": "Disables bombs always rotating to face the camera. To be used in conjunction with mods that want to replace bombs with 3D objects."
             },
             "DisableGrottoRotation": {
-                "name": "Disable Grotto Fixed Rotation"
+                "name": "Disable Grotto Fixed Rotation",
+                "tooltip": "Disables Grottos rotating with the Camera. To be used in conjunction with mods that want to replace grottos with 3D objects."
             },
             "DisableLinkSwordTrail": {
-                "name": "Disable Link's Sword Trail"
+                "name": "Disable Link's Sword Trail",
+                "tooltip": "Disables the sword trail effect when swinging Link's sword. Useful when using mods that replace Link's sword model."
             },
             "3DSceneRender": {
-                "name": "Disable 2D Pre-Rendered Scenes"
+                "name": "Disable 2D Pre-Rendered Scenes",
+                "tooltip": [
+                    "Disables 2D pre-rendered backgrounds. Enable this when using a mod that implements 3D backdrops for these areas.\n",
+                    "Requires Scene Change to alter."
+                ]
             },
             "DisableFixedCamera": {
-                "name": "Disable Fixed Camera"
+                "name": "Disable Fixed Camera",
+                "tooltip": [
+                    "Disables the fixed camera in maps that use 2D pre-rendered backgrounds. Enable this when using a mod that implements 3D backdrops for these areas.\n",
+                    "Requires Scene Change to alter."
+                ]
             },
             "TextSpacing": {
-                "name": "Ingame Text Spacing: %d"
+                "name": "Ingame Text Spacing: %d",
+                "tooltip": "Space between text characters (useful for HD font textures)."
             },
             "DisableLOD": {
-                "name": "Disable LOD"
+                "name": "Disable LOD",
+                "tooltip": "Turns off the Level of Detail setting, making models use their Higher-Poly variants at any distance."
             },
             "EnemyHealthBar": {
-                "name": "Enemy Health Bars"
+                "name": "Enemy Health Bars",
+                "tooltip": "Renders a health bar for Enemies when Z-Targeted."
             },
             "NewDrops": {
-                "name": "Enable 3D Dropped Items/Projectiles"
+                "name": "Enable 3D Dropped Items/Projectiles",
+                "tooltip": "Replaces most 2D items and projectiles on the overworld with their equivalent 3D models."
             },
             "PauseMenuAnimatedLink": {
-                "name": "Animated Link in Pause Menu"
+                "name": "Animated Link in Pause Menu",
+                "tooltip": "Turns the Static Image of Link in the Pause Menu's Equipment Subscreen into a model cycling through his idle animations."
             },
             "EquipmentAlwaysVisible": {
-                "name": "Show Age-Dependent Equipment"
+                "name": "Show Age-Dependent Equipment",
+                "tooltip": "Makes all equipment visible, regardless of age."
             },
             "ScaleAdultEquipmentAsChild": {
-                "name": "Scale Adult Equipment as Child"
+                "name": "Scale Adult Equipment as Child",
+                "tooltip": "Scales all of the Adult Equipment, as well as moving some a bit, to fit on Child Link better. May not work properly with some mods."
             },
             "FirstPersonGauntlets": {
-                "name": "Show Gauntlets in First-Person"
+                "name": "Show Gauntlets in First-Person",
+                "tooltip": "Renders Gauntlets when using the Bow and Hookshot like in OoT3D."
             },
             "ShowDoorLocksOnBothSides": {
                 "name": "Show Chains on Both Sides of Locked Doors"
             },
             "ToTMedallionsColors": {
-                "name": "Color Temple of Time's Medallions"
+                "name": "Color Temple of Time's Medallions",
+                "tooltip": "When Medallions are collected, the Medallion imprints around the Master Sword Pedestal in the Temple of Time will become colored-in."
             },
             "MinimalUI": {
-                "name": "Minimal UI"
+                "name": "Minimal UI",
+                "tooltip": [
+                    "Hides most of the UI when not needed.\n",
+                    "NOTE: Doesn't activate until scene transition."
+                ]
             },
             "DisableTunicWarningText": {
-                "name": "Disable Hot/Underwater Warning Text"
+                "name": "Disable Hot/Underwater Warning Text",
+                "tooltip": "Disables warning text when you don't have the Goron/Zora Tunic on in Hot/Underwater conditions."
             },
             "RememberMapToggleState": {
-                "name": "Remember Minimap State Between Areas"
+                "name": "Remember Minimap State Between Areas",
+                "tooltip": "Preserve the minimap visibility state when going between areas rather than default it to \"on\" when going through loading zones."
             },
             "VisualAgony": {
-                "name": "Visual Stone of Agony"
+                "name": "Visual Stone of Agony",
+                "tooltip": "Displays an icon and plays a sound when Stone of Agony should be activated, for those without rumble."
             },
             "NoHUDHeartAnimation": {
-                "name": "Disable HUD Heart Animations"
+                "name": "Disable HUD Heart Animations",
+                "tooltip": "Disables the Beating Animation of the Hearts on the HUD."
             },
             "DrawLineupTick": {
-                "name": "Glitch Line-up Tick"
+                "name": "Glitch Line-up Tick",
+                "tooltip": "Displays a tick in the top center of the screen to help with glitch line-ups in SoH, since traditional UI based line-ups do not work outside of 4:3"
             },
             "DisableBlackBars": {
-                "name": "Disable Black Bar Letterboxes"
+                "name": "Disable Black Bar Letterboxes",
+                "tooltip": "Disables Black Bar Letterboxes during cutscenes and Z-Targeting. NOTE: There may be minor visual glitches that were covered up by the black bars. Please disable this setting before reporting a bug."
             },
             "DynamicWalletIcon": {
-                "name": "Dynamic Wallet Icon"
+                "name": "Dynamic Wallet Icon",
+                "tooltip": "Changes the Rupee in the Wallet icon to match the wallet size you currently have."
             },
             "AlwaysShowDungeonMinimapIcon": {
-                "name": "Always Show Dungeon Entrances"
+                "name": "Always Show Dungeon Entrances",
+                "tooltip": "Always shows dungeon entrance icons on the Minimap."
             },
             "BetterAmmoRendering": {
-                "name": "Better Ammo Rendering in Pause Menu"
+                "name": "Better Ammo Rendering in Pause Menu",
+                "tooltip": "Ammo counts in the pause menu will work correctly regardless of the position of items in the Inventory."
             },
             "FileSelect": {
                 "MoreInfo": {
-                    "name": "More Info"
+                    "name": "More Info",
+                    "tooltip": "Shows what items you have collected in the File Select screen, like in N64 Randomizer."
                 },
                 "TimeFlow": {
-                    "name": "Enable Passage of Time"
+                    "name": "Enable Passage of Time",
+                    "tooltip": "The skybox in the background of the File Select screen will go through the day and night cycle over time."
                 },
                 "HideNormalQuest": {
-                    "name": "Hide Original"
+                    "name": "Hide Original",
+                    "tooltip": "Hides the original game when selecting a quest type on the File Select screen."
                 },
                 "HideMasterQuest": {
-                    "name": "Hide Master Quest"
+                    "name": "Hide Master Quest",
+                    "tooltip": "Hides the Master Quest option when selecting a quest type on the File Select screen."
                 },
                 "HideRandomizerQuest": {
-                    "name": "Hide Randomizer"
+                    "name": "Hide Randomizer",
+                    "tooltip": "Hides the Randomizer option when selecting a quest type on the File Select screen."
                 },
                 "HideBossRushQuest": {
-                    "name": "Hide Boss Rush"
+                    "name": "Hide Boss Rush",
+                    "tooltip": "Hides the Boss Rush option when selecting a quest type on the File Select screen."
                 },
                 "HideSpeedrunQuest": {
-                    "name": "Hide Speedrun"
+                    "name": "Hide Speedrun",
+                    "tooltip": "Hides the Speedrun option when selecting a quest type on the File Select screen."
                 },
                 "HideSpeedrunMasterQuest": {
-                    "name": "Hide Speedrun Master Quest"
+                    "name": "Hide Speedrun Master Quest",
+                    "tooltip": "Hides the Speedrun Master Quest option when selecting a quest type on the File Select screen."
                 }
             },
             "RemoveSpinAttackDarkness": {
-                "name": "Remove Spin Attack Darkness"
+                "name": "Remove Spin Attack Darkness",
+                "tooltip": "Remove the Darkness that appears when charging a Spin Attack."
             },
             "DisableLinkSpinWithGoronPot": {
-                "name": "Disable Link Spinning With Goron Pot"
+                "name": "Disable Link Spinning With Goron Pot",
+                "tooltip": "Link will not spin when the Goron Pot starts to spin."
             },
             "DisableDrawDistance": {
-                "name": "Increase Actor Draw Distance: %dx"
+                "name": "Increase Actor Draw Distance: %dx",
+                "tooltip": "Increases the range in which Actors/Objects are drawn."
             },
             "DisableKokiriDrawDistance": {
-                "name": "Disable Kokiri Fade"
+                "name": "Disable Kokiri Fade",
+                "tooltip": "The Kokiri are mystical beings that fade into view when approached. Enabling this will remove their draw distance."
             },
             "WidescreenActorCulling": {
-                "name": "Widescreen Actor Culling"
+                "name": "Widescreen Actor Culling",
+                "tooltip": "Adjusts the Horizontal Culling Plane to account for Widescreen Resolutions."
             },
             "ExtendedCullingExcludeGlitchActors": {
-                "name": "Cull Glitch Useful Actors"
+                "name": "Cull Glitch Useful Actors",
+                "tooltip": [
+                    "Exclude Actors that are useful for Glitches from the extended culling ranges. ",
+                    "Some actors may still draw in the extended ranges, but will not \"update\" so that certain glitches that leverage the original culling requirements will still work.\n",
+                    "\n",
+                    "The following actors are excluded:\n",
+                    " - White Clothed Gerudos\n",
+                    " - King Zora\n",
+                    " - Gossip Stones\n",
+                    " - Boulders\n",
+                    " - Blue Warps\n",
+                    " - Darunia\n",
+                    " - Gold Skulltulas"
+                ]
             },
             "DpadEquips": {
-                "name": "Equip Items on Dpad"
+                "name": "Equip Items on Dpad",
+                "tooltip": "Equip items and equipment on the D-pad. If used with \"D-pad on Pause Screen\", you must hold C-Up to equip instead of navigate."
             },
             "ItemUnequip": {
-                "name": "Allow unequipping Items"
+                "name": "Allow unequipping Items",
+                "tooltip": "Allows unequipping items from C-Buttons/D-pad by hovering over an equipped item and pressing the button it's equipped to."
             },
             "AssignableTunicsAndBoots": {
-                "name": "Assignable Shields, Tunics and Boots"
+                "name": "Assignable Shields, Tunics and Boots",
+                "tooltip": "Allows equipping Shields, Tunics and Boots to C-Buttons/D-pad."
             },
             "EquipmentCanBeRemoved": {
-                "name": "Equipment Toggle"
+                "name": "Equipment Toggle",
+                "tooltip": "Allows equipment to be removed by toggling it on/off in the equipment subscreen."
             },
             "ToggleStrength": {
-                "name": "Allow Strength Equipment to be Toggled"
+                "name": "Allow Strength Equipment to be Toggled",
+                "tooltip": "Allows Strength to be toggled on and off by pressing A on the Strength Upgrade in the Equipment Subscreen of the Pause Menu. This allows performing some glitches that require the player to not have Strength."
             },
             "UnsheatheWithoutSlashing": {
-                "name": "Unsheathe Sword Without Slashing"
+                "name": "Unsheathe Sword Without Slashing",
+                "tooltip": "Allows Link to unsheathe the sword without slashing automatically."
             },
             "SwordToggle": {
-                "name": "Sword Toggle Options"
+                "name": "Sword Toggle Options",
+                "tooltip": [
+                    "Introduces Options for unequipping Link's sword\n",
+                    "\n",
+                    "None: Only Biggoron's Sword/Giant's Knife can be toggled. Doing so will equip the Master Sword.\n",
+                    "\n",
+                    "Child Toggle: This will allow for completely unequipping any sword as Child link.\n",
+                    "\n",
+                    "Both Ages: Any sword can be unequipped as either age. This may lead to swordless glitches as adult."
+                ]
             },
             "AskToEquip": {
-                "name": "Ask to Equip New Items"
+                "name": "Ask to Equip New Items",
+                "tooltip": "Adds a prompt to equip newly-obtained Swords, Shields, and Tunics."
             },
             "DpadNoDropOcarinaInput": {
-                "name": "Prevent Dropped Ocarina Inputs"
+                "name": "Prevent Dropped Ocarina Inputs",
+                "tooltip": "Prevent dropping inputs when playing the Ocarina too quickly."
             },
             "FastOcarinaPlayback": {
-                "name": "Fast Ocarina Playback"
+                "name": "Fast Ocarina Playback",
+                "tooltip": "Skip the part where the Ocarina Playback is called when you play a song."
             },
             "TimeTravel": {
-                "name": "Time Travel with Song of Time"
+                "name": "Time Travel with Song of Time",
+                "tooltip": [
+                    "Allows Link to freely change age by playing the Song of Time.\n",
+                    "Time Blocks can still be used properly.\n",
+                    "\n",
+                    "Requirements:\n",
+                    " - Obtained the Song of Time\n",
+                    " - Obtained the Ocarina of Time (depends on selection)\n",
+                    " - Obtained the Master Sword (depends on selection)\n",
+                    " - Not within range of a Time Block\n",
+                    " - Not within range of Ocarina Playing spots"
+                ]
             },
             "PersistentMasks": {
-                "name": "Persistent Masks"
+                "name": "Persistent Masks",
+                "tooltip": [
+                    "Stops masks from automatically unequipping in certain situations:\n",
+                    "- When entering a new scene\n",
+                    "- When not in any C-Button or the D-pad\n",
+                    "- When saving and quitting\n",
+                    "- When dying\n",
+                    "- When traveling through time (if \"Masks Equippable as Adult\" is activated)"
+                ]
             },
             "HideBunnyHood": {
-                "name": "Invisible Bunny Hood"
+                "name": "Invisible Bunny Hood",
+                "tooltip": "Turns Bunny Hood Invisible while still maintaining its effects."
             },
             "MaskSelect": {
-                "name": "Mask Select in Inventory"
+                "name": "Mask Select in Inventory",
+                "tooltip": "After completing the mask trading sub-quest, press A and any direction on the mask slot to change masks."
             },
             "RemoteBombchu": {
-                "name": "Remote Bombchu"
+                "name": "Remote Bombchu",
+                "tooltip": "Allows you to control a Bombchu after dropping it.\nControl Stick: Steer\nB: Detonate\nA: Quit Control"
             },
             "NutsExplodeBombs": {
-                "name": "Deku Nuts Explode Bombs"
+                "name": "Deku Nuts Explode Bombs",
+                "tooltip": "Make Deku Nuts explode Bombs, similar to how they interact with Bombchus. This does not affect Bomb Flowers."
             },
             "RemoveExplosiveLimit": {
-                "name": "Remove Explosive Limit"
+                "name": "Remove Explosive Limit",
+                "tooltip": "Removes the cap of 3 active explosives being deployed at once."
             },
             "StaticExplosionRadius": {
-                "name": "Static Explosion Radius"
+                "name": "Static Explosion Radius",
+                "tooltip": "Explosions are now a static size, like in Majora's Mask and OoT3D. Makes Bombchu hovering much easier."
             },
             "DisableFirstPersonChus": {
-                "name": "Prevent Bombchus Forcing First-Person"
+                "name": "Prevent Bombchus Forcing First-Person",
+                "tooltip": "Prevent Bombchus from forcing the camera into first-person mode when released."
             },
             "BetterBombchuShopping": {
-                "name": "Better Bombchu Shopping"
+                "name": "Better Bombchu Shopping",
+                "tooltip": "Bombchus do not sell out when bought, and a 10 pack of Bombchus costs 99 rupees instead of 100."
             },
             "SeparateArrows": {
-                "name": "Equip Multiple Arrows at Once"
+                "name": "Equip Multiple Arrows at Once",
+                "tooltip": "Allow the Bow and Magic Arrows to be equipped at the same time on different slots. NOTE: This will disable the behavior of the 'Equip Dupe' glitch."
             },
             "SkipArrowAnimation": {
                 "name": "Skip Magic Arrow Equip Animation"
             },
             "BlueFireArrows": {
-                "name": "Blue Fire Arrows##Enhancement"
+                "name": "Blue Fire Arrows##Enhancement",
+                "tooltip": "Allows Ice Arrows to melt Red Ice. May require a room reload if toggled during gameplay."
             },
             "SunlightArrows": {
-                "name": "Sunlight Arrows##Enhancement"
+                "name": "Sunlight Arrows##Enhancement",
+                "tooltip": "Allows Light Arrows to activate Sun Switches. May require a room reload if toggled during gameplay."
             },
             "BowSlingshotAmmoFix": {
-                "name": "Bow as Child/Slingshot as Adult"
+                "name": "Bow as Child/Slingshot as Adult",
+                "tooltip": "Allows Child Link to use a Bow with Arrows.\nAllows Adult Link to use a Slingshot with Seeds.\n\nRequires glitches or the 'Timeless Equipment' cheat to equip."
             },
             "BowReticle": {
-                "name": "Aiming Reticle for the Bow/Slingshot"
+                "name": "Aiming Reticle for the Bow/Slingshot",
+                "tooltip": "Aiming with a Bow or Slingshot will display a reticle as with the Hookshot when the projectile is ready to fire."
             },
             "BowArrowCycle": {
-                "name": "Arrow Cycle"
+                "name": "Arrow Cycle",
+                "tooltip": "Allows cycling between different arrow types (Normal, Fire, Ice, Light) while aiming the bow. Press the R button to cycle to the next available arrow type. Only works when aiming and only cycles to arrow types you own with sufficient magic."
             },
             "HookshotableReticle": {
-                "name": "Targetable Hookshot Reticle"
+                "name": "Targetable Hookshot Reticle",
+                "tooltip": "Makes the Hookshot Reticle use a different color when aiming at hookshotable collision."
             },
             "FastBoomerang": {
-                "name": "Instant Boomerang Recall"
+                "name": "Instant Boomerang Recall",
+                "tooltip": "Instantly return the Boomerang to Link by pressing its item button while it's in the air."
             },
             "BoomerangFirstPerson": {
-                "name": "Aim Boomerang in First-Person Mode"
+                "name": "Aim Boomerang in First-Person Mode",
+                "tooltip": "Change aiming for the Boomerang from Third-Person to First-Person to see past Link's head."
             },
             "BoomerangReticle": {
-                "name": "Aiming Reticle for Boomerang"
+                "name": "Aiming Reticle for Boomerang",
+                "tooltip": "Aiming with the Boomerang will display a reticle as with the Hookshot."
             },
             "BetterFarore": {
-                "name": "Better Farore's Wind"
+                "name": "Better Farore's Wind",
+                "tooltip": "Helps FW persist between ages, gives Child and Adult separate FW points, and can be used in more places."
             },
             "FastFarores": {
-                "name": "Faster Farore's Wind"
+                "name": "Faster Farore's Wind",
+                "tooltip": "Greatly decreases cast time of Farore's Wind magic spell."
             },
             "RebottleBlueFire": {
-                "name": "Rebottle Blue Fire"
+                "name": "Rebottle Blue Fire",
+                "tooltip": "Blue Fire dropped from a bottle can be bottled."
             },
             "GravediggingTourFix": {
-                "name": "Fix the Gravedigging Tour Glitch"
+                "name": "Fix the Gravedigging Tour Glitch",
+                "tooltip": "Fixes a bug where the Gravedigging Tour Heart Piece disappears if the area reloads."
             },
             "FixDampeGoingBackwards": {
-                "name": "Fix Dampé Going Backwards"
+                "name": "Fix Dampé Going Backwards",
+                "tooltip": "Fixes Dampé going backwards in certain circumstances when the player is going backwards."
             },
             "FixKokiriForestQuestState": {
-                "name": "Fix Kokiri Forest Quest State"
+                "name": "Fix Kokiri Forest Quest State",
+                "tooltip": "Fixes Kokiri animation state to match their text state when getting Zelda's Letter before Kokiri Emerald."
             },
             "FixFloorSwitches": {
-                "name": "Fix Raised Floor Switches"
+                "name": "Fix Raised Floor Switches",
+                "tooltip": "Fixes the two raised floor switches, the one in the Forest Temple basement and the one at the top of the Fire Temple. This will lower them, making activating them easier."
             },
             "FixZoraHintDialogue": {
-                "name": "Fix Zora Hint Dialogue"
+                "name": "Fix Zora Hint Dialogue",
+                "tooltip": "Fixes one Zora's dialogue giving a hint about bringing Ruto's Letter to King Zora to properly occur before moving King Zora rather than after."
             },
             "FixVineFall": {
-                "name": "Fix Falling from Vine Edges"
+                "name": "Fix Falling from Vine Edges",
+                "tooltip": "Prevents immediately falling off climbable surfaces if climbing on the edges."
             },
             "BushDropFix": {
-                "name": "Fix Bush Item Drops"
+                "name": "Fix Bush Item Drops",
+                "tooltip": "Fixes the bushes to drop items correctly rather than spawning undefined items."
             },
             "FixFlexDrops": {
-                "name": "Fix Flex Drops"
+                "name": "Fix Flex Drops",
+                "tooltip": "The flex drop gives whichever ammo you are lowest on, but doesn't check that you own the item to hold it, so the drop is lost. This makes it skip ammo you can't carry."
             },
             "EnemySpawnsOverWaterboxes": {
-                "name": "Fix Enemies not Spawning Near Water"
+                "name": "Fix Enemies not Spawning Near Water",
+                "tooltip": "Causes respawning enemies, like Stalchildren, to appear on land near bodies of water. Fixes an incorrect calculation that acted like water underneath ground was above it."
             },
             "FixSawSoftlock": {
-                "name": "Fix Poacher's Saw Softlock"
+                "name": "Fix Poacher's Saw Softlock",
+                "tooltip": "Prevents the Poacher's Saw softlock from mashing through the text, or with Skip Text enabled."
             },
             "AnubisFix": {
-                "name": "Fix Anubis Fireballs"
+                "name": "Fix Anubis Fireballs",
+                "tooltip": "Make Anubis Fireballs do Fire damage when reflected back at them with the Mirror Shield."
             },
             "GCDoorsAfterFireFix": {
-                "name": "Fix Goron City Doors After Fire Temple"
+                "name": "Fix Goron City Doors After Fire Temple",
+                "tooltip": "Forces Goron City doors open if you somehow complete Fire Temple without talking to Goron Link and receiving the Goron Tunic."
             },
             "MQWaterLockFix": {
-                "name": "Fix MQ Water 1F Lock"
+                "name": "Fix MQ Water 1F Lock",
+                "tooltip": "The second small key lock in MQ Water Temple is removed before the player can reach it by a shared flag with some Stalfos on the way to Dark Link.\nEnabling this will cause that lock to use a different flag, working as intended."
             },
             "DekuNutUpgradeFix": {
-                "name": "Fix Deku Nut Upgrade"
+                "name": "Fix Deku Nut Upgrade",
+                "tooltip": "Prevents the Forest Stage Deku Nut upgrade from becoming unobtainable after receiving the Poacher's Saw."
             },
             "CrouchStabHammerFix": {
-                "name": "Fix Megaton Hammer Crouch Stab"
+                "name": "Fix Megaton Hammer Crouch Stab",
+                "tooltip": "Make the Megaton Hammer's crouch stab able to destroy rocks without first swinging it normally."
             },
             "CrouchStabFix": {
-                "name": "Remove Power Crouch Stab"
+                "name": "Remove Power Crouch Stab",
+                "tooltip": "Make crouch stabbing always do the same damage as a regular slash."
             },
             "FixBrokenGiantsKnife": {
-                "name": "Fix Broken Giant's Knife Bug"
+                "name": "Fix Broken Giant's Knife Bug",
+                "tooltip": "Fixes the Broken Giant's Knife flag not being reset when Medigoron fixes it."
             },
             "FixCameraDrift": {
-                "name": "Fix Camera Drift"
+                "name": "Fix Camera Drift",
+                "tooltip": "Fixes camera slightly drifting to the left when standing still due to a math error. May impact certain glitches."
             },
             "FixCameraSwing": {
-                "name": "Fix Camera Swing"
+                "name": "Fix Camera Swing",
+                "tooltip": "Fixes camera getting stuck on collision when standing still. Also fixes slight shift back in camera when Link stops moving. May impact certain glitches."
             },
             "FixHangingLedgeSwingRate": {
-                "name": "Fix Hanging Ledge Swing Rate"
+                "name": "Fix Hanging Ledge Swing Rate",
+                "tooltip": "Fixes camera swing rate when the player falls off a ledge and the camera swings around. May impact certain glitches."
             },
             "FixMenuLR": {
-                "name": "Fix L&R Pause Menu"
+                "name": "Fix L&R Pause Menu",
+                "tooltip": "Makes the L and R buttons in the pause menu the same color."
             },
             "FixDungeonMinimapIcon": {
-                "name": "Fix Dungeon Entrances"
+                "name": "Fix Dungeon Entrances",
+                "tooltip": "Removes the Dungeon Entrance icon on the top-left corner of the screen when no dungeon is present on the current map."
             },
             "TwoHandedIdle": {
-                "name": "Fix Two-Handed Idle Animations"
+                "name": "Fix Two-Handed Idle Animations",
+                "tooltip": "Re-Enables the two-handed idle animation, a seemingly finished animation that was disabled on accident in the original game."
             },
             "NaviTextFix": {
-                "name": "Fix Navi Text HUD Position"
+                "name": "Fix Navi Text HUD Position",
+                "tooltip": "Correctly centers the Navi text prompt on the HUD's C-Up button."
             },
             "GerudoWarriorClothingFix": {
-                "name": "Fix Gerudo Warrior's Clothing Colors"
+                "name": "Fix Gerudo Warrior's Clothing Colors",
+                "tooltip": "Prevent the Gerudo Warrior's clothes changing color when changing Link's tunic or using bombs in front of her."
             },
             "FixTexturesOOB": {
-                "name": "Fix Out of Bounds Textures"
+                "name": "Fix Out of Bounds Textures",
+                "tooltip": "Fixes authentic out of bounds texture reads, instead loading textures with the correct size."
             },
             "FixEyesOpenWhileSleeping": {
-                "name": "Fix Link's Eyes Open while Sleeping"
+                "name": "Fix Link's Eyes Open while Sleeping",
+                "tooltip": "Fixes Link's eyes being open in the opening cutscene when he is supposed to be sleeping."
             },
             "FixHammerHand": {
-                "name": "Fix Hand Holding Hammer"
+                "name": "Fix Hand Holding Hammer",
+                "tooltip": "Fixes Adult Link having a backwards left hand when holding the Megaton Hammer."
             },
             "SceneSpecificDirtPathFix": {
-                "name": "Fix Vanishing Paths"
+                "name": "Fix Vanishing Paths",
+                "tooltip": "Disabled: Paths vanish more the higher the resolution (Z-Fighting is based on resolution).\nConsistent: Certain paths vanish the same way in all resolutions.\nNo Vanish: Paths do not vanish, Link seems to sink in to some paths.\nThis might affect other decal effects."
             },
             "SilverRupeeJingleExtend": {
-                "name": "Fix Missing Jingle after 5 Silver Rupees"
+                "name": "Fix Missing Jingle after 5 Silver Rupees",
+                "tooltip": "Adds 5 higher pitches for the Silver Rupee Jingle for the rooms with more than 5 Silver Rupees. Only relevant for playthroughs involving Master Quest Dungeons."
             },
             "FixDaruniaDanceSpeed": {
-                "name": "Fix Darunia Dancing too Fast"
+                "name": "Fix Darunia Dancing too Fast",
+                "tooltip": "Fixes Darunia's dancing speed so he dances to the beat of Saria's Song, like in the Original Game."
             },
             "CreditsFix": {
-                "name": "Fix Credits Timing (PAL)"
+                "name": "Fix Credits Timing (PAL)",
+                "tooltip": "Extend certain credits scenes so the music lines up properly with the visuals. (PAL only)"
             },
             "RedGanonBlood": {
-                "name": "Red Ganon Blood"
+                "name": "Red Ganon Blood",
+                "tooltip": "Restore the original red blood from NTSC 1.0/1.1. Disable for Green blood."
             },
             "GSCutscene": {
-                "name": "Restore Old Gold Skulltula Cutscene"
+                "name": "Restore Old Gold Skulltula Cutscene",
+                "tooltip": "Restore pre-release behavior where defeating a Gold Skulltula will play a cutscene showing it die."
             },
             "PulsateBossIcon": {
-                "name": "Pulsate Boss Icon"
+                "name": "Pulsate Boss Icon",
+                "tooltip": "Restores an unfinished feature to pulsate the boss room icon when you are in the boss room."
             },
             "SariaGestureFriendsForever": {
-                "name": "Saria's Friends Forever Gesture"
+                "name": "Saria's Friends Forever Gesture",
+                "tooltip": "Restores an unused animation of Saria when she says, \"Saria and Link will be friends forever.\""
             },
             "HoverFishing": {
-                "name": "Fish while Hovering"
+                "name": "Fish while Hovering",
+                "tooltip": "Restore a bug from NTSC 1.0 that allows casting the Fishing Rod while using the Hover Boots."
             },
             "N64WeirdFrames": {
-                "name": "N64 Weird Frames"
+                "name": "N64 Weird Frames",
+                "tooltip": "Restores N64 Weird Frames allowing weirdshots and weirdslides to behave the same as N64."
             },
             "BombchusOOB": {
-                "name": "Bombchus Out of Bounds"
+                "name": "Bombchus Out of Bounds",
+                "tooltip": "Allows Bombchus to explode out of bounds. Similar to GameCube and Wii VC."
             },
             "QuickPutaway": {
-                "name": "Quick Putaway"
+                "name": "Quick Putaway",
+                "tooltip": "Restore a bug from NTSC 1.0 that allows putting away an item without an animation and performing Putaway Ocarina Items."
             },
             "QuickBongoKill": {
-                "name": "Quick Bongo Kill"
+                "name": "Quick Bongo Kill",
+                "tooltip": "Restore a bug from NTSC 1.0 that allows bypassing Bongo Bongo's intro cutscene to quickly kill him."
             },
             "EarlyEyeballFrog": {
-                "name": "1.0 King Zora"
+                "name": "1.0 King Zora",
+                "tooltip": "Restores King Zora to his NTSC 1.0/1.1 functionality.\nThis allows for multiple glitches including \"Early Eyeball Frog\" (which allows you to obtain the eyeball frog from King Zora instead of the Zora Tunic by Holding Shield) and Text Transfer Glitch.\nHowever this reintroduces harmful glitches with King Zora as well that cause him to temporaraly become non-functional."
             },
             "ChildHookshotSoftlock": {
-                "name": "Child Hookshot Softlock"
+                "name": "Child Hookshot Softlock",
+                "tooltip": "Using the Hookshot as child softlocks."
             },
             "GetItemManipulation": {
-                "name": "Get Item Manipulation"
+                "name": "Get Item Manipulation",
+                "tooltip": "Restores Get Item Manipulation.\nNTSC and PAL have separate tables."
             },
             "NGCKaleidoSwitcher": {
-                "name": "Fix L&Z Page Switch in Pause Menu"
+                "name": "Fix L&Z Page Switch in Pause Menu",
+                "tooltip": "Makes L and R switch pages like on the GameCube. Z opens the Debug Menu instead."
             },
             "WideShutterDoorRange": {
-                "name": "Wide Door Ranges"
+                "name": "Wide Door Ranges",
+                "tooltip": "Restores the wider range of certain shutter doors from NTSC 1.0.\nNotably affects Jabu-Jabu and boss doors."
             },
             "GraveHoles": {
-                "name": "Grave Hole Jumps"
+                "name": "Grave Hole Jumps",
+                "tooltip": "Restores NTSC 1.0 behavior where Link jumps over grave holes and grabs the ledges."
             },
             "PermanentHeartLoss": {
-                "name": "Permanent Heart Loss"
+                "name": "Permanent Heart Loss",
+                "tooltip": "When you lose 4 quarters of a heart you will permanently lose that Heart Container.\n\nDisabling this after the fact will restore your Heart Containers."
             },
             "DamageMult": {
-                "name": "Damage Multiplier"
+                "name": "Damage Multiplier",
+                "tooltip": "Modifies all sources of damage not affected by other sliders:\n2x: Can survive all common attacks from the start of the game.\n4x: Dies in 1 hit to any substantial attack from the start of the game.\n8x: Can only survive trivial damage from the start of the game.\n16x: Can survive all common attacks with max health without double defense.\n32x: Can survive all common attacks with max health and double defense.\n64x: Can survive trivial damage with max health without double defense.\n128x: Can survive trivial damage with max health and double defense.\n256x: Cannot survive damage."
             },
             "FallDamageMult": {
-                "name": "Fall Damage Multiplier"
+                "name": "Fall Damage Multiplier",
+                "tooltip": "Modifies all fall damage:\n2x: Can survive all fall damage from the start of the game.\n4x: Can only survive short fall damage from the start of the game.\n8x: Cannot survive any fall damage from the start of the game.\n16x: Can survive all fall damage with max health without double defense.\n32x: Can survive all fall damage with max health and double defense.\n64x: Can survive short fall damage with double defense.\n128x: Cannot survive fall damage."
             },
             "VoidDamageMult": {
-                "name": "Void Damage Multiplier"
+                "name": "Void Damage Multiplier",
+                "tooltip": "Modifies damage taken after falling into a void:\n2x: Can survive void damage from the start of the game.\n4x: Cannot survive void damage from the start of the game.\n8x: Can survive void damage twice with max health without double defense.\n16x: Can survive void damage with max health without double defense.\n32x: Can survive void damage with max health and double defense.\n64x: Cannot survive void damage."
             },
             "BonkDamageMult": {
-                "name": "Bonk Damage Multiplier"
+                "name": "Bonk Damage Multiplier",
+                "tooltip": "Modifies Damage taken after Bonking."
             },
             "FullHealthSpawn": {
-                "name": "Spawn with Full Health"
+                "name": "Spawn with Full Health",
+                "tooltip": "Respawn with Full Health instead of 3 hearts."
             },
             "NoHeartDrops": {
-                "name": "No Heart Drops"
+                "name": "No Heart Drops",
+                "tooltip": "Disables Heart Drops, but not Heart Placements, like from a Deku Scrub running off.\nThis simulates Hero Mode from other games in the series."
             },
             "NoRandomDrops": {
-                "name": "No Random Drops"
+                "name": "No Random Drops",
+                "tooltip": "Disables Random Drops, except from the Goron Pot, Dampe, and Bosses."
             },
             "EnableBombchuDrops": {
-                "name": "Enable Bombchu Drops"
+                "name": "Enable Bombchu Drops",
+                "tooltip": "Bombchus will sometimes drop in place of Bombs."
             },
             "TreesDropSticks": {
-                "name": "Trees Drop Sticks"
+                "name": "Trees Drop Sticks",
+                "tooltip": "Bonking into Trees will have a chance to drop up to 3 Sticks. Must have obtained sticks previously."
             },
             "DampeDropRate": {
-                "name": "Dampe Drop Rate"
+                "name": "Dampe Drop Rate",
+                "tooltip": "Adjusts rate Dampe drops flames during race."
             },
             "DeleteFileOnDeath": {
-                "name": "Delete File on Death"
+                "name": "Delete File on Death",
+                "!!!comment!!!": "The '\uF071's are 'ICON_FA_EXCLAMATION_TRIANGLE's",
+                "tooltip": [
+                    "Dying will delete your file.\n",
+                    "\n",
+                    "\uF071 WARNING \uF071\n",
+                    "THIS IS IRREVERSIBLE!\n",
+                    "USE AT YOUR OWN RISK!"
+                ]
             },
             "SwitchTimerMultiplier": {
-                "name": "Switch Timer Multiplier"
+                "name": "Switch Timer Multiplier",
+                "tooltip": "-5 will be half as much time, +5 will be 6x as much time. Affects timed switches, torches, GTG statue eyes, & doors in race with Dampe."
             },
             "HazardTimerMin": {
-                "name": "Minimum Heat/Water Timer: %d seconds"
+                "name": "Minimum Heat/Water Timer: %d seconds",
+                "tooltip": "Limits how low heat timer or underwater timer can start."
             },
             "GoronPot": {
-                "name": "Always Win Goron Pot"
+                "name": "Always Win Goron Pot",
+                "tooltip": "Always get the Heart Piece/Purple Rupee from the Spinning Goron Pot."
             },
             "DampeWin": {
-                "name": "Always Win Dampe Digging Game"
+                "name": "Always Win Dampe Digging Game",
+                "tooltip": "Always win the Heart Piece/Purple Rupee on the first dig in Dampe's Grave Digging game. In a Randomizer file, this defaults to on if this enhancement has never been changed."
             },
             "AllDogsRichard": {
-                "name": "All Dogs are Richard"
+                "name": "All Dogs are Richard",
+                "tooltip": "All dogs can be traded in and will count as Richard."
             },
             "CuccoStayDurationMult": {
-                "name": "Cuccos Stay Put Multiplier: %dx"
+                "name": "Cuccos Stay Put Multiplier: %dx",
+                "tooltip": "Cuccos will stay in place longer after putting them down, by a multiple of the value of the slider."
             },
             "CuccosToReturn": {
-                "name": "Cuccos Needed By Anju: %d"
+                "name": "Cuccos Needed By Anju: %d",
+                "tooltip": "The amount of cuccos needed to receive the bottle from Anju the Cucco Lady."
             },
             "NayrusLoveDuration": {
-                "name": "Nayru's Love Duration: %d seconds"
+                "name": "Nayru's Love Duration: %d seconds",
+                "tooltip": "Adjusts the amount of time Nayru's Love will stay active once used.\nDefault: 60 seconds"
             },
             "HyperBosses": {
-                "name": "Hyper Bosses"
+                "name": "Hyper Bosses",
+                "tooltip": "All Major Bosses move and act twice as fast."
             },
             "HyperEnemies": {
-                "name": "Hyper Enemies"
+                "name": "Hyper Enemies",
+                "tooltip": "All Regular Enemies and Mini-Bosses move and act twice as fast."
             },
             "LeeverSpawnRate": {
-                "name": "Leever Spawn Rate: %d seconds"
+                "name": "Leever Spawn Rate: %d seconds",
+                "tooltip": "The time between groups of Leevers spawning."
             },
             "CustomizeShootingGallery": {
-                "name": "Customize Behavior##Shooting"
+                "name": "Customize Behavior##Shooting",
+                "tooltip": "Turn on/off changes to the shooting gallery behavior."
             },
             "InstantShootingGalleryWin": {
-                "name": "Instant Win"
+                "name": "Instant Win",
+                "tooltip": "Skips the Shooting Gallery minigame."
             },
             "ConstantAdultGallery": {
-                "name": "No Rupee Randomization"
+                "name": "No Rupee Randomization",
+                "tooltip": "Forces the rupee order to not be randomized as adult, making it the same as child."
             },
             "ShootingGalleryAmmoChild": {
-                "name": "Child Starting Ammunition: %d seeds"
+                "name": "Child Starting Ammunition: %d seeds",
+                "tooltip": "The ammunition at the start of the Shooting Gallery minigame as Child."
             },
             "ShootingGalleryAmmoAdult": {
-                "name": "Adult Starting Ammunition: %d arrows"
+                "name": "Adult Starting Ammunition: %d arrows",
+                "tooltip": "The ammunition at the start of the Shooting Gallery minigame as Adult."
             },
             "CustomizeBombchuBowling": {
-                "name": "Customize Behavior##Bowling"
+                "name": "Customize Behavior##Bowling",
+                "tooltip": "Turn on/off changes to the Bombchu Bowling behavior."
             },
             "BombchuBowlingNoSmallCucco": {
-                "name": "Remove Small Cucco"
+                "name": "Remove Small Cucco",
+                "tooltip": "Prevents the small Cucco from appearing in the Bombchu Bowling minigame."
             },
             "BombchuBowlingNoBigCucco": {
-                "name": "Remove Big Cucco"
+                "name": "Remove Big Cucco",
+                "tooltip": "Prevents the big Cucco from appearing in the Bombchu Bowling minigame."
             },
             "BombchuBowlingAmmo": {
-                "name": "Bombchu Count: %d bombchus"
+                "name": "Bombchu Count: %d bombchus",
+                "tooltip": "The number of Bombchus available at the start of the Bombchu Bowling minigame."
             },
             "BombchuBowlingFirstPrize": {
-                "name": "First Prize"
+                "name": "First Prize",
+                "tooltip": "The prize the cycle starts on."
             },
             "CustomizeHorsebackArchery": {
-                "name": "Customize Behavior##HBA"
+                "name": "Customize Behavior##HBA",
+                "tooltip": "Turn on/off changes to the Horseback Archery minigame behavior."
             },
             "InstantHorsebackArcheryWin": {
-                "name": "Instant Win##HBA"
+                "name": "Instant Win##HBA",
+                "tooltip": "Skips the Horseback Archery minigame, automatically awarding the prize."
             },
             "HorsebackArcheryAlwaysScore": {
-                "name": "Always Score 100##HBA"
+                "name": "Always Score 100##HBA",
+                "tooltip": "Every arrow that hits a target scores 100 points (inner ring) regardless of where it lands."
             },
             "HorsebackArcheryAmmo": {
-                "name": "Arrow Count"
+                "name": "Arrow Count",
+                "tooltip": "The number of arrows available at the start of the Horseback Archery minigame."
             },
             "CustomizeFrogsOcarinaGame": {
-                "name": "Customize Behavior##Frogs"
+                "name": "Customize Behavior##Frogs",
+                "tooltip": "Turn on/off changes to the Frogs' Ocarina Game behavior."
             },
             "InstantFrogsGameWin": {
-                "name": "Instant Win##Frogs"
+                "name": "Instant Win##Frogs",
+                "tooltip": "Skips the Frogs' Ocarina Game."
             },
             "FrogsUnlimitedFailTime": {
-                "name": "Unlimited Playback Time##Frogs"
+                "name": "Unlimited Playback Time##Frogs",
+                "tooltip": "Removes the timer to play back the song."
             },
             "FrogsModifyFailTime": {
-                "name": "Modify Note Timer: %dx"
+                "name": "Modify Note Timer: %dx",
+                "tooltip": "Adjusts the time allowed for playback before failing."
             },
             "CustomizeOcarinaGame": {
-                "name": "Customize Behavior##LostWoods"
+                "name": "Customize Behavior##LostWoods",
+                "tooltip": "Turn on/off changes to the Lost Woods Ocarina Game behavior."
             },
             "InstantOcarinaGameWin": {
-                "name": "Instant Win##LostWoods"
+                "name": "Instant Win##LostWoods",
+                "tooltip": "Skips the Lost Woods Ocarina Memory Game."
             },
             "OcarinaUnlimitedFailTime": {
-                "name": "Unlimited Playback Time##LostWoods"
+                "name": "Unlimited Playback Time##LostWoods",
+                "tooltip": "Removes the timer to play back the song."
             },
             "OcarinaGame": {
                 "NoteSpeed": {
-                    "name": "Note Play Speed: %dx"
+                    "name": "Note Play Speed: %dx",
+                    "tooltip": "Adjust the speed that the Skull Kids play the notes."
                 },
                 "StartingNotes": {
-                    "name": "Number of Starting Notes: %d notes"
+                    "name": "Number of Starting Notes: %d notes",
+                    "tooltip": "Adjust the number of notes the Skull Kids play to start the first round."
                 },
                 "RoundOneNotes": {
-                    "name": "Round One Notes: %d notes"
+                    "name": "Round One Notes: %d notes",
+                    "tooltip": "Adjust the number of notes you need to play to end the first round."
                 },
                 "RoundTwoNotes": {
-                    "name": "Round Two Notes: %d notes"
+                    "name": "Round Two Notes: %d notes",
+                    "tooltip": "Adjust the number of notes you need to play to end the second round."
                 },
                 "RoundThreeNotes": {
-                    "name": "Round Three Notes: %d notes"
+                    "name": "Round Three Notes: %d notes",
+                    "tooltip": "Adjust the number of notes you need to play to end the third round."
                 }
             },
             "SkipAmyPuzzle": {
-                "name": "Solve Amy's Puzzle"
+                "name": "Solve Amy's Puzzle",
+                "tooltip": "Amy's block-pushing puzzle is instantly solved."
             },
             "IngoRaceOnce": {
-                "name": "Number of Races"
+                "name": "Number of Races",
+                "tooltip": "Number of races Link must win against Ingo to earn Epona. Only works if Link is riding Epona, not the other rideable horse."
             },
             "DivingGame": {
                 "TimeLimit": {
@@ -935,71 +1341,93 @@
                 }
             },
             "CustomizeFishing": {
-                "name": "Customize Behavior##Fishing"
+                "name": "Customize Behavior##Fishing",
+                "tooltip": "Turn on/off changes to the Fishing behavior."
             },
             "InstantFishing": {
-                "name": "Instant Fishing"
+                "name": "Instant Fishing",
+                "tooltip": "All fish will be caught instantly."
             },
             "GuaranteeFishingBite": {
-                "name": "Guarantee Bite"
+                "name": "Guarantee Bite",
+                "tooltip": "When a line is stable, guarantee a bite. Otherwise use Default logic."
             },
             "FishNeverEscape": {
-                "name": "Fish never Escape"
+                "name": "Fish never Escape",
+                "tooltip": "Once a hook has been set, Fish will never let go while being reeled in."
             },
             "LoachesAlwaysAppear": {
-                "name": "Loaches always Appear"
+                "name": "Loaches always Appear",
+                "tooltip": "Loaches will always appear in the fishing pond instead of every four visits."
             },
             "SkipKeepConfirmation": {
-                "name": "Skip Keep Confirmation"
+                "name": "Skip Keep Confirmation",
+                "tooltip": "The Pond Owner will not ask to confirm if you want to keep a smaller Fish."
             },
             "AllHyruleLoaches": {
-                "name": "All Fish are Hyrule Loaches"
+                "name": "All Fish are Hyrule Loaches",
+                "tooltip": "Every fish in the Fishing Pond will always be a Hyrule Loach.\n\nNOTE: This requires reloading the area."
             },
             "MinimumFishWeightChild": {
-                "name": "Child Minimum Weight: %d lbs"
+                "name": "Child Minimum Weight: %d lbs",
+                "tooltip": "The minimum weight for the unique Fishing Reward as a child."
             },
             "MinimumFishWeightAdult": {
-                "name": "Adult Minimum Weight: %d lbs"
+                "name": "Adult Minimum Weight: %d lbs",
+                "tooltip": "The minimum weight for the unique fishing reward as an adult."
             },
             "FishingBlankB": {
-                "name": "Allow fishing with blank B"
+                "name": "Allow fishing with blank B",
+                "tooltip": "Allow fishing even when not having any item equipped on the B button, fixing a vanilla bug. Always enabled in randomizer."
             },
             "DampeBothPrizes": {
-                "name": "Dampe's Race"
+                "name": "Dampe's Race",
+                "tooltip": "Dampe awards both prizes on the first race, not just the Hookshot."
             },
             "HorsebackArcheryBothPrizes": {
-                "name": "Horseback Archery"
+                "name": "Horseback Archery",
+                "tooltip": "Link can win both Horseback Archery prizes in one attempt"
             },
             "BounceOffWalls": {
-                "name": "Bounce off Walls"
+                "name": "Bounce off Walls",
+                "tooltip": "Allows Link to bounce off walls when linear velocity is high enough. This is relevant when frequently being knocked back by traps, CC, or in Anchor."
             },
             "MirroredWorldMode": {
-                "name": "Mirrored World"
+                "name": "Mirrored World",
+                "tooltip": "Mirrors the world horizontally:\n\n - Always: Always mirror the world.\n - Random: Randomly decide to mirror the world on each scene change.\n - Random (Seeded): Scenes are mirrored based on the current randomizer seed/file.\n - Dungeons: Mirror the world in Dungeons.\n - Dungeons (Vanilla): Mirror the world in Vanilla Dungeons.\n - Dungeons (MQ): Mirror the world in MQ Dungeons.\n - Dungeons Random: Randomly decide to mirror the world in Dungeons.\n - Dungeons Random (Seeded): Dungeons are mirrored based on the current randomizer seed/file."
             },
             "IvanCoopModeEnabled": {
-                "name": "Ivan the Fairy (Coop Mode)"
+                "name": "Ivan the Fairy (Coop Mode)",
+                "tooltip": "Enables Ivan the Fairy. Player 2 can control Ivan and press the C-Buttons to use items and mess with Player 1!"
             },
             "DogFollowsEverywhere": {
-                "name": "Dogs Follow You Everywhere"
+                "name": "Dogs Follow You Everywhere",
+                "tooltip": "Allows dogs to follow you anywhere you go, even if you leave the Market."
             },
             "RupeeDash": {
-                "name": "Rupee Dash Mode"
+                "name": "Rupee Dash Mode",
+                "tooltip": "Rupees reduce over time; Link suffers damage when the count hits 0."
             },
             "RupeeDashScaling": {
-                "name": "Rupee Dash Wallet Scaling"
+                "name": "Rupee Dash Wallet Scaling",
+                "tooltip": "The larger Link's wallet, the faster Rupees reduce."
             },
             "RupeeDashInterval": {
-                "name": "Rupee Dash Interval: %d seconds"
+                "name": "Rupee Dash Interval: %d seconds",
+                "tooltip": "Interval between Rupee reduction in Rupee Dash Mode."
             },
             "ShadowTag": {
-                "name": "Shadow Tag Mode"
+                "name": "Shadow Tag Mode",
+                "tooltip": "A Wallmaster follows Link everywhere, don't get caught!"
             },
             "HurtContainer": {
-                "name": "Hurt Container Mode"
+                "name": "Hurt Container Mode",
+                "tooltip": "Changes Heart Piece and Heart Container functionality.\n\n - Each Heart Container or full Heart Piece reduces Link's Hearts by 1.\n - Can be enabled retroactively after a File has already started."
             },
             "ExtraTraps": {
                 "Enabled": {
-                    "name": "Additional Traps"
+                    "name": "Additional Traps",
+                    "tooltip": "Enables additional Trap variants."
                 },
                 "WeightedTraps": {
                     "name": "Weighted Traps"
@@ -1009,10 +1437,20 @@
                 "name": "Enable Visual Guard Vision"
             },
             "AdultMasks": {
-                "name": "Masks Equippable as Adult"
+                "name": "Masks Equippable as Adult",
+                "tooltip": [
+                    "Allows masks to be equipped normally from the pause menu as adult.\n",
+                    "Randomizer logic only accounts for this when the seed's own \"Masks as Adult\" setting is on."
+                ]
             },
             "MMBunnyHood": {
-                "name": "Bunny Hood Effect"
+                "name": "Bunny Hood Effect",
+                "tooltip": [
+                    "Wearing the Bunny Hood grants a speed and jump boost like in Majora's Mask.\n",
+                    "Can also be limited to only the speed boost.\n",
+                    "Randomizer logic only accounts for this when the seed's own \"Bunny Hood Effect\" setting is on.\n",
+                    "Also disables NPC's reactions to wearing the Bunny Hood."
+                ]
             }
         },
         "gCheats": {

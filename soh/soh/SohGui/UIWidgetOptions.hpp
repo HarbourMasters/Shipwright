@@ -60,12 +60,20 @@ enum ComponentAlignments {
 };
 
 struct WidgetOptions {
+    bool fromCvar = false;
     std::string tooltip = "";
     bool disabled = false;
     std::string disabledTooltip = "";
 
+    WidgetOptions& TooltipFromCVar(std::string cvar) {
+        tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     WidgetOptions& Tooltip(std::string tooltip_) {
         tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -78,6 +86,8 @@ struct WidgetOptions {
         disabledTooltip = disabledTooltip_;
         return *this;
     }
+
+    const std::string& GetTooltip() const;
 };
 
 struct TextOptions : WidgetOptions {
@@ -104,8 +114,15 @@ struct ButtonOptions : WidgetOptions {
         return *this;
     }
 
+    ButtonOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     ButtonOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -142,8 +159,15 @@ struct ColorPickerOptions : WidgetOptions {
         return *this;
     }
 
+    ColorPickerOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     ColorPickerOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -200,8 +224,15 @@ struct WindowButtonOptions : WidgetOptions {
         return *this;
     }
 
+    WindowButtonOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     WindowButtonOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -243,8 +274,15 @@ struct CheckboxOptions : WidgetOptions {
         return *this;
     }
 
+    CheckboxOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     CheckboxOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -292,8 +330,15 @@ struct ComboboxOptions : WidgetOptions {
         return *this;
     }
 
+    ComboboxOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     ComboboxOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -357,8 +402,15 @@ struct IntSliderOptions : WidgetOptions {
         return *this;
     }
 
+    IntSliderOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     IntSliderOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -443,8 +495,15 @@ struct FloatSliderOptions : WidgetOptions {
         return *this;
     }
 
+    FloatSliderOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     FloatSliderOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -485,8 +544,15 @@ struct BtnSelectorOptions : WidgetOptions {
         return *this;
     }
 
+    BtnSelectorOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     BtnSelectorOptions& Tooltip(const char* tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -506,8 +572,15 @@ struct RadioButtonsOptions : WidgetOptions {
         return *this;
     }
 
+    RadioButtonsOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     RadioButtonsOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 
@@ -535,8 +608,15 @@ struct InputOptions : WidgetOptions {
     bool hasError = false;
     std::string errorText = "";
 
+    InputOptions& TooltipFromCVar(std::string cvar) {
+        WidgetOptions::tooltip = cvar;
+        fromCvar = true;
+        return *this;
+    }
+
     InputOptions& Tooltip(std::string tooltip_) {
         WidgetOptions::tooltip = tooltip_;
+        fromCvar = false;
         return *this;
     }
 

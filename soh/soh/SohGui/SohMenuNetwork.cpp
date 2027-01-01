@@ -162,13 +162,9 @@ void SohMenu::AddMenuNetwork() {
     });
     AddWidget(path, "Additional Settings", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_REMOTE_CROWD_CONTROL("EnemyNameTags"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(true)
-        .Options(CheckboxOptions().Tooltip(
-            "When viewers spawn enemies, the enemy will have a name tag above them with the viewer's name."));
+        .RaceDisable(true);
     AddWidgetFromCVar(path, CVAR_REMOTE_CROWD_CONTROL("SpawnedEnemiesIgnoredIngame"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(true)
-        .Options(CheckboxOptions().Tooltip("Enemies spawned by CrowdControl won't be considered for \"clear enemy "
-                                           "rooms\", so they don't need to be killed to complete these rooms."));
+        .RaceDisable(true);
     path.sidebarName = "Anchor";
     AddSidebarEntry("Network", path.sidebarName, 2);
 }

@@ -226,7 +226,7 @@ uint32_t Menu::DrawSearchResults(std::string& menuSearchText) {
                             info.type == WIDGET_SEPARATOR_TEXT || info.isHidden || info.hideInSearch) {
                             continue;
                         }
-                        std::string widgetStr = info.GetName() + info.options->tooltip;
+                        std::string widgetStr = info.GetName() + info.options->GetTooltip();
                         std::transform(widgetStr.begin(), widgetStr.end(), widgetStr.begin(), ::tolower);
                         widgetStr.erase(std::remove(widgetStr.begin(), widgetStr.end(), ' '), widgetStr.end());
                         if (widgetStr.find(menuSearchText) != std::string::npos) {
@@ -266,7 +266,7 @@ uint32_t Menu::DrawSearchResults(std::string& menuSearchText) {
                 continue;
             }
             std::string widgetStr =
-                entry.info.GetName() + entry.info.options->tooltip + entry.extraTerms + entry.sidebarName;
+                entry.info.GetName() + entry.info.options->GetTooltip() + entry.extraTerms + entry.sidebarName;
             std::transform(widgetStr.begin(), widgetStr.end(), widgetStr.begin(), ::tolower);
             widgetStr.erase(std::remove(widgetStr.begin(), widgetStr.end(), ' '), widgetStr.end());
             if (widgetStr.find(menuSearchText) != std::string::npos) {
@@ -355,20 +355,20 @@ void Menu::MenuDrawItem(WidgetInfo& widget, UIWidgets::Colors menuThemeIndex) {
             case WIDGET_AUDIO_BACKEND: {
                 auto currentAudioBackend = Ship::Context::GetRawInstance()->GetAudio()->GetCurrentAudioBackend();
                 UIWidgets::ComboboxOptions options = {};
-                options.color = menuThemeIndex;
-                options.tooltip = "Sets the audio API used by the game. Requires a relaunch to take effect.";
-                options.disabled = availableAudioBackends->size() <= 1;
-                options.disabledTooltip = "Only one audio API is available on this platform.";
+                options.Color(menuThemeIndex)
+                    .Tooltip("Sets the audio API used by the game. Requires a relaunch to take effect.")
+                    .Disabled(availableAudioBackends->size() <= 1)
+                    .DisabledTooltip("Only one audio API is available on this platform.");
                 if (UIWidgets::Combobox("Audio API", &currentAudioBackend, availableAudioBackendsMap, options)) {
                     Ship::Context::GetRawInstance()->GetAudio()->SetCurrentAudioBackend(currentAudioBackend);
                 }
             } break;
             case WIDGET_VIDEO_BACKEND: {
                 UIWidgets::ComboboxOptions options = {};
-                options.color = menuThemeIndex;
-                options.tooltip = "Sets the renderer API used by the game.";
-                options.disabled = availableWindowBackends->size() <= 1;
-                options.disabledTooltip = "Only one renderer API is available on this platform.";
+                options.Color(menuThemeIndex)
+                    .Tooltip("Sets the renderer API used by the game.")
+                    .Disabled(availableWindowBackends->size() <= 1)
+                    .DisabledTooltip("Only one renderer API is available on this platform.");
                 if (UIWidgets::Combobox("Renderer API (Needs reload)", &configWindowBackend, availableWindowBackendsMap,
                                         options)) {
                     Ship::Context::GetRawInstance()->GetConfig()->SetInt("Window.Backend.Id",
@@ -777,9 +777,9 @@ void Menu::DrawElement() {
     ImGui::EndChild();
     ImGui::SameLine(menuSize.x - (buttonSize.x * 3) - (style.ItemSpacing.x * 2));
     UIWidgets::ButtonOptions options3 = {};
-    options3.color = UIWidgets::Colors::Red;
-    options3.size = UIWidgets::Sizes::Inline;
-    options3.tooltip = "Quit SoH";
+    options3.Color(UIWidgets::Colors::Red)
+        .Size(UIWidgets::Sizes::Inline)
+        .Tooltip("Quit SoH");
     if (UIWidgets::Button(ICON_FA_POWER_OFF, options3)) {
         SohGui::mModalWindow->RegisterPopup(
             "Quit SoH", "Are you sure you want to quit SoH?", "Quit", "Cancel",
@@ -796,17 +796,18 @@ void Menu::DrawElement() {
     ImGui::PopStyleVar();
     ImGui::SameLine();
     UIWidgets::ButtonOptions options2 = {};
-    options2.color = UIWidgets::Colors::Red;
-    options2.size = UIWidgets::Sizes::Inline;
-    options2.tooltip = "Reset"
+    options2.Color(UIWidgets::Colors::Red)
+        .Size(UIWidgets::Sizes::Inline)
+        .Tooltip(
+            "Reset"
 #ifdef __APPLE__
-                       " (Command-R)"
+            " (Command-R)"
 #elif !defined(__SWITCH__) && !defined(__WIIU__)
-                       " (Ctrl+R)"
+            " (Ctrl+R)"
 #else
-                       ""
+            ""
 #endif
-        ;
+        );
     if (UIWidgets::Button(ICON_FA_UNDO, options2)) {
         std::reinterpret_pointer_cast<Ship::ConsoleWindow>(
             Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetGuiWindow("Console"))
@@ -814,8 +815,7 @@ void Menu::DrawElement() {
     }
     ImGui::SameLine();
     UIWidgets::ButtonOptions options = {};
-    options.size = UIWidgets::Sizes::Inline;
-    options.tooltip = "Close Menu (Esc)";
+    options.Size(UIWidgets::Sizes::Inline).Tooltip("Close Menu (Esc)");
     if (UIWidgets::Button(ICON_FA_TIMES_CIRCLE, options)) {
         ToggleVisibility();
 

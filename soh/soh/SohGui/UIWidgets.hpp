@@ -188,8 +188,8 @@ bool Combobox(std::string label, T* value, const std::map<T, const char*>& combo
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     ImGui::PopID();
     return dirty;
@@ -273,8 +273,8 @@ bool Combobox(std::string label, T* value, const std::vector<const char*>& combo
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     ImGui::PopID();
     return dirty;
@@ -359,8 +359,8 @@ bool Combobox(std::string label, T* value, const std::vector<std::string>& combo
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     ImGui::PopID();
     return dirty;
@@ -445,8 +445,8 @@ bool Combobox(std::string label, T* value, const char* (&comboArray)[N], const C
     if (options.disabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) &&
         !options.disabledTooltip.empty()) {
         ImGui::SetTooltip("%s", WrappedText(options.disabledTooltip).c_str());
-    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.tooltip.empty()) {
-        ImGui::SetTooltip("%s", WrappedText(options.tooltip).c_str());
+    } else if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !options.GetTooltip().empty()) {
+        ImGui::SetTooltip("%s", WrappedText(options.GetTooltip()).c_str());
     }
     ImGui::PopID();
     return dirty;

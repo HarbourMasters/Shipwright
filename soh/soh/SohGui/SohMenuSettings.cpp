@@ -135,7 +135,6 @@ void SohMenu::AddMenuSettings() {
     AddWidgetFromCVar(path, CVAR_SETTING("Menu.Theme"), WIDGET_CVAR_COMBOBOX)
         .RaceDisable(false)
         .Options(ComboboxOptions()
-                     .Tooltip("Changes the Theme of the Menu Widgets.")
                      .ComboMap(menuThemeOptions)
                      .DefaultIndex(Colors::LightBlue));
 #if not defined(__SWITCH__) and not defined(__WIIU__)
@@ -159,8 +158,7 @@ void SohMenu::AddMenuSettings() {
                      .DefaultValue(1));
     AddWidgetFromCVar(path, CVAR_SETTING("Menu.BackgroundOpacity"), WIDGET_CVAR_SLIDER_FLOAT)
         .RaceDisable(false)
-        .Options(FloatSliderOptions().DefaultValue(0.85f).IsPercentage().Tooltip(
-            "Sets the opacity of the background of the port menu."));
+        .Options(FloatSliderOptions().DefaultValue(0.85f).IsPercentage());
 
     AddWidget(path, "General Settings", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_SETTING("CursorVisibility"), WIDGET_CVAR_CHECKBOX)
@@ -168,8 +166,7 @@ void SohMenu::AddMenuSettings() {
         .Callback([](WidgetInfo& info) {
             Ship::Context::GetRawInstance()->GetWindow()->SetForceCursorVisibility(
                 CVarGetInteger(CVAR_SETTING("CursorVisibility"), 0));
-        })
-        .Options(CheckboxOptions().Tooltip("Makes the cursor always visible, even in full screen."));
+        });
 #endif
     AddWidgetFromCVar(path, CVAR_SETTING("Menu.SidebarSearch"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false)
@@ -179,13 +176,9 @@ void SohMenu::AddMenuSettings() {
             } else {
                 mSohMenu->RemoveSidebarSearch();
             }
-        })
-        .Options(CheckboxOptions().Tooltip(
-            "Displays the Search menu as a sidebar entry in Settings instead of in the header."));
+        });
     AddWidgetFromCVar(path, CVAR_SETTING("Menu.SearchAutofocus"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip(
-            "Search input box gets autofocus when visible. Does not affect using other widgets."));
+        .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_SETTING("ResetBtn"), WIDGET_CVAR_BTN_SELECTOR)
         .Options(BtnSelectorOptions().DefaultValue(BTN_CUSTOM_MODIFIER2));
     AddWidget(path, "Open App Files Folder", WIDGET_BUTTON)
@@ -203,13 +196,7 @@ void SohMenu::AddMenuSettings() {
                      .DefaultIndex(BOOTSEQUENCE_DEFAULT)
                      .LabelPosition(LabelPositions::Far)
                      .ComponentAlignment(ComponentAlignments::Right)
-                     .ComboMap(bootSequenceLabels)
-                     .Tooltip("Configure what happens when starting or resetting the game.\n\n"
-                              "Default: LUS logo -> N64 logo\n"
-                              "Authentic: N64 logo only\n"
-                              "File Select: Skip to file select menu\n"
-                              "Debug Warp Screen: Skip to the debug warp screen\n"
-                              "Warp Point: Skip to active warp point (if set), see Dev Tools -> General"));
+                     .ComboMap(bootSequenceLabels));
 
     AddWidget(path, "Languages", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_SETTING("TitleScreenTranslation"), WIDGET_CVAR_CHECKBOX)
@@ -228,8 +215,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Accessibility", WIDGET_SEPARATOR_TEXT);
 #if defined(_WIN32) || defined(__APPLE__) || defined(ESPEAK)
     AddWidgetFromCVar(path, CVAR_SETTING("A11yTTS"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip("Enables text to speech for in-game dialogue"));
+        .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_SETTING("A11yTTSRate"), WIDGET_CVAR_SLIDER_INT)
         .RaceDisable(false)
         .Options(IntSliderOptions()
@@ -237,39 +223,30 @@ void SohMenu::AddMenuSettings() {
                      .Max(SPEECH_RATE_MAX)
                      .DefaultValue(100)
                      .ShowButtons(true)
-                     .Format("")
-                     .Tooltip("Speaking speed, as a percentage of the speech engine's normal rate."))
+                     .Format(""))
         .Callback([](WidgetInfo& info) { SpeechSynthesizer::Instance->ApplySettings(); });
     AddWidgetFromCVar(path, CVAR_SETTING("A11yTTSVolume"), WIDGET_CVAR_SLIDER_INT)
         .RaceDisable(false)
-        .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(100).ShowButtons(true).Format("").Tooltip(
-            "Speech volume. The speech engine plays outside the game's mixer, so this is separate from the "
-            "volume sliders above."))
+        .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(100).ShowButtons(true).Format(""))
         .Callback([](WidgetInfo& info) { SpeechSynthesizer::Instance->ApplySettings(); });
     AddWidgetFromCVar(path, CVAR_SETTING("A11yTTSPitch"), WIDGET_CVAR_SLIDER_INT)
         .RaceDisable(false)
-        .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(50).ShowButtons(true).Format("").Tooltip(
-            "Base pitch of the speaking voice. 50 is the engine's normal pitch."))
+        .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(50).ShowButtons(true).Format(""))
         .Callback([](WidgetInfo& info) { SpeechSynthesizer::Instance->ApplySettings(); });
 #endif
     AddWidgetFromCVar(path, CVAR_SETTING("A11yDisableIdleCam"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip("Disables the automatic re-centering of the camera when idle."));
+        .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_SETTING("A11yNoScreenFlashForFinishingBlow"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip("Disables the white screen flash on enemy kill."));
+        .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_SETTING("A11yNoJabuWobble"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip("Disable the geometry wobble and camera distortion inside Jabu."));
+        .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_SETTING("A11yNoHeatHaze"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip("Disable the heat haze distortion effect in Death Mountain / Fire Temple."));
+        .RaceDisable(false);
     AddWidget(path, "EXPERIMENTAL", WIDGET_SEPARATOR_TEXT).Options(TextOptions().Color(Colors::Orange));
     AddWidgetFromCVar(path, CVAR_SETTING("ImGuiScale"), WIDGET_CVAR_COMBOBOX)
         .RaceDisable(false)
         .Options(ComboboxOptions()
                      .ComboMap(imguiScaleOptions)
-                     .Tooltip("Changes the scaling of the ImGui menu elements.")
                      .DefaultIndex(1)
                      .ComponentAlignment(ComponentAlignments::Right)
                      .LabelPosition(LabelPositions::Far))
@@ -399,8 +376,7 @@ void SohMenu::AddMenuSettings() {
         })
         .Options(IntSliderOptions().Tooltip(tooltip).Min(20).Max(maxFps).DefaultValue(20).Format(fpsFormat));
     AddWidgetFromCVar(path, CVAR_SETTING("MatchRefreshRate"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip("Matches interpolation value to the refresh rate of your display."));
+        .RaceDisable(false);
     AddWidget(path, "Renderer API (Needs reload)", WIDGET_VIDEO_BACKEND).RaceDisable(false);
     AddWidget(path, "Enable Vsync", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_VSYNC_ENABLED)
@@ -485,13 +461,11 @@ void SohMenu::AddMenuSettings() {
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Position"), WIDGET_CVAR_COMBOBOX)
         .RaceDisable(false)
         .Options(ComboboxOptions()
-                     .Tooltip("Which corner of the screen notifications appear in.")
                      .ComboMap(notificationPosition)
                      .DefaultIndex(3));
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Duration"), WIDGET_CVAR_SLIDER_FLOAT)
         .RaceDisable(false)
         .Options(FloatSliderOptions()
-                     .Tooltip("How long notifications are displayed for.")
                      .Format("%.1f")
                      .Step(0.1f)
                      .Min(3.0f)
@@ -500,13 +474,11 @@ void SohMenu::AddMenuSettings() {
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.BgOpacity"), WIDGET_CVAR_SLIDER_FLOAT)
         .RaceDisable(false)
         .Options(FloatSliderOptions()
-                     .Tooltip("How opaque the background of notifications is.")
                      .DefaultValue(0.5f)
                      .IsPercentage());
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Size"), WIDGET_CVAR_SLIDER_FLOAT)
         .RaceDisable(false)
         .Options(FloatSliderOptions()
-                     .Tooltip("How large notifications are.")
                      .Format("%.1f")
                      .Step(0.1f)
                      .Min(1.0f)
@@ -524,8 +496,7 @@ void SohMenu::AddMenuSettings() {
         })
         .Options(ButtonOptions().Tooltip("Displays a test notification."));
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Mute"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false)
-        .Options(CheckboxOptions().Tooltip("Prevent notifications from playing a sound."));
+        .RaceDisable(false);
 
     // Mod Menu
     path.sidebarName = "Mod Menu";
