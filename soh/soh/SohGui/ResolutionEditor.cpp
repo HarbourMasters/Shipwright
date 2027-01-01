@@ -38,6 +38,13 @@ std::map<int32_t, const char*> aspectRatioPresetLabels = { { 0, "Off" },
                                                            { 4, "Nintendo 3DS (5:3)" },
                                                            { 5, "16:10 (8:5)" },
                                                            { 6, "Ultrawide (21:9)" } };
+static const std::map<int32_t, const char*> stereoRenderingMap = {
+    { static_cast<int32_t>(Fast::StereoMode::Off), "Off" },
+    { static_cast<int32_t>(Fast::StereoMode::HalfSBS), "Half SBS (Side-by-Side)" },
+    { static_cast<int32_t>(Fast::StereoMode::FullSBS), "Full SBS (Side-by-Side)" },
+    { static_cast<int32_t>(Fast::StereoMode::HalfTAB), "Half TAB (Top-and-Bottom)" },
+    { static_cast<int32_t>(Fast::StereoMode::FullTAB), "Full TAB (Top-and-Bottom)" },
+};
 const float aspectRatioPresetsX[] = { 0.0f, 16.0f, 4.0f, 16.0f, 5.0f, 16.0f, 21.0f };
 const float aspectRatioPresetsY[] = { 0.0f, 9.0f, 3.0f, 9.0f, 3.0f, 10.0f, 9.0f };
 const int default_aspectRatio = 1; // Default combo list option
@@ -345,6 +352,59 @@ void ResolutionCustomWidget(WidgetInfo& info) {
         } // End of Integer Scaling additional settings.
 
     } // End of additional settings
+    UIWidgets::PopStyleHeader();
+
+    UIWidgets::PushStyleHeader(THEME_COLOR);
+    if (ImGui::CollapsingHeader("Stereoscopic 3D Settings")) {
+        const auto interpreter = GetInterpreter();
+        constexpr int32_t off = static_cast<int32_t>(Fast::StereoMode::Off);
+        if (UIWidgets::CVarCombobox("Stereo Output", CVAR_STEREO_MODE, stereoRenderingMap,
+                                    UIWidgets::ComboboxOptions()
+                                        .Tooltip("Half modes compress both views into a standard frame. Full modes use "
+                                                 "twice the width or height.")
+                                        .DefaultIndex(off)
+                                        .Color(THEME_COLOR))) {
+            interpreter->SetStereoMode(CVarGetInteger(CVAR_STEREO_MODE, off));
+        }
+
+        ImGui::BeginDisabled(!interpreter->IsStereoEnabled());
+        if (UIWidgets::CVarSliderFloat(
+                "Separation: %.0f", CVAR_STEREO_SEPARATION,
+                UIWidgets::FloatSliderOptions()
+                    .Tooltip("Adjust the distance between the two views. Lower it to reduce eye strain.")
+                    .Min(0.0f)
+                    .Max(100.0f)
+                    .Step(1.0f)
+                    .DefaultValue(20.0f)
+                    .Format("%.0f")
+                    .Color(THEME_COLOR))) {
+            interpreter->SetStereoSeparation(CVarGetFloat(CVAR_STEREO_SEPARATION, 20.0f));
+        }
+        if (UIWidgets::CVarSliderFloat("Convergence: %.0f", CVAR_STEREO_CONVERGENCE,
+                                       UIWidgets::FloatSliderOptions()
+                                           .Tooltip("Adjust the distance at which objects appear on the screen plane.")
+                                           .Min(0.0f)
+                                           .Max(100.0f)
+                                           .Step(1.0f)
+                                           .DefaultValue(20.0f)
+                                           .Format("%.0f")
+                                           .Color(THEME_COLOR))) {
+            interpreter->SetStereoConvergence(CVarGetFloat(CVAR_STEREO_CONVERGENCE, 20.0f));
+        }
+        if (UIWidgets::CVarSliderFloat(
+                "UI Depth: %.0f", CVAR_STEREO_UI_DEPTH,
+                UIWidgets::FloatSliderOptions()
+                    .Tooltip("Adjust the depth of the in-game HUD. Zero places it on the screen plane.")
+                    .Min(-50.0f)
+                    .Max(50.0f)
+                    .Step(1.0f)
+                    .DefaultValue(0.0f)
+                    .Format("%.0f")
+                    .Color(THEME_COLOR))) {
+            interpreter->SetStereoUiDepth(CVarGetFloat(CVAR_STEREO_UI_DEPTH, 0.0f));
+        }
+        ImGui::EndDisabled();
+    }
     UIWidgets::PopStyleHeader();
 
     // Clamp and update the cvars that don't use UIWidgets
