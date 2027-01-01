@@ -9,6 +9,8 @@ ports:
     select: [ universal ]
   - name: libzip
     select: [ universal ]
+  - name: zstd
+    select: [ universal ]
   - name: nlohmann-json
     select: [ universal ]
   - name: tinyxml2

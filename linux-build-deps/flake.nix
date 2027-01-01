@@ -35,6 +35,7 @@
             # Other libraries
             libpng
             libzip
+            zstd
             nlohmann_json
             tinyxml-2
             spdlog

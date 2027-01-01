@@ -736,6 +736,7 @@ else()
     endif()
 endif()
 
+find_package(zstd REQUIRED)
 find_package(libzip REQUIRED)
 list(APPEND ADDITIONAL_LIBRARY_DEPENDENCIES libzip::zip)
 
