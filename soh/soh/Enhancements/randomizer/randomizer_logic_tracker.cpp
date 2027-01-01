@@ -892,7 +892,7 @@ static void DrawNode(LogicTrackerNode& node) {
             }
 
             ImGui::SameLine();
-            ImGui::BeginDisabled(node.IsExample);
+            ImGui::BeginDisabled(node.IsExample || connection.ParentRandomizerRegion == RR_ROOT);
             if (ImGui::Button(ICON_FA_COGS)) {
                 LogicTrackerWindow::ShowRandomizerRegion(connection.ParentRandomizerRegion, node.RandomizerRegion);
                 clearNodesAfterNodeID = node.NodeId;
