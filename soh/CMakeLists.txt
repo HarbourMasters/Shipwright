@@ -351,7 +351,7 @@ target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE
     ${SDL2-INCLUDE}
     ${SDL2-NET-INCLUDE}
     ${dr_libs_SOURCE_DIR}
-    ${RLS_GENERATED_DIR}
+    ${RLS_GENERATED_INCLUDE_DIRS}
     ${CMAKE_CURRENT_SOURCE_DIR}/soh/Enhancements/randomizer
     .
 )
