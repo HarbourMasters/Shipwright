@@ -395,8 +395,7 @@ static void DrawHintList() {
             nextTreeState = 1;
         }
         ImGui::SameLine();
-        if (Button("Expand All",
-                   ButtonOptions().Tooltip("Expand all areas").Color(THEME_COLOR).Size(Sizes::Inline))) {
+        if (Button("Expand All", ButtonOptions().Tooltip("Expand all areas").Color(THEME_COLOR).Size(Sizes::Inline))) {
             nextTreeState = 2;
         }
     }
@@ -404,8 +403,7 @@ static void DrawHintList() {
         if (showExpandCollapse) {
             ImGui::SameLine();
         }
-        if (Button("Clear",
-                   ButtonOptions().Tooltip("Clear the search field").Color(THEME_COLOR).Size(Sizes::Inline))) {
+        if (Button("Clear", ButtonOptions().Tooltip("Clear the search field").Color(THEME_COLOR).Size(Sizes::Inline))) {
             hintSearch.Clear();
         }
 

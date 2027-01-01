@@ -390,14 +390,14 @@ void RegisterResolutionWidgets() {
         .PreFunc([](WidgetInfo& info) {
             auto gfx_current_game_window_viewport = GetInterpreter().get()->mGameWindowViewport;
             info.SetName(spdlog::fmt_lib::format("Viewport dimensions: {} x {}", gfx_current_game_window_viewport.width,
-                                                gfx_current_game_window_viewport.height));
+                                                 gfx_current_game_window_viewport.height));
         });
     mSohMenu->AddWidget(path, "Internal resolution: {} x {}", WIDGET_TEXT)
         .RaceDisable(false)
         .PreFunc([](WidgetInfo& info) {
             auto gfx_current_dimensions = GetInterpreter().get()->mCurDimensions;
             info.SetName(spdlog::fmt_lib::format("Internal resolution: {} x {}", gfx_current_dimensions.width,
-                                                gfx_current_dimensions.height));
+                                                 gfx_current_dimensions.height));
         });
 
     //  Activator

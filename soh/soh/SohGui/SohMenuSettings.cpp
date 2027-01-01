@@ -135,9 +135,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Menu Settings", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_SETTING("Menu.Theme"), WIDGET_CVAR_COMBOBOX)
         .RaceDisable(false)
-        .Options(ComboboxOptions()
-                     .ComboMap(menuThemeOptions)
-                     .DefaultIndex(Colors::LightBlue));
+        .Options(ComboboxOptions().ComboMap(menuThemeOptions).DefaultIndex(Colors::LightBlue));
 #if not defined(__SWITCH__) and not defined(__WIIU__)
     AddWidget(path, "Menu Controller Navigation", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_IMGUI_CONTROLLER_NAV)
@@ -178,8 +176,7 @@ void SohMenu::AddMenuSettings() {
                 mSohMenu->RemoveSidebarSearch();
             }
         });
-    AddWidgetFromCVar(path, CVAR_SETTING("Menu.SearchAutofocus"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("Menu.SearchAutofocus"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
 #if defined(_WIN32) || defined(__linux__) || defined(__APPLE__)
     AddWidgetFromCVar(path, CVAR_SETTING("DiscordRichPresence"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false)
@@ -205,8 +202,7 @@ void SohMenu::AddMenuSettings() {
                      .ComboMap(bootSequenceLabels));
 
     AddWidget(path, "Languages", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_SETTING("TitleScreenTranslation"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("TitleScreenTranslation"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_SETTING("Languages"), WIDGET_CVAR_COMBOBOX)
         .RaceDisable(false)
         .PreFunc([](WidgetInfo& info) {
@@ -220,16 +216,11 @@ void SohMenu::AddMenuSettings() {
                      .DefaultIndex(LANGUAGE_ENG));
     AddWidget(path, "Accessibility", WIDGET_SEPARATOR_TEXT);
 #if defined(_WIN32) || defined(__APPLE__) || defined(ESPEAK)
-    AddWidgetFromCVar(path, CVAR_SETTING("A11yTTS"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("A11yTTS"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_SETTING("A11yTTSRate"), WIDGET_CVAR_SLIDER_INT)
         .RaceDisable(false)
-        .Options(IntSliderOptions()
-                     .Min(SPEECH_RATE_MIN)
-                     .Max(SPEECH_RATE_MAX)
-                     .DefaultValue(100)
-                     .ShowButtons(true)
-                     .Format(""))
+        .Options(
+            IntSliderOptions().Min(SPEECH_RATE_MIN).Max(SPEECH_RATE_MAX).DefaultValue(100).ShowButtons(true).Format(""))
         .Callback([](WidgetInfo& info) { SpeechSynthesizer::Instance->ApplySettings(); });
     AddWidgetFromCVar(path, CVAR_SETTING("A11yTTSVolume"), WIDGET_CVAR_SLIDER_INT)
         .RaceDisable(false)
@@ -240,14 +231,10 @@ void SohMenu::AddMenuSettings() {
         .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(50).ShowButtons(true).Format(""))
         .Callback([](WidgetInfo& info) { SpeechSynthesizer::Instance->ApplySettings(); });
 #endif
-    AddWidgetFromCVar(path, CVAR_SETTING("A11yDisableIdleCam"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_SETTING("A11yNoScreenFlashForFinishingBlow"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_SETTING("A11yNoJabuWobble"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_SETTING("A11yNoHeatHaze"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("A11yDisableIdleCam"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("A11yNoScreenFlashForFinishingBlow"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("A11yNoJabuWobble"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("A11yNoHeatHaze"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidget(path, "EXPERIMENTAL", WIDGET_SEPARATOR_TEXT).Options(TextOptions().Color(Colors::Orange));
     AddWidgetFromCVar(path, CVAR_SETTING("ImGuiScale"), WIDGET_CVAR_COMBOBOX)
         .RaceDisable(false)
@@ -381,8 +368,7 @@ void SohMenu::AddMenuSettings() {
                 info.activeDisables.push_back(DISABLE_FOR_MATCH_REFRESH_RATE_ON);
         })
         .Options(IntSliderOptions().Tooltip(tooltip).Min(20).Max(maxFps).DefaultValue(20).Format(fpsFormat));
-    AddWidgetFromCVar(path, CVAR_SETTING("MatchRefreshRate"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("MatchRefreshRate"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidget(path, "Renderer API (Needs reload)", WIDGET_VIDEO_BACKEND).RaceDisable(false);
     AddWidget(path, "Enable Vsync", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_VSYNC_ENABLED)
@@ -466,30 +452,16 @@ void SohMenu::AddMenuSettings() {
     AddSidebarEntry("Settings", path.sidebarName, 3);
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Position"), WIDGET_CVAR_COMBOBOX)
         .RaceDisable(false)
-        .Options(ComboboxOptions()
-                     .ComboMap(notificationPosition)
-                     .DefaultIndex(3));
+        .Options(ComboboxOptions().ComboMap(notificationPosition).DefaultIndex(3));
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Duration"), WIDGET_CVAR_SLIDER_FLOAT)
         .RaceDisable(false)
-        .Options(FloatSliderOptions()
-                     .Format("%.1f")
-                     .Step(0.1f)
-                     .Min(3.0f)
-                     .Max(30.0f)
-                     .DefaultValue(10.0f));
+        .Options(FloatSliderOptions().Format("%.1f").Step(0.1f).Min(3.0f).Max(30.0f).DefaultValue(10.0f));
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.BgOpacity"), WIDGET_CVAR_SLIDER_FLOAT)
         .RaceDisable(false)
-        .Options(FloatSliderOptions()
-                     .DefaultValue(0.5f)
-                     .IsPercentage());
+        .Options(FloatSliderOptions().DefaultValue(0.5f).IsPercentage());
     AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Size"), WIDGET_CVAR_SLIDER_FLOAT)
         .RaceDisable(false)
-        .Options(FloatSliderOptions()
-                     .Format("%.1f")
-                     .Step(0.1f)
-                     .Min(1.0f)
-                     .Max(5.0f)
-                     .DefaultValue(1.8f));
+        .Options(FloatSliderOptions().Format("%.1f").Step(0.1f).Min(1.0f).Max(5.0f).DefaultValue(1.8f));
     AddWidget(path, "Test Notification", WIDGET_BUTTON)
         .RaceDisable(false)
         .Callback([](WidgetInfo& info) {
@@ -501,8 +473,7 @@ void SohMenu::AddMenuSettings() {
             });
         })
         .Options(ButtonOptions().Tooltip("Displays a test notification."));
-    AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Mute"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_SETTING("Notifications.Mute"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
 
     // Mod Menu
     path.sidebarName = "Mod Menu";

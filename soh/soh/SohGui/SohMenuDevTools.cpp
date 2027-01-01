@@ -52,14 +52,13 @@ void SohMenu::AddMenuDevTools() {
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); })
         .Options(BtnSelectorOptions().DefaultValue(BTN_L | BTN_DRIGHT));
 
-    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("RegEditEnabled"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); });
+    AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("RegEditEnabled"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0);
+    });
 
     AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("DebugSaveFileMode"), WIDGET_CVAR_COMBOBOX)
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); })
-        .Options(ComboboxOptions()
-                     .ComboMap(debugSaveFileModes)
-                     .DefaultIndex(1));
+        .Options(ComboboxOptions().ComboMap(debugSaveFileModes).DefaultIndex(1));
 
     AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("SkulltulaDebugEnabled"), WIDGET_CVAR_CHECKBOX)
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_DEVELOPER_TOOLS("DebugEnabled"), 0); });
@@ -100,9 +99,7 @@ void SohMenu::AddMenuDevTools() {
         })
         .SameLine(true);
     AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("LogLevel"), WIDGET_CVAR_COMBOBOX)
-        .Options(ComboboxOptions()
-                     .ComboMap(logLevels)
-                     .DefaultIndex(defaultLogLevel))
+        .Options(ComboboxOptions().ComboMap(logLevels).DefaultIndex(defaultLogLevel))
         .Callback([](WidgetInfo& info) {
             Ship::Context::GetRawInstance()->GetLogger()->set_level(
                 (spdlog::level::level_enum)CVarGetInteger(CVAR_DEVELOPER_TOOLS("LogLevel"), defaultLogLevel));
@@ -111,12 +108,9 @@ void SohMenu::AddMenuDevTools() {
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Warping", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("BetterDebugWarpScreen"), WIDGET_CVAR_CHECKBOX)
-        .Options(
-            CheckboxOptions()
-                .DefaultValue(true));
+        .Options(CheckboxOptions().DefaultValue(true));
     AddWidgetFromCVar(path, CVAR_DEVELOPER_TOOLS("DebugWarpScreenTranslation"), WIDGET_CVAR_CHECKBOX)
-        .Options(CheckboxOptions()
-                     .DefaultValue(true));
+        .Options(CheckboxOptions().DefaultValue(true));
     AddWidget(path, "Warp Points", WIDGET_CUSTOM).CustomFunction(WarpPointsWidget).HideInSearch(true);
 
     // Stats

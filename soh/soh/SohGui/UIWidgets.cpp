@@ -205,17 +205,13 @@ bool WindowButton(const char* label, const char* cvarName, std::shared_ptr<Ship:
         buttonText = ICON_FA_EXTERNAL_LINK_SQUARE " " + buttonText;
     }
 
-    if (
-        Button(
-            buttonText.c_str(),
-            ButtonOptions().Tooltip(options.GetTooltip())
-                .Disabled(options.disabled)
-                .DisabledTooltip(options.disabledTooltip.c_str())
-                .Size(options.size)
-                .Padding(options.padding)
-                .Color(options.color)
-        )
-    ) {
+    if (Button(buttonText.c_str(), ButtonOptions()
+                                       .Tooltip(options.GetTooltip())
+                                       .Disabled(options.disabled)
+                                       .DisabledTooltip(options.disabledTooltip.c_str())
+                                       .Size(options.size)
+                                       .Padding(options.padding)
+                                       .Color(options.color))) {
         windowPtr->ToggleVisibility();
         dirty = true;
     }
@@ -929,11 +925,10 @@ bool CVarColorPicker(const char* label, const char* cvarName, Color_RGBA8 defaul
     if (showReset) {
         ImGui::SameLine();
         std::string uniqueTag = "Reset##" + std::string(label);
-        if (UIWidgets::Button(uniqueTag.c_str(),
-                              UIWidgets::ButtonOptions()
-                                  .Tooltip("Resets this color to its default value")
-                                  .Color(themeColor)
-                                  .Size(UIWidgets::Sizes::Inline))) {
+        if (UIWidgets::Button(uniqueTag.c_str(), UIWidgets::ButtonOptions()
+                                                     .Tooltip("Resets this color to its default value")
+                                                     .Color(themeColor)
+                                                     .Size(UIWidgets::Sizes::Inline))) {
             // TODO: Remove for next minor or major version, temporary fix for already migrated configs to 3 for 9.0.0
             CVarClear((std::string(cvarName) + ".R").c_str());
             CVarClear((std::string(cvarName) + ".G").c_str());
@@ -947,11 +942,10 @@ bool CVarColorPicker(const char* label, const char* cvarName, Color_RGBA8 defaul
     if (showRandom) {
         ImGui::SameLine();
         std::string uniqueTag = "Random##" + std::string(label);
-        if (UIWidgets::Button(uniqueTag.c_str(),
-                              UIWidgets::ButtonOptions()
-                                  .Tooltip("Generates a random color value to use")
-                                  .Color(themeColor)
-                                  .Size(UIWidgets::Sizes::Inline))) {
+        if (UIWidgets::Button(uniqueTag.c_str(), UIWidgets::ButtonOptions()
+                                                     .Tooltip("Generates a random color value to use")
+                                                     .Color(themeColor)
+                                                     .Size(UIWidgets::Sizes::Inline))) {
             colorVec = GetRandomValue();
             color.r = static_cast<u8>(fmin(fmax(colorVec.x * 255, 0), 255));
             color.g = static_cast<u8>(fmin(fmax(colorVec.y * 255, 0), 255));
@@ -966,11 +960,10 @@ bool CVarColorPicker(const char* label, const char* cvarName, Color_RGBA8 defaul
         ImGui::SameLine();
         std::string uniqueTag = "Rainbow##" + std::string(cvarName) + "Rainbow";
 
-        UIWidgets::CVarCheckbox(
-            uniqueTag.c_str(), rainbowCVar.c_str(),
-            UIWidgets::CheckboxOptions()
-                .Tooltip("Cycles through colors on a timer\nOverwrites previously chosen color")
-                .Color(themeColor));
+        UIWidgets::CVarCheckbox(uniqueTag.c_str(), rainbowCVar.c_str(),
+                                UIWidgets::CheckboxOptions()
+                                    .Tooltip("Cycles through colors on a timer\nOverwrites previously chosen color")
+                                    .Color(themeColor));
     }
     ImGui::EndDisabled();
     if (showLock) {

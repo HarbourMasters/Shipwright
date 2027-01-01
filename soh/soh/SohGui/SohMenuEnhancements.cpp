@@ -204,8 +204,7 @@ void SohMenu::AddMenuEnhancements() {
     path.column = SECTION_COLUMN_1;
 
     AddWidget(path, "Saving", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("Autosave"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("Autosave"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("AutosaveNotification"), WIDGET_CVAR_CHECKBOX)
         .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_ENHANCEMENT("Autosave"), 0); })
         .RaceDisable(false)
@@ -238,31 +237,21 @@ void SohMenu::AddMenuEnhancements() {
             info.options->disabled =
                 IS_RANDO && OTRGlobals::Instance->gRandoContext->GetOption(RSK_LOCK_OVERWORLD_DOORS).Is(RO_GENERIC_ON);
         })
-        .Options(
-            CheckboxOptions()
-                .DisabledTooltip("This is not compatible with the Locked Overworld Doors Randomizer option."));
+        .Options(CheckboxOptions().DisabledTooltip(
+            "This is not compatible with the Locked Overworld Doors Randomizer option."));
 
     AddWidget(path, "Pause Menu", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PauseAnyCursor"), WIDGET_CVAR_COMBOBOX)
-        .Options(
-            ComboboxOptions()
-                .ComboMap(cursorAnywhereValues)
-                .DefaultIndex(PAUSE_ANY_CURSOR_RANDO_ONLY));
+        .Options(ComboboxOptions().ComboMap(cursorAnywhereValues).DefaultIndex(PAUSE_ANY_CURSOR_RANDO_ONLY));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PauseWarp"), WIDGET_CVAR_CHECKBOX);
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Controls", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NaviOnL"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NoInputForCredits"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NaviOnL"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NoInputForCredits"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("IncludeHeldInputsBufferWindow"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PauseBufferWindow"), WIDGET_CVAR_SLIDER_INT)
-        .Options(IntSliderOptions()
-                     .Min(0)
-                     .Max(40)
-                     .DefaultValue(0)
-                     .Format("%d frames"));
+        .Options(IntSliderOptions().Min(0).Max(40).DefaultValue(0).Format("%d frames"));
     AddWidget(path, "Simulated Input Lag: %d frames", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SIMULATED_INPUT_LAG)
         .Options(IntSliderOptions()
@@ -280,15 +269,13 @@ void SohMenu::AddMenuEnhancements() {
     AddWidget(path, "Item Count Messages", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("InjectItemCounts.GoldSkulltula"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("InjectItemCounts.HeartPiece"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("InjectItemCounts.HeartPiece"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("InjectItemCounts.HeartContainer"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false);
 
     path.column = SECTION_COLUMN_3;
     AddWidget(path, "Misc", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableCritWiggle"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableCritWiggle"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BetterOwl"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EasyButterflyFairies"), WIDGET_CVAR_CHECKBOX)
         .PreFunc([](WidgetInfo& info) {
@@ -314,10 +301,7 @@ void SohMenu::AddMenuEnhancements() {
             info.options->disabledTooltip = "This setting is forcefully enabled because a randomizer savefile with "
                                             "\"Sleepless Waterfall: Open\" is loaded.";
         })
-        .Options(
-            ComboboxOptions()
-                .ComboMap(sleeplessWaterfallOptions)
-                .DefaultIndex(WATERFALL_ALWAYS));
+        .Options(ComboboxOptions().ComboMap(sleeplessWaterfallOptions).DefaultIndex(WATERFALL_ALWAYS));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TimeSavers.SkipJabuJabuFish"), WIDGET_CVAR_CHECKBOX)
         .PreFunc([](WidgetInfo& info) {
             info.options->disabled = IS_RANDO;
@@ -394,9 +378,7 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FastBottles"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FastDrops"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TimeSavers.SkipForcedDialog"), WIDGET_CVAR_COMBOBOX)
-        .Options(ComboboxOptions()
-                     .ComboMap(skipForcedDialogOptions)
-                     .DefaultIndex(FORCED_DIALOG_SKIP_NONE));
+        .Options(ComboboxOptions().ComboMap(skipForcedDialogOptions).DefaultIndex(FORCED_DIALOG_SKIP_NONE));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SkipText"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TextSpeed"), WIDGET_CVAR_SLIDER_INT)
         // Top notch (max) fills the whole text box in one frame
@@ -436,23 +418,21 @@ void SohMenu::AddMenuEnhancements() {
     AddWidget(path, "Misc", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TimeSavers.SkipChildStealth"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TimeSavers.SkipTowerEscape"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("InstantScarecrow"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled =
-                IS_RANDO && (OTRGlobals::Instance->gRandoContext->GetOption(RSK_STARTING_SCARECROWS_SONG) ||
-                             OTRGlobals::Instance->gRandoContext->GetOption(RSK_SHUFFLE_SCARECROWS_SONG));
-            info.options->disabledTooltip =
-                "This setting is controlled by the randomizer because a randomized save file with the option "
-                "\"Start with Scarecrow's Song\" or \"Shuffle Scarecrow's Song\" is currently loaded.";
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("InstantScarecrow"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled =
+            IS_RANDO && (OTRGlobals::Instance->gRandoContext->GetOption(RSK_STARTING_SCARECROWS_SONG) ||
+                         OTRGlobals::Instance->gRandoContext->GetOption(RSK_SHUFFLE_SCARECROWS_SONG));
+        info.options->disabledTooltip =
+            "This setting is controlled by the randomizer because a randomized save file with the option "
+            "\"Start with Scarecrow's Song\" or \"Shuffle Scarecrow's Song\" is currently loaded.";
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FasterRupeeAccumulator"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SkulltulaFreeze"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled = IS_RANDO && GameInteractor::IsSaveLoaded(true);
-            info.options->disabledTooltip =
-                "This setting is disabled because a randomizer savefile is loaded. Please use the "
-                "\"Skip Get Item Animation\" option within the randomizer enhancements instead.";
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SkulltulaFreeze"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled = IS_RANDO && GameInteractor::IsSaveLoaded(true);
+        info.options->disabledTooltip =
+            "This setting is disabled because a randomizer savefile is loaded. Please use the "
+            "\"Skip Get Item Animation\" option within the randomizer enhancements instead.";
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("OneHitGoldSkulltulas"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SkipSaveConfirmation"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("LinkDefaultName"), WIDGET_CVAR_CHECKBOX);
@@ -466,14 +446,10 @@ void SohMenu::AddMenuEnhancements() {
     path.column = SECTION_COLUMN_1;
 
     AddWidget(path, "Mods", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableBombBillboarding"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableGrottoRotation"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableLinkSwordTrail"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("3DSceneRender"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableBombBillboarding"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableGrottoRotation"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableLinkSwordTrail"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("3DSceneRender"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableFixedCamera"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false)
         .PreFunc([](WidgetInfo& info) {
@@ -489,54 +465,37 @@ void SohMenu::AddMenuEnhancements() {
         .RaceDisable(false)
         .Options(IntSliderOptions().Min(4).Max(6).DefaultValue(6));
     AddWidget(path, "Models & Textures", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableLOD"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableLOD"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EnemyHealthBar"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NewDrops"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PauseMenuAnimatedLink"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EquipmentAlwaysVisible"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NewDrops"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PauseMenuAnimatedLink"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EquipmentAlwaysVisible"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ScaleAdultEquipmentAsChild"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false)
         .PreFunc([](WidgetInfo& info) {
             info.isHidden = CVarGetInteger(CVAR_ENHANCEMENT("EquipmentAlwaysVisible"), 0) == 0;
         });
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FirstPersonGauntlets"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ShowDoorLocksOnBothSides"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ToTMedallionsColors"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FirstPersonGauntlets"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ShowDoorLocksOnBothSides"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ToTMedallionsColors"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "UI", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MinimalUI"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableTunicWarningText"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RememberMapToggleState"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MarketMinimap"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("VisualAgony"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NoHUDHeartAnimation"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RememberMapToggleState"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MarketMinimap"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("VisualAgony"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NoHUDHeartAnimation"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DrawLineupTick"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableBlackBars"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DynamicWalletIcon"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("AlwaysShowDungeonMinimapIcon"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BetterAmmoRendering"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableBlackBars"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DynamicWalletIcon"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("AlwaysShowDungeonMinimapIcon"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BetterAmmoRendering"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
 
     AddWidget(path, "File Select", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FileSelect.MoreInfo"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FileSelect.TimeFlow"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FileSelect.MoreInfo"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FileSelect.TimeFlow"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
 
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FileSelect.HideNormalQuest"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false)
@@ -559,13 +518,9 @@ void SohMenu::AddMenuEnhancements() {
 
     path.column = SECTION_COLUMN_3;
     AddWidget(path, "Misc.", WIDGET_SEPARATOR_TEXT);
-    AddWidget(path, "N64 Mode", WIDGET_CVAR_CHECKBOX)
-        .CVar(CVAR_LOW_RES_MODE)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RemoveSpinAttackDarkness"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableLinkSpinWithGoronPot"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidget(path, "N64 Mode", WIDGET_CVAR_CHECKBOX).CVar(CVAR_LOW_RES_MODE).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RemoveSpinAttackDarkness"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableLinkSpinWithGoronPot"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidget(path, "Draw Distance", WIDGET_SEPARATOR_TEXT).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableDrawDistance"), WIDGET_CVAR_SLIDER_INT)
         .RaceDisable(false)
@@ -598,28 +553,23 @@ void SohMenu::AddMenuEnhancements() {
     // TODO: Revist strength toggle, it's currently separate but should probably be locked behind the
     // Equipment toggle settings or be absorbed by it completely.
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EquipmentCanBeRemoved"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ToggleStrength"), WIDGET_CVAR_CHECKBOX)
-        .Callback([](WidgetInfo& info) {
-            if (!CVarGetInteger(CVAR_ENHANCEMENT("ToggleStrength"), 0)) {
-                CVarSetInteger(CVAR_ENHANCEMENT("StrengthDisabled"), 0);
-            }
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ToggleStrength"), WIDGET_CVAR_CHECKBOX).Callback([](WidgetInfo& info) {
+        if (!CVarGetInteger(CVAR_ENHANCEMENT("ToggleStrength"), 0)) {
+            CVarSetInteger(CVAR_ENHANCEMENT("StrengthDisabled"), 0);
+        }
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("UnsheatheWithoutSlashing"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SwordToggle"), WIDGET_CVAR_COMBOBOX)
         .PreFunc(
             [](WidgetInfo& info) { info.isHidden = CVarGetInteger(CVAR_ENHANCEMENT("EquipmentCanBeRemoved"), 0) == 0; })
-        .Options(ComboboxOptions()
-                     .ComboMap(swordToggleModes)
-                     .DefaultIndex(SWORD_TOGGLE_NONE));
+        .Options(ComboboxOptions().ComboMap(swordToggleModes).DefaultIndex(SWORD_TOGGLE_NONE));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("AskToEquip"), WIDGET_CVAR_CHECKBOX);
 
     AddWidget(path, "Ocarina", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DpadNoDropOcarinaInput"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FastOcarinaPlayback"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TimeTravel"), WIDGET_CVAR_COMBOBOX)
-        .Options(ComboboxOptions()
-                     .ComboMap(timeTravelOptions)
-                     .DefaultIndex(0));
+        .Options(ComboboxOptions().ComboMap(timeTravelOptions).DefaultIndex(0));
 
     AddWidget(path, "Masks", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_BUNNY_HOOD_NAME, WIDGET_CVAR_COMBOBOX)
@@ -629,22 +579,19 @@ void SohMenu::AddMenuEnhancements() {
             info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
                                             "\"Bunny Hood Effect\" is currently loaded.";
         })
-        .Options(ComboboxOptions()
-                     .ComboMap(bunnyHoodEffectMap));
-    AddWidgetFromCVar(path, CVAR_ADULT_MASKS_NAME, WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled =
-                IS_RANDO && OTRGlobals::Instance->gRandoContext->GetOption(RSK_MASKS_AS_ADULT).Is(RO_GENERIC_ON);
-            info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
-                                            "\"Masks as Adult\" is currently loaded.";
-        });
+        .Options(ComboboxOptions().ComboMap(bunnyHoodEffectMap));
+    AddWidgetFromCVar(path, CVAR_ADULT_MASKS_NAME, WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled =
+            IS_RANDO && OTRGlobals::Instance->gRandoContext->GetOption(RSK_MASKS_AS_ADULT).Is(RO_GENERIC_ON);
+        info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
+                                        "\"Masks as Adult\" is currently loaded.";
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PersistentMasks"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("HideBunnyHood"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MaskSelect"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled = IS_RANDO;
-            info.options->disabledTooltip = "This setting is forcefully enabled in randomizer.";
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MaskSelect"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled = IS_RANDO;
+        info.options->disabledTooltip = "This setting is forcefully enabled in randomizer.";
+    });
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Explosives", WIDGET_SEPARATOR_TEXT);
@@ -663,20 +610,16 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SeparateArrows"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SkipArrowAnimation"), WIDGET_CVAR_CHECKBOX);
     // TODO: See if a Callback could be registered to avoid the need to reload scenes for the next two options.
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BlueFireArrows"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled =
-                OTRGlobals::Instance->gRandoContext->GetOption(RSK_BLUE_FIRE_ARROWS).Is(RO_GENERIC_ON);
-            info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
-                                            "\"Blue Fire Arrows\" is currently loaded.";
-        });
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SunlightArrows"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled =
-                OTRGlobals::Instance->gRandoContext->GetOption(RSK_SUNLIGHT_ARROWS).Is(RO_GENERIC_ON);
-            info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
-                                            "\"Sunlight Arrows\" enabled is currently loaded.";
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BlueFireArrows"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled = OTRGlobals::Instance->gRandoContext->GetOption(RSK_BLUE_FIRE_ARROWS).Is(RO_GENERIC_ON);
+        info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
+                                        "\"Blue Fire Arrows\" is currently loaded.";
+    });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SunlightArrows"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled = OTRGlobals::Instance->gRandoContext->GetOption(RSK_SUNLIGHT_ARROWS).Is(RO_GENERIC_ON);
+        info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
+                                        "\"Sunlight Arrows\" enabled is currently loaded.";
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BowSlingshotAmmoFix"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BowReticle"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BowArrowCycle"), WIDGET_CVAR_CHECKBOX);
@@ -693,8 +636,9 @@ void SohMenu::AddMenuEnhancements() {
                 CVarSetInteger(CVAR_ENHANCEMENT("BoomerangReticle"), 0);
             }
         });
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BoomerangReticle"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) { info.isHidden = !CVarGetInteger(CVAR_ENHANCEMENT("BoomerangFirstPerson"), 0); });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BoomerangReticle"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.isHidden = !CVarGetInteger(CVAR_ENHANCEMENT("BoomerangFirstPerson"), 0);
+    });
 
     AddWidget(path, "Magic Spells", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BetterFarore"), WIDGET_CVAR_CHECKBOX);
@@ -721,19 +665,17 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BushDropFix"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixFlexDrops"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EnemySpawnsOverWaterboxes"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixSawSoftlock"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled = CVarGetInteger(CVAR_ENHANCEMENT("SkipText"), 0) == 1;
-            info.options->disabledTooltip = "This option is forced on when Skip Text is enabled.";
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixSawSoftlock"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled = CVarGetInteger(CVAR_ENHANCEMENT("SkipText"), 0) == 1;
+        info.options->disabledTooltip = "This option is forced on when Skip Text is enabled.";
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("AnubisFix"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("GCDoorsAfterFireFix"), WIDGET_CVAR_CHECKBOX);
 
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MQWaterLockFix"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled = IS_RANDO && GameInteractor::IsSaveLoaded(true);
-            info.options->disabledTooltip = "This setting is forcefully enabled when you are playing a Randomizer.";
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MQWaterLockFix"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled = IS_RANDO && GameInteractor::IsSaveLoaded(true);
+        info.options->disabledTooltip = "This setting is forcefully enabled when you are playing a Randomizer.";
+    });
 
     AddWidget(path, "Item-related Fixes", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DekuNutUpgradeFix"), WIDGET_CVAR_CHECKBOX);
@@ -743,9 +685,9 @@ void SohMenu::AddMenuEnhancements() {
                 CVarClear(CVAR_ENHANCEMENT("CrouchStabFix"));
             }
         });
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("CrouchStabFix"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc(
-            [](WidgetInfo& info) { info.isHidden = CVarGetInteger(CVAR_ENHANCEMENT("CrouchStabHammerFix"), 0) == 0; });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("CrouchStabFix"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.isHidden = CVarGetInteger(CVAR_ENHANCEMENT("CrouchStabHammerFix"), 0) == 0;
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixBrokenGiantsKnife"), WIDGET_CVAR_CHECKBOX)
         .PreFunc([](WidgetInfo& info) {
             info.options->disabled = IS_RANDO && GameInteractor::IsSaveLoaded(true);
@@ -768,48 +710,33 @@ void SohMenu::AddMenuEnhancements() {
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Graphical Fixes", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixMenuLR"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixDungeonMinimapIcon"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TwoHandedIdle"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NaviTextFix"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("GerudoWarriorClothingFix"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixTexturesOOB"), WIDGET_CVAR_CHECKBOX)
-        .Callback([](WidgetInfo& info) { ApplyAuthenticGfxPatches(); });
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixEyesOpenWhileSleeping"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixHammerHand"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixMenuLR"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixDungeonMinimapIcon"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TwoHandedIdle"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NaviTextFix"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("GerudoWarriorClothingFix"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixTexturesOOB"), WIDGET_CVAR_CHECKBOX).Callback([](WidgetInfo& info) {
+        ApplyAuthenticGfxPatches();
+    });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixEyesOpenWhileSleeping"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixHammerHand"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SceneSpecificDirtPathFix"), WIDGET_CVAR_COMBOBOX)
         .RaceDisable(false)
-        .Options(
-            ComboboxOptions()
-                .ComboMap(zFightingOptions)
-                .DefaultIndex(ZFIGHT_FIX_DISABLED));
+        .Options(ComboboxOptions().ComboMap(zFightingOptions).DefaultIndex(ZFIGHT_FIX_DISABLED));
 
     AddWidget(path, "Audio Fixes", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SilverRupeeJingleExtend"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SilverRupeeJingleExtend"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
 
     AddWidget(path, "Desync Fixes", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixDaruniaDanceSpeed"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("CreditsFix"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FixDaruniaDanceSpeed"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("CreditsFix"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
 
     path.column = SECTION_COLUMN_3;
     AddWidget(path, "Graphical Restorations", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RedGanonBlood"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RedGanonBlood"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("GSCutscene"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PulsateBossIcon"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SariaGestureFriendsForever"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PulsateBossIcon"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SariaGestureFriendsForever"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
 
     AddWidget(path, "Glitch Restorations", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("HoverFishing"), WIDGET_CVAR_CHECKBOX);
@@ -820,9 +747,7 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EarlyEyeballFrog"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ChildHookshotSoftlock"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("GetItemManipulation"), WIDGET_CVAR_COMBOBOX)
-        .Options(ComboboxOptions()
-                     .ComboMap(getItemManipulationOptions)
-                     .DefaultIndex(GIM_DISABLED));
+        .Options(ComboboxOptions().ComboMap(getItemManipulationOptions).DefaultIndex(GIM_DISABLED));
 
     AddWidget(path, "Misc Restorations", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NGCKaleidoSwitcher"), WIDGET_CVAR_CHECKBOX);
@@ -842,43 +767,32 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FallDamageMult"), WIDGET_CVAR_COMBOBOX)
         .Options(ComboboxOptions().ComboMap(subPowers));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("VoidDamageMult"), WIDGET_CVAR_COMBOBOX)
-        .Options(ComboboxOptions()
-                     .ComboMap(subSubPowers)
-                     .DefaultIndex(0));
+        .Options(ComboboxOptions().ComboMap(subSubPowers).DefaultIndex(0));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BonkDamageMult"), WIDGET_CVAR_COMBOBOX)
-        .Options(ComboboxOptions()
-                     .ComboMap(bonkDamageValues)
-                     .DefaultIndex(BONK_DAMAGE_NONE));
+        .Options(ComboboxOptions().ComboMap(bonkDamageValues).DefaultIndex(BONK_DAMAGE_NONE));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FullHealthSpawn"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NoHeartDrops"), WIDGET_CVAR_CHECKBOX);
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Drops", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NoRandomDrops"), WIDGET_CVAR_CHECKBOX);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EnableBombchuDrops"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled =
-                IS_RANDO && GameInteractor::IsSaveLoaded(true) &&
-                OTRGlobals::Instance->gRandoContext->GetOption(RSK_ENABLE_BOMBCHU_DROPS).Is(RO_GENERIC_ON);
-            info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
-                                            "\"Enable Bombchu Drops\" is loaded.";
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("EnableBombchuDrops"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled =
+            IS_RANDO && GameInteractor::IsSaveLoaded(true) &&
+            OTRGlobals::Instance->gRandoContext->GetOption(RSK_ENABLE_BOMBCHU_DROPS).Is(RO_GENERIC_ON);
+        info.options->disabledTooltip = "This setting is forcefully enabled because a randomized savefile with "
+                                        "\"Enable Bombchu Drops\" is loaded.";
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("TreesDropSticks"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DampeDropRate"), WIDGET_CVAR_COMBOBOX)
-        .Options(ComboboxOptions()
-                     .ComboMap(dampeDropRates)
-                     .DefaultIndex(DAMPE_NORMAL));
+        .Options(ComboboxOptions().ComboMap(dampeDropRates).DefaultIndex(DAMPE_NORMAL));
 
     AddWidget(path, "Miscellaneous", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DeleteFileOnDeath"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SwitchTimerMultiplier"), WIDGET_CVAR_SLIDER_INT)
         .Options(IntSliderOptions().Min(-5).Max(5).DefaultValue(0).Format("%+d"));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("HazardTimerMin"), WIDGET_CVAR_SLIDER_INT)
-        .Options(IntSliderOptions()
-                     .Min(0)
-                     .Max(150)
-                     .DefaultValue(0)
-                     .Format("%d seconds"));
+        .Options(IntSliderOptions().Min(0).Max(150).DefaultValue(0).Format("%d seconds"));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("GoronPot"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DampeWin"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("AllDogsRichard"), WIDGET_CVAR_CHECKBOX);
@@ -887,11 +801,7 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("CuccosToReturn"), WIDGET_CVAR_SLIDER_INT)
         .Options(IntSliderOptions().Min(0).Max(7).DefaultValue(7).Format("%d"));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NayrusLoveDuration"), WIDGET_CVAR_SLIDER_INT)
-        .Options(IntSliderOptions()
-                     .Min(5)
-                     .Max(120)
-                     .DefaultValue(60)
-                     .Format("%d seconds"));
+        .Options(IntSliderOptions().Min(5).Max(120).DefaultValue(60).Format("%d seconds"));
 
     path.column = SECTION_COLUMN_3;
     AddWidget(path, "Enemies", WIDGET_SEPARATOR_TEXT);
@@ -899,11 +809,7 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("HyperEnemies"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("GuardVision"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("LeeverSpawnRate"), WIDGET_CVAR_SLIDER_INT)
-        .Options(IntSliderOptions()
-                     .Min(0)
-                     .Max(10)
-                     .DefaultValue(0)
-                     .Format("%d seconds"));
+        .Options(IntSliderOptions().Min(0).Max(10).DefaultValue(0).Format("%d seconds"));
 
     // Minigames
     path.sidebarName = "Minigames";
@@ -922,18 +828,10 @@ void SohMenu::AddMenuEnhancements() {
         .PreFunc(shootingGalleryDisabledFunc);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ShootingGalleryAmmoChild"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(shootingGalleryDisabledFunc)
-        .Options(IntSliderOptions()
-                     .Min(10)
-                     .Max(30)
-                     .DefaultValue(15)
-                     .Format("%d seeds"));
+        .Options(IntSliderOptions().Min(10).Max(30).DefaultValue(15).Format("%d seeds"));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ShootingGalleryAmmoAdult"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(shootingGalleryDisabledFunc)
-        .Options(IntSliderOptions()
-                     .Min(10)
-                     .Max(30)
-                     .DefaultValue(15)
-                     .Format("%d arrows"));
+        .Options(IntSliderOptions().Min(10).Max(30).DefaultValue(15).Format("%d arrows"));
 
     AddWidget(path, "Bombchu Bowling", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("CustomizeBombchuBowling"), WIDGET_CVAR_CHECKBOX);
@@ -947,16 +845,10 @@ void SohMenu::AddMenuEnhancements() {
         .PreFunc(bombchuBowlingDisabledFunc);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BombchuBowlingAmmo"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(bombchuBowlingDisabledFunc)
-        .Options(IntSliderOptions()
-                     .Min(3)
-                     .Max(20)
-                     .DefaultValue(10)
-                     .Format("%d bombchus"));
+        .Options(IntSliderOptions().Min(3).Max(20).DefaultValue(10).Format("%d bombchus"));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BombchuBowlingFirstPrize"), WIDGET_CVAR_COMBOBOX)
         .PreFunc(bombchuBowlingDisabledFunc)
-        .Options(ComboboxOptions()
-                     .ComboMap(bombchuBowlingFirstPrizeOptions)
-                     .DefaultIndex(BOWLING_FIRST_PRIZE_RANDOM));
+        .Options(ComboboxOptions().ComboMap(bombchuBowlingFirstPrizeOptions).DefaultIndex(BOWLING_FIRST_PRIZE_RANDOM));
     AddWidget(path, "Horseback Archery", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("CustomizeHorsebackArchery"), WIDGET_CVAR_CHECKBOX);
     auto hbaDisabledFunc = [](WidgetInfo& info) {
@@ -969,11 +861,7 @@ void SohMenu::AddMenuEnhancements() {
         .PreFunc(hbaDisabledFunc);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("HorsebackArcheryAmmo"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(hbaDisabledFunc)
-        .Options(IntSliderOptions()
-                     .Min(15)
-                     .Max(40)
-                     .DefaultValue(20)
-                     .Format("%d arrows"));
+        .Options(IntSliderOptions().Min(15).Max(40).DefaultValue(20).Format("%d arrows"));
 
     AddWidget(path, "Frogs' Ocarina Game", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("CustomizeFrogsOcarinaGame"), WIDGET_CVAR_CHECKBOX);
@@ -1010,42 +898,24 @@ void SohMenu::AddMenuEnhancements() {
         .PreFunc(ocarinaMemoryGameDisabledFunc);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("OcarinaGame.StartingNotes"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(ocarinaMemoryGameDisabledFunc)
-        .Options(IntSliderOptions()
-                     .Min(1)
-                     .Max(8)
-                     .DefaultValue(3)
-                     .Format("%d notes"));
+        .Options(IntSliderOptions().Min(1).Max(8).DefaultValue(3).Format("%d notes"));
     int roundMin = CVarGetInteger(CVAR_ENHANCEMENT("OcarinaGame.StartingNotes"), 3);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("OcarinaGame.RoundOneNotes"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(ocarinaMemoryGameDisabledFunc)
-        .Options(IntSliderOptions()
-                     .Min(roundMin)
-                     .Max(8)
-                     .DefaultValue(5)
-                     .Format("%d notes"));
+        .Options(IntSliderOptions().Min(roundMin).Max(8).DefaultValue(5).Format("%d notes"));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("OcarinaGame.RoundTwoNotes"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(ocarinaMemoryGameDisabledFunc)
-        .Options(IntSliderOptions()
-                     .Min(roundMin)
-                     .Max(8)
-                     .DefaultValue(6)
-                     .Format("%d notes"));
+        .Options(IntSliderOptions().Min(roundMin).Max(8).DefaultValue(6).Format("%d notes"));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("OcarinaGame.RoundThreeNotes"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(ocarinaMemoryGameDisabledFunc)
-        .Options(IntSliderOptions()
-                     .Min(roundMin)
-                     .Max(8)
-                     .DefaultValue(8)
-                     .Format("%d notes"));
+        .Options(IntSliderOptions().Min(roundMin).Max(8).DefaultValue(8).Format("%d notes"));
 
     AddWidget(path, "Forest Temple", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SkipAmyPuzzle"), WIDGET_CVAR_CHECKBOX);
 
     AddWidget(path, "Ingo's Race", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("IngoRaceOnce"), WIDGET_CVAR_COMBOBOX)
-        .Options(ComboboxOptions()
-                     .ComboMap(ingoRaceOptions)
-                     .DefaultIndex(INGO_RACE_TWICE));
+        .Options(ComboboxOptions().ComboMap(ingoRaceOptions).DefaultIndex(INGO_RACE_TWICE));
 
     path.column = SECTION_COLUMN_3;
     AddWidget(path, "Rupee Diving Game", WIDGET_SEPARATOR_TEXT);
@@ -1058,18 +928,14 @@ void SohMenu::AddMenuEnhancements() {
         info.options->disabled = CVarGetInteger(CVAR_ENHANCEMENT("CustomizeFishing"), 0) == 0;
         info.options->disabledTooltip = "This option is disabled because \"Customize Behavior\" is turned off.";
     };
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("InstantFishing"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc(fishingDisabledFunc);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("InstantFishing"), WIDGET_CVAR_CHECKBOX).PreFunc(fishingDisabledFunc);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("GuaranteeFishingBite"), WIDGET_CVAR_CHECKBOX)
         .PreFunc(fishingDisabledFunc);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FishNeverEscape"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc(fishingDisabledFunc);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("LoachesAlwaysAppear"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc(fishingDisabledFunc);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FishNeverEscape"), WIDGET_CVAR_CHECKBOX).PreFunc(fishingDisabledFunc);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("LoachesAlwaysAppear"), WIDGET_CVAR_CHECKBOX).PreFunc(fishingDisabledFunc);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("SkipKeepConfirmation"), WIDGET_CVAR_CHECKBOX)
         .PreFunc(fishingDisabledFunc);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("AllHyruleLoaches"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc(fishingDisabledFunc);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("AllHyruleLoaches"), WIDGET_CVAR_CHECKBOX).PreFunc(fishingDisabledFunc);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MinimumFishWeightChild"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc(fishingDisabledFunc)
         .Options(IntSliderOptions().Min(3).Max(10).DefaultValue(10).Format("%d lbs."));
@@ -1079,11 +945,10 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FishingBlankB"), WIDGET_CVAR_CHECKBOX);
 
     AddWidget(path, "Multiple Prizes", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DampeBothPrizes"), WIDGET_CVAR_CHECKBOX)
-        .PreFunc([](WidgetInfo& info) {
-            info.options->disabled = IS_RANDO && GameInteractor::IsSaveLoaded(true);
-            info.options->disabledTooltip = "This setting is forcefully enabled when you are playing a Randomizer.";
-        });
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DampeBothPrizes"), WIDGET_CVAR_CHECKBOX).PreFunc([](WidgetInfo& info) {
+        info.options->disabled = IS_RANDO && GameInteractor::IsSaveLoaded(true);
+        info.options->disabledTooltip = "This setting is forcefully enabled when you are playing a Randomizer.";
+    });
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("HorsebackArcheryBothPrizes"), WIDGET_CVAR_CHECKBOX);
 
     // Extra Modes
@@ -1093,10 +958,7 @@ void SohMenu::AddMenuEnhancements() {
 
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("BounceOffWalls"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MirroredWorldMode"), WIDGET_CVAR_COMBOBOX)
-        .Options(
-            ComboboxOptions()
-                .DefaultIndex(MIRRORED_WORLD_OFF)
-                .ComboMap(mirroredWorldModes));
+        .Options(ComboboxOptions().DefaultIndex(MIRRORED_WORLD_OFF).ComboMap(mirroredWorldModes));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("IvanCoopModeEnabled"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DogFollowsEverywhere"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RupeeDash"), WIDGET_CVAR_CHECKBOX);
@@ -1105,11 +967,7 @@ void SohMenu::AddMenuEnhancements() {
         .Options(CheckboxOptions().DefaultValue(true));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RupeeDashInterval"), WIDGET_CVAR_SLIDER_INT)
         .PreFunc([](WidgetInfo& info) { info.isHidden = CVarGetInteger(CVAR_ENHANCEMENT("RupeeDash"), 0) == 0; })
-        .Options(IntSliderOptions()
-                     .Min(1)
-                     .Max(10)
-                     .DefaultValue(5)
-                     .Format("%d seconds"));
+        .Options(IntSliderOptions().Min(1).Max(10).DefaultValue(5).Format("%d seconds"));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ShadowTag"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("HurtContainer"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ExtraTraps.Enabled"), WIDGET_CVAR_CHECKBOX);
@@ -1402,11 +1260,10 @@ void SohMenu::AddMenuEnhancements() {
               "and they WILL break across transitions and load zones (like doors). "
               "Support for related issues will not be provided.",
               WIDGET_TEXT);
-    AddWidgetFromCVar(path, CVAR_CHEAT("SaveStatePromise"), WIDGET_CVAR_CHECKBOX)
-        .Callback([](WidgetInfo& info) {
-            CVarSetInteger(CVAR_CHEAT("SaveStatesEnabled"), 0);
-            Ship::Context::GetRawInstance()->GetWindow()->GetGui()->SaveConsoleVariablesNextFrame();
-        });
+    AddWidgetFromCVar(path, CVAR_CHEAT("SaveStatePromise"), WIDGET_CVAR_CHECKBOX).Callback([](WidgetInfo& info) {
+        CVarSetInteger(CVAR_CHEAT("SaveStatesEnabled"), 0);
+        Ship::Context::GetRawInstance()->GetWindow()->GetGui()->SaveConsoleVariablesNextFrame();
+    });
     AddWidget(path, "I understand, enable save states", WIDGET_CVAR_CHECKBOX)
         .PreFunc([](WidgetInfo& info) { info.isHidden = CVarGetInteger(CVAR_CHEAT("SaveStatePromise"), 0) == 0; })
         .CVar(CVAR_CHEAT("SaveStatesEnabled"))

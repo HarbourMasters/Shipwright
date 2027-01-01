@@ -969,7 +969,8 @@ void RegisterAudioWidgets() {
                      .Size(ImVec2(300.0f, 0.0f)));
     SohGui::mSohMenu->AddSearchWidget({ voicePitch, "Enhancements", "Audio Editor", "Audio Options" });
 
-    randomAudioGenModes = WidgetInfo::New("Automatically Randomize All Music and Sound Effects", WidgetType::WIDGET_CVAR_COMBOBOX);
+    randomAudioGenModes =
+        WidgetInfo::New("Automatically Randomize All Music and Sound Effects", WidgetType::WIDGET_CVAR_COMBOBOX);
     randomAudioGenModes.CVar(CVAR_AUDIO("RandomizeAudioGenModes"))
         .Options(
             ComboboxOptions()

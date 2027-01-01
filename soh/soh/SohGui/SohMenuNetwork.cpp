@@ -161,8 +161,7 @@ void SohMenu::AddMenuNetwork() {
         }
     });
     AddWidget(path, "Additional Settings", WIDGET_SEPARATOR_TEXT);
-    AddWidgetFromCVar(path, CVAR_REMOTE_CROWD_CONTROL("EnemyNameTags"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(true);
+    AddWidgetFromCVar(path, CVAR_REMOTE_CROWD_CONTROL("EnemyNameTags"), WIDGET_CVAR_CHECKBOX).RaceDisable(true);
     AddWidgetFromCVar(path, CVAR_REMOTE_CROWD_CONTROL("SpawnedEnemiesIgnoredIngame"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(true);
     path.sidebarName = "Anchor";

@@ -1345,10 +1345,10 @@ void CheckTrackerWindow::DrawElement() {
             RecalculateAllAreaTotals();
         }
         if (enableAvailableChecks && CVarGetInteger(CVAR_TRACKER_CHECK("AvailableChecksToggleVisible"), 1)) {
-            if (UIWidgets::CVarCheckbox(
-                    "Only Show Available Checks", CVAR_TRACKER_CHECK("OnlyShowAvailable"),
-                    UIWidgets::CheckboxOptions().Tooltip("When active, unavailable checks will be hidden.")
-                        .Color(THEME_COLOR))) {
+            if (UIWidgets::CVarCheckbox("Only Show Available Checks", CVAR_TRACKER_CHECK("OnlyShowAvailable"),
+                                        UIWidgets::CheckboxOptions()
+                                            .Tooltip("When active, unavailable checks will be hidden.")
+                                            .Color(THEME_COLOR))) {
                 doAreaScroll = true;
                 RecalculateAllAreaTotals();
             }
@@ -2413,11 +2413,11 @@ void ImGuiDrawTwoColorPickerSection(const char* text, const char* cvarMainName, 
             std::string label = cvarHideName;
             label += "##Hidden";
             ImGui::PushID(label.c_str());
-            UIWidgets::CVarCheckbox(
-                "Hidden", cvarHideName,
-                UIWidgets::CheckboxOptions()
-                    .Tooltip("When active, checks will hide by default when updated to this state. Can be overridden with the \"Show Hidden Items\" option.")
-                    .Color(theme));
+            UIWidgets::CVarCheckbox("Hidden", cvarHideName,
+                                    UIWidgets::CheckboxOptions()
+                                        .Tooltip("When active, checks will hide by default when updated to this state. "
+                                                 "Can be overridden with the \"Show Hidden Items\" option.")
+                                        .Color(theme));
             ImGui::PopID();
         }
         std::string mainLabel = "Name##" + std::string(cvarMainName);

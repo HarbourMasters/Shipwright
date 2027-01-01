@@ -529,8 +529,8 @@ void Menu::MenuDrawItem(WidgetInfo& widget, UIWidgets::Colors menuThemeIndex) {
                     modifiers |= UIWidgets::ColorPickerResetButton;
                 if (options->showRainbow)
                     modifiers |= UIWidgets::ColorPickerRainbowCheck;
-                UIWidgets::CVarColorPicker(widget.GetName().c_str(), widget.cVar, options->defaultValue, options->useAlpha,
-                                           modifiers, options->color);
+                UIWidgets::CVarColorPicker(widget.GetName().c_str(), widget.cVar, options->defaultValue,
+                                           options->useAlpha, modifiers, options->color);
             } break;
             case WIDGET_SEARCH: {
                 UIWidgets::PushStyleButton(menuThemeIndex);
@@ -777,9 +777,7 @@ void Menu::DrawElement() {
     ImGui::EndChild();
     ImGui::SameLine(menuSize.x - (buttonSize.x * 3) - (style.ItemSpacing.x * 2));
     UIWidgets::ButtonOptions options3 = {};
-    options3.Color(UIWidgets::Colors::Red)
-        .Size(UIWidgets::Sizes::Inline)
-        .Tooltip("Quit SoH");
+    options3.Color(UIWidgets::Colors::Red).Size(UIWidgets::Sizes::Inline).Tooltip("Quit SoH");
     if (UIWidgets::Button(ICON_FA_POWER_OFF, options3)) {
         SohGui::mModalWindow->RegisterPopup(
             "Quit SoH", "Are you sure you want to quit SoH?", "Quit", "Cancel",
@@ -798,14 +796,13 @@ void Menu::DrawElement() {
     UIWidgets::ButtonOptions options2 = {};
     options2.Color(UIWidgets::Colors::Red)
         .Size(UIWidgets::Sizes::Inline)
-        .Tooltip(
-            "Reset"
+        .Tooltip("Reset"
 #ifdef __APPLE__
-            " (Command-R)"
+                 " (Command-R)"
 #elif !defined(__SWITCH__) && !defined(__WIIU__)
-            " (Ctrl+R)"
+                  " (Ctrl+R)"
 #else
-            ""
+                  ""
 #endif
         );
     if (UIWidgets::Button(ICON_FA_UNDO, options2)) {

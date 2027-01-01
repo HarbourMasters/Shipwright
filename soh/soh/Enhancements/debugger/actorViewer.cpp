@@ -877,8 +877,9 @@ void ActorViewerWindow::DrawElement() {
 
             ImGui::SeparatorText("Options");
 
-            toggled = UIWidgets::CVarCheckbox("Actor Name Tags", CVAR_ACTOR_NAME_TAGS("Enabled"),
-                                              CheckboxOptions().Tooltip("Adds \"name tags\" above actors for identification"));
+            toggled = UIWidgets::CVarCheckbox(
+                "Actor Name Tags", CVAR_ACTOR_NAME_TAGS("Enabled"),
+                CheckboxOptions().Tooltip("Adds \"name tags\" above actors for identification"));
 
             ImGui::SameLine();
 

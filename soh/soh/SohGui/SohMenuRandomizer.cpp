@@ -730,7 +730,8 @@ void SohMenu::AddMenuRandomizer() {
 
     // Enhancements
     AddWidget(path, "Enhancements", WIDGET_SEPARATOR_TEXT);
-    AddWidget(path, "These enhancements are only useful in the Randomizer mode but do not affect the randomizer logic.", WIDGET_TEXT)
+    AddWidget(path, "These enhancements are only useful in the Randomizer mode but do not affect the randomizer logic.",
+              WIDGET_TEXT)
         .Options(TextOptions().Color(UIWidgets::Colors::Gray));
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("RandoRelevantNavi"), WIDGET_CVAR_CHECKBOX)
         .Options(CheckboxOptions().DefaultValue(true));
@@ -742,14 +743,14 @@ void SohMenu::AddMenuRandomizer() {
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("GenericJabberNutModel"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false)
         .Options(CheckboxOptions().DefaultValue(true));
-    AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("QuestItemFanfares"), WIDGET_CVAR_CHECKBOX)
-        .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("QuestItemFanfares"), WIDGET_CVAR_CHECKBOX).RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("MysteriousShuffle"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("SimplerBossSoulModels"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("TimeSavers.SkipGetItemAnimation"), WIDGET_CVAR_COMBOBOX)
         .Options(ComboboxOptions().ComboMap(skipGetItemAnimationOptions).DefaultIndex(SGIA_JUNK));
-    AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("TimeSavers.SkipGetItemAnimationScale"), WIDGET_CVAR_SLIDER_FLOAT)
+    AddWidgetFromCVar(path, CVAR_RANDOMIZER_ENHANCEMENT("TimeSavers.SkipGetItemAnimationScale"),
+                      WIDGET_CVAR_SLIDER_FLOAT)
         .PreFunc([](WidgetInfo& info) {
             info.options->disabled =
                 !CVarGetInteger(CVAR_RANDOMIZER_ENHANCEMENT("TimeSavers.SkipGetItemAnimation"), SGIA_JUNK);

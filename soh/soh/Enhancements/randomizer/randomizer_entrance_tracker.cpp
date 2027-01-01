@@ -853,20 +853,17 @@ void EntranceTrackerWindow::DrawElement() {
         static ImGuiTextFilter locationSearch;
 
         uint8_t nextTreeState = 0;
-        if (Button("Collapse All", ButtonOptions().Tooltip("Collapse all entrance groups")
-                                       .Color(THEME_COLOR)
-                                       .Size(Sizes::Inline))) {
+        if (Button("Collapse All",
+                   ButtonOptions().Tooltip("Collapse all entrance groups").Color(THEME_COLOR).Size(Sizes::Inline))) {
             nextTreeState = 1;
         }
         ImGui::SameLine();
-        if (Button("Expand All", ButtonOptions().Tooltip("Expand all entrance groups")
-                                     .Color(THEME_COLOR)
-                                     .Size(Sizes::Inline))) {
+        if (Button("Expand All",
+                   ButtonOptions().Tooltip("Expand all entrance groups").Color(THEME_COLOR).Size(Sizes::Inline))) {
             nextTreeState = 2;
         }
         ImGui::SameLine();
-        if (Button("Clear",
-                   ButtonOptions().Tooltip("Clear the search field").Color(THEME_COLOR).Size(Sizes::Inline))) {
+        if (Button("Clear", ButtonOptions().Tooltip("Clear the search field").Color(THEME_COLOR).Size(Sizes::Inline))) {
             locationSearch.Clear();
         }
 
