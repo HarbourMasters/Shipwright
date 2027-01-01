@@ -28,10 +28,11 @@ static void SaveStartingItemCVars() {
 
 // Toggleable item icon (lit when the starting CVar is set, faded when not), mirroring
 // DrawQuestItemButton in the save editor. The CVar name and tooltip come from the Option itself.
+// `itemId` is an ITEM_* id, or an RG_* id for items that only have an icon in customItemsMapping.
 static void StartingItemToggle(RandomizerSettingKey rsk, uint32_t itemId, bool forceFaded = false) {
     Rando::Option& option = Rando::Settings::GetInstance()->GetOption(rsk);
     const char* cvar = option.GetCVarName().c_str();
-    const ItemMapEntry& entry = itemMapping[itemId];
+    const ItemMapEntry& entry = itemMapping.contains(itemId) ? itemMapping.at(itemId) : customItemsMapping.at(itemId);
     bool on = !forceFaded && CVarGetInteger(cvar, 0) != 0;
 
     ImGui::PushID(static_cast<int32_t>(rsk));
@@ -282,6 +283,15 @@ void DrawStartingItemsMenu(WidgetInfo& info) {
     StartingItemToggle(RSK_STARTING_LIGHT_ARROWS, ITEM_ARROW_LIGHT);
     ImGui::SameLine();
     StartingItemToggle(RSK_STARTING_NAYRUS_LOVE, ITEM_NAYRUS_LOVE);
+    ImGui::SameLine();
+    bool rocsFeatherEnabled =
+        CVarGetInteger(Rando::Settings::GetInstance()->GetOption(RSK_ROCS_FEATHER).GetCVarName().c_str(), 0) != 0;
+    ImGui::BeginDisabled(!rocsFeatherEnabled);
+    StartingItemToggle(RSK_STARTING_ROCS_FEATHER, RG_ROCS_FEATHER, !rocsFeatherEnabled);
+    ImGui::EndDisabled();
+    if (!rocsFeatherEnabled && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+        ImGui::SetTooltip("Enable the Roc's Feather setting to start with Roc's Feather.");
+    }
 
     StartingItemTiered(RSK_STARTING_BOTTLE_1, { ITEM_BOTTLE, ITEM_BIG_POE, ITEM_LETTER_RUTO });
     ImGui::SameLine();

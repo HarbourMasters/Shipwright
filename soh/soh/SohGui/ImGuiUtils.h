@@ -26,6 +26,9 @@ typedef struct {
 // Maps items ids to info for use in ImGui
 extern std::map<uint32_t, ItemMapEntry> itemMapping;
 
+// Maps randomizer item ids to info for use in ImGui
+extern std::map<uint32_t, ItemMapEntry> customItemsMapping;
+
 typedef struct {
     uint32_t id;
     std::string name;

@@ -422,7 +422,7 @@ void GenerateItemPool() {
         if (!ctx->GetOption(RSK_STARTING_MASK_OF_TRUTH)) AddItemToPool(RG_MASK_OF_TRUTH, 2, 1, 1, 1);
     }
 
-    if (ctx->GetOption(RSK_ROCS_FEATHER)) {
+    if (ctx->GetOption(RSK_ROCS_FEATHER) && !ctx->GetOption(RSK_STARTING_ROCS_FEATHER)) {
         AddItemToPool(RG_ROCS_FEATHER, 2, 1, 1, 1);
     }
 
