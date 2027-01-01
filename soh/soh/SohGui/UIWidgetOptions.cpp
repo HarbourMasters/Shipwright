@@ -14,7 +14,6 @@ const static std::string error = "[ERROR]";
 // TODO: Make the translation keys lower_snake_case
 
 static const std::string& MakeWidgetTooltipFromCVar(const char* cVar) {
-    SPDLOG_INFO("[MakeWidgetTooltipFromCVar] Start with cVar = {}", cVar);
     std::string settingNamePart(cVar);
     auto result = Lang::TryTranslate((settingPrefix + settingNamePart + tooltipPostfix).c_str());
     if (std::holds_alternative<std::reference_wrapper<const std::string>>(result)) {
