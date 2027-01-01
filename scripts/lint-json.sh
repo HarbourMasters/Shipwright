@@ -12,9 +12,9 @@
 cd "$(dirname "$0")/.." || exit 2
 
 if command -v jq > /dev/null; then
-    format() { jq --indent 4 . "$1"; }
+    format() { jq -a --indent 4 . "$1"; }
 elif python=$(command -v python3 || command -v python); then
-    format() { "$python" -m json.tool --indent 4 --no-ensure-ascii "$1"; }
+    format() { "$python" -m json.tool --indent 4 --ensure-ascii "$1"; }
 else
     echo "needs jq or python 3.9+"
     exit 2
