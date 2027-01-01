@@ -114,7 +114,12 @@ static bool IsHintRead(RandomizerHint hintKey) {
     return readHints.contains(hintKey);
 }
 
-static void MarkHintAsRead(RandomizerHint hintKey) {
+std::set<RandomizerHint> GetReadHints() {
+    std::lock_guard<std::mutex> lock(readHintsMutex);
+    return readHints;
+}
+
+void MarkHintAsRead(RandomizerHint hintKey) {
     if (hintKey == RH_NONE || !OTRGlobals::Instance->gRandoContext->GetHint(hintKey)->IsEnabled()) {
         return;
     }

@@ -1,6 +1,10 @@
 #pragma once
 
+#include <set>
+
 #include <ship/window/gui/GuiWindow.h>
+
+#include "randomizerTypes.h"
 
 typedef enum {
     // Every hint location grouped by area, with unread hint text masked.
@@ -10,6 +14,9 @@ typedef enum {
 } HintTrackerViewMode;
 
 namespace HintTracker {
+
+std::set<RandomizerHint> GetReadHints();
+void MarkHintAsRead(RandomizerHint hintKey);
 
 class HintTrackerSettingsWindow final : public Ship::GuiWindow {
   public:

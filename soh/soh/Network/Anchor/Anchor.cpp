@@ -159,6 +159,8 @@ void Anchor::ProcessIncomingPacketQueue() {
                 HandlePacket_SetCheckStatus(payload);
             else if (packetType == SET_FLAG)
                 HandlePacket_SetFlag(payload);
+            else if (packetType == SET_HINT_READ)
+                HandlePacket_SetHintRead(payload);
             else if (packetType == TELEPORT_TO)
                 HandlePacket_TeleportTo(payload);
             else if (packetType == UNSET_FLAG)
