@@ -800,9 +800,9 @@ void Menu::DrawElement() {
 #ifdef __APPLE__
                  " (Command-R)"
 #elif !defined(__SWITCH__) && !defined(__WIIU__)
-                  " (Ctrl+R)"
+                 " (Ctrl+R)"
 #else
-                  ""
+                 ""
 #endif
         );
     if (UIWidgets::Button(ICON_FA_UNDO, options2)) {
