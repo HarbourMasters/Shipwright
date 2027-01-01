@@ -70,6 +70,9 @@ static WidgetInfo ocarinaButtonTracking;
 static WidgetInfo overworldKeysTracking;
 static WidgetInfo silverRupeeTracking;
 static WidgetInfo fishingPoleTracking;
+static WidgetInfo rocsFeatherTracking;
+static WidgetInfo scarecrowsSongTracking;
+static WidgetInfo abilitiesTracking;
 static WidgetInfo personalNotesWiget;
 static WidgetInfo hookshotIdentWidget;
 static WidgetInfo openChestIdentWidget;
@@ -179,7 +182,7 @@ std::vector<ItemTrackerItem> openChestItems = {
 };
 
 std::vector<ItemTrackerItem> scarecrowsSongItems = {
-    ITEM_TRACKER_RG(RG_SCARECROWS_SONG, "", 0, DrawItem),
+    ITEM_TRACKER_RG(RG_SCARECROWS_SONG, "", 0, DrawSong),
 };
 
 std::vector<ItemTrackerItem> beanSoulItems = {
@@ -525,6 +528,24 @@ static void TrackBossSouls(std::vector<ItemTrackerItem>* trackList) {
     }
 }
 
+static void TrackAbilities(std::vector<ItemTrackerItem>& trackList) {
+    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_SWIM)) {
+        trackList.insert(trackList.end(), swimItems.begin(), swimItems.end());
+    }
+    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_GRAB)) {
+        trackList.insert(trackList.end(), grabItems.begin(), grabItems.end());
+    }
+    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_CLIMB)) {
+        trackList.insert(trackList.end(), climbItems.begin(), climbItems.end());
+    }
+    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_CRAWL)) {
+        trackList.insert(trackList.end(), crawlItems.begin(), crawlItems.end());
+    }
+    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_OPEN_CHEST)) {
+        trackList.insert(trackList.end(), openChestItems.begin(), openChestItems.end());
+    }
+}
+
 void DrawName(std::string str, ImU32 color) {
     int iconSize = CVarGetInteger(CVAR_TRACKER_ITEM("IconSize"), 36);
     ImVec2 p = ImGui::GetCursorScreenPos();
@@ -542,6 +563,10 @@ void ItemTrackerOnFrame() {
 }
 
 bool HasSong(ItemTrackerItem item) {
+    if (item.kind == ITEM_KIND_RG) {
+        return TrackerHasSave() &&
+               Flags_GetRandomizerInf(static_cast<RandomizerInf>(Rando::StaticData::RandoGetToRandInf.at(item.id)));
+    }
     assert(item.kind == ITEM_KIND_QUEST);
     return TrackerHasSave() && ((1 << item.id) & gSaveContext.inventory.questItems);
 }
@@ -1246,9 +1271,6 @@ void DrawItem(ItemTrackerItem item) {
             case RG_OPEN_CHEST:
                 itemName = "Open";
                 break;
-            case RG_SCARECROWS_SONG:
-                itemName = "Scarecrow's Song";
-                break;
         }
     } else if (item.kind == ITEM_KIND_DUMMY) {
         if (item.id == ITEMTYPE_SILVER) {
@@ -1352,14 +1374,17 @@ void DrawDungeonItem(ItemTrackerItem item) {
 
 void DrawSong(ItemTrackerItem item) {
     auto gui = std::dynamic_pointer_cast<Fast::Fast3dGui>(Ship::Context::GetRawInstance()->GetWindow()->GetGui());
-    assert(item.kind == ITEM_KIND_QUEST);
     float iconSize = static_cast<float>(CVarGetInteger(CVAR_TRACKER_ITEM("IconSize"), 36));
     ImVec2 p = ImGui::GetCursorScreenPos();
     bool hasSong = HasSong(item);
     ImGui::SetCursorScreenPos(ImVec2(p.x + 6, p.y));
     ImGui::Image(gui->GetTextureByName(hasSong ? item.iconName : item.fadedIconName), ImVec2(iconSize / 1.5f, iconSize),
                  ImVec2(0, 0), ImVec2(1, 1));
-    Tooltip(SohUtils::GetQuestItemName(item.id).c_str());
+    const std::string songName =
+        item.kind == ITEM_KIND_RG
+            ? Rando::StaticData::RetrieveItem(static_cast<RandomizerGet>(item.id)).GetName().english
+            : SohUtils::GetQuestItemName(item.id);
+    Tooltip(songName.c_str());
 }
 
 void DrawNotes(bool resizeable = false) {
@@ -1531,8 +1556,8 @@ std::vector<ItemTrackerItem> GetDungeonItemsVector(std::span<const ItemTrackerDu
 /* ****************************************************** */
 
 // Don't render when setting disabled
-static int32_t GetGatedSectionDisplay(const char* cvar, bool inPool) {
-    return inPool ? CVarGetInteger(cvar, SECTION_DISPLAY_HIDDEN) : SECTION_DISPLAY_HIDDEN;
+static int32_t GetGatedSectionDisplay(const char* cvar, bool inPool, int32_t defaultDisplay = SECTION_DISPLAY_HIDDEN) {
+    return inPool ? CVarGetInteger(cvar, defaultDisplay) : SECTION_DISPLAY_HIDDEN;
 }
 
 static int32_t GregDisplay() {
@@ -1578,6 +1603,26 @@ static int32_t SilverRupeesDisplay() {
 static int32_t FishingPoleDisplay() {
     return GetGatedSectionDisplay(CVAR_TRACKER_ITEM("DisplayType.FishingPole"),
                                   IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_FISHING_POLE));
+}
+
+[[nodiscard]] static int32_t RocsFeatherDisplay() {
+    return GetGatedSectionDisplay(CVAR_TRACKER_ITEM("DisplayType.RocsFeather"),
+                                  IS_RANDO && RAND_GET_OPTION(RSK_ROCS_FEATHER), SECTION_DISPLAY_MAIN_WINDOW);
+}
+
+[[nodiscard]] static int32_t ScarecrowsSongDisplay() {
+    return GetGatedSectionDisplay(CVAR_TRACKER_ITEM("DisplayType.ScarecrowsSong"),
+                                  IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_SCARECROWS_SONG),
+                                  SECTION_DISPLAY_MAIN_WINDOW);
+}
+
+[[nodiscard]] static int32_t AbilitiesDisplay() {
+    return GetGatedSectionDisplay(CVAR_TRACKER_ITEM("DisplayType.Abilities"),
+                                  IS_RANDO &&
+                                      (RAND_GET_OPTION(RSK_SHUFFLE_SWIM) || RAND_GET_OPTION(RSK_SHUFFLE_GRAB) ||
+                                       RAND_GET_OPTION(RSK_SHUFFLE_CLIMB) || RAND_GET_OPTION(RSK_SHUFFLE_CRAWL) ||
+                                       RAND_GET_OPTION(RSK_SHUFFLE_OPEN_CHEST)),
+                                  SECTION_DISPLAY_MAIN_WINDOW);
 }
 
 void RefreshItemTrackerMainWindow() {
@@ -1672,26 +1717,14 @@ void UpdateVectors() {
         SECTION_DISPLAY_MAIN_WINDOW) {
         mainWindowItems.insert(mainWindowItems.end(), dungeonItems.begin(), dungeonItems.end());
     }
-    if (IS_RANDO && RAND_GET_OPTION(RSK_ROCS_FEATHER)) {
+    if (RocsFeatherDisplay() == SECTION_DISPLAY_MAIN_WINDOW) {
         mainWindowItems.insert(mainWindowItems.end(), rocsFeather.begin(), rocsFeather.end());
     }
-    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_SWIM)) {
-        mainWindowItems.insert(mainWindowItems.end(), swimItems.begin(), swimItems.end());
-    }
-    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_GRAB)) {
-        mainWindowItems.insert(mainWindowItems.end(), grabItems.begin(), grabItems.end());
-    }
-    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_CLIMB)) {
-        mainWindowItems.insert(mainWindowItems.end(), climbItems.begin(), climbItems.end());
-    }
-    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_CRAWL)) {
-        mainWindowItems.insert(mainWindowItems.end(), crawlItems.begin(), crawlItems.end());
-    }
-    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_OPEN_CHEST)) {
-        mainWindowItems.insert(mainWindowItems.end(), openChestItems.begin(), openChestItems.end());
-    }
-    if (IS_RANDO && RAND_GET_OPTION(RSK_SHUFFLE_SCARECROWS_SONG)) {
+    if (ScarecrowsSongDisplay() == SECTION_DISPLAY_MAIN_WINDOW) {
         mainWindowItems.insert(mainWindowItems.end(), scarecrowsSongItems.begin(), scarecrowsSongItems.end());
+    }
+    if (AbilitiesDisplay() == SECTION_DISPLAY_MAIN_WINDOW) {
+        TrackAbilities(mainWindowItems);
     }
 
     bool newRowAdded = false;
@@ -1989,6 +2022,26 @@ void ItemTrackerWindow::DrawElement() {
             Trackers::EndFloatWindows();
         }
 
+        if (RocsFeatherDisplay() == SECTION_DISPLAY_SEPARATE) {
+            BeginFloatingWindows("Roc's Feather Tracker");
+            DrawItemsInRows(rocsFeather);
+            Trackers::EndFloatWindows();
+        }
+
+        if (ScarecrowsSongDisplay() == SECTION_DISPLAY_SEPARATE) {
+            BeginFloatingWindows("Scarecrow's Song Tracker");
+            DrawItemsInRows(scarecrowsSongItems);
+            Trackers::EndFloatWindows();
+        }
+
+        if (AbilitiesDisplay() == SECTION_DISPLAY_SEPARATE) {
+            std::vector<ItemTrackerItem> shuffledAbilityItems;
+            TrackAbilities(shuffledAbilityItems);
+            BeginFloatingWindows("Ability Tracker");
+            DrawItemsInRows(shuffledAbilityItems);
+            Trackers::EndFloatWindows();
+        }
+
         if (CVarGetInteger(CVAR_TRACKER_ITEM("DisplayType.Notes"), SECTION_DISPLAY_HIDDEN) ==
                 SECTION_DISPLAY_SEPARATE &&
             (CVarGetInteger(CVAR_TRACKER_ITEM("WindowType"), TRACKER_WINDOW_FLOATING) == TRACKER_WINDOW_WINDOW ||
@@ -2190,6 +2243,9 @@ void ItemTrackerSettingsWindow::DrawElement() {
         SohGui::mSohMenu->MenuDrawItem(overworldKeysTracking, THEME_COLOR);
         SohGui::mSohMenu->MenuDrawItem(silverRupeeTracking, THEME_COLOR);
         SohGui::mSohMenu->MenuDrawItem(fishingPoleTracking, THEME_COLOR);
+        SohGui::mSohMenu->MenuDrawItem(rocsFeatherTracking, THEME_COLOR);
+        SohGui::mSohMenu->MenuDrawItem(scarecrowsSongTracking, THEME_COLOR);
+        SohGui::mSohMenu->MenuDrawItem(abilitiesTracking, THEME_COLOR);
 
         if (CVarCombobox("Total Checks", CVAR_TRACKER_ITEM("TotalChecks.DisplayType"), minimalDisplayTypes,
                          ComboboxOptions()
@@ -2384,6 +2440,43 @@ void RegisterItemTrackerWidgets() {
     ;
     SohGui::mSohMenu->AddSearchWidget(
         { fishingPoleTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
+
+    rocsFeatherTracking = WidgetInfo::New("Roc's Feather", WidgetType::WIDGET_CVAR_COMBOBOX);
+    rocsFeatherTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.RocsFeather"))
+        .Options(ComboboxOptions()
+                     .DefaultIndex(SECTION_DISPLAY_MAIN_WINDOW)
+                     .ComponentAlignment(ComponentAlignments::Right)
+                     .LabelPosition(LabelPositions::Far)
+                     .Color(THEME_COLOR)
+                     .ComboMap(displayTypes))
+        .Callback([](WidgetInfo& info) { RefreshItemTrackerMainWindow(); });
+    SohGui::mSohMenu->AddSearchWidget(
+        { rocsFeatherTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
+
+    scarecrowsSongTracking = WidgetInfo::New("Scarecrow's Song", WidgetType::WIDGET_CVAR_COMBOBOX);
+    scarecrowsSongTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.ScarecrowsSong"))
+        .Options(ComboboxOptions()
+                     .DefaultIndex(SECTION_DISPLAY_MAIN_WINDOW)
+                     .ComponentAlignment(ComponentAlignments::Right)
+                     .LabelPosition(LabelPositions::Far)
+                     .Color(THEME_COLOR)
+                     .ComboMap(displayTypes))
+        .Callback([](WidgetInfo& info) { RefreshItemTrackerMainWindow(); });
+    SohGui::mSohMenu->AddSearchWidget(
+        { scarecrowsSongTracking, "Randomizer", "Item Tracker", "General Settings", "icon" });
+
+    abilitiesTracking = WidgetInfo::New("Abilities", WidgetType::WIDGET_CVAR_COMBOBOX);
+    abilitiesTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.Abilities"))
+        .Options(ComboboxOptions()
+                     .DefaultIndex(SECTION_DISPLAY_MAIN_WINDOW)
+                     .ComponentAlignment(ComponentAlignments::Right)
+                     .LabelPosition(LabelPositions::Far)
+                     .Color(THEME_COLOR)
+                     .ComboMap(displayTypes)
+                     .Tooltip("Tracks Swim, Grab, Climb, Crawl and Open Chest when they are shuffled."))
+        .Callback([](WidgetInfo& info) { RefreshItemTrackerMainWindow(); });
+    SohGui::mSohMenu->AddSearchWidget({ abilitiesTracking, "Randomizer", "Item Tracker", "General Settings",
+                                        "swim grab climb crawl open chest icon" });
 
     silverRupeeTracking = WidgetInfo::New("Silver Rupees", WidgetType::WIDGET_CVAR_COMBOBOX);
     silverRupeeTracking.CVar(CVAR_TRACKER_ITEM("DisplayType.SilverRupees"))

@@ -157,6 +157,8 @@ void Anchor::RegisterHooks() {
     COND_HOOK(OnRandoEntranceDiscovered, isConnected,
               [&](u16 entranceIndex, u8 isReversedEntrance) { SendPacket_EntranceDiscovered(entranceIndex); });
 
+    COND_HOOK(OnRandoHintRevealed, isConnected, [&](RandomizerHint hintKey) { SendPacket_SetHintRead(hintKey); });
+
     COND_ID_HOOK(OnBossDefeat, ACTOR_BOSS_GANON2, isConnected, [&](void* refActor) { SendPacket_GameComplete(); });
 
     COND_HOOK(OnItemReceive, isConnected, [&](GetItemEntry itemEntry) {

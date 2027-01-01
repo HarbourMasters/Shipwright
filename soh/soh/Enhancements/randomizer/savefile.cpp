@@ -352,6 +352,12 @@ void SetStartingItems() {
     if (Randomizer_GetSettingValue(RSK_STARTING_SCARECROWS_SONG)) {
         Flags_SetRandomizerInf(RAND_INF_HAS_SCARECROWS_SONG);
     }
+    if (Randomizer_GetSettingValue(RSK_STARTING_ROCS_FEATHER)) {
+        Flags_SetRandomizerInf(RAND_INF_OBTAINED_ROCS_FEATHER);
+        if (INV_CONTENT(ITEM_NAYRUS_LOVE) == ITEM_NONE) {
+            INV_CONTENT(ITEM_NAYRUS_LOVE) = ITEM_ROCS_FEATHER;
+        }
+    }
     if (Randomizer_GetSettingValue(RSK_STARTING_CLAIM_CHECK)) {
         Item_Give(NULL, ITEM_CLAIM_CHECK);
     }

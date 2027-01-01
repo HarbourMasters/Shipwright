@@ -4,6 +4,7 @@
 #include "soh/OTRGlobals.h"
 #include "soh/Notification/Notification.h"
 #include "soh/Enhancements/randomizer/randomizer.h"
+#include "soh/Enhancements/randomizer/randomizer_hint_tracker.h"
 
 extern "C" {
 #include "macros.h"
@@ -49,6 +50,7 @@ void Anchor::SendPacket_UpdateTeamState() {
         auto randoContext = Rando::Context::GetInstance();
 
         payload["state"]["rando"] = json::object();
+        payload["state"]["rando"]["readHints"] = HintTracker::GetReadHints();
         payload["state"]["rando"]["itemLocations"] = json::array();
         for (int i = 0; i < RC_MAX; i++) {
             payload["state"]["rando"]["itemLocations"][i] = json::array();
@@ -259,6 +261,13 @@ void Anchor::HandlePacket_UpdateTeamState(nlohmann::json payload) {
                 //         randoContext->GetItemLocation(i)->SetCustomPrice(price);
                 //     }
                 // }
+            }
+
+            // States saved by older versions don't include read hints
+            if (payload["state"]["rando"].contains("readHints")) {
+                for (auto& hintKey : payload["state"]["rando"]["readHints"]) {
+                    HintTracker::MarkHintAsRead(hintKey.get<RandomizerHint>());
+                }
             }
 
             // auto entranceCtx = randoContext->GetEntranceShuffler();
