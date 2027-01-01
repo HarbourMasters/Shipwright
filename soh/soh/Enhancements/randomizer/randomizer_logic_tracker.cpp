@@ -52,13 +52,6 @@ static std::string ToString(const value_t& value) {
         value);
 }
 
-static std::string ToString(const std::optional<value_t>& value) {
-    if (!value.has_value()) {
-        return "";
-    }
-    return ToString(value.value());
-}
-
 struct ExpressionTable {
     struct ExpressionRow {
         const LogicExpression* Expression = nullptr;
@@ -565,6 +558,19 @@ static void DrawExpressionChildren(const LogicTrackerNode& node, const Expressio
     }
 }
 
+static void DrawValue(std::optional<value_t> value) {
+    if (value.has_value()) {
+        ImGui::TextUnformatted(ToString(value.value()).c_str());
+    } else {
+        ImGui::PushStyleColor(ImGuiCol_Text, {0.5f, 0.5f, 0.5f, 1.0f});
+        ImGui::TextUnformatted("N/E");
+        ImGui::PopStyleColor();
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Not Evaluated");
+        }
+    }
+}
+
 static void DrawExpressionRow(const LogicTrackerNode& node, const ExpressionTable& table,
                               ExpressionTable::ExpressionRow& row, int level, size_t startColorIndex) {
     if (dynamic_cast<const MatchArmPatterns*>(row.Expression) && row.Expression->GetChildren().empty()) {
@@ -621,15 +627,11 @@ static void DrawExpressionRow(const LogicTrackerNode& node, const ExpressionTabl
         return;
     }
 
-    if (hasChildren) {
-        if (ImGui::Button(std::to_string(level).c_str())) {
-            row.Expanded = !row.Expanded;
-        }
-    } else {
-        ImGui::BeginDisabled();
-        ImGui::Button(std::to_string(level).c_str());
-        ImGui::EndDisabled();
+    ImGui::BeginDisabled(!hasChildren);
+    if (ImGui::Button(std::to_string(level).c_str())) {
+        row.Expanded = !row.Expanded;
     }
+    ImGui::EndDisabled();
 
     if (eventValue) {
         std::string identifier = eventValue->ToString();
@@ -662,20 +664,20 @@ static void DrawExpressionRow(const LogicTrackerNode& node, const ExpressionTabl
     }
 
     ImGui::TableNextColumn();
-    ImGui::TextUnformatted(ToString(row.ChildDay).c_str());
+    DrawValue(row.ChildDay);
 
     if (!table.CombineAll) {
         if (!table.CombineChild) {
             ImGui::TableNextColumn();
-            ImGui::TextUnformatted(ToString(row.ChildNight).c_str());
+            DrawValue(row.ChildNight);
         }
 
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(ToString(row.AdultDay).c_str());
+        DrawValue(row.AdultDay);
 
         if (!table.CombineAdult) {
             ImGui::TableNextColumn();
-            ImGui::TextUnformatted(ToString(row.AdultNight).c_str());
+            DrawValue(row.AdultNight);
         }
     }
 
