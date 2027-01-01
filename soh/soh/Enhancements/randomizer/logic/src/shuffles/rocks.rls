@@ -1,0 +1,241 @@
+# overworld/castle_grounds
+
+extend region RR_HC_GATE {
+    locations {
+        RC_HC_ROCK_1: can_break_rocks()
+        RC_HC_ROCK_2: can_break_rocks()
+        RC_HC_ROCK_3: can_break_rocks()
+    }
+}
+
+extend region RR_HC_STORMS_GROTTO_BEHIND_WALLS {
+    locations {
+        RC_HC_STORMS_GROTTO_ROCK_1: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_2: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_3: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_4: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_5: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_6: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_7: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_8: can_break_rocks()
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_ROCK_GROTTO {
+    locations {
+        RC_DMC_CIRCLE_ROCK_1: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_2: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_3: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_4: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_5: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_6: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_7: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_8: fire_timer() >= 8 and can_break_rocks()
+    }
+}
+
+extend region RR_DMC_CRACKED_WALL {
+    locations {
+        RC_DMC_GOSSIP_ROCK_1: is_child()
+        RC_DMC_GOSSIP_ROCK_2: is_child()
+    }
+}
+
+extend region RR_DMC_CENTRAL {
+    locations {
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_1: is_adult()
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_2: is_adult()
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_3: is_adult()
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_4: is_adult()
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_5: is_adult()
+    }
+}
+
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_TRAIL {
+    locations {
+        RC_DMT_ROCK_1:        can_break_rocks()
+        RC_DMT_ROCK_2:        can_break_rocks()
+        RC_DMT_ROCK_3:        can_break_rocks()
+        RC_DMT_ROCK_4:        can_break_rocks()
+        RC_DMT_ROCK_5:        can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_1: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_2: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_3: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_4: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_5: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_6: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_7: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_8: can_break_rocks()
+    }
+}
+
+extend region RR_DEATH_MOUNTAIN_SUMMIT {
+    locations {
+        RC_DMT_SUMMIT_ROCK: is_child() and can_break_rocks()
+    }
+}
+
+# overworld/desert_colossus
+
+extend region RR_DESERT_COLOSSUS {
+    locations {
+        RC_COLOSSUS_ROCK:            can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_1: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_2: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_3: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_4: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_5: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_6: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_7: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_8: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_1: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_2: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_3: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_4: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_5: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_6: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_7: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_8: can_break_rocks()
+    }
+}
+
+# overworld/gerudo_valley
+
+extend region RR_GERUDO_VALLEY {
+    locations {
+        RC_GV_ROCK_1:            can_break_rocks()
+        RC_GV_ROCK_2:            can_break_rocks()
+        RC_GV_ROCK_3:            can_break_rocks()
+        RC_GV_UNDERWATER_ROCK_1: gv_break_and_collect_underwater_rock()
+        RC_GV_UNDERWATER_ROCK_2: gv_break_and_collect_underwater_rock()
+        RC_GV_UNDERWATER_ROCK_3: gv_break_and_collect_underwater_rock()
+    }
+}
+
+extend region RR_GV_FORTRESS_SIDE {
+    locations {
+        RC_GV_ROCK_ACROSS_BRIDGE_1: is_adult() and can_break_rocks()
+        RC_GV_ROCK_ACROSS_BRIDGE_2: is_adult() and can_break_rocks()
+        RC_GV_ROCK_ACROSS_BRIDGE_3: is_adult() and can_break_rocks()
+        RC_GV_ROCK_ACROSS_BRIDGE_4: is_adult() and can_break_rocks()
+    }
+}
+
+# overworld/goron_city
+
+extend region RR_GORON_CITY {
+    locations {
+        RC_GC_MAZE_ROCK: blast_or_smash() or can_use(RG_SILVER_GAUNTLETS)
+    }
+}
+
+# overworld/graveyard
+
+extend region RR_THE_GRAVEYARD {
+    locations {
+        RC_GY_ROCK: can_break_rocks()
+    }
+}
+
+# overworld/hyrule_field
+
+extend region RR_HYRULE_FIELD {
+    locations {
+        RC_HF_ROCK_1: can_break_rocks()
+        RC_HF_ROCK_2: can_break_rocks()
+        RC_HF_ROCK_3: can_break_rocks()
+        RC_HF_ROCK_4: can_break_rocks()
+        RC_HF_ROCK_5: can_break_rocks()
+        RC_HF_ROCK_6: can_break_rocks()
+        RC_HF_ROCK_7: can_break_rocks()
+        RC_HF_ROCK_8: can_break_rocks()
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAKARIKO_VILLAGE {
+    locations {
+        RC_KAK_ROCK_1: can_break_rocks()
+        RC_KAK_ROCK_2: can_break_rocks()
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_KF_CIRCLE_ROCK_1:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_2:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_3:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_4:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_5:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_6:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_7:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_8:              can_break_rocks()
+        RC_KF_ROCK_BY_SARIAS_HOUSE:       is_child() and can_break_rocks()
+        RC_KF_ROCK_BEHIND_SARIAS_HOUSE:   is_child() and can_break_rocks()
+        RC_KF_ROCK_BY_MIDOS_HOUSE:        is_child() and can_break_rocks()
+        RC_KF_ROCK_BY_KNOW_IT_ALLS_HOUSE: is_child() and can_break_rocks()
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LH_FISHING_ISLAND {
+    locations {
+        RC_LH_ROCK: can_break_rocks()
+    }
+}
+
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_CIRCLE_ROCK_1: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_2: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_3: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_4: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_5: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_6: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_7: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_8: can_break_rocks()
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_CIRCLE_ROCK_1:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_2:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_3:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_4:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_5:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_6:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_7:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_8:     can_break_rocks()
+        RC_ZR_ROCK:              can_break_rocks()
+        RC_ZR_UNDERWATER_ROCK_1: zr_break_and_collect_underwater_rock()
+        RC_ZR_UNDERWATER_ROCK_2: zr_break_and_collect_underwater_rock()
+        RC_ZR_UNDERWATER_ROCK_3: zr_break_and_collect_underwater_rock()
+        RC_ZR_UNDERWATER_ROCK_4: zr_break_and_collect_underwater_rock()
+    }
+}
+
+extend region RR_ZR_ATOP_LADDER {
+    locations {
+        RC_ZR_UPPER_CIRCLE_ROCK_1: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_2: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_3: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_4: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_5: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_6: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_7: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_8: can_break_rocks()
+    }
+}

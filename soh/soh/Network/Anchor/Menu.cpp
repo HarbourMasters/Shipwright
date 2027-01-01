@@ -216,8 +216,6 @@ void AnchorAdminMenu(WidgetInfo& info) {
 }
 
 void AnchorInstructionsMenu(WidgetInfo& info) {
-    auto anchor = Anchor::Instance;
-
     ImGui::SeparatorText("Usage Instructions");
 
     ImGui::TextWrapped("1. All players involved should start at the file select screen");

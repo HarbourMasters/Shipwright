@@ -1,0 +1,151 @@
+define ice_cavern_reach_block_rupees():
+    is_adult() or has(RG_POWER_BRACELET) or can_use(RG_HOVER_BOOTS) or bunny_hood()
+
+region RR_ICE_CAVERN_BEGINNING {
+    name: "Ice Cavern Beginning"
+    scene: SCENE_ICE_CAVERN
+
+    exits {
+        RR_ICE_CAVERN_ENTRYWAY:        always
+        RR_ICE_CAVERN_HUB:             any_age(can_kill(RE_FREEZARD, ED_CLOSE, true, 4))
+        RR_ICE_CAVERN_ABOVE_BEGINNING: never
+    }
+}
+
+region RR_ICE_CAVERN_HUB {
+    name: "Ice Cavern Hub"
+    scene: SCENE_ICE_CAVERN
+
+    events {
+        LOGIC_ICE_CAVERN_SILVER_BLADES: is_adult() and can_clear_stalagmite()
+    }
+
+    exits {
+        RR_ICE_CAVERN_BEGINNING:    always
+        # child can make this with a ground jump for the first step, and a glitchless jump for the second, but it's a separate trick
+        RR_ICE_CAVERN_MAP_ROOM:     is_adult() and silver_puzzle_complete(RG_ICE_CAVERN_SILVER_BLADES)
+        RR_ICE_CAVERN_COMPASS_ROOM: any_age(blue_fire())
+        RR_ICE_CAVERN_BLOCK_ROOM:   any_age(blue_fire()) and (can_clear_stalagmite() or trick(RT_ICE_STALAGMITE_CLIP))
+    }
+}
+
+region RR_ICE_CAVERN_MAP_ROOM {
+    name: "Ice Cavern Map Room"
+    scene: SCENE_ICE_CAVERN
+
+    events {
+        LOGIC_BLUE_FIRE_ACCESS: always
+    }
+
+    exits {
+        RR_ICE_CAVERN_HUB: always
+    }
+}
+
+region RR_ICE_CAVERN_COMPASS_ROOM {
+    name: "Ice Cavern Compass Room"
+    scene: SCENE_ICE_CAVERN
+
+    events {
+        LOGIC_BLUE_FIRE_ACCESS: always
+    }
+
+    exits {
+        RR_ICE_CAVERN_HUB: always
+    }
+}
+
+region RR_ICE_CAVERN_BLOCK_ROOM {
+    name: "Ice Cavern Block Room"
+    scene: SCENE_ICE_CAVERN
+
+    exits {
+        RR_ICE_CAVERN_HUB:              can_clear_stalagmite() or trick(RT_ICE_STALAGMITE_CLIP)
+        RR_ICE_CAVERN_FIRE_NOOK:        has(RG_POWER_BRACELET) or
+                                        (is_adult() and (can_ground_jump() or trick(RT_SLIDE_JUMP) or can_recoil_hover(RECOIL_MAX))) or
+                                        can_megajump()
+        RR_ICE_CAVERN_ICE_NOOK:         has(RG_POWER_BRACELET) or
+                                        (is_adult() and (can_ground_jump() or trick(RT_SLIDE_JUMP))) or
+                                        can_megajump() or can_recoil_hover(RECOIL_MAX)
+        RR_ICE_CAVERN_AFTER_BLOCK_ROOM: silver_puzzle_complete(RG_ICE_CAVERN_SILVER_BLOCK) and
+                                        (has(RG_POWER_BRACELET) or (is_adult() and (can_ground_jump() or trick(RT_SLIDE_JUMP))) or
+                                         can_megajump(true) or can_recoil_hover(RECOIL_MAX))
+    }
+}
+
+region RR_ICE_CAVERN_FIRE_NOOK {
+    name: "Ice Cavern Fire Nook"
+    scene: SCENE_ICE_CAVERN
+
+    events {
+        LOGIC_BLUE_FIRE_ACCESS: always
+    }
+
+    exits {
+        RR_ICE_CAVERN_BLOCK_ROOM: always
+    }
+}
+
+region RR_ICE_CAVERN_ICE_NOOK {
+    name: "Ice Cavern Ice Nook"
+    scene: SCENE_ICE_CAVERN
+
+    events {
+        LOGIC_ICE_CAVERN_SILVER_BLOCK: ice_cavern_reach_block_rupees() and ice_cavern_free_frozen_rupee()
+    }
+
+    exits {
+        RR_ICE_CAVERN_BLOCK_ROOM: always
+    }
+}
+
+region RR_ICE_CAVERN_AFTER_BLOCK_ROOM {
+    name: "Ice Cavern After Block Room"
+    scene: SCENE_ICE_CAVERN
+
+    exits {
+        RR_ICE_CAVERN_BLOCK_ROOM:        always
+        RR_ICE_CAVERN_BEFORE_FINAL_ROOM: any_age(blue_fire())
+    }
+}
+
+# This represents being past the red ice barricade, not just past the silver rupee door.
+region RR_ICE_CAVERN_BEFORE_FINAL_ROOM {
+    name: "Ice Cavern Before Final Room"
+    scene: SCENE_ICE_CAVERN
+
+    exits {
+        RR_ICE_CAVERN_AFTER_BLOCK_ROOM: any_age(blue_fire())
+        RR_ICE_CAVERN_FINAL_ROOM:       always
+    }
+}
+
+region RR_ICE_CAVERN_FINAL_ROOM {
+    name: "Ice Cavern Final Room"
+    scene: SCENE_ICE_CAVERN
+
+    exits {
+        RR_ICE_CAVERN_BEFORE_FINAL_ROOM:     any_age(can_kill(RE_WOLFOS))
+        RR_ICE_CAVERN_FINAL_ROOM_UNDERWATER: any_age(can_kill(RE_WOLFOS)) and can_use(RG_IRON_BOOTS)
+    }
+}
+
+region RR_ICE_CAVERN_FINAL_ROOM_UNDERWATER {
+    name: "Ice Cavern Final Room Underwater"
+    scene: SCENE_ICE_CAVERN
+
+    exits {
+        RR_ICE_CAVERN_FINAL_ROOM:      has(RG_BRONZE_SCALE)
+        RR_ICE_CAVERN_ABOVE_BEGINNING: can_use(RG_IRON_BOOTS)
+    }
+}
+
+region RR_ICE_CAVERN_ABOVE_BEGINNING {
+    name: "Ice Cavern Above Beginning"
+    scene: SCENE_ICE_CAVERN
+
+    exits {
+        RR_ICE_CAVERN_FINAL_ROOM_UNDERWATER: can_use(RG_IRON_BOOTS)
+        RR_ICE_CAVERN_BEGINNING:             always
+    }
+}

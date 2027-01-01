@@ -109,12 +109,6 @@ static s8 GetNextArrowType(s8 currentArrowType) {
     return PLAYER_IA_BOW;
 }
 
-static void UpdateButtonAlpha(s16 flashAlpha, bool isButtonBow, u16* buttonAlpha) {
-    if (isButtonBow) {
-        *buttonAlpha = flashAlpha;
-    }
-}
-
 static void UpdateEquippedBow(PlayState* play, s8 arrowType) {
     s32 bowItem = GetBowItemForArrow((PlayerItemAction)arrowType);
     bool dpadEnabled = CVarGetInteger(CVAR_ENHANCEMENT("DpadEquips"), 0);
@@ -184,7 +178,7 @@ void RegisterArrowCycle() {
 
     // don't consume magic on draw, but check if we have enough to fire
     COND_VB_SHOULD(VB_PLAYER_ARROW_MAGIC_CONSUMPTION, CVAR_ARROW_CYCLE_VALUE, {
-        Player* player = va_arg(args, Player*);
+        [[maybe_unused]] Player* player = va_arg(args, Player*);
         int32_t magicArrowType = va_arg(args, int32_t);
         int32_t* arrowType = va_arg(args, int32_t*);
 

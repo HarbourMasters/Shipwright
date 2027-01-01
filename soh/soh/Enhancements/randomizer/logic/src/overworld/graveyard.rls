@@ -1,0 +1,106 @@
+region RR_THE_GRAVEYARD {
+    name: "The Graveyard"
+    scene: SCENE_GRAVEYARD
+
+    events {
+        LOGIC_PLANT_GRAVEYARD_BEAN: can_plant_bean(RG_GRAVEYARD_BEAN_SOUL)
+        LOGIC_FAIRY_ACCESS:         (at_day() and can_use(RG_STICKS)) or
+                                    (is_child() and bean_planted(LOGIC_PLANT_GRAVEYARD_BEAN) and can_use(RG_SONG_OF_STORMS))
+        LOGIC_BUG_ACCESS:           has(RG_POWER_BRACELET)
+        LOGIC_SOLD_SPOOKY_MASK:     is_child() and at_day() and has(RG_SPOOKY_MASK) and has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN)
+    }
+
+    locations {
+        RC_GRAVEYARD_FREESTANDING_POH:        (((is_adult() and bean_planted(LOGIC_PLANT_GRAVEYARD_BEAN)) or can_use(RG_LONGSHOT)) and can_break_crates()) or
+                                              (trick(RT_GY_POH) and can_use(RG_BOOMERANG))
+        RC_GRAVEYARD_DAMPE_GRAVEDIGGING_TOUR: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and is_child() and at_night()
+    }
+
+    exits {
+        RR_GRAVEYARD_SHIELD_GRAVE:      (is_adult() or at_night()) and has(RG_POWER_BRACELET)
+        RR_GRAVEYARD_COMPOSERS_GRAVE:   can_use(RG_ZELDAS_LULLABY)
+        RR_GRAVEYARD_HEART_PIECE_GRAVE: (is_adult() or at_night()) and has(RG_POWER_BRACELET)
+        RR_GRAVEYARD_DAMPES_GRAVE:      is_adult() and has(RG_POWER_BRACELET)
+        RR_GRAVEYARD_DAMPES_HOUSE:      is_adult() and can_open_overworld_door(RG_DAMPES_HUT_KEY)
+        RR_KAKARIKO_VILLAGE:            always
+        RR_GRAVEYARD_WARP_PAD_REGION:   never
+    }
+}
+
+region RR_GRAVEYARD_SHIELD_GRAVE {
+    name: "Graveyard Shield Grave"
+    scene: SCENE_GRAVE_WITH_FAIRYS_FOUNTAIN
+
+    exits {
+        RR_THE_GRAVEYARD:               always
+        RR_GRAVEYARD_SHIELD_GRAVE_BACK: any_age(can_break_mud_walls())
+    }
+}
+
+region RR_GRAVEYARD_SHIELD_GRAVE_BACK {
+    name: "Graveyard Shield Grave Back"
+    scene: SCENE_GRAVE_WITH_FAIRYS_FOUNTAIN
+
+    exits {
+        RR_GRAVEYARD_SHIELD_GRAVE: always
+    }
+}
+
+region RR_GRAVEYARD_HEART_PIECE_GRAVE {
+    name: "Graveyard Heart Piece Grave"
+    scene: SCENE_REDEAD_GRAVE
+
+    exits {
+        RR_THE_GRAVEYARD: always
+    }
+}
+
+region RR_GRAVEYARD_COMPOSERS_GRAVE {
+    name: "Graveyard Composers Grave"
+    scene: SCENE_ROYAL_FAMILYS_TOMB
+
+    exits {
+        RR_THE_GRAVEYARD: always
+    }
+}
+
+region RR_GRAVEYARD_DAMPES_GRAVE {
+    name: "Graveyard Dampes Grave"
+    scene: SCENE_WINDMILL_AND_DAMPES_GRAVE
+
+    events {
+        LOGIC_NUT_ACCESS: can_break_pots()
+    }
+
+    locations {
+        RC_GRAVEYARD_DAMPE_RACE_FREESTANDING_POH: (is_adult() or trick(RT_GY_CHILD_DAMPE_RACE_POH) or bunny_hood()) and has(RG_SPEAK_HYLIAN)
+    }
+
+    exits {
+        RR_THE_GRAVEYARD:      always
+        RR_KAK_WINDMILL_UPPER: (is_adult() and can_use(RG_SONG_OF_TIME)) or (is_child() and can_ground_jump())
+    }
+}
+
+region RR_GRAVEYARD_DAMPES_HOUSE {
+    name: "Graveyard Dampes House"
+    scene: SCENE_GRAVEKEEPERS_HUT
+
+    exits {
+        RR_THE_GRAVEYARD: always
+    }
+}
+
+region RR_GRAVEYARD_WARP_PAD_REGION {
+    name: "Graveyard Warp Pad Region"
+    scene: SCENE_GRAVEYARD
+
+    events {
+        LOGIC_FAIRY_ACCESS: call_gossip_fairy_except_suns()
+    }
+
+    exits {
+        RR_THE_GRAVEYARD:          always
+        RR_SHADOW_TEMPLE_ENTRYWAY: can_use(RG_DINS_FIRE) or (trick(RT_GY_SHADOW_FIRE_ARROWS) and is_adult() and can_use(RG_FIRE_ARROWS))
+    }
+}

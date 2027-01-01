@@ -1,5 +1,6 @@
 #include "soh/Network/Anchor/Anchor.h"
 #include "soh/Network/Anchor/JsonConversions.hpp"
+#include "soh/Network/Discord/DiscordRichPresence.h"
 #include <nlohmann/json.hpp>
 #include <ship/Context.h>
 #include <ship/window/Window.h>
@@ -69,4 +70,5 @@ void Anchor::HandlePacket_AllClientState(nlohmann::json payload) {
     }
 
     shouldRefreshActors = true;
+    DiscordRichPresence::Update();
 }

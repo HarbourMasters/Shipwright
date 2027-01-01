@@ -1689,6 +1689,15 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - `*EnCow`
+    // - `**Gfx dList`
+    VB_HIDE_COW_NOSE_RING,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `*BgIceTurara`
     VB_ICICLE_SETUP_DRAW,
 
@@ -2556,6 +2565,14 @@ typedef enum {
     // - `int32_t` (magicArrowType)
     // - `*int32_t` (arrowType)
     VB_PLAYER_ARROW_MAGIC_CONSUMPTION,
+
+    // #### `result`
+    // ```c
+    // (this->shieldQuad.base.acFlags & AC_BOUNCED) != 0
+    // ```
+    // #### `args`
+    // - `*Player`
+    VB_PLAYER_BLOCK_ATTACK_WITH_SHIELD,
 
     // #### `result`
     // ```c

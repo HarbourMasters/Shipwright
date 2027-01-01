@@ -30,7 +30,7 @@ static constexpr s32 CVAR_ARCHERY_AMMO_DEFAULT = 20;
 
 static void RegisterHorsebackArcheryInstantWin() {
     COND_VB_SHOULD(VB_PLAY_HORSEBACK_ARCHERY, CVAR_ARCHERY_CUSTOMIZE_VALUE && CVAR_ARCHERY_INSTANT_WIN_VALUE, {
-        EnGe1* enGe1 = va_arg(args, EnGe1*);
+        [[maybe_unused]] EnGe1* enGe1 = va_arg(args, EnGe1*);
         PlayState* play = va_arg(args, PlayState*);
         Rupees_ChangeBy(-20);
         Flags_SetEventChkInf(EVENTCHKINF_PLAYED_HORSEBACK_ARCHERY);

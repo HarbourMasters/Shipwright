@@ -116,7 +116,6 @@ bool Combobox(std::string label, T* value, const std::map<T, const char*>& combo
         *value = comboMap.contains(fallback) ? fallback : comboMap.begin()->first;
     }
 
-    float startX = ImGui::GetCursorPosX();
     std::string invisibleLabelStr = "##" + std::string(label);
     const char* invisibleLabel = invisibleLabelStr.c_str();
     std::string trueLabel = label.substr(0, label.find("#"));

@@ -1,0 +1,753 @@
+# dungeons/bottom_of_the_well
+
+extend region RR_BOTW_CRYPT {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_COFFIN_ROOM_FRONT_LEFT_HEART:   has_fire_source_with_torch() or can_use(RG_FAIRY_BOW)
+        RC_BOTTOM_OF_THE_WELL_COFFIN_ROOM_MIDDLE_RIGHT_HEART: always
+    }
+}
+
+extend region RR_BOTW_B3_PLATFORM {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_PLATFORM_LEFT_RUPEE:       always
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_PLATFORM_BACK_LEFT_RUPEE:  always
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_PLATFORM_MIDDLE_RUPEE:     always
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_PLATFORM_BACK_RIGHT_RUPEE: always
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_PLATFORM_RIGHT_RUPEE:      always
+    }
+}
+
+extend region RR_BOTW_MQ_PERIMETER {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_BOMB_LEFT_HEART:  has_explosives()
+        RC_BOTTOM_OF_THE_WELL_MQ_BOMB_RIGHT_HEART: has_explosives()
+    }
+}
+
+extend region RR_BOTW_MQ_CRYPT {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_COFFIN_ROOM_FRONT_RIGHT_HEART: has_fire_source_with_torch() or can_use(RG_FAIRY_BOW)
+        RC_BOTTOM_OF_THE_WELL_MQ_COFFIN_ROOM_MIDDLE_LEFT_HEART: has_fire_source_with_torch() or can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_BOTW_MQ_B3 {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_BASEMENT_HALLWAY_FRONT_HEART: always
+        RC_BOTTOM_OF_THE_WELL_MQ_BASEMENT_HALLWAY_LEFT_HEART:  always
+        RC_BOTTOM_OF_THE_WELL_MQ_BASEMENT_HALLWAY_RIGHT_HEART: always
+    }
+}
+
+# dungeons/deku_tree
+
+extend region RR_DEKU_TREE_LOBBY {
+    locations {
+        RC_DEKU_TREE_LOBBY_LOWER_HEART: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_DEKU_TREE_LOBBY_2F {
+    locations {
+        RC_DEKU_TREE_LOBBY_LOWER_HEART: always
+    }
+}
+
+extend region RR_DEKU_TREE_LOBBY_3F {
+    locations {
+        RC_DEKU_TREE_LOBBY_UPPER_HEART: can_pass(RE_BIG_SKULLTULA)
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_UPPER {
+    locations {
+        RC_DEKU_TREE_BEFORE_BOSS_MIDDLE_HEART: trick(RT_VOIDOUT_COLLECTION) and can_void()
+    }
+}
+
+extend region RR_DEKU_TREE_OUTSIDE_BOSS_ROOM {
+    locations {
+        RC_DEKU_TREE_BEFORE_BOSS_LEFT_HEART:   deku_tree_can_collect_sunken_heart() or is_adult() or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_DEKU_TREE_BEFORE_BOSS_MIDDLE_HEART: deku_tree_can_collect_sunken_heart() or ((can_use(RG_HOVER_BOOTS) or is_adult()) and trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_DEKU_TREE_BEFORE_BOSS_RIGHT_HEART:  deku_tree_can_collect_sunken_heart() or is_adult() or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_1F {
+    locations {
+        RC_DEKU_TREE_MQ_LOBBY_HEART: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_2F {
+    locations {
+        RC_DEKU_TREE_MQ_LOBBY_HEART: always
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_SLINGSHOT_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_SLINGSHOT_ROOM_HEART: always
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_EYE_TARGET_ROOM {
+        locations {
+        RC_DEKU_TREE_MQ_DEKU_BABA_HEART: always
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_PAST_BOULDER_VINES {
+    locations {
+        RC_DEKU_TREE_MQ_COMPASS_ROOM_HEART: always
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_LEDGE {
+    locations {
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_MIDDLE_HEART: trick(RT_VOIDOUT_COLLECTION) and can_void()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_OUTSIDE_BOSS_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_LEFT_HEART:   is_adult() or deku_tree_can_collect_sunken_heart() or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_MIDDLE_HEART: deku_tree_can_collect_sunken_heart() or ((can_use(RG_HOVER_BOOTS) or is_adult()) and trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_RIGHT_HEART:  is_adult() or deku_tree_can_collect_sunken_heart() or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+    }
+}
+
+# dungeons/dodongos_cavern
+
+extend region RR_DODONGOS_CAVERN_LOWER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_LOWER_LIZALFOS_HEART: always
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BOMB_ROOM_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_BLADE_ROOM_HEART: has(RG_POWER_BRACELET)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_UPPER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_LOWER_LIZALFOS_HEART:       always
+        RC_DODONGOS_CAVERN_UPPER_LIZALFOS_LEFT_HEART:  always
+        RC_DODONGOS_CAVERN_UPPER_LIZALFOS_RIGHT_HEART: always
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_ROOM_HEART: always
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_LIZALFOS_ROOM_HEART: blast_or_smash() or bunny_hood() or trick(RT_UNINTUITIVE_JUMPS)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_LOWER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_LIZALFOS_ROOM_HEART: always
+    }
+}
+
+# dungeons/fire_temple
+
+extend region RR_FIRE_TEMPLE_LAVA_GEYSER_GRATE {
+    locations {
+        RC_FIRE_TEMPLE_FIRE_PILLAR_LEFT_HEART:  always
+        RC_FIRE_TEMPLE_FIRE_PILLAR_RIGHT_HEART: always
+        RC_FIRE_TEMPLE_FIRE_PILLAR_BACK_HEART:  always
+    }
+}
+
+extend region RR_FIRE_TEMPLE_NARROW_PATH_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_EAST_CENTRAL_LEFT_HEART:   always
+        RC_FIRE_TEMPLE_EAST_CENTRAL_RIGHT_HEART:  always
+        RC_FIRE_TEMPLE_EAST_CENTRAL_MIDDLE_HEART: always
+    }
+}
+
+extend region RR_FIRE_TEMPLE_FIRE_WALL_CHASE {
+    locations {
+        RC_FIRE_TEMPLE_FIRE_WALL_EAST_HEART: fire_timer() >= 24 and (is_adult() or can_use(RG_BOOMERANG))
+        RC_FIRE_TEMPLE_FIRE_WALL_WEST_HEART: fire_timer() >= 24 and (is_adult() or can_use(RG_BOOMERANG))
+        RC_FIRE_TEMPLE_FIRE_WALL_EXIT_HEART: fire_timer() >= 16
+    }
+}
+
+extend region RR_FIRE_TEMPLE_FIRE_WALL_SIDE_DOOR {
+    locations {
+        RC_FIRE_TEMPLE_FIRE_WALL_EAST_HEART: fire_timer() >= 8 and (can_use(RG_HOVER_BOOTS) or can_megajump())
+        RC_FIRE_TEMPLE_FIRE_WALL_WEST_HEART: fire_timer() >= 8 and (can_use(RG_HOVER_BOOTS) or can_megajump())
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LAVA_GEYSER_GRATE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_FIRE_PILLAR_LEFT_HEART:  always
+        RC_FIRE_TEMPLE_MQ_FIRE_PILLAR_RIGHT_HEART: always
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LAVA_GEYSER_PILLARS {
+    locations {
+        #rang can get the other 2 hearts from here but it's an awkward shot so a trick
+        #similarly rang from 1f can get this lower heart
+        RC_FIRE_TEMPLE_MQ_FIRE_PILLAR_LOWER_HEART: always
+    }
+}
+
+# dungeons/forest_temple
+
+extend region RR_FOREST_TEMPLE_NW_COURTYARD_LOWER {
+    locations {
+        RC_FOREST_TEMPLE_COURTYARD_RIGHT_HEART: can_use(RG_BOOMERANG) and trick(RT_FOREST_COURTYARD_HEARTS_BOOMERANG)
+        RC_FOREST_TEMPLE_COURTYARD_LEFT_HEART:  can_use(RG_BOOMERANG) and trick(RT_FOREST_COURTYARD_HEARTS_BOOMERANG)
+    }
+}
+
+extend region RR_FOREST_TEMPLE_NW_COURTYARD_UPPER {
+    locations {
+        RC_FOREST_TEMPLE_COURTYARD_RIGHT_HEART: always
+        RC_FOREST_TEMPLE_COURTYARD_LEFT_HEART:  always
+    }
+}
+
+extend region RR_FOREST_TEMPLE_SEWER {
+    locations {
+        RC_FOREST_TEMPLE_WELL_WEST_HEART: can_use(RG_IRON_BOOTS) and water_timer() >= 8
+        RC_FOREST_TEMPLE_WELL_EAST_HEART: can_use(RG_IRON_BOOTS) and water_timer() >= 8
+    }
+}
+
+extend region RR_FOREST_TEMPLE_DRAINED_SEWER {
+    locations {
+        RC_FOREST_TEMPLE_WELL_WEST_HEART: always
+        RC_FOREST_TEMPLE_WELL_EAST_HEART: always
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NW_COURTYARD_LEDGE {
+    locations {
+        RC_FOREST_TEMPLE_MQ_COURTYARD_RIGHT_HEART:  always
+        RC_FOREST_TEMPLE_MQ_COURTYARD_MIDDLE_HEART: always
+        RC_FOREST_TEMPLE_MQ_COURTYARD_LEFT_HEART:   always
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NW_COURTYARD {
+    locations {
+        RC_FOREST_TEMPLE_MQ_COURTYARD_RIGHT_HEART:  can_use(RG_BOOMERANG) and trick(RT_FOREST_COURTYARD_HEARTS_BOOMERANG)
+        RC_FOREST_TEMPLE_MQ_COURTYARD_MIDDLE_HEART: can_use(RG_BOOMERANG) and trick(RT_FOREST_COURTYARD_HEARTS_BOOMERANG)
+        RC_FOREST_TEMPLE_MQ_COURTYARD_LEFT_HEART:   can_use(RG_BOOMERANG) and trick(RT_FOREST_COURTYARD_HEARTS_BOOMERANG)
+        RC_FOREST_TEMPLE_MQ_WELL_WEST_HEART:        can_use(RG_IRON_BOOTS) and water_timer() >= 8
+        RC_FOREST_TEMPLE_MQ_WELL_MIDDLE_HEART:      can_use(RG_IRON_BOOTS) and water_timer() >= 8
+        RC_FOREST_TEMPLE_MQ_WELL_EAST_HEART:        can_use(RG_IRON_BOOTS) and water_timer() >= 8
+    }
+}
+
+extend region RR_FOREST_TEMPLE_MQ_NE_COURTYARD {
+    locations {
+        RC_FOREST_TEMPLE_MQ_WELL_WEST_HEART:   flag(LOGIC_FOREST_DRAINED_WELL) or (can_use(RG_IRON_BOOTS) and water_timer() >= 8)
+        RC_FOREST_TEMPLE_MQ_WELL_MIDDLE_HEART: flag(LOGIC_FOREST_DRAINED_WELL) or (can_use(RG_IRON_BOOTS) and water_timer() >= 8)
+        RC_FOREST_TEMPLE_MQ_WELL_EAST_HEART:   flag(LOGIC_FOREST_DRAINED_WELL) or (can_use(RG_IRON_BOOTS) and water_timer() >= 8)
+    }
+}
+
+# dungeons/ganons_castle
+
+extend region RR_GANONS_CASTLE_FIRE_TRIAL_FROM_OPEN {
+    locations {
+        RC_GANONS_CASTLE_FIRE_TRIAL_HEART: fire_timer() >= 16
+    }
+}
+
+extend region RR_GANONS_CASTLE_FIRE_TRIAL_FROM_BARRED {
+    locations {
+        RC_GANONS_CASTLE_FIRE_TRIAL_HEART: (can_use(RG_LONGSHOT) or can_melee_recoil_hover(RECOIL_HAMMER) or (is_adult() and can_megajump(true)) or
+                                            can_bunny_mega_jumpslash()) and fire_timer() >= 16
+    }
+}
+
+extend region RR_GANONS_CASTLE_SHADOW_TRIAL_CHEST_PLATFORM {
+    locations {
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_1: trick(RT_LENS_GANON) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_BOOMERANG)
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_2: trick(RT_LENS_GANON) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_BOOMERANG)
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_3: trick(RT_LENS_GANON) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_GANONS_CASTLE_SHADOW_TRIAL_RUSTED_SWITCH {
+    locations {
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_1: can_use(RG_BOOMERANG)
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_2: can_use(RG_BOOMERANG)
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_3: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_GANONS_CASTLE_SHADOW_TRIAL_END {
+    locations {
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_1: trick(RT_VOIDOUT_COLLECTION) and
+                                               (bunny_hovers() or can_megajump() or can_recoil_hover(RECOIL_MAX) or
+                                                can_recoil_hover_from_actor(ARECOIL_SHORT))
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_2: (trick(RT_VOIDOUT_COLLECTION) and (can_use(RG_HOVER_BOOTS) or can_megajump())) or
+                                               can_use(RG_BOOMERANG)
+        RC_GANONS_CASTLE_SHADOW_TRIAL_HEART_3: (trick(RT_VOIDOUT_COLLECTION) and (can_use(RG_HOVER_BOOTS) or bunny_hood())) or
+                                               can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_GANONS_CASTLE_SPIRIT_TRIAL_BEAMOS_ROOM {
+    locations {
+        RC_GANONS_CASTLE_SPIRIT_TRIAL_HEART: always
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_WATER_TRIAL_GEYSER_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_WATER_TRIAL_HEART: blue_fire()
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_LIGHT_TRIAL_BOULDER_ROOM_BACK {
+    locations {
+        RC_GANONS_CASTLE_MQ_LIGHT_TRIAL_LEFT_HEART:  always
+        RC_GANONS_CASTLE_MQ_LIGHT_TRIAL_RIGHT_HEART: always
+    }
+}
+
+# dungeons/gerudo_training_ground
+
+extend region RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE_RIGHT {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_FREESTANDING_KEY: always
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_DINALFOS {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_BEAMOS_SOUTH_HEART: always
+        RC_GERUDO_TRAINING_GROUND_BEAMOS_EAST_HEART:  always
+    }
+}
+
+# dungeons/ice_cavern
+
+extend region RR_ICE_CAVERN_BEGINNING {
+    locations {
+        RC_ICE_CAVERN_LOBBY_RUPEE: ice_cavern_free_frozen_rupee()
+    }
+}
+
+extend region RR_ICE_CAVERN_MAP_ROOM {
+    locations {
+        RC_ICE_CAVERN_MAP_ROOM_LEFT_HEART:   always
+        RC_ICE_CAVERN_MAP_ROOM_MIDDLE_HEART: always
+        RC_ICE_CAVERN_MAP_ROOM_RIGHT_HEART:  always
+    }
+}
+
+extend region RR_ICE_CAVERN_COMPASS_ROOM {
+    locations {
+        RC_ICE_CAVERN_FREESTANDING_POH: (can_clear_stalagmite() or trick(RT_ICE_STALAGMITE_CLIP)) and blue_fire() # can skip blue fire with rang trick
+    }
+}
+
+extend region RR_ICE_CAVERN_BLOCK_ROOM {
+    locations {
+        RC_ICE_CAVERN_SLIDING_BLOCK_RUPEE_1: can_use(RG_BOOMERANG)
+        RC_ICE_CAVERN_SLIDING_BLOCK_RUPEE_2: can_use(RG_BOOMERANG)
+        RC_ICE_CAVERN_SLIDING_BLOCK_RUPEE_3: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_ICE_CAVERN_FIRE_NOOK {
+    locations {
+        RC_ICE_CAVERN_SLIDING_BLOCK_RUPEE_1: can_use(RG_SONG_OF_TIME)
+        RC_ICE_CAVERN_SLIDING_BLOCK_RUPEE_2: can_use(RG_SONG_OF_TIME)
+        RC_ICE_CAVERN_SLIDING_BLOCK_RUPEE_3: can_use(RG_SONG_OF_TIME)
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_COMPASS_ROOM {
+    locations {
+        RC_ICE_CAVERN_MQ_FREESTANDING_POH: has_explosives()
+    }
+}
+
+# dungeons/jabujabus_belly
+
+extend region RR_JABU_JABUS_BELLY_MQ_LIFT_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_LIFT_HEART_1: always
+        RC_JABU_JABUS_BELLY_MQ_LIFT_HEART_2: always
+        RC_JABU_JABUS_BELLY_MQ_LIFT_RUPEE_1: can_use(RG_IRON_BOOTS)
+        RC_JABU_JABUS_BELLY_MQ_LIFT_RUPEE_2: can_use(RG_IRON_BOOTS)
+        RC_JABU_JABUS_BELLY_MQ_LIFT_RUPEE_3: can_use(RG_IRON_BOOTS)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_UNDERWATER_ALCOVE {
+    locations {
+        # Getting the ones closest to the ledge with rang may be a trick due to the awkward angle without blind shooting through the flesh
+        RC_JABU_JABUS_BELLY_MQ_LIFT_RUPEE_1: has(RG_GOLDEN_SCALE) or can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_MQ_LIFT_RUPEE_2: has(RG_SILVER_SCALE) or can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_MQ_LIFT_RUPEE_3: has(RG_BRONZE_SCALE) or can_use(RG_BOOMERANG)
+    }
+}
+
+# dungeons/shadow_temple
+
+extend region RR_SHADOW_TEMPLE_INVISIBLE_SPINNING_BLADES {
+    locations {
+        # We cannot repeat the MQ invisible blades trick for these hearts as the like-like does not respawn if the room is cleared
+        RC_SHADOW_TEMPLE_INVISIBLE_BLADES_LEFT_HEART:  (can_use(RG_SONG_OF_TIME) and is_adult()) or can_use(RG_BOOMERANG)
+        RC_SHADOW_TEMPLE_INVISIBLE_BLADES_RIGHT_HEART: (can_use(RG_SONG_OF_TIME) and is_adult()) or can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_DOCK {
+    locations {
+        RC_SHADOW_TEMPLE_SCARECROW_NORTH_HEART: reach_distant_scarecrow()
+        RC_SHADOW_TEMPLE_SCARECROW_SOUTH_HEART: reach_distant_scarecrow()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_CHASM_SCARECROW {
+    locations {
+        RC_SHADOW_TEMPLE_AFTER_SHIP_UPPER_LEFT_HEART:  always
+        RC_SHADOW_TEMPLE_AFTER_SHIP_UPPER_RIGHT_HEART: always
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_BROKEN_PILLAR {
+    locations {
+        RC_SHADOW_TEMPLE_AFTER_SHIP_LOWER_HEART: always
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_ROOM {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_LEFT_HEART:  (can_use(RG_SONG_OF_TIME) and is_adult()) or
+                                                          (trick(RT_SHADOW_MQ_INVISIBLE_BLADES) and effective_health() > 8) or can_use(RG_BOOMERANG)
+        RC_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_RIGHT_HEART: (can_use(RG_SONG_OF_TIME) and is_adult()) or
+                                                          (trick(RT_SHADOW_MQ_INVISIBLE_BLADES) and effective_health() > 8) or can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_DOCK {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_SCARECROW_NORTH_HEART: reach_distant_scarecrow()
+        RC_SHADOW_TEMPLE_MQ_SCARECROW_SOUTH_HEART: reach_distant_scarecrow()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM {
+    locations {
+        # There's invisible floor collision that makes aiming for the heart with rang harder than it should be, so it's a trick.
+        RC_SHADOW_TEMPLE_MQ_AFTER_SHIP_LOWER_HEART: is_adult() or (flag(LOGIC_SHADOW_MQ_EYE_SWITCH_ACROSS_CHASM) and can_use(RG_HOOKSHOT))
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_CHASM_SWITCH {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_AFTER_SHIP_UPPER_LEFT_HEART:  always
+        RC_SHADOW_TEMPLE_MQ_AFTER_SHIP_UPPER_RIGHT_HEART: always
+    }
+}
+
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_BIG_WALL_UPPER {
+    locations {
+        # Grabbing these with rang is possible, but requires a blind shot aimed high
+        RC_SPIRIT_TEMPLE_ADULT_CLIMB_LEFT_HEART:  can_use(RG_HOOKSHOT)
+        RC_SPIRIT_TEMPLE_ADULT_CLIMB_RIGHT_HEART: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_CHILD_SIDE_HUB {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_CHILD_LEFT_HEART:  can_hit_eye_targets() or can_use(RG_BOOMERANG) or
+                                               (trick(RT_FIRE_RINGS) and trick(RT_VISIBLE_COLLISION) and take_damage() and
+                                                can_jumpslash())
+        RC_SPIRIT_TEMPLE_MQ_CHILD_RIGHT_HEART: can_hit_eye_targets() or can_use(RG_BOOMERANG) or
+                                               (trick(RT_FIRE_RINGS) and trick(RT_VISIBLE_COLLISION) and take_damage() and
+                                                can_jumpslash())
+    }
+}
+
+# dungeons/water_temple
+
+extend region RR_WATER_TEMPLE_RIVER {
+    locations {
+        RC_WATER_TEMPLE_RIVER_HEART_1: (can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE)
+        RC_WATER_TEMPLE_RIVER_HEART_2: (can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE)
+        RC_WATER_TEMPLE_RIVER_HEART_3: (can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE)
+        RC_WATER_TEMPLE_RIVER_HEART_4: (can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_FREESTANDING_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_FREESTANDING_KEY: can_break_crates()
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_CENTRAL {
+    locations {
+        RC_DMC_NEAR_PLATFORM_RED_RUPEE:      is_child()
+        RC_DMC_MIDDLE_PLATFORM_RED_RUPEE:    is_child()
+        RC_DMC_MIDDLE_PLATFORM_BLUE_RUPEE_1: is_child()
+        RC_DMC_MIDDLE_PLATFORM_BLUE_RUPEE_2: is_child()
+        RC_DMC_MIDDLE_PLATFORM_BLUE_RUPEE_3: is_child()
+        RC_DMC_MIDDLE_PLATFORM_BLUE_RUPEE_4: is_child()
+        RC_DMC_MIDDLE_PLATFORM_BLUE_RUPEE_5: is_child()
+        RC_DMC_MIDDLE_PLATFORM_BLUE_RUPEE_6: is_child()
+    }
+}
+
+extend region RR_DMC_FAR_PLATFORM {
+    locations {
+        RC_DMC_DISTANT_PLATFORM_GREEN_RUPEE_1: is_adult()
+        RC_DMC_DISTANT_PLATFORM_GREEN_RUPEE_2: is_adult()
+        RC_DMC_DISTANT_PLATFORM_GREEN_RUPEE_3: is_adult()
+        RC_DMC_DISTANT_PLATFORM_GREEN_RUPEE_4: is_adult()
+        RC_DMC_DISTANT_PLATFORM_GREEN_RUPEE_5: is_adult()
+        RC_DMC_DISTANT_PLATFORM_GREEN_RUPEE_6: is_adult()
+        RC_DMC_DISTANT_PLATFORM_RED_RUPEE:     is_adult()
+    }
+}
+
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_TRAIL {
+    locations {
+        RC_DMT_BLUE_RUPEE: is_child() and blast_or_smash()
+        RC_DMT_RED_RUPEE:  is_child() and blast_or_smash()
+    }
+}
+
+extend region RR_DMT_COW_GROTTO {
+    locations {
+        RC_DMT_COW_GROTTO_LEFT_HEART:         always
+        RC_DMT_COW_GROTTO_MIDDLE_LEFT_HEART:  always
+        RC_DMT_COW_GROTTO_MIDDLE_RIGHT_HEART: always
+        RC_DMT_COW_GROTTO_RIGHT_HEART:        always
+        RC_DMT_COW_GROTTO_RUPEE_1:            always
+        RC_DMT_COW_GROTTO_RUPEE_2:            always
+        RC_DMT_COW_GROTTO_RUPEE_3:            always
+        RC_DMT_COW_GROTTO_RUPEE_4:            always
+        RC_DMT_COW_GROTTO_RUPEE_5:            always
+        RC_DMT_COW_GROTTO_RUPEE_6:            always
+        RC_DMT_COW_GROTTO_RED_RUPEE:          always
+    }
+}
+
+# overworld/desert_colossus
+
+# overworld/gerudo_valley
+
+extend region RR_GV_WATERFALL_ALCOVE {
+    locations {
+        RC_GV_WATERFALL_FREESTANDING_POH: always
+    }
+}
+
+extend region RR_GV_CRATE_LEDGE {
+    locations {
+        RC_GV_CRATE_FREESTANDING_POH: can_break_crates()
+    }
+}
+
+extend region RR_GV_OCTOROK_GROTTO {
+    locations {
+        RC_GV_OCTOROK_GROTTO_FRONT_LEFT_BLUE_RUPEE:   gv_collect_octorok_grotto_rupee(false)
+        RC_GV_OCTOROK_GROTTO_FRONT_RIGHT_BLUE_RUPEE:  gv_collect_octorok_grotto_rupee(false)
+        RC_GV_OCTOROK_GROTTO_BACK_BLUE_RUPEE:         gv_collect_octorok_grotto_rupee(true)
+        RC_GV_OCTOROK_GROTTO_FRONT_LEFT_GREEN_RUPEE:  gv_collect_octorok_grotto_rupee(true)
+        RC_GV_OCTOROK_GROTTO_FRONT_RIGHT_GREEN_RUPEE: gv_collect_octorok_grotto_rupee(false)
+        RC_GV_OCTOROK_GROTTO_BACK_LEFT_GREEN_RUPEE:   gv_collect_octorok_grotto_rupee(true)
+        RC_GV_OCTOROK_GROTTO_BACK_RIGHT_GREEN_RUPEE:  gv_collect_octorok_grotto_rupee(true)
+        RC_GV_OCTOROK_GROTTO_RED_RUPEE:               gv_collect_octorok_grotto_rupee(true)
+    }
+}
+
+# overworld/graveyard
+
+extend region RR_GRAVEYARD_DAMPES_GRAVE {
+    locations {
+        RC_GRAVEYARD_DAMPE_RACE_RUPEE_1: always
+        RC_GRAVEYARD_DAMPE_RACE_RUPEE_2: always
+        RC_GRAVEYARD_DAMPE_RACE_RUPEE_3: always
+        RC_GRAVEYARD_DAMPE_RACE_RUPEE_4: always
+        RC_GRAVEYARD_DAMPE_RACE_RUPEE_5: always
+        RC_GRAVEYARD_DAMPE_RACE_RUPEE_6: always
+        RC_GRAVEYARD_DAMPE_RACE_RUPEE_7: always
+        RC_GRAVEYARD_DAMPE_RACE_RUPEE_8: always
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_KF_BRIDGE_RUPEE:            is_child()
+        RC_KF_BEHIND_MIDOS_RUPEE:      is_child()
+        RC_KF_SOUTH_GRASS_WEST_RUPEE:  is_child()
+        RC_KF_SOUTH_GRASS_EAST_RUPEE:  is_child()
+        RC_KF_NORTH_GRASS_WEST_RUPEE:  is_child()
+        RC_KF_NORTH_GRASS_EAST_RUPEE:  is_child()
+        RC_KF_BEAN_RUPEE_1:            is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_BEAN_RUPEE_2:            is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_BEAN_RUPEE_6:            is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_SARIAS_ROOF_WEST_HEART:  is_child()
+        RC_KF_SARIAS_ROOF_EAST_HEART:  is_child()
+        RC_KF_SARIAS_ROOF_NORTH_HEART: is_child()
+    }
+}
+
+extend region RR_KF_BOULDER_LOOP {
+    locations {
+        RC_KF_BOULDER_RUPEE_1: is_child()
+        RC_KF_BOULDER_RUPEE_2: is_child()
+    }
+}
+
+extend region RR_KF_SARIAS_HOUSE {
+    locations {
+        RC_KF_SARIAS_TOP_LEFT_HEART:     always
+        RC_KF_SARIAS_TOP_RIGHT_HEART:    always
+        RC_KF_SARIAS_BOTTOM_LEFT_HEART:  always
+        RC_KF_SARIAS_BOTTOM_RIGHT_HEART: always
+    }
+}
+
+extend region RR_KF_OUTSIDE_LOST_WOODS {
+    locations {
+        RC_KF_BEAN_RUPEE_1:   is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_BEAN_RUPEE_2:   is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_BEAN_RUPEE_3:   is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_BEAN_RUPEE_4:   is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_BEAN_RUPEE_5:   is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_BEAN_RUPEE_6:   is_adult() and can_use(RG_BOOMERANG)
+        RC_KF_BEAN_RED_RUPEE: is_adult() and can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_KF_RUPEE_ALCOVE {
+    locations {
+        RC_KF_BEAN_RUPEE_1:   is_adult()
+        RC_KF_BEAN_RUPEE_2:   is_adult()
+        RC_KF_BEAN_RUPEE_3:   is_adult()
+        RC_KF_BEAN_RUPEE_4:   is_adult()
+        RC_KF_BEAN_RUPEE_5:   is_adult()
+        RC_KF_BEAN_RUPEE_6:   is_adult()
+        RC_KF_BEAN_RED_RUPEE: is_adult()
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LAKE_HYLIA {
+    locations {
+        RC_LH_UNDERWATER_ITEM:  is_child() and has(RG_SILVER_SCALE)
+        RC_LH_FREESTANDING_POH: is_adult() and (reach_scarecrow() or bean_planted(LOGIC_PLANT_LAKE_HYLIA_BEAN)) and
+                                can_avoid(RE_GUAY, false) and has(RG_CLIMB)
+        RC_LH_FRONT_RUPEE:      is_child() and has(RG_BRONZE_SCALE)
+        RC_LH_MIDDLE_RUPEE:     is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS))
+        RC_LH_BACK_RUPEE:       is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS))
+    }
+}
+
+extend region RR_LH_LAB {
+    locations {
+        RC_LH_LAB_FRONT_RUPEE: has(RG_GOLDEN_SCALE)
+        RC_LH_LAB_LEFT_RUPEE:  has(RG_GOLDEN_SCALE)
+        RC_LH_LAB_RIGHT_RUPEE: has(RG_GOLDEN_SCALE)
+    }
+}
+
+extend region RR_LH_LAB_UNDERWATER {
+    locations {
+        RC_LH_LAB_FRONT_RUPEE: always
+        RC_LH_LAB_LEFT_RUPEE:  always
+        RC_LH_LAB_RIGHT_RUPEE: always
+    }
+}
+
+# overworld/lon_lon_ranch
+
+extend region RR_LLR_TOWER {
+    locations {
+        RC_LLR_FREESTANDING_POH: is_child() and has(RG_POWER_BRACELET) and has(RG_CRAWL)
+    }
+}
+
+# overworld/lost_woods
+
+extend region RR_THE_LOST_WOODS {
+    locations {
+        RC_LW_SHORTCUT_RUPEE_1: is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+        RC_LW_SHORTCUT_RUPEE_2: is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+        RC_LW_SHORTCUT_RUPEE_3: is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+        RC_LW_SHORTCUT_RUPEE_4: is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+        RC_LW_SHORTCUT_RUPEE_5: is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+        RC_LW_SHORTCUT_RUPEE_6: is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+        RC_LW_SHORTCUT_RUPEE_7: is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+        RC_LW_SHORTCUT_RUPEE_8: is_child() and (has(RG_SILVER_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+    }
+}
+
+extend region RR_LW_BEYOND_MIDO {
+    locations {
+        RC_LW_BOULDER_RUPEE: blast_or_smash()
+    }
+}
+
+# overworld/zoras_fountain
+
+extend region RR_ZF_LAKEBED {
+    locations {
+        RC_ZF_BOTTOM_NORTH_INNER_RUPEE:      is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_NORTHEAST_INNER_RUPEE:  is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTHEAST_INNER_RUPEE:  is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTH_INNER_RUPEE:      is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTHWEST_INNER_RUPEE:  is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_NORTHWEST_INNER_RUPEE:  is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_NORTH_MIDDLE_RUPEE:     is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_NORTHEAST_MIDDLE_RUPEE: is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTHEAST_MIDDLE_RUPEE: is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTH_MIDDLE_RUPEE:     is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTHWEST_MIDDLE_RUPEE: is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_NORTHWEST_MIDDLE_RUPEE: is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_NORTH_OUTER_RUPEE:      is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_NORTHEAST_OUTER_RUPEE:  is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTHEAST_OUTER_RUPEE:  is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTH_OUTER_RUPEE:      is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_SOUTHWEST_OUTER_RUPEE:  is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_ZF_BOTTOM_NORTHWEST_OUTER_RUPEE:  is_adult() and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_BENEATH_WATERFALL_LEFT_RUPEE:         zr_collect_waterfall_rupee()
+        RC_ZR_BENEATH_WATERFALL_MIDDLE_LEFT_RUPEE:  zr_collect_waterfall_rupee()
+        RC_ZR_BENEATH_WATERFALL_MIDDLE_RIGHT_RUPEE: zr_collect_waterfall_rupee()
+        RC_ZR_BENEATH_WATERFALL_RIGHT_RUPEE:        zr_collect_waterfall_rupee()
+    }
+}
+

@@ -4,7 +4,7 @@ set(CMAKE_SYSTEM_VERSION 10.0 CACHE STRING "" FORCE)
 set(CMAKE_CXX_STANDARD 20 CACHE STRING "The C++ standard to use")
 set(CMAKE_C_STANDARD 23 CACHE STRING "The C standard to use")
 
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "15.0" CACHE STRING "Minimum OS X deployment version")
 
 project(Ship VERSION 9.3.3 LANGUAGES C CXX)
 include(CMake/soh-cvars.cmake)
@@ -196,6 +196,48 @@ add_compile_definitions(CONTROLLERBUTTONS_T=uint32_t)
 # Torch (ROM asset extraction)
 ################################################################################
 find_package(ZLIB REQUIRED)
+
+################################################################################
+# RandoLogicScript
+################################################################################
+
+set(
+    SHIPWRIGHT_RLS_LOGIC_DIR
+    "${CMAKE_CURRENT_SOURCE_DIR}/soh/soh/Enhancements/randomizer/logic"
+)
+
+set(
+    SHIPWRIGHT_RLS_COMPILER_DIR
+    "${SHIPWRIGHT_RLS_LOGIC_DIR}/RandoLogicScript"
+)
+
+set(
+    SHIPWRIGHT_RLS_GENERATED_DIR
+    "${SHIPWRIGHT_RLS_LOGIC_DIR}/generated/soh"
+    CACHE PATH
+    "Directory containing RLS-generated Shipwright logic"
+)
+
+include(
+    "${SHIPWRIGHT_RLS_LOGIC_DIR}/cmake/RandoLogic.cmake"
+)
+
+rls_add_logic_generation(
+    LOGIC_DIR
+        "${SHIPWRIGHT_RLS_LOGIC_DIR}"
+
+    COMPILER_DIR
+        "${SHIPWRIGHT_RLS_COMPILER_DIR}"
+
+    OUTPUT_DIR
+        "${SHIPWRIGHT_RLS_GENERATED_DIR}"
+
+    TRANSPILER
+        "soh"
+
+    TARGET_PREFIX
+        "shipwright-rls"
+)
 
 include(FetchContent)
 

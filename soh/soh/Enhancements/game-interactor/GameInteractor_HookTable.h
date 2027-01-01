@@ -65,6 +65,7 @@ DEFINE_HOOK(OnDialogMessage, ());
 DEFINE_HOOK(OnPresentTitleCard, ());
 DEFINE_HOOK(OnInterfaceUpdate, ());
 DEFINE_HOOK(OnKaleidoscopeUpdate, (int16_t inDungeonScene));
+DEFINE_HOOK(OnMinimapDraw, ());
 DEFINE_HOOK(OnMinimapDrawCompassIcons, ());
 
 DEFINE_HOOK(OnPresentFileSelect, ());

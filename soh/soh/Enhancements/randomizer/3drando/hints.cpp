@@ -442,21 +442,22 @@ static RandomizerCheck CreateRandomHint(std::vector<RandomizerCheck>& possibleHi
     }
 
     RandomizerCheck hintedLocation;
-    bool placed = false;
-    while (!placed) {
+    while (true) {
         if (possibleHintLocations.empty()) {
             SPDLOG_DEBUG("\tNO LOCATIONS TO HINT");
             return RC_UNKNOWN_CHECK;
         }
+
         hintedLocation =
             RandomElement(possibleHintLocations, true); // removing the location to avoid it being hinted again on fail
 
         SPDLOG_DEBUG("\tLocation: {}", Rando::StaticData::GetLocation(hintedLocation)->GetName());
         SPDLOG_DEBUG("\tItem: {}", ctx->GetItemLocation(hintedLocation)->GetPlacedItemName().GetEnglish());
 
-        placed = CreateHint(hintedLocation, copies, type, distributionName);
+        if (CreateHint(hintedLocation, copies, type, distributionName)) {
+            return hintedLocation;
+        }
     }
-    return hintedLocation;
 }
 
 static std::vector<RandomizerCheck> FilterHintability(std::vector<RandomizerCheck>& locations,

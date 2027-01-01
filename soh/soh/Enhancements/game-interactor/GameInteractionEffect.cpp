@@ -206,7 +206,6 @@ void ModifyHealth::_Apply() {
 
 // MARK: - SetPlayerHealth
 GameInteractionEffectQueryResult SetPlayerHealth::CanBeApplied() {
-    Player* player = GET_PLAYER(gPlayState);
     if (!GameInteractor::IsSaveLoaded(true) || GameInteractor::IsGameplayPaused()) {
         return GameInteractionEffectQueryResult::TemporarilyNotPossible;
     } else {

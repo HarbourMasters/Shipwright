@@ -324,9 +324,7 @@ uint16_t GetTotalChecksGotten() {
 bool IsCheckHidden(RandomizerCheck rc) {
     Rando::ItemLocation* itemLocation = OTRGlobals::Instance->gRandoContext->GetItemLocation(rc);
     RandomizerCheckStatus status = itemLocation->GetCheckStatus();
-    bool available = itemLocation->IsAvailable();
     bool skipped = itemLocation->GetIsSkipped();
-    bool obtained = itemLocation->HasObtained();
     bool seen = status == RCSHOW_SEEN_OR_HINTED || status == RCSHOW_IDENTIFIED;
     bool scummed = status == RCSHOW_SCUMMED;
     bool unchecked = status == RCSHOW_UNCHECKED;
@@ -913,7 +911,7 @@ void CheckTrackerItemReceive(GetItemEntry giEntry) {
                                                      (SceneID)gPlayState->sceneNum) != std::end(skipScenes)) {
         return;
     }
-    auto scene = static_cast<SceneID>(gPlayState->sceneNum);
+
     // Vanilla special item checks
     if (!IS_RANDO) {
         if (giEntry.itemId == ITEM_SHIELD_DEKU) {
@@ -1327,11 +1325,6 @@ void CheckTrackerWindow::DrawElement() {
         }
 
         // Quick Options
-#ifdef __WIIU__
-        float headerHeight = 40.0f;
-#else
-        float headerHeight = 20.0f;
-#endif
         if (!ImGui::BeginTable("Check Tracker", 1, 0)) {
             Trackers::EndFloatWindows();
             return;

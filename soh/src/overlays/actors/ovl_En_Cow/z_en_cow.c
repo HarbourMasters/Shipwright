@@ -367,7 +367,9 @@ s32 EnCow_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
         rot->x += this->someRot.x;
     }
     if (limbIndex == 5) {
-        *dList = NULL;
+        if (GameInteractor_Should(VB_HIDE_COW_NOSE_RING, true, this, dList)) {
+            *dList = NULL;
+        }
     }
     return false;
 }

@@ -332,7 +332,7 @@ void AddToPlaythrough(LocationAccess& locPair, GetAccessibleLocationsStruct& gal
     auto ctx = Rando::Context::GetInstance();
     RandomizerCheck loc = locPair.GetLocation();
     Rando::ItemLocation* location = ctx->GetItemLocation(loc);
-    RandomizerGet locItem = location->GetPlacedRandomizerGet();
+
     // Reached after wincon, so never part of playthrough. Pare first
     if (ctx->playthroughBeatable && location->GetPlacedItem().IsAdvancement()) {
         gals.lateLocations.push_back(loc);

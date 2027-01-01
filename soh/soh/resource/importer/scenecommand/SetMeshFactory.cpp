@@ -41,7 +41,7 @@ std::shared_ptr<Ship::IResource> SetMeshFactory::ReadResource(std::shared_ptr<Sh
             dlist.opa = nullptr;
             dlist.xlu = nullptr;
 
-            int32_t polyType = reader->ReadInt8(); // Unused
+            [[maybe_unused]] int32_t polyType = reader->ReadInt8();
             std::string meshOpa = reader->ReadString();
             std::string meshXlu = reader->ReadString();
 
@@ -110,7 +110,7 @@ std::shared_ptr<Ship::IResource> SetMeshFactory::ReadResource(std::shared_ptr<Sh
                 setMesh->meshHeader.polygon1.multi.count = bgImageCount;
             }
 
-            int32_t polyType = reader->ReadInt8(); // Unused??
+            [[maybe_unused]] int32_t polyType = reader->ReadInt8(); // Unused??
 
             std::string meshOpa = reader->ReadString();
             std::string meshXlu = reader->ReadString();
@@ -133,7 +133,7 @@ std::shared_ptr<Ship::IResource> SetMeshFactory::ReadResource(std::shared_ptr<Sh
             dlist.opa = nullptr;
             dlist.xlu = nullptr;
 
-            int32_t polyType = reader->ReadInt8(); // Unused
+            [[maybe_unused]] int32_t polyType = reader->ReadInt8();
             dlist.pos.x = reader->ReadInt16();
             dlist.pos.y = reader->ReadInt16();
             dlist.pos.z = reader->ReadInt16();
@@ -223,7 +223,7 @@ std::shared_ptr<Ship::IResource> SetMeshFactoryXML::ReadResource(std::shared_ptr
             dlist.opa = nullptr;
             dlist.xlu = nullptr;
 
-            int32_t polyType = child->IntAttribute("PolyType"); // Unused
+            [[maybe_unused]] int32_t polyType = child->IntAttribute("PolyType");
             std::string meshOpa = child->Attribute("MeshOpa");
             std::string meshXlu = child->Attribute("MeshXlu");
 
@@ -296,7 +296,7 @@ std::shared_ptr<Ship::IResource> SetMeshFactoryXML::ReadResource(std::shared_ptr
                 setMesh->meshHeader.polygon1.multi.count = bgImageCount;
             }
 
-            int32_t polyType = child->IntAttribute("PolyType"); // Unused??
+            [[maybe_unused]] int32_t polyType = child->IntAttribute("PolyType"); // Unused??
 
             std::string meshOpa = child->Attribute("MeshOpa");
             std::string meshXlu = child->Attribute("MeshXlu");
@@ -319,7 +319,7 @@ std::shared_ptr<Ship::IResource> SetMeshFactoryXML::ReadResource(std::shared_ptr
             dlist.opa = nullptr;
             dlist.xlu = nullptr;
 
-            int32_t polyType = child->IntAttribute("PolyType"); // Unused
+            [[maybe_unused]] int32_t polyType = child->IntAttribute("PolyType");
             dlist.pos.x = child->IntAttribute("PosX");
             dlist.pos.y = child->IntAttribute("PosY");
             dlist.pos.z = child->IntAttribute("PosZ");

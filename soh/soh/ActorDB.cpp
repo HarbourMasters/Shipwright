@@ -469,7 +469,7 @@ static std::unordered_map<u16, const char*> actorDescriptions =
 ActorDB::ActorDB() {
     db.reserve(ACTOR_NUMBER_MAX); // reserve size for all initial entries so we don't do it for each
     for (const AddPair& pair : initialActorTable) {
-        Entry& entry = AddEntry(pair.name, actorDescriptions[pair.init.id], pair.init);
+        [[maybe_unused]] Entry& entry = AddEntry(pair.name, actorDescriptions[pair.init.id], pair.init);
     }
 }
 

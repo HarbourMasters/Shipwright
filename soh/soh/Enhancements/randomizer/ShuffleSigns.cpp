@@ -171,7 +171,6 @@ void RegisterShuffleSigns() {
 
     COND_ID_HOOK(OnActorInit, ACTOR_EN_KANBAN, shouldRegister, [](void* actorRef) {
         Actor* actor = static_cast<Actor*>(actorRef);
-        EnKanban* signActor = static_cast<EnKanban*>(actorRef);
 
         auto signIdentity =
             IdentifySign(gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z, actor->id);
@@ -180,7 +179,6 @@ void RegisterShuffleSigns() {
 
     COND_ID_HOOK(OnActorInit, ACTOR_EN_A_OBJ, shouldRegister, [](void* actorRef) {
         Actor* actor = static_cast<Actor*>(actorRef);
-        EnAObj* signActor = static_cast<EnAObj*>(actorRef);
 
         auto signIdentity =
             IdentifySign(gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z, actor->id);
@@ -189,7 +187,6 @@ void RegisterShuffleSigns() {
 
     COND_ID_HOOK(OnActorInit, ACTOR_EN_WONDER_TALK, shouldRegister, [](void* actorRef) {
         Actor* actor = static_cast<Actor*>(actorRef);
-        EnWonderTalk* signActor = static_cast<EnWonderTalk*>(actorRef);
 
         auto signIdentity =
             IdentifySign(gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z, actor->id);
@@ -198,7 +195,6 @@ void RegisterShuffleSigns() {
 
     COND_ID_HOOK(OnActorInit, ACTOR_EN_WONDER_TALK2, shouldRegister, [](void* actorRef) {
         Actor* actor = static_cast<Actor*>(actorRef);
-        EnWonderTalk2* signActor = static_cast<EnWonderTalk2*>(actorRef);
 
         auto signIdentity =
             IdentifySign(gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z, actor->id);

@@ -13,7 +13,6 @@ static constexpr int32_t CVAR_FLOOR_SWITCHES_DEFAULT = 0;
 
 static void OnInitFloorSwitches(void* refActor) {
     ObjSwitch* switchActor = reinterpret_cast<ObjSwitch*>(refActor);
-    s32 type = (switchActor->dyna.actor.params & 7);
 
     if (switchActor->dyna.actor.params == 0x1200 || switchActor->dyna.actor.params == 0x3A00) {
         switchActor->dyna.actor.world.pos.y -= 1;

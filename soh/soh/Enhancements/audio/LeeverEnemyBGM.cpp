@@ -21,7 +21,7 @@ static void RegisterLeeverEnemyBGM() {
     COND_VB_SHOULD(VB_DETECT_BGM_ENEMY, !CVAR_ENEMYBGMDISABLE_VALUE && CVAR_LEEVERENEMYBGM_VALUE, {
         Actor* actor = va_arg(args, Actor*);
         f32* sbgmEnemyDistSq = va_arg(args, f32*);
-        int32_t actorCategory = va_arg(args, int32_t);
+        [[maybe_unused]] int32_t actorCategory = va_arg(args, int32_t);
 
         if ((actor->id == ACTOR_EN_REEBA) &&
             CHECK_FLAG_ALL(actor->flags, ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_HOSTILE) &&

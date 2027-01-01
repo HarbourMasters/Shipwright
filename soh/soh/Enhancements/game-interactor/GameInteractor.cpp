@@ -43,13 +43,14 @@ GameInteractionEffectQueryResult GameInteractor::RemoveEffect(RemovableGameInter
 // MARK: - Helpers
 
 bool GameInteractor::IsSaveLoaded(bool allowDbgSave) {
-    Player* player;
-    if (gPlayState != NULL) {
-        player = GET_PLAYER(gPlayState);
+    if (gPlayState == NULL) {
+        return false;
     }
 
+    Player* player = GET_PLAYER(gPlayState);
+
     // Checking for normal game mode prevents debug saves from reporting true on title screen
-    if (gPlayState == NULL || player == NULL || gSaveContext.gameMode != GAMEMODE_NORMAL) {
+    if (player == NULL || gSaveContext.gameMode != GAMEMODE_NORMAL) {
         return false;
     }
 

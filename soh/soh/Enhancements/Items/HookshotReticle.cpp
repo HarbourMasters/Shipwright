@@ -32,7 +32,6 @@ void RegisterTargetableHookshotReticle() {
 
     COND_VB_SHOULD(VB_TARGETABLE_HOOKSHOT_RETICLE, shouldRegister, {
         Player* player = GET_PLAYER(gPlayState);
-        Actor* heldActor = player->heldActor;
         CollisionPoly* colPoly = va_arg(args, CollisionPoly*);
         s32 bgId = va_arg(args, s32);
         GraphicsContext* __gfxCtx = gPlayState->state.gfxCtx;

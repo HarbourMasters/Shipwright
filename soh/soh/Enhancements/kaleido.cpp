@@ -64,7 +64,6 @@ void KaleidoEntry::SetSelected(bool val) {
 }
 
 void KaleidoEntryIcon::Draw(PlayState* play, std::vector<Gfx>* mEntryDl) {
-    PauseContext* pauseCtx = &play->pauseCtx;
     if (vtx == nullptr) {
         return;
     }
@@ -131,7 +130,7 @@ void KaleidoEntryIcon::Draw(PlayState* play, std::vector<Gfx>* mEntryDl) {
 
 Kaleido::Kaleido() {
     const auto ctx = Rando::Context::GetInstance();
-    int yOffset = 0;
+
     mEntries.push_back(std::make_shared<KaleidoEntryIconFlag>(
         gRupeeCounterIconTex, G_IM_FMT_IA, G_IM_SIZ_8b, 16, 16, Color_RGBA8{ 0xC8, 0xFF, 0x64, 255 },
         FlagType::FLAG_RANDOMIZER_INF, static_cast<int>(RAND_INF_GREG_FOUND), "Greg"));

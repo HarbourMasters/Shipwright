@@ -132,7 +132,6 @@ void RegisterShufflePots() {
 
     COND_ID_HOOK(OnActorInit, ACTOR_OBJ_TSUBO, shouldRegister, [](void* actorRef) {
         Actor* actor = static_cast<Actor*>(actorRef);
-        ObjTsubo* potActor = static_cast<ObjTsubo*>(actorRef);
 
         auto potIdentity = IdentifyPot(gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z);
         ObjectExtension::GetInstance().Set<CheckIdentity>(actor, std::move(potIdentity));

@@ -75,7 +75,7 @@ void Warp(WarpPoint& warpPoint) {
         Audio_QueueSeqCmd(SEQ_PLAYER_BGM_MAIN << 24 | NA_BGM_STOP);
         gSaveContext.entranceIndex = warpPoint.entranceId;
 
-        gSaveContext.seqId = (u8)NA_BGM_DISABLED;
+        gSaveContext.seqId = static_cast<uint8_t>(NA_BGM_DISABLED);
         gSaveContext.natureAmbienceId = 0xFF;
         gSaveContext.showTitleCard = true;
         gWeatherMode = 0;
@@ -191,7 +191,7 @@ void RegisterWarping() {
     COND_HOOK(OnZTitleUpdate, CVAR_BOOTSEQUENCE_VALUE == BOOTSEQUENCE_DEBUGWARPSCREEN, [](void* gameState) {
         TitleContext* titleContext = (TitleContext*)gameState;
 
-        gSaveContext.seqId = (u8)NA_BGM_DISABLED;
+        gSaveContext.seqId = static_cast<uint8_t>(NA_BGM_DISABLED);
         gSaveContext.natureAmbienceId = 0xFF;
         gSaveContext.gameMode = GAMEMODE_NORMAL;
         titleContext->state.running = false;
@@ -209,7 +209,7 @@ void RegisterWarping() {
         // Fallback to Debug Warp Screen if no warp point is set to boot to
         TitleContext* titleContext = (TitleContext*)gameState;
 
-        gSaveContext.seqId = (u8)NA_BGM_DISABLED;
+        gSaveContext.seqId = static_cast<uint8_t>(NA_BGM_DISABLED);
         gSaveContext.natureAmbienceId = 0xFF;
         gSaveContext.gameMode = GAMEMODE_NORMAL;
         titleContext->state.running = false;

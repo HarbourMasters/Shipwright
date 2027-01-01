@@ -6,3 +6,7 @@
 	path = torch
 	url = https://github.com/HarbourMasters/Torch.git
 	branch = main
+[submodule "RandoLogicScript"]
+	path = soh/soh/Enhancements/randomizer/logic/RandoLogicScript
+	url = https://github.com/HarbourMasters/RandoLogicScript.git
+	branch = main

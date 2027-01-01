@@ -132,6 +132,15 @@ source_group("include" FILES ${Header_Files__include})
 # soh (root)
 file(GLOB_RECURSE soh__ CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "soh/*.c" "soh/*.cpp" "soh/*.h" "soh/*.hpp")
 
+# The logic directory contains the RLS compiler submodule, whose C++ sources
+# must not be compiled as part of the Shipwright executable.
+# Generated sources are added explicitly below.
+list(
+    FILTER soh__
+    EXCLUDE REGEX
+    "^soh/Enhancements/randomizer/logic/"
+)
+
 # Add specific files that don't match the pattern
 list(APPEND soh__ ${CMAKE_CURRENT_SOURCE_DIR}/soh/Enhancements/speechsynthesizer/DarwinSpeechSynthesizer.mm)
 
@@ -221,12 +230,27 @@ set(ALL_FILES
     ${soh__}
     ${soh__Extractor}
     ${src__}
-)
+    ${RLS_GENERATED_SOURCES}
+    ${RLS_GENERATED_HEADERS}
+ )
+ 
+ ################################################################################
+ # Target
+ ################################################################################
+ add_executable(${PROJECT_NAME} ${ALL_FILES})
 
-################################################################################
-# Target
-################################################################################
-add_executable(${PROJECT_NAME} ${ALL_FILES})
+if(NOT RLS_GENERATION_TARGET)
+    message(FATAL_ERROR
+        "The Shipwright RLS generation target was not configured. "
+        "RandoLogic.cmake must be included by the root CMakeLists.txt "
+        "before add_subdirectory(soh)."
+    )
+endif()
+
+add_dependencies(
+    ${PROJECT_NAME}
+    "${RLS_GENERATION_TARGET}"
+)
 
 if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
 use_props(${PROJECT_NAME} "${CMAKE_CONFIGURATION_TYPES}" "${DEFAULT_CXX_PROPS}")
@@ -327,6 +351,9 @@ target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE
     ${SDL2-INCLUDE}
     ${SDL2-NET-INCLUDE}
     ${dr_libs_SOURCE_DIR}
+    ${RLS_GENERATED_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/soh/Enhancements/randomizer
+    .
 )
 
 if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
@@ -405,78 +432,73 @@ elseif ("${CMAKE_CXX_COMPILER_ID}" MATCHES "GNU|Clang|AppleClang")
         LOG_LEVEL_GAME_PRINTS=${SPDLOG_LEVEL_OFF}
     )
 endif()
+
 ################################################################################
 # Compile and link options
 ################################################################################
 if(MSVC)
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        $<$<CONFIG:Release>:
+            /O2;
+            /Oi;
+            /Gy
+        >
+        /permissive-;
+        /MP;
+        /sdl-;
+        # disable C4100 as we use a lot of callbacks that don't always use all their parameters
+        /wd4100;
+        # disable C4201 as anonymous structs are a compiler extension that's implemented in all of our supported compilers (GCC, Clang & MSVC)
+        /wd4201;
+        # disable C4456, C4457, C4458 & 4459 as variable shadowing (https://en.wikipedia.org/wiki/Variable_shadowing) is a valid and widely used coding pattern
+        /wd4456;
+        /wd4457;
+        /wd4458;
+        /wd4459;
+        # temporarily disable C4244 & C4245 as it's a lot of work to fix them
+        # TODO: Fix all occurences of these warnings and enable them
+        /wd4244;
+        /wd4245;
+        /W4;
+        /WX;
+        ${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
+        ${DEFAULT_CXX_EXCEPTION_HANDLING}
+    )
+    target_link_options(${PROJECT_NAME} PRIVATE
+        $<$<CONFIG:Release>:
+            /OPT:REF;
+            /OPT:ICF;
+            /INCREMENTAL:NO;
+            /FORCE:MULTIPLE
+        >
+        /MANIFEST:NO;
+        /DEBUG;
+        /SUBSYSTEM:WINDOWS
+    )
+
     if(SOH_WINDOWS_64BIT)
         target_compile_options(${PROJECT_NAME} PRIVATE
             $<$<CONFIG:Debug>:
-                /Od
+                /Od;
+                /ZI;
             >
-            $<$<CONFIG:Release>:
-                /O2;
-                /Oi;
-                /Gy;
-            >
-            /W3;
-            /WX;
-            /bigobj;
-            /sdl-;
-            /permissive-;
-            /MP;
-            ${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
-            ${DEFAULT_CXX_EXCEPTION_HANDLING}
+            /bigobj
         )
-        target_compile_options(${PROJECT_NAME} PRIVATE  $<$<CONFIG:Debug>:/ZI;>)
+        target_link_options(${PROJECT_NAME} PRIVATE
+            $<$<CONFIG:Debug>:
+                /INCREMENTAL
+            >
+        )
     elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "Win32")
         target_compile_options(${PROJECT_NAME} PRIVATE
             $<$<CONFIG:Debug>:
                 /RTCs
             >
-            $<$<CONFIG:Release>:
-                /O2;
-                /Oi;
-                /Gy
-            >
-            /permissive-;
-            /MP;
-            /sdl-;
-            /W3;
-            /WX;
-            ${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
-            ${DEFAULT_CXX_EXCEPTION_HANDLING}
         )
-    endif()
-    if(SOH_WINDOWS_64BIT)
-        target_link_options(${PROJECT_NAME} PRIVATE
-            $<$<CONFIG:Debug>:
-                /INCREMENTAL
-            >
-            $<$<CONFIG:Release>:
-                /OPT:REF;
-                /OPT:ICF;
-                /INCREMENTAL:NO;
-                /FORCE:MULTIPLE
-            >
-            /MANIFEST:NO;
-            /DEBUG;
-            /SUBSYSTEM:WINDOWS
-        )
-    elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "Win32")
         target_link_options(${PROJECT_NAME} PRIVATE
             $<$<CONFIG:Debug>:
                 /STACK:8777216
             >
-            $<$<CONFIG:Release>:
-                /OPT:REF;
-                /OPT:ICF;
-                /INCREMENTAL:NO;
-                /FORCE:MULTIPLE
-            >
-            /MANIFEST:NO;
-            /DEBUG;
-            /SUBSYSTEM:WINDOWS
         )
     endif()
 endif()

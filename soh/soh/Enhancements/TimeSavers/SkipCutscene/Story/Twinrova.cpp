@@ -50,8 +50,6 @@ extern "C" void BossTwShip_Rise(BossTw* bossTw, PlayState* play) {
 }
 
 extern "C" void BossTwShip_SetupRise(BossTw* bossTw, PlayState* play) {
-    Player* player = GET_PLAYER(play);
-
     bossTw->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
     bossTw->actionFunc = BossTwShip_Rise;
     if (bossTw->actor.params == TW_KOTAKE) {

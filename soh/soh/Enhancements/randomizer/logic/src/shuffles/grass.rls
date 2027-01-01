@@ -1,0 +1,720 @@
+# dungeons/bottom_of_the_well
+
+extend region RR_BOTW_B3_OOZE {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_GRASS_1: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_GRASS_2: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_GRASS_3: can_cut_shrubs()
+    }
+}
+
+extend region RR_BOTW_B3_BLOCKED_GRASS {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_1: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_2: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_3: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_4: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_5: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_6: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_7: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_8: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_BASEMENT_BEHIND_ROCKS_GRASS_9: can_cut_shrubs()
+    }
+}
+
+extend region RR_BOTW_MQ_DEAD_HAND_ROOM {
+    locations {
+        RC_BOTTOM_OF_THE_WELL_MQ_DEAD_HAND_GRASS_1: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_MQ_DEAD_HAND_GRASS_2: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_MQ_DEAD_HAND_GRASS_3: can_cut_shrubs()
+        RC_BOTTOM_OF_THE_WELL_MQ_DEAD_HAND_GRASS_4: can_cut_shrubs()
+    }
+}
+
+# dungeons/deku_tree
+
+extend region RR_DEKU_TREE_LOBBY {
+    locations {
+        RC_DEKU_TREE_LOBBY_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_LOBBY_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_LOBBY_GRASS_3: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_LOBBY_2F {
+    locations {
+        RC_DEKU_TREE_2F_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_2F_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_SLINGSHOT_ROOM {
+    locations {
+        RC_DEKU_TREE_SLINGSHOT_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_SLINGSHOT_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_SLINGSHOT_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_SLINGSHOT_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_COMPASS_ROOM {
+    locations {
+        RC_DEKU_TREE_COMPASS_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_COMPASS_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_LOWER {
+    locations {
+        RC_DEKU_TREE_BASEMENT_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_BASEMENT_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_SCRUB_ROOM {
+    locations {
+        RC_DEKU_TREE_BASEMENT_SCRUB_ROOM_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_BASEMENT_SCRUB_ROOM_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_BASEMENT_SCRUB_ROOM_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_BASEMENT_SCRUB_ROOM_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_WATER_ROOM_BACK {
+    locations {
+        RC_DEKU_TREE_BASEMENT_SPIKE_ROLLER_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_BASEMENT_SPIKE_ROLLER_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_TORCH_ROOM {
+    locations {
+        RC_DEKU_TREE_BASEMENT_TORCHES_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_BASEMENT_TORCHES_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_BASEMENT_BACK_LOBBY {
+    locations {
+        RC_DEKU_TREE_BASEMENT_LARVAE_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_BASEMENT_LARVAE_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_OUTSIDE_BOSS_ROOM {
+    locations {
+        RC_DEKU_TREE_BEFORE_BOSS_GRASS_1: can_cut_shrubs() and has_fire_source_with_torch()
+        RC_DEKU_TREE_BEFORE_BOSS_GRASS_2: can_cut_shrubs() and has_fire_source_with_torch()
+        RC_DEKU_TREE_BEFORE_BOSS_GRASS_3: can_cut_shrubs() and has_fire_source_with_torch()
+    }
+}
+
+extend region RR_DEKU_TREE_BOSS_ROOM {
+    locations {
+        RC_DEKU_TREE_QUEEN_GOHMA_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_QUEEN_GOHMA_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_QUEEN_GOHMA_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_QUEEN_GOHMA_GRASS_4: can_cut_shrubs()
+        RC_DEKU_TREE_QUEEN_GOHMA_GRASS_5: can_cut_shrubs()
+        RC_DEKU_TREE_QUEEN_GOHMA_GRASS_6: can_cut_shrubs()
+        RC_DEKU_TREE_QUEEN_GOHMA_GRASS_7: can_cut_shrubs()
+        RC_DEKU_TREE_QUEEN_GOHMA_GRASS_8: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_1F {
+    locations {
+        RC_DEKU_TREE_MQ_LOBBY_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_LOBBY_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_LOBBY_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_LOBBY_GRASS_4: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_LOBBY_GRASS_5: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_2F {
+    locations {
+        RC_DEKU_TREE_MQ_2F_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_2F_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_SLINGSHOT_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_SLINGSHOT_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_SLINGSHOT_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_SLINGSHOT_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_SLINGSHOT_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_EYE_TARGET_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_BEFORE_COMPASS_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BEFORE_COMPASS_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BEFORE_COMPASS_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BEFORE_COMPASS_GRASS_4: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BEFORE_COMPASS_GRASS_5: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BEFORE_COMPASS_GRASS_6: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BEFORE_COMPASS_GRASS_7: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_COMPASS_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_COMPASS_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_COMPASS_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_COMPASS_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_COMPASS_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_LOWER_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_LOWER_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_LOWER_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_LOWER_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_SOUTHEAST_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_TORCHES_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_TORCHES_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_TORCHES_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_TORCHES_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_FRONT {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_SPIKE_ROLLER_FRONT_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_SPIKE_ROLLER_FRONT_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_SPIKE_ROLLER_FRONT_GRASS_3: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_BACK {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_SPIKE_ROLLER_BACK_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_SPIKE_ROLLER_BACK_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_SOUTHWEST_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_LARVAE_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_LARVAE_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_GRAVE_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_GRAVES_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_GRAVES_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_GRAVES_GRASS_3: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_GRAVES_GRASS_4: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_GRAVES_GRASS_5: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_BACK_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_BACK_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_BACK_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_BACK_GRASS_3: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_LEDGE {
+    locations {
+        RC_DEKU_TREE_MQ_BASEMENT_UPPER_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_UPPER_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BASEMENT_UPPER_GRASS_3: can_cut_shrubs()
+    }
+}
+
+extend region RR_DEKU_TREE_MQ_OUTSIDE_BOSS_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_GRASS_1: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_GRASS_2: can_cut_shrubs()
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_GRASS_3: can_cut_shrubs()
+    }
+}
+
+# dungeons/dodongos_cavern
+
+extend region RR_DODONGOS_CAVERN_BOMB_ROOM_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_BLADE_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_FIRST_SLINGSHOT_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_SINGLE_EYE_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BOSS_AREA {
+    locations {
+        RC_DODONGOS_CAVERN_BEFORE_BOSS_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_DODONGO_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_COMPASS_GRASS_1: can_cut_shrubs()
+        RC_DODONGOS_CAVERN_MQ_COMPASS_GRASS_2: can_cut_shrubs()
+        RC_DODONGOS_CAVERN_MQ_COMPASS_GRASS_3: can_cut_shrubs()
+        RC_DODONGOS_CAVERN_MQ_COMPASS_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_MAD_SCRUB_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_SCRUB_GRASS_1: can_cut_shrubs()
+        RC_DODONGOS_CAVERN_MQ_SCRUB_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BACK_POE_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_BACK_POE_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_ENTRANCE_SIDE_BRIDGE {
+    locations {
+        RC_DODONGOS_CAVERN_FIRST_BRIDGE_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BACK_BEHIND_FIRE {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_ARMOS_GRASS: can_cut_shrubs()
+    }
+}
+
+# dungeons/jabujabus_belly
+
+extend region RR_JABU_JABUS_BELLY_MQ_BEGINNING {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_FIRST_GRASS_1: can_cut_shrubs()
+        RC_JABU_JABUS_BELLY_MQ_FIRST_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_HOLES_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_PIT_GRASS_1: can_cut_shrubs() and has_explosives()
+        RC_JABU_JABUS_BELLY_MQ_PIT_GRASS_2: can_cut_shrubs() and has_explosives()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_HOLES_BASEMENT {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BASEMENT_GRASS_1: can_cut_shrubs()
+        RC_JABU_JABUS_BELLY_MQ_BASEMENT_GRASS_2: can_cut_shrubs()
+        RC_JABU_JABUS_BELLY_MQ_BASEMENT_GRASS_3: can_cut_shrubs()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BASEMENT_BOOMERANG_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BASEMENT_BOOMERANG_GRASS: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_FORK_NORTH_EAST {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_FALLING_LIKE_LIKE_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_ABOVE_BIGOCTO {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_AFTER_BIG_OCTO_GRASS_1: can_cut_shrubs()
+        RC_JABU_JABUS_BELLY_MQ_AFTER_BIG_OCTO_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_JIGGLIES_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_JIGGLIES_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_NEAR_BOSS_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BEFORE_BOSS_GRASS_1: can_cut_shrubs()
+        RC_JABU_JABUS_BELLY_MQ_BEFORE_BOSS_GRASS_2: can_cut_shrubs()
+    }
+}
+
+# overworld/castle_grounds
+
+extend region RR_HC_MOAT {
+    locations {
+        RC_HC_GRASS_1: can_cut_shrubs()
+        RC_HC_GRASS_2: can_cut_shrubs()
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_UPPER_GROTTO {
+    locations {
+        RC_DMC_UPPER_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_DMC_UPPER_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_DMC_UPPER_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_DMC_UPPER_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}
+
+# overworld/death_mountain_trail
+
+extend region RR_DMT_COW_GROTTO {
+    locations {
+        RC_DMT_COW_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_DMT_COW_GROTTO_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_DMT_STORMS_GROTTO {
+    locations {
+        RC_DMT_STORMS_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_DMT_STORMS_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_DMT_STORMS_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_DMT_STORMS_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}
+
+# overworld/graveyard
+
+extend region RR_THE_GRAVEYARD {
+    locations {
+        RC_GY_GRASS_1:  can_cut_shrubs()
+        RC_GY_GRASS_2:  can_cut_shrubs()
+        RC_GY_GRASS_3:  can_cut_shrubs()
+        RC_GY_GRASS_4:  can_cut_shrubs()
+        RC_GY_GRASS_5:  can_cut_shrubs()
+        RC_GY_GRASS_6:  can_cut_shrubs()
+        RC_GY_GRASS_7:  can_cut_shrubs()
+        RC_GY_GRASS_8:  can_cut_shrubs()
+        RC_GY_GRASS_9:  can_cut_shrubs()
+        RC_GY_GRASS_10: can_cut_shrubs()
+        RC_GY_GRASS_11: can_cut_shrubs()
+        RC_GY_GRASS_12: can_cut_shrubs()
+    }
+}
+
+# overworld/hyrule_field
+
+extend region RR_HYRULE_FIELD {
+    locations {
+        RC_HF_CENTRAL_GRASS_1:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_2:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_3:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_4:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_5:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_6:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_7:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_8:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_9:      can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_10:     can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_11:     can_cut_shrubs() or summon_epona()
+        RC_HF_CENTRAL_GRASS_12:     can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_1:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_2:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_3:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_4:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_5:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_6:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_7:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_8:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_9:        can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_10:       can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_11:       can_cut_shrubs() or summon_epona()
+        RC_HF_SOUTH_GRASS_12:       can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_1:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_2:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_3:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_4:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_5:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_6:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_7:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_8:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_9:  can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_10: can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_11: can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_MARKET_GRASS_12: can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_1:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_2:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_3:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_4:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_5:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_6:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_7:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_8:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_9:      can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_10:     can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_11:     can_cut_shrubs() or summon_epona()
+        RC_HF_NEAR_KF_GRASS_12:     can_cut_shrubs() or summon_epona()
+    }
+}
+
+extend region RR_HF_SOUTHEAST_GROTTO {
+    locations {
+        RC_HF_SOUTHEAST_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_HF_SOUTHEAST_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_HF_SOUTHEAST_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_HF_SOUTHEAST_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_HF_OPEN_GROTTO {
+    locations {
+        RC_HF_OPEN_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_HF_OPEN_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_HF_OPEN_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_HF_OPEN_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}
+
+extend region RR_HF_COW_GROTTO_BEHIND_WEBS {
+    locations {
+        RC_HF_COW_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_HF_COW_GROTTO_GRASS_2: can_cut_shrubs()
+    }
+}
+
+extend region RR_HF_NEAR_MARKET_GROTTO {
+    locations {
+        RC_HF_NEAR_MARKET_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_HF_NEAR_MARKET_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_HF_NEAR_MARKET_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_HF_NEAR_MARKET_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}
+
+# overworld/kakariko
+
+extend region RR_KAKARIKO_VILLAGE {
+    locations {
+        RC_KAK_GRASS_1: can_cut_shrubs()
+        RC_KAK_GRASS_2: can_cut_shrubs()
+        RC_KAK_GRASS_3: can_cut_shrubs()
+        RC_KAK_GRASS_4: can_cut_shrubs()
+        RC_KAK_GRASS_5: can_cut_shrubs()
+        RC_KAK_GRASS_6: can_cut_shrubs()
+        RC_KAK_GRASS_7: can_cut_shrubs()
+        RC_KAK_GRASS_8: can_cut_shrubs()
+    }
+}
+
+extend region RR_KAK_OPEN_GROTTO {
+    locations {
+        RC_KAK_OPEN_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_KAK_OPEN_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_KAK_OPEN_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_KAK_OPEN_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}
+
+# overworld/kokiri_forest
+
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_KF_CHILD_GRASS_1:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_2:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_3:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_4:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_5:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_6:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_7:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_8:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_9:  is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_10: is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_11: is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_12: is_child() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_1:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_2:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_3:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_4:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_5:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_6:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_7:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_8:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_9:  is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_10: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_11: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_12: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_13: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_14: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_15: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_16: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_17: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_18: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_19: is_adult() and can_cut_shrubs()
+        RC_KF_ADULT_GRASS_20: is_adult() and can_cut_shrubs()
+    }
+}
+
+extend region RR_KF_BOULDER_LOOP {
+    locations {
+        RC_KF_CHILD_GRASS_MAZE_1: is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_MAZE_2: is_child() and can_cut_shrubs()
+        RC_KF_CHILD_GRASS_MAZE_3: is_child() and can_cut_shrubs()
+    }
+}
+
+extend region RR_KF_STORMS_GROTTO {
+    locations {
+        RC_KF_STORMS_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_KF_STORMS_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_KF_STORMS_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_KF_STORMS_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LAKE_HYLIA {
+    locations {
+        RC_LH_GRASS_1:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_2:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_3:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_4:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_5:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_6:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_7:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_8:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_9:          can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_10:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_11:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_12:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_13:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_14:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_15:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_16:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_17:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_18:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_19:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_20:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_21:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_22:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_23:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_24:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_25:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_26:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_27:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_28:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_29:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_30:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_31:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_32:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_33:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_34:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_35:         can_cut_shrubs() or summon_epona()
+        RC_LH_GRASS_36:         can_cut_shrubs() or summon_epona()
+        RC_LH_CHILD_GRASS_1:    is_child() and (can_cut_shrubs() or summon_epona())
+        RC_LH_CHILD_GRASS_2:    is_child() and (can_cut_shrubs() or summon_epona())
+        RC_LH_CHILD_GRASS_3:    is_child() and (can_cut_shrubs() or summon_epona())
+        RC_LH_CHILD_GRASS_4:    is_child() and (can_cut_shrubs() or summon_epona())
+        RC_LH_WARP_PAD_GRASS_1: can_cut_shrubs() or summon_epona()
+        RC_LH_WARP_PAD_GRASS_2: can_cut_shrubs() or summon_epona()
+    }
+}
+
+# overworld/lost_woods
+
+extend region RR_THE_LOST_WOODS {
+    locations {
+        RC_LW_GRASS_1: can_cut_shrubs()
+        RC_LW_GRASS_2: can_cut_shrubs()
+        RC_LW_GRASS_3: can_cut_shrubs()
+    }
+}
+
+extend region RR_LW_BEYOND_MIDO {
+    locations {
+        RC_LW_GRASS_4: can_cut_shrubs()
+        RC_LW_GRASS_5: can_cut_shrubs()
+        RC_LW_GRASS_6: can_cut_shrubs()
+        RC_LW_GRASS_7: can_cut_shrubs()
+        RC_LW_GRASS_8: can_cut_shrubs()
+        RC_LW_GRASS_9: can_cut_shrubs()
+    }
+}
+
+extend region RR_LW_NEAR_SHORTCUTS_GROTTO {
+    locations {
+        RC_LW_NEAR_SHORTCUTS_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_LW_NEAR_SHORTCUTS_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_LW_NEAR_SHORTCUTS_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_LW_NEAR_SHORTCUTS_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}
+
+# overworld/market
+
+extend region RR_THE_MARKET {
+    locations {
+        RC_MARKET_GRASS_1: is_child() and (can_use_sword() or has(RG_GORONS_BRACELET))
+        RC_MARKET_GRASS_2: is_child() and (can_use_sword() or has(RG_GORONS_BRACELET))
+        RC_MARKET_GRASS_3: is_child() and (can_use_sword() or has(RG_GORONS_BRACELET))
+        RC_MARKET_GRASS_4: is_child() and (can_use_sword() or has(RG_GORONS_BRACELET))
+        RC_MARKET_GRASS_5: is_child() and (can_use_sword() or has(RG_GORONS_BRACELET))
+        RC_MARKET_GRASS_6: is_child() and (can_use_sword() or has(RG_GORONS_BRACELET))
+        RC_MARKET_GRASS_7: is_child() and (can_use_sword() or has(RG_GORONS_BRACELET))
+        RC_MARKET_GRASS_8: is_child() and (can_use_sword() or has(RG_GORONS_BRACELET))
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZR_FRONT {
+    locations {
+        RC_ZR_GRASS_1:  can_cut_shrubs()
+        RC_ZR_GRASS_2:  can_cut_shrubs()
+        RC_ZR_GRASS_3:  can_cut_shrubs()
+        RC_ZR_GRASS_4:  can_cut_shrubs()
+        RC_ZR_GRASS_5:  can_cut_shrubs()
+        RC_ZR_GRASS_6:  can_cut_shrubs()
+        RC_ZR_GRASS_7:  can_cut_shrubs()
+        RC_ZR_GRASS_8:  can_cut_shrubs()
+        RC_ZR_GRASS_9:  can_cut_shrubs()
+        RC_ZR_GRASS_10: can_cut_shrubs()
+        RC_ZR_GRASS_11: can_cut_shrubs()
+        RC_ZR_GRASS_12: can_cut_shrubs()
+    }
+}
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_NEAR_FREESTANDING_POH_GRASS: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_ZR_PILLAR {
+    locations {
+        RC_ZR_NEAR_FREESTANDING_POH_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_ZR_OPEN_GROTTO {
+    locations {
+        RC_ZR_OPEN_GROTTO_GRASS_1: can_cut_shrubs()
+        RC_ZR_OPEN_GROTTO_GRASS_2: can_cut_shrubs()
+        RC_ZR_OPEN_GROTTO_GRASS_3: can_cut_shrubs()
+        RC_ZR_OPEN_GROTTO_GRASS_4: can_cut_shrubs()
+    }
+}

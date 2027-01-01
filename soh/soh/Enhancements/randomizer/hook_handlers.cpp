@@ -418,7 +418,6 @@ void RandomizerOnPlayerUpdateForRCQueueHandler() {
     RandomizerCheck rc = randomizerQueuedChecks.front();
     auto loc = Rando::Context::GetInstance()->GetItemLocation(rc);
     RandomizerGet vanillaRandomizerGet = Rando::StaticData::GetLocation(rc)->GetVanillaItem();
-    GetItemID vanillaItem = (GetItemID)Rando::StaticData::RetrieveItem(vanillaRandomizerGet).GetItemID();
     GetItemEntry getItemEntry =
         Rando::Context::GetInstance()->GetFinalGIEntry(rc, true, (GetItemID)vanillaRandomizerGet, true);
     GetItemCategory getItemCategory = Randomizer_AdjustItemCategory(getItemEntry);
@@ -905,7 +904,6 @@ void RandomizerOnDialogMessageHandler() {
                 break;
             case TEXT_SCRUB_RANDOM:
                 if (ctx->GetOption(RSK_SCRUB_TEXT_HINT).Get() != RO_GENERIC_OFF) {
-                    EnDns* enDns = (EnDns*)actor;
                     auto checkIdentity = ObjectExtension::GetInstance().Get<ScrubIdentity>(actor);
                     if (checkIdentity != nullptr) {
                         reveal = OTRGlobals::Instance->gRandomizer->GetCheckFromRandomizerInf(
@@ -1027,7 +1025,6 @@ static ScrubIdentity IdentifyScrub(s32 sceneNum, s32 actorParams, s32 respawnDat
 // true when a swordless player should be funneled through temporary-B force path
 // (so their empty B is treated as "occupied", blocking swordless-on-Epona item glitch).
 static bool RandoCanTrackSwordless(PlayState* play) {
-    Player* player = GET_PLAYER(play);
     // Child is always assumed swordless until the Kokiri Sword is found; adult only with MS shuffle.
     bool isSwordless = (LINK_IS_CHILD || RAND_GET_OPTION(RSK_SHUFFLE_MASTER_SWORD)) &&
                        gSaveContext.equips.buttonItems[0] == ITEM_NONE && Flags_GetInfTable(INFTABLE_SWORDLESS);
@@ -1627,7 +1624,7 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
             break;
         }
         case VB_TRADE_ODD_POTION: {
-            EnKo* enKo = va_arg(args, EnKo*);
+            [[maybe_unused]] EnKo* enKo = va_arg(args, EnKo*);
             Flags_UnsetRandomizerInf(RAND_INF_ADULT_TRADES_HAS_ODD_POTION);
             Inventory_ReplaceItem(gPlayState, ITEM_ODD_POTION, Randomizer_GetNextAdultTradeItem());
             // Trigger the reward now

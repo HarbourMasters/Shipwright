@@ -13,6 +13,7 @@
 #include <libultraship/bridge/consolevariablebridge.h>
 
 extern "C" {
+#include "soh_assets.h"
 #include "macros.h"
 #include "functions.h"
 #include "overlays/actors/ovl_En_Ishi/z_en_ishi.h"
@@ -27,7 +28,6 @@ extern PlayState* gPlayState;
 extern void EnItem00_DrawRandomizedItem(EnItem00* enItem00, PlayState* play);
 
 static void Sparkles(PlayState* play, Actor* actor, bool boulder, CheckIdentity rockIdentity) {
-    GraphicsContext* __gfxCtx = play->state.gfxCtx;
     int csmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
     int requiresStoneAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
 
@@ -78,20 +78,62 @@ extern "C" void EnIshi_RandomizerDraw(Actor* thisx, PlayState* play) {
     auto rockActor = ((EnIshi*)thisx);
     const auto rockIdentity = ObjectExtension::GetInstance().Get<CheckIdentity>(thisx);
 
-    OPEN_DISPS(play->state.gfxCtx);
-    Gfx_SetupDL_25Opa(play->state.gfxCtx);
     if (rockActor->actor.params & 1) {
+        OPEN_DISPS(play->state.gfxCtx);
+        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         gSPMatrix(POLY_OPA_DISP++, MATRIX_NEWMTX(play->state.gfxCtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, 255, 255, 255, 255);
         gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gSilverRockDL);
-    } else {
-        Gfx_DrawDListOpa(play, (Gfx*)gFieldKakeraDL);
-    }
-    CLOSE_DISPS(play->state.gfxCtx);
+        CLOSE_DISPS(play->state.gfxCtx);
 
-    if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
-        Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
-        Sparkles(play, &rockActor->actor, !!(rockActor->actor.params & 1), *rockIdentity);
+        if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
+            Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
+            Sparkles(play, &rockActor->actor, !!(rockActor->actor.params & 1), *rockIdentity);
+        }
+    } else { // small rock
+        if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
+            Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
+
+            const char* rockDL;
+            bool cmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), 0);
+            bool requiresStoneOfAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
+            if (!cmc || (requiresStoneOfAgony && !CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY))) { // cmc off
+                rockDL = gFieldKakeraRandomDL;
+            } else { // cmc on
+                GetItemEntry item =
+                    Rando::Context::GetInstance()->GetFinalGIEntry(rockIdentity->randomizerCheck, true, GI_NONE);
+                switch (Randomizer_AdjustItemCategory(item)) {
+                    case ITEM_CATEGORY_MAJOR:
+                        rockDL = gFieldKakeraMajorDL;
+                        break;
+                    case ITEM_CATEGORY_SKULLTULA_TOKEN:
+                        rockDL = gFieldKakeraTokenDL;
+                        break;
+                    case ITEM_CATEGORY_SMALL_KEY:
+                        rockDL = gFieldKakeraSmallKeyDL;
+                        break;
+                    case ITEM_CATEGORY_BOSS_KEY:
+                        rockDL = gFieldKakeraBossKeyDL;
+                        break;
+                    case ITEM_CATEGORY_HEALTH:
+                        rockDL = gFieldKakeraHealthDL;
+                        break;
+                    case ITEM_CATEGORY_LESSER:
+                        rockDL = gFieldKakeraLesserDL;
+                        break;
+                    case ITEM_CATEGORY_JUNK:
+                    default:
+                        rockDL = gFieldKakeraJunkDL;
+                        break;
+                }
+            }
+
+            OPEN_DISPS(play->state.gfxCtx);
+            Gfx_SetupDL_25Opa(play->state.gfxCtx);
+            gSPMatrix(POLY_OPA_DISP++, MATRIX_NEWMTX(play->state.gfxCtx), G_MTX_MODELVIEW | G_MTX_LOAD);
+            gSPDisplayList(POLY_OPA_DISP++, (Gfx*)rockDL);
+            CLOSE_DISPS(play->state.gfxCtx);
+        }
     }
 }
 

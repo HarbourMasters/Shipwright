@@ -1,0 +1,18 @@
+# overworld/market
+
+extend region RR_MARKET_TREASURE_CHEST_GAME {
+    locations {
+        RC_MARKET_TREASURE_CHEST_GAME_SHOPKEEPER: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and setting(RSK_SHUFFLE_CHEST_MINIGAME)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_1:      can_open_treasure_chest_game_chest(1)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_1:     can_open_treasure_chest_game_chest(1)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_2:      can_open_treasure_chest_game_chest(2)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_2:     can_open_treasure_chest_game_chest(2)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_3:      can_open_treasure_chest_game_chest(3)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_3:     can_open_treasure_chest_game_chest(3)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_4:      can_open_treasure_chest_game_chest(4)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_4:     can_open_treasure_chest_game_chest(4)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_5:      can_open_treasure_chest_game_chest(5)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_5:     can_open_treasure_chest_game_chest(5)
+        RC_MARKET_TREASURE_CHEST_GAME_REWARD:     can_open_treasure_chest_game_chest(6)
+    }
+}

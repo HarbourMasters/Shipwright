@@ -1,0 +1,99 @@
+define water_3f_central_to_high_emblem():
+    (is_adult() and can_use(RG_HOVER_BOOTS)) or can_middair_ground_jump() or can_megajump() or
+    ((is_adult() or bunny_hood()) and trick(RT_WATER_HIGH_EMBLEM_JUMP)) or
+    ((is_mq() or flag(LOGIC_WATER_SCARECROW)) and can_use(RG_HOOKSHOT))
+
+define water_rising_target_to_3f_central():
+    can_use(RG_LONGSHOT) or can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)
+
+# Water level has 7 events that govern it's logic.
+# LOGIC_WATER_LOW, LOGIC_WATER_MIDDLE say that the player for sure can set the water to this level
+# the COULD varients of these 2, as well as LOGIC_WATER_HIGH instead check for if using those emblems would be possible
+# if the player had a specific water level and ZL
+# - LOGIC_WATER_COULD_LOW checks if the water level could be set low with water agnostic access
+# - LOGIC_WATER_COULD_MIDDLE checks if the water level could be set mid if it was set to low
+# - LOGIC_WATER_HIGH checks if the water level could be set high with water agnostic access,
+#   HIGH is the default, so we don't need to check if we can really set it, only that we could reset it if it was
+# changed out of logic
+#
+# Extending from these 3, LOGIC_WATER_COULD_LOW_FROM_HIGH and LOGIC_WATER_COULD_HIGH_FROM_MID tell us if we can move
+# from 1 level to the next, without us first having to confirm we can always do the preceeding level first. These allow
+# us to check for conditions where we can complete a water level loop and reach any level from any level before we know
+# for sure we have real access. MIDDLE_EMBLEM always requires low water, so FROM_LOW is implied in
+# LOGIC_WATER_COULD_MIDDLE.
+#
+# These exist because we can deduce we have access from knowing we always have access to a water level, and can then
+# change it as needed
+define water_level(level: WaterLevel):
+    match level {
+        WL_LOW: flag(LOGIC_WATER_LOW) or
+            # if we could get LOW from HIGH and HIGH from MID, then we can move to LOW from any water level
+            (flag(LOGIC_WATER_COULD_LOW_FROM_HIGH) and
+            (flag(LOGIC_WATER_COULD_HIGH_FROM_MID) or flag(LOGIC_WATER_HIGH)) and can_use(RG_ZELDAS_LULLABY))
+        WL_LOW_OR_MID: flag(LOGIC_WATER_LOW) or flag(LOGIC_WATER_MIDDLE) or
+            # The water level is either at HIGH, in which case we can set it to LOW, LOW, or MID, so we only
+            # have to check COULD_LOW and ZL
+            ((flag(LOGIC_WATER_COULD_LOW_FROM_HIGH) or flag(LOGIC_WATER_LOW)) and can_use(RG_ZELDAS_LULLABY))
+        WL_MID: flag(LOGIC_WATER_MIDDLE) or
+            # LOGIC_WATER_COULD_MIDDLE is LOGIC_WATER_COULD_MIDDLE_FROM_LOW in practice, due to WL_LOW being a
+            # hard requirement for WL_MID
+            (flag(LOGIC_WATER_LOW) and flag(LOGIC_WATER_COULD_MIDDLE)) or
+            # If we have COULD_MIDDLE, we know we could move to LOW from HIGH,
+            # we're either already MID, on LOW can set MID, or on HIGH so you can set LOW and thus MID.
+            ((flag(LOGIC_WATER_COULD_LOW_FROM_HIGH) or flag(LOGIC_WATER_COULD_LOW)) and
+            flag(LOGIC_WATER_COULD_MIDDLE) and can_use(RG_ZELDAS_LULLABY))
+        WL_HIGH:
+            # If we don't have ZL, we're stuck on high anyway, so we only need to check for if we can reset it to high
+            flag(LOGIC_WATER_HIGH) or
+            # If water is MID and we COULD_HIGH_FROM_MID, then if water is MID we can set it HIGH
+            # so we only need to check if we could make it MID from LOW
+            (flag(LOGIC_WATER_COULD_HIGH_FROM_MID) and flag(LOGIC_WATER_COULD_MIDDLE))
+        WL_HIGH_OR_MID:
+            # If we don't have ZL, we're stuck on high anyway, so we only need to check for if we can reset it to high
+            flag(LOGIC_WATER_MIDDLE) or flag(LOGIC_WATER_HIGH) or
+            # The water level is either at LOW, in which case COULD_MIDDLE can set it to MID, MID, or HIGH, so
+            # we only have to check COULD_MIDDLE if we don't have ZL, then we are at high, so we can skip that
+            # too
+            flag(LOGIC_WATER_COULD_MIDDLE)
+    }
+
+region RR_WATER_TEMPLE_ENTRYWAY {
+    name: "Water Temple Entryway"
+    scene: SCENE_WATER_TEMPLE
+
+    exits {
+        RR_WATER_TEMPLE_ENTRANCE_LEDGE:    has(RG_BRONZE_SCALE) and is_vanilla()
+        RR_WATER_TEMPLE_MQ_ENTRANCE_LEDGE: has(RG_BRONZE_SCALE) and is_mq()
+        RR_LH_FROM_WATER_TEMPLE:           always
+    }
+}
+
+region RR_WATER_TEMPLE_BOSS_ENTRYWAY {
+    name: "Water Temple Boss Entryway"
+    scene: SCENE_WATER_TEMPLE
+
+    exits {
+        RR_WATER_TEMPLE_TRAPPED_SLOPE: is_vanilla()
+        RR_WATER_TEMPLE_MQ_BOSS_DOOR:  is_mq()
+        RR_WATER_TEMPLE_BOSS_ROOM:     has(RG_WATER_TEMPLE_BOSS_KEY)
+    }
+}
+
+region RR_WATER_TEMPLE_BOSS_ROOM {
+    name: "Water Temple Boss Room"
+    scene: SCENE_WATER_TEMPLE_BOSS
+
+    events {
+        LOGIC_WATER_TEMPLE_CLEAR: can_kill(RE_MORPHA)
+    }
+
+    locations {
+        RC_WATER_TEMPLE_MORPHA_HEART: flag(LOGIC_WATER_TEMPLE_CLEAR)
+        RC_MORPHA:                    flag(LOGIC_WATER_TEMPLE_CLEAR)
+    }
+
+    exits {
+        RR_WATER_TEMPLE_BOSS_ENTRYWAY: never
+        RR_LAKE_HYLIA:                 flag(LOGIC_WATER_TEMPLE_CLEAR) #TODO no hint propogation
+    }
+}

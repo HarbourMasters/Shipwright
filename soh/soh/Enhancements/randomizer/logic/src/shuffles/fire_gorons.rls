@@ -1,0 +1,80 @@
+# dungeons/fire_temple
+
+extend region RR_FIRE_TEMPLE_NEAR_BOSS_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_NEAR_BOSS_GORON: fire_timer() >= 16 and has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_LOOP_GORON_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_BOSS_KEY_GORON: has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_1F_CURVED_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_BIG_LAVA_ROOM_LOWER_OPEN_DOOR_GORON: has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_STRAIGHTFORWARD_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_BIG_LAVA_ROOM_BLOCKED_DOOR_GORON: has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_SHORTCUT_CLIMB {
+    locations {
+        RC_FIRE_TEMPLE_BOULDER_MAZE_SHORTCUT_GORON: has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_BOULDER_MAZE_LOWER {
+    locations {
+        RC_FIRE_TEMPLE_BOULDER_MAZE_LOWER_GORON: has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_3F_CURVED_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_BOULDER_MAZE_SIDE_ROOM_GORON: has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_BOULDER_MAZE_UPPER {
+    locations {
+        RC_FIRE_TEMPLE_BOULDER_MAZE_UPPER_GORON: has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_SOT_CAGE_SWITCH {
+    locations {
+        RC_FIRE_TEMPLE_HIGHEST_GORON: (can_use(RG_SONG_OF_TIME) or trick(RT_VISIBLE_COLLISION)) and can_use(RG_MEGATON_HAMMER) and
+                                      has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LOOP_GORON_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_MAP_GORON: has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_GS_GORON_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_BIG_LAVA_ROOM_OPEN_DOOR_GORON: can_use(RG_MEGATON_HAMMER) and has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_TORCH_LOCKED_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_BIG_LAVA_ROOM_BLOCKED_DOOR_GORON: has_fire_source() and has(RG_SPEAK_GORON)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_3F_CURVED_CAGE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_LIZALFOS_MAZE_SIDE_ROOM_GORON: has(RG_SPEAK_GORON)
+    }
+}

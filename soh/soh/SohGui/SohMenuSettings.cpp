@@ -1,4 +1,5 @@
 #include "SohMenu.h"
+#include "soh/Network/Discord/DiscordRichPresence.h"
 #include "soh/Notification/Notification.h"
 #include "soh/Enhancements/enhancementTypes.h"
 #include "SohModals.h"
@@ -179,6 +180,11 @@ void SohMenu::AddMenuSettings() {
         });
     AddWidgetFromCVar(path, CVAR_SETTING("Menu.SearchAutofocus"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false);
+#if defined(_WIN32) || defined(__linux__) || defined(__APPLE__)
+    AddWidgetFromCVar(path, CVAR_SETTING("DiscordRichPresence"), WIDGET_CVAR_CHECKBOX)
+        .RaceDisable(false)
+        .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); });
+#endif
     AddWidgetFromCVar(path, CVAR_SETTING("ResetBtn"), WIDGET_CVAR_BTN_SELECTOR)
         .Options(BtnSelectorOptions().DefaultValue(BTN_CUSTOM_MODIFIER2));
     AddWidget(path, "Open App Files Folder", WIDGET_BUTTON)

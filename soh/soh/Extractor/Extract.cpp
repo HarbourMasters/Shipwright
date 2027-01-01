@@ -651,8 +651,6 @@ std::string Extractor::Mkdtemp() {
     return tmppath;
 }
 
-static void MessageboxWorker();
-
 bool Extractor::CallTorch(std::string installPath, std::string exportdir, std::atomic<size_t>* extractCount,
                           std::atomic<size_t>* totalExtract) {
     char portVersion[18]; // 5 digits for int16_max (x3) + separators + terminator
@@ -690,11 +688,4 @@ bool Extractor::CallTorch(std::string installPath, std::string exportdir, std::a
     std::filesystem::remove_all(tempdir, ec);
 
     return success;
-}
-
-static void MessageboxWorker() {
-    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Extracting",
-                             "Extraction will now begin in the background.\n\nPlease be patient for the process to "
-                             "finish. Do not close the main program.",
-                             nullptr);
 }

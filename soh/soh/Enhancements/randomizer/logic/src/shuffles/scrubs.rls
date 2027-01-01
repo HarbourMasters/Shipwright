@@ -1,0 +1,193 @@
+# dungeons/deku_tree
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_LEDGE {
+    locations {
+        RC_DEKU_TREE_MQ_DEKU_SCRUB: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# dungeons/dodongos_cavern
+
+extend region RR_DODONGOS_CAVERN_LOBBY {
+    locations {
+        RC_DODONGOS_CAVERN_DEKU_SCRUB_LOBBY: (can_stun_deku() or has(RG_GORONS_BRACELET)) and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_NEAR_DODONGO_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_DEKU_SCRUB_SIDE_ROOM_NEAR_DODONGOS: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_2F_SIDE_ROOM {
+    locations {
+        RC_DODONGOS_CAVERN_DEKU_SCRUB_NEAR_BOMB_BAG_LEFT:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_DODONGOS_CAVERN_DEKU_SCRUB_NEAR_BOMB_BAG_RIGHT: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_LOBBY {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_DEKU_SCRUB_LOBBY_REAR:  (can_stun_deku() or (has(RG_GORONS_BRACELET) and bunny_hood())) and has(RG_SPEAK_DEKU) and
+                                                      check_price() <= wallet_capacity()
+        RC_DODONGOS_CAVERN_MQ_DEKU_SCRUB_LOBBY_FRONT: (can_stun_deku() or (has(RG_GORONS_BRACELET) and bunny_hood())) and has(RG_SPEAK_DEKU) and
+                                                      check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_STAIRS_UPPER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_DEKU_SCRUB_STAIRCASE: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_LOWER_RIGHT_SIDE_SCRUB {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_DEKU_SCRUB_SIDE_ROOM_NEAR_LOWER_LIZALFOS: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# dungeons/ganons_castle
+
+extend region RR_GANONS_CASTLE_DEKU_SCRUBS {
+    locations {
+        RC_GANONS_CASTLE_DEKU_SCRUB_CENTER_LEFT:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GANONS_CASTLE_DEKU_SCRUB_CENTER_RIGHT: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GANONS_CASTLE_DEKU_SCRUB_RIGHT:        can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GANONS_CASTLE_DEKU_SCRUB_LEFT:         can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_DEKU_SCRUBS {
+    locations {
+        RC_GANONS_CASTLE_MQ_DEKU_SCRUB_CENTER_LEFT:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GANONS_CASTLE_MQ_DEKU_SCRUB_CENTER:       can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GANONS_CASTLE_MQ_DEKU_SCRUB_CENTER_RIGHT: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GANONS_CASTLE_MQ_DEKU_SCRUB_LEFT:         can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GANONS_CASTLE_MQ_DEKU_SCRUB_RIGHT:        can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# dungeons/jabujabus_belly
+
+extend region RR_JABU_JABUS_BELLY_LIFT_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_DEKU_SCRUB: has(RG_BRONZE_SCALE) and (is_child() or has(RG_SILVER_SCALE) or trick(RT_UNINTUITIVE_JUMPS) or
+                                                                  can_use(RG_IRON_BOOTS)) and can_stun_deku() and has(RG_SPEAK_DEKU) and
+                                        check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/death_mountain_crater
+
+extend region RR_DMC_SCRUB {
+    locations {
+        RC_DMC_DEKU_SCRUB: is_child() and can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_DMC_SCRUB_GROTTO {
+    locations {
+        RC_DMC_DEKU_SCRUB_GROTTO_LEFT:   can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_DMC_DEKU_SCRUB_GROTTO_RIGHT:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_DMC_DEKU_SCRUB_GROTTO_CENTER: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/desert_colossus
+
+extend region RR_COLOSSUS_GROTTO {
+    locations {
+        RC_COLOSSUS_DEKU_SCRUB_GROTTO_REAR:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_COLOSSUS_DEKU_SCRUB_GROTTO_FRONT: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/gerudo_valley
+
+extend region RR_GV_STORMS_GROTTO {
+    locations {
+        RC_GV_DEKU_SCRUB_GROTTO_REAR:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GV_DEKU_SCRUB_GROTTO_FRONT: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/goron_city
+
+extend region RR_GC_GROTTO {
+    locations {
+        RC_GC_DEKU_SCRUB_GROTTO_LEFT:   can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GC_DEKU_SCRUB_GROTTO_RIGHT:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_GC_DEKU_SCRUB_GROTTO_CENTER: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/hyrule_field
+
+extend region RR_HF_INSIDE_FENCE_GROTTO {
+    locations {
+        RC_HF_DEKU_SCRUB_GROTTO: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/lake_hylia
+
+extend region RR_LH_GROTTO {
+    locations {
+        RC_LH_DEKU_SCRUB_GROTTO_LEFT:   can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_LH_DEKU_SCRUB_GROTTO_RIGHT:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_LH_DEKU_SCRUB_GROTTO_CENTER: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/lon_lon_ranch
+
+extend region RR_LLR_GROTTO {
+    locations {
+        RC_LLR_DEKU_SCRUB_GROTTO_LEFT:   can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_LLR_DEKU_SCRUB_GROTTO_RIGHT:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_LLR_DEKU_SCRUB_GROTTO_CENTER: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/lost_woods
+
+extend region RR_LW_UNDER_BRIDGE {
+    locations {
+        RC_LW_DEKU_SCRUB_NEAR_BRIDGE: is_child() and can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+extend region RR_LW_BEYOND_MIDO {
+    locations {
+        RC_LW_DEKU_SCRUB_NEAR_DEKU_THEATER_RIGHT: is_child() and can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_LW_DEKU_SCRUB_NEAR_DEKU_THEATER_LEFT:  is_child() and can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+
+}
+
+extend region RR_LW_SCRUBS_GROTTO {
+    locations {
+        RC_LW_DEKU_SCRUB_GROTTO_REAR:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_LW_DEKU_SCRUB_GROTTO_FRONT: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/sacred_forest_meadow
+
+extend region RR_SFM_STORMS_GROTTO {
+    locations {
+        RC_SFM_DEKU_SCRUB_GROTTO_REAR:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_SFM_DEKU_SCRUB_GROTTO_FRONT: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}
+
+# overworld/zoras_river
+
+extend region RR_ZR_STORMS_GROTTO {
+    locations {
+        RC_ZR_DEKU_SCRUB_GROTTO_REAR:  can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+        RC_ZR_DEKU_SCRUB_GROTTO_FRONT: can_stun_deku() and has(RG_SPEAK_DEKU) and check_price() <= wallet_capacity()
+    }
+}

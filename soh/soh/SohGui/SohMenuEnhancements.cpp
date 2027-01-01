@@ -516,6 +516,8 @@ void SohMenu::AddMenuEnhancements() {
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DisableTunicWarningText"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("RememberMapToggleState"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("MarketMinimap"), WIDGET_CVAR_CHECKBOX)
+        .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("VisualAgony"), WIDGET_CVAR_CHECKBOX)
         .RaceDisable(false);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("NoHUDHeartAnimation"), WIDGET_CVAR_CHECKBOX)
@@ -834,6 +836,7 @@ void SohMenu::AddMenuEnhancements() {
 
     AddWidget(path, "Health", WIDGET_SEPARATOR_TEXT);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("PermanentHeartLoss"), WIDGET_CVAR_CHECKBOX);
+    AddWidgetFromCVar(path, CVAR_ENHANCEMENT("ShieldingDealsDamage"), WIDGET_CVAR_CHECKBOX);
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("DamageMult"), WIDGET_CVAR_COMBOBOX)
         .Options(ComboboxOptions().ComboMap(allPowers).DefaultIndex(0));
     AddWidgetFromCVar(path, CVAR_ENHANCEMENT("FallDamageMult"), WIDGET_CVAR_COMBOBOX)

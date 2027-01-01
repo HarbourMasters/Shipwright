@@ -1,0 +1,394 @@
+define has_boss_soul(item: Item):
+	match item {
+		RG_GOHMA_SOUL or
+		RG_KING_DODONGO_SOUL or
+		RG_BARINADE_SOUL or
+		RG_PHANTOM_GANON_SOUL or
+		RG_VOLVAGIA_SOUL or
+		RG_MORPHA_SOUL or
+		RG_BONGO_BONGO_SOUL or
+		RG_TWINROVA_SOUL: not setting(RSK_SHUFFLE_BOSS_SOULS) or has(item)
+		RG_GANON_SOUL: setting(RSK_GANONS_SOUL) is RO_GANONS_SOUL_STARTWITH or has(item)
+		_: never
+	}
+
+define can_open_overworld_door(key: Item):
+	not setting(RSK_LOCK_OVERWORLD_DOORS) or has(RG_SKELETON_KEY) or has(key)
+
+define can_ground_jump(hasBombflower: Bool = false):
+	trick(RT_GROUND_JUMP) and can_standing_shield() and (can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))
+
+define can_ground_jumpslash(hasBombflower: Bool = false):
+	trick(RT_GROUND_JUMP_HARD) and can_standing_shield() and can_jumpslash() and
+	(can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))
+
+define can_middair_ground_jump(hasBombflower: Bool = false):
+	trick(RT_GROUND_JUMP_HARD) and can_standing_shield() and can_use(RG_HOVER_BOOTS) and
+	(can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))
+
+define can_megajump(needsBunny: Bool = false, hasBombflower: Bool = false):
+	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY) and
+	(bunny_hood() or (not needsBunny and trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_HOVER_BOOTS))) and
+	(has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET)))
+
+define can_bunny_mega_jumpslash(hasBombflower: Bool = false):
+	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY) and bunny_hovers() and can_jumpslash() and
+	(has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET)))
+
+define can_megadive(fallDamage: Bool = true, hasBombflower: Bool = false):
+	trick(RT_DAMAGE_BOOST_SIMPLE) and (has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET))) and
+	(effective_health() > 16 or can_use(RG_NAYRUS_LOVE) or
+	(effective_health() > 8 and (fallDamage or can_use(RG_BOTTLE_WITH_FAIRY))))
+
+define can_midair_damage_boost(hasBombflower: Bool = false):
+	trick(RT_DAMAGE_BOOST_SIMPLE) and can_jumpslash() and take_damage(DAMAGE_NO_FAIRY) and
+	(can_use(RG_BOMBCHU_5) or
+	(can_standing_shield() and (can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))))
+
+define can_open_underwater_chest():
+	trick(RT_OPEN_UNDERWATER_CHEST) and can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and has(RG_OPEN_CHEST)
+
+define can_break_mud_walls():
+	blast_or_smash() or (trick(RT_BLUE_FIRE_MUD_WALLS) and blue_fire())
+
+define can_get_deku_baba_sticks():
+	can_use_sword() or can_use(RG_BOOMERANG)
+
+define can_get_deku_baba_nuts():
+	can_jumpslash() or can_use(RG_FAIRY_SLINGSHOT) or can_use(RG_FAIRY_BOW) or has_explosives() or can_use(RG_DINS_FIRE)
+
+define can_hit_eye_targets():
+	can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT)
+
+define can_detonate_bomb_flowers():
+	can_use(RG_FAIRY_BOW) or has_explosives() or can_use(RG_DINS_FIRE)
+
+define can_detonate_upright_bomb_flower():
+	can_detonate_bomb_flowers() or has(RG_GORONS_BRACELET) or
+	(trick(RT_BLUE_FIRE_MUD_WALLS) and can_use(RG_BOTTLE_WITH_BLUE_FIRE) and (effective_health() > 8 or can_use(RG_NAYRUS_LOVE)))
+
+define can_melee_recoil_hover(req: RecoilRequirements):
+	can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and
+	match req {
+		RECOIL_SWORD:             can_jumpslash()
+		RECOIL_SWORD_AND_SHIELD: (can_jumpslash() and can_standing_shield()) or
+		RECOIL_HAMMER:            can_use(RG_MEGATON_HAMMER)
+		RECOIL_HAMMER_AND_SHIELD: can_use(RG_MEGATON_HAMMER) and can_standing_shield()
+		RECOIL_MAX:               never
+	}
+
+define can_recoil_hover(req: RecoilRequirements, bombFlower: Bool = false):
+	can_melee_recoil_hover(req) or
+	(can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and
+	 trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY) and
+	 (has_explosives() or (bombFlower and has(RG_GORONS_BRACELET))))
+
+define can_recoil_hover_from_actor(req: ActorRecoilRequirements):
+	can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and
+	match req {
+		ARECOIL_SHORT:           can_use(RG_MEGATON_HAMMER) or can_use(RG_KOKIRI_SWORD) or
+		ARECOIL_MASTER:          can_use(RG_MASTER_SWORD) or
+		ARECOIL_LONG:            can_use(RG_STICKS) or can_use(RG_BIGGORON_SWORD)
+		ARECOIL_LONG_AND_SHIELD: (can_use(RG_STICKS) or can_use(RG_BIGGORON_SWORD)) and can_standing_shield()
+		ARECOIL_MAX:             never
+	}
+
+define has_bottle():
+	bottle_count() >= 1
+
+define can_use_sword():
+	can_use(RG_KOKIRI_SWORD) or can_use(RG_MASTER_SWORD) or can_use(RG_BIGGORON_SWORD)
+
+define can_jumpslash_except_hammer():
+	can_use(RG_STICKS) or can_use_sword()
+
+define can_jumpslash():
+	can_jumpslash_except_hammer() or can_use(RG_MEGATON_HAMMER)
+
+define can_clear_stalagmite():
+	can_jumpslash() or has_explosives() or can_use(RG_GIANTS_KNIFE) or (trick(RT_ICE_STALAGMITE_HOOKSHOT) and can_use(RG_HOOKSHOT))
+
+define can_hit_switch(distance: Distance = ED_CLOSE, inWater: Bool = false):
+	match distance {
+		ED_CLOSE or
+		ED_SHORT_JUMPSLASH:        can_use(RG_KOKIRI_SWORD) or can_use(RG_MEGATON_HAMMER) or can_use(RG_GIANTS_KNIFE) or
+		ED_MASTER_SWORD_JUMPSLASH: can_use(RG_MASTER_SWORD) or
+		ED_LONG_JUMPSLASH:         can_use(RG_BIGGORON_SWORD) or can_use(RG_STICKS) or
+		ED_BOMB_THROW:             (not inWater and can_use(RG_BOMB_BAG)) or
+		ED_BOOMERANG:              can_use(RG_BOOMERANG) or
+		ED_HOOKSHOT:               can_use(RG_HOOKSHOT) or can_use(RG_BOMBCHU_5) or
+		ED_LONGSHOT:               can_use(RG_LONGSHOT) or
+		ED_FAR:                    can_use(RG_FAIRY_SLINGSHOT) or can_use(RG_FAIRY_BOW)
+	}
+
+define can_damage():
+	can_use(RG_FAIRY_SLINGSHOT) or can_jumpslash() or has_explosives() or can_use(RG_DINS_FIRE) or can_use(RG_FAIRY_BOW)
+
+define can_attack():
+	can_damage() or can_use(RG_BOOMERANG) or can_use(RG_HOOKSHOT)
+
+# TODO: Implement Ammo Drop Setting in place of bombchu drops
+define bombchu_refill():
+	flag(LOGIC_BUY_BOMBCHUS) or flag(LOGIC_COULD_PLAY_BOWLING) or flag(LOGIC_CARPET_MERCHANT) or
+	setting(RSK_ENABLE_BOMBCHU_DROPS) is RO_AMMO_DROPS_ON
+
+define hookshot_or_boomerang():
+	can_use(RG_HOOKSHOT) or can_use(RG_BOOMERANG)
+
+define scarecrows_song():
+	(has(RG_SCARECROWS_SONG) and has(RG_FAIRY_OCARINA) and ocarina_buttons() >= 2) or
+	(not setting(RSK_SHUFFLE_SCARECROWS_SONG) and flag(LOGIC_CHILD_SCARECROW) and flag(LOGIC_ADULT_SCARECROW))
+
+define blue_fire():
+	can_use(RG_BOTTLE_WITH_BLUE_FIRE) or (setting(RSK_BLUE_FIRE_ARROWS) and can_use(RG_ICE_ARROWS))
+
+define can_break_pots(distance: Distance = ED_CLOSE, wallOrFloor: Bool = true, inWater: Bool = false):
+	match distance {
+		ED_CLOSE:                  has(RG_POWER_BRACELET) or
+		ED_SHORT_JUMPSLASH:        can_use(RG_KOKIRI_SWORD) or can_use(RG_MEGATON_HAMMER) or can_use(RG_GIANTS_KNIFE) or
+		ED_MASTER_SWORD_JUMPSLASH: can_use(RG_MASTER_SWORD) or
+		ED_LONG_JUMPSLASH:         can_use(RG_BIGGORON_SWORD) or can_use(RG_STICKS) or
+		ED_BOMB_THROW:             (not inWater and can_use(RG_BOMB_BAG)) or
+		ED_BOOMERANG:              can_use(RG_BOOMERANG) or
+		ED_HOOKSHOT:               can_use(RG_HOOKSHOT) or
+		ED_LONGSHOT:               can_use(RG_LONGSHOT) or
+		ED_FAR:                    can_use(RG_FAIRY_SLINGSHOT) or can_use(RG_FAIRY_BOW)
+	} or (wallOrFloor and can_use(RG_BOMBCHU_5))
+
+define can_break_crates():
+	always
+
+define can_break_small_crates():
+	can_jumpslash() or has_explosives() or has(RG_POWER_BRACELET)
+
+define can_break_rocks():
+	blast_or_smash() or has(RG_POWER_BRACELET)
+
+define can_bonk_trees():
+	always
+
+define can_read():
+	always
+
+define has_explosives():
+	can_use(RG_BOMB_BAG) or can_use(RG_BOMBCHU_5)
+
+define blast_or_smash():
+	has_explosives() or can_use(RG_MEGATON_HAMMER)
+
+define can_spawn_soil_skull(bean: Item):
+	is_child() and can_use(RG_BOTTLE_WITH_BUGS) and has(bean)
+
+define can_reflect_nuts():
+	can_use(RG_DEKU_SHIELD) or (is_adult() and has(RG_HYLIAN_SHIELD))
+
+define can_cut_shrubs():
+	can_use(RG_KOKIRI_SWORD) or can_use(RG_BOOMERANG) or has_explosives() or can_use(RG_MASTER_SWORD) or
+	can_use(RG_MEGATON_HAMMER) or can_use(RG_BIGGORON_SWORD) or can_use(RG_GIANTS_KNIFE) or
+	has(RG_GORONS_BRACELET)
+
+define can_stun_deku():
+	can_attack() or can_use(RG_NUTS) or can_reflect_nuts()
+
+define call_gossip_fairy_except_suns():
+	can_use(RG_ZELDAS_LULLABY) or can_use(RG_EPONAS_SONG) or can_use(RG_SONG_OF_TIME)
+
+define call_gossip_fairy():
+	call_gossip_fairy_except_suns() or can_use(RG_SUNS_SONG)
+
+define take_damage(allowance: DamageAllowance = DAMAGE_ANY):
+	((allowance is not DAMAGE_NO_FAIRY) and can_use(RG_BOTTLE_WITH_FAIRY)) or
+	effective_health() > 8 or can_use(RG_NAYRUS_LOVE)
+
+define can_open_bomb_grotto():
+	blast_or_smash() and (has(RG_STONE_OF_AGONY) or trick(RT_GROTTOS_WITHOUT_AGONY))
+
+define can_open_storms_grotto():
+	can_use(RG_SONG_OF_STORMS) and (has(RG_STONE_OF_AGONY) or trick(RT_GROTTOS_WITHOUT_AGONY))
+
+define can_get_night_time_gs():
+	at_night() and (can_use(RG_SUNS_SONG) or not setting(RSK_SKULLS_SUNS_SONG))
+
+define can_break_upper_beehives():
+	hookshot_or_boomerang() or (trick(RT_BOMBCHU_BEEHIVES) and can_use(RG_BOMBCHU_5)) or
+	(setting(RSK_SLINGBOW_BREAK_BEEHIVES) and (can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT)))
+
+define can_break_lower_beehives():
+	can_break_upper_beehives() or can_use(RG_BOMB_BAG)
+
+define has_fire_source():
+	can_use(RG_DINS_FIRE) or can_use(RG_FIRE_ARROWS)
+
+define has_fire_source_with_torch():
+	has_fire_source() or can_use(RG_STICKS)
+
+define sunlight_arrows():
+	setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS)
+
+define bunny_hood():
+	setting(RSK_BUNNY_HOOD) and can_use(RG_BUNNY_HOOD)
+
+define bunny_hovers():
+	can_use(RG_HOVER_BOOTS) and bunny_hood()
+
+define can_standing_shield():
+	can_use(RG_MIRROR_SHIELD) or (is_adult() and has(RG_HYLIAN_SHIELD)) or can_use(RG_DEKU_SHIELD)
+
+define can_shield():
+	can_use(RG_MIRROR_SHIELD) or has(RG_HYLIAN_SHIELD) or can_use(RG_DEKU_SHIELD)
+
+define can_use_projectile():
+	has_explosives() or can_use(RG_FAIRY_BOW) or can_use(RG_HOOKSHOT) or can_use(RG_FAIRY_SLINGSHOT) or
+	can_use(RG_BOOMERANG)
+
+define reach_scarecrow():
+	scarecrows_song() and can_use(RG_HOOKSHOT)
+
+define reach_distant_scarecrow():
+	scarecrows_song() and can_use(RG_LONGSHOT)
+
+define can_climb_ladder():
+	has(RG_CLIMB) or (trick(RT_HOOKSHOT_LADDERS) and can_use(RG_HOOKSHOT))
+
+define can_climb_high_ladder():
+	has(RG_CLIMB) or (trick(RT_HOOKSHOT_LADDERS) and can_use(RG_LONGSHOT))
+
+define summon_epona():
+	is_adult() and flag(LOGIC_FREED_EPONA) and can_use(RG_EPONAS_SONG)
+
+define is_reverse_access_possible():
+	setting(RSK_SHUFFLE_BOSS_ENTRANCES) is not RO_BOSS_ROOM_ENTRANCE_SHUFFLE_OFF and
+	((setting(RSK_DECOUPLED_ENTRANCES) and setting(RSK_SHUFFLE_BOSS_ENTRANCES) is RO_BOSS_ROOM_ENTRANCE_SHUFFLE_FULL) or
+	(setting(RSK_MIX_BOSS_ENTRANCES) and (setting(RSK_MIX_OVERWORLD_ENTRANCES) or setting(RSK_MIX_INTERIOR_ENTRANCES))))
+
+# AP event identifiers do not share Shipwright's native enum offsets.
+define silver_puzzle_complete(item: Item):
+	(setting(RSK_SHUFFLE_SILVER) is RO_SHUFFLE_SILVER_OFF) ? match item {
+		RG_SHADOW_SILVER_BLADES:               flag(LOGIC_SHADOW_SILVER_BLADES)
+		RG_SHADOW_SILVER_PIT:                  flag(LOGIC_SHADOW_SILVER_PIT)
+		RG_SHADOW_SILVER_SPIKES:               flag(LOGIC_SHADOW_SILVER_SPIKES)
+		RG_SPIRIT_SILVER_CHILD:                flag(LOGIC_SPIRIT_SILVER_CHILD)
+		RG_SPIRIT_SILVER_SUN:                  flag(LOGIC_SPIRIT_SILVER_SUN)
+		RG_SPIRIT_SILVER_BOULDERS:             flag(LOGIC_SPIRIT_SILVER_BOULDERS)
+		RG_BOTW_SILVER:                        flag(LOGIC_BOTW_SILVER)
+		RG_ICE_CAVERN_SILVER_BLADES:           flag(LOGIC_ICE_CAVERN_SILVER_BLADES)
+		RG_ICE_CAVERN_SILVER_BLOCK:            flag(LOGIC_ICE_CAVERN_SILVER_BLOCK)
+		RG_GTG_SILVER_SLOPE:                   flag(LOGIC_GTG_SILVER_SLOPE)
+		RG_GTG_SILVER_LAVA:                    flag(LOGIC_GTG_SILVER_LAVA)
+		RG_GTG_SILVER_WATER:                   flag(LOGIC_GTG_SILVER_WATER)
+		RG_GANONS_CASTLE_SILVER_LIGHT:         flag(LOGIC_GANONS_CASTLE_SILVER_LIGHT)
+		RG_GANONS_CASTLE_SILVER_FOREST:        flag(LOGIC_GANONS_CASTLE_SILVER_FOREST)
+		RG_GANONS_CASTLE_SILVER_FIRE:          flag(LOGIC_GANONS_CASTLE_SILVER_FIRE)
+		RG_GANONS_CASTLE_SILVER_SPIRIT:        flag(LOGIC_GANONS_CASTLE_SILVER_SPIRIT)
+		RG_DODONGOS_CAVERN_MQ_SILVER:          flag(LOGIC_DODONGOS_CAVERN_MQ_SILVER)
+		RG_SHADOW_MQ_SILVER_INVISIBLE_BLADES:  flag(LOGIC_SHADOW_MQ_SILVER_INVISIBLE_BLADES)
+		RG_SPIRIT_MQ_SILVER_LOBBY:             flag(LOGIC_SPIRIT_MQ_SILVER_LOBBY)
+		RG_SPIRIT_MQ_SILVER_BIG_WALL:          flag(LOGIC_SPIRIT_MQ_SILVER_BIG_WALL)
+		RG_GANONS_CASTLE_MQ_SILVER_WATER:      flag(LOGIC_GANONS_CASTLE_MQ_SILVER_WATER)
+		RG_GANONS_CASTLE_MQ_SILVER_SHADOW:     flag(LOGIC_GANONS_CASTLE_MQ_SILVER_SHADOW)
+	} :
+	(setting(RSK_SHUFFLE_SILVER) is RO_SHUFFLE_SILVER_STARTWITH) ? always : has(item)
+
+define wallet_capacity():
+    has(RG_TYCOON_WALLET) ? 999 :
+    has(RG_GIANT_WALLET) ? 500 :
+    has(RG_ADULT_WALLET) ? 200 :
+    has(RG_CHILD_WALLET) ? 99 : 0
+
+define can_use(item: Item):
+	has(item) and item_use_allowed(item) and
+	match item {
+		# Magic items
+		RG_MAGIC_SINGLE:  true # AmmoCanDrop or (has_bottle() and flag(LOGIC_BUY_MAGIC_POTION))
+		RG_DINS_FIRE or
+		RG_FARORES_WIND or
+		RG_LENS_OF_TRUTH: can_use(RG_MAGIC_SINGLE)
+		RG_NAYRUS_LOVE: not setting(RSK_NAYRUS_LOVE_USES) and can_use(RG_MAGIC_SINGLE)
+		RG_FIRE_ARROWS or
+		RG_ICE_ARROWS or
+		RG_LIGHT_ARROWS:  can_use(RG_MAGIC_SINGLE) and can_use(RG_FAIRY_BOW)
+
+		# Adult items
+		# TODO: Uncomment those if we ever implement more item usability settings
+		RG_FAIRY_BOW:        is_adult() # or BowAsChild and (AmmoCanDrop or flag(LOGIC_BUY_ARROW))
+		RG_MEGATON_HAMMER:   is_adult() # or HammerAsChild
+		RG_IRON_BOOTS:       is_adult() # or IronBootsAsChild
+		RG_HOVER_BOOTS:      is_adult() # or HoverBootsAsChild
+		RG_HOOKSHOT or
+		RG_LONGSHOT:         is_adult() # or HookshotAsChild
+		RG_GORON_TUNIC:      is_adult() # or GoronTunicAsChild
+		RG_ZORA_TUNIC:       is_adult() # or ZoraTunicAsChild
+		RG_MIRROR_SHIELD:    is_adult() # or MirrorShieldAsChild
+		RG_MASTER_SWORD:     is_adult() # or MasterSwordAsChild
+		RG_PROGRESSIVE_GORONSWORD or
+		RG_GIANTS_KNIFE or
+		RG_BIGGORON_SWORD:   is_adult() # or BiggoronSwordAsChild
+		RG_SILVER_GAUNTLETS or
+		RG_GOLDEN_GAUNTLETS: is_adult()
+
+		# Adult Trade
+		RG_POCKET_EGG or
+		RG_COJIRO or
+		RG_ODD_MUSHROOM or
+		RG_ODD_POTION or
+		RG_POACHERS_SAW or
+		RG_BROKEN_SWORD or
+		RG_PRESCRIPTION or
+		RG_EYEBALL_FROG or
+		RG_EYEDROPS or
+		RG_CLAIM_CHECK: is_adult()
+
+		# Child items
+		RG_FAIRY_SLINGSHOT:        is_child() # or SlingshotAsAdult and (AmmoCanDrop or flag(LOGIC_LOGIC_BUY_SEED))
+		RG_BOOMERANG:              is_child() # or BoomerangAsAdult
+		RG_KOKIRI_SWORD:           is_child() # or KokiriSwordAsAdult
+		RG_NUTS:                   flag(LOGIC_NUT_ACCESS)
+		RG_STICKS:                 is_child() and # or StickAsAdult
+		                           flag(LOGIC_STICK_ACCESS)
+		RG_DEKU_SHIELD:            is_child() # or DekuShieldAsAdult
+		RG_PROGRESSIVE_BOMB_BAG or
+		RG_BOMB_BAG:               true # AmmoCanDrop or flag(LOGIC_BUY_BOMB)
+		RG_PROGRESSIVE_BOMBCHU_BAG or
+		RG_BOMBCHU_5 or
+		RG_BOMBCHU_10 or
+		RG_BOMBCHU_20:             bombchu_refill() and bombchus_enabled()
+		RG_WEIRD_EGG or
+		RG_RUTOS_LETTER:           is_child()
+		RG_MAGIC_BEAN:             is_child()
+		RG_SKULL_MASK or
+		RG_MASK_OF_TRUTH or
+		RG_BUNNY_HOOD:             is_child() or setting(RSK_MASKS_AS_ADULT)
+
+		# Songs
+		RG_ZELDAS_LULLABY or
+		RG_EPONAS_SONG or
+		RG_PRELUDE_OF_LIGHT:   can_use(RG_FAIRY_OCARINA) and has(RG_OCARINA_C_LEFT_BUTTON) and
+		                       has(RG_OCARINA_C_RIGHT_BUTTON) and has(RG_OCARINA_C_UP_BUTTON)
+		RG_SARIAS_SONG:        can_use(RG_FAIRY_OCARINA) and has(RG_OCARINA_C_LEFT_BUTTON) and
+		                       has(RG_OCARINA_C_RIGHT_BUTTON) and has(RG_OCARINA_C_DOWN_BUTTON)
+		RG_SUNS_SONG:          can_use(RG_FAIRY_OCARINA) and has(RG_OCARINA_C_RIGHT_BUTTON) and
+		                       has(RG_OCARINA_C_UP_BUTTON) and has(RG_OCARINA_C_DOWN_BUTTON)
+		RG_SONG_OF_TIME or
+		RG_BOLERO_OF_FIRE or
+		RG_REQUIEM_OF_SPIRIT:  can_use(RG_FAIRY_OCARINA) and has(RG_OCARINA_A_BUTTON) and
+		                       has(RG_OCARINA_C_RIGHT_BUTTON) and has(RG_OCARINA_C_DOWN_BUTTON)
+		RG_SONG_OF_STORMS:     can_use(RG_FAIRY_OCARINA) and has(RG_OCARINA_A_BUTTON) and
+			                   has(RG_OCARINA_C_UP_BUTTON) and has(RG_OCARINA_C_DOWN_BUTTON)
+		RG_MINUET_OF_FOREST:   can_use(RG_FAIRY_OCARINA) and has(RG_OCARINA_A_BUTTON) and has(RG_OCARINA_C_LEFT_BUTTON) and
+		                       has(RG_OCARINA_C_RIGHT_BUTTON) and has(RG_OCARINA_C_UP_BUTTON)
+		RG_SERENADE_OF_WATER or
+		RG_NOCTURNE_OF_SHADOW: can_use(RG_FAIRY_OCARINA) and has(RG_OCARINA_A_BUTTON) and has(RG_OCARINA_C_LEFT_BUTTON) and
+		                       has(RG_OCARINA_C_RIGHT_BUTTON) and has(RG_OCARINA_C_DOWN_BUTTON)
+
+		# Misc. Items
+		RG_FISHING_POLE: has(RG_CHILD_WALLET) # as long as you have enough rubies
+		RG_CRAWL:        is_child()
+
+		# Bottle Items
+		RG_BOTTLE_WITH_BUGS:      flag(LOGIC_BUG_ACCESS)
+		RG_BOTTLE_WITH_FISH:      flag(LOGIC_FISH_ACCESS)
+		RG_BOTTLE_WITH_BLUE_FIRE: flag(LOGIC_BLUE_FIRE_ACCESS)
+		RG_BOTTLE_WITH_FAIRY:     flag(LOGIC_FAIRY_ACCESS)
+
+		_: true
+	}
