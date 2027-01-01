@@ -130,6 +130,10 @@
                     "name": "Mute Notification Sound",
                     "tooltip": "Prevent notifications from playing a sound."
                 }
+            },
+            "DiscordRichPresence": {
+                "name": "Discord Rich Presence",
+                "tooltip": "Displays your game activity on Discord. It shows your current game mode, location and Anchor activity."
             }
         },
         "gDeveloperTools": {
@@ -1451,6 +1455,14 @@
                     "Randomizer logic only accounts for this when the seed's own \"Bunny Hood Effect\" setting is on.\n",
                     "Also disables NPC's reactions to wearing the Bunny Hood."
                 ]
+            },
+            "MarketMinimap": {
+                "name": "Show Minimaps in Market",
+                "tooltip": "Enables the minimap in the Market, Market Entrance, Back Alley, and Temple of Time Exterior."
+            },
+            "ShieldingDealsDamage": {
+                "name": "Damage while Shielding",
+                "tooltip": "Attacks blocked with a shield will still deal their normal damage."
             }
         },
         "gCheats": {
