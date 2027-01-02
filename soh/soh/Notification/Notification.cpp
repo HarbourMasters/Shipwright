@@ -56,9 +56,9 @@ void Window::Draw() {
     ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0, 0, 0, 0));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 4.0f);
 
-    for (size_t index = 0; index < notifications.size(); ++index) {
-        auto& notification = notifications[index];
-        int inverseIndex = ABS(static_cast<int>(index) - (static_cast<int>(notifications.size()) - 1));
+    float stackHeight = 0.0f;
+    for (auto it = notifications.rbegin(); it != notifications.rend(); ++it) {
+        const Options& notification = *it;
 
         ImGui::SetNextWindowViewport(vp->ID);
         if (notification.remainingTime < 4.0f) {
@@ -75,23 +75,23 @@ void Window::Draw() {
 
         ImGui::SetWindowFontScale(CVarGetFloat(CVAR_SETTING("Notifications.Size"), 1.8f)); // Make this adjustable
 
+        const ImVec2 windowSize = ImGui::GetWindowSize();
+        const float previousHeight = stackHeight;
+        stackHeight += windowSize.y + padding;
+
         ImVec2 notificationPos;
         switch (position) {
             case 0: // Top Left
-                notificationPos =
-                    ImVec2(basePosition.x, basePosition.y + ((ImGui::GetWindowSize().y + padding) * inverseIndex));
+                notificationPos = ImVec2(basePosition.x, basePosition.y + previousHeight);
                 break;
             case 1: // Top Right
-                notificationPos = ImVec2(basePosition.x - ImGui::GetWindowSize().x,
-                                         basePosition.y + ((ImGui::GetWindowSize().y + padding) * inverseIndex));
+                notificationPos = ImVec2(basePosition.x - windowSize.x, basePosition.y + previousHeight);
                 break;
             case 2: // Bottom Left
-                notificationPos = ImVec2(basePosition.x,
-                                         basePosition.y - ((ImGui::GetWindowSize().y + padding) * (inverseIndex + 1)));
+                notificationPos = ImVec2(basePosition.x, basePosition.y - stackHeight);
                 break;
             case 3: // Bottom Right
-                notificationPos = ImVec2(basePosition.x - ImGui::GetWindowSize().x,
-                                         basePosition.y - ((ImGui::GetWindowSize().y + padding) * (inverseIndex + 1)));
+                notificationPos = ImVec2(basePosition.x - windowSize.x, basePosition.y - stackHeight);
                 break;
         }
 
