@@ -753,6 +753,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // (ddHeartCountMinusOne < 0) || (i > ddHeartCountMinusOne)
+    // ```
+    // #### `args`
+    // - `s32` (heart index)
+    VB_DRAW_REGULAR_HEART,
+
+    // #### `result`
+    // ```c
     // true
     // ```
     // #### `args`
@@ -1700,6 +1708,30 @@ typedef enum {
     // #### `args`
     // - `*BgIceTurara`
     VB_ICICLE_SETUP_DRAW,
+
+    // #### `result`
+    // ```c
+    // (dmgCooldown & play->gameplayFrames) == 0
+    // ```
+    // #### `args`
+    // - `*Player`
+    VB_INFLICT_BURN_DAMAGE,
+
+    // #### `result`
+    // ```c
+    // (play->gameplayFrames % 4) == 0
+    // ```
+    // #### `args`
+    // - `*Player`
+    VB_INFLICT_FREEZE_DAMAGE,
+
+    // #### `result`
+    // ```c
+    // (this->av2.actionVar2 % 25) == 0
+    // ```
+    // #### `args`
+    // - `*Player`
+    VB_INFLICT_SHOCK_DAMAGE,
 
     // #### `result`
     // ```c
@@ -2811,6 +2843,14 @@ typedef enum {
     // #### `args`
     // - None
     VB_REVERT_SPOILING_ITEMS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*Player`
+    VB_REVIVE_WITH_FAIRY,
 
     // #### `result`
     // ```c

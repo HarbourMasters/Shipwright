@@ -552,6 +552,7 @@ void DrawGameplayStatsCountsTab() {
         }
     }
     GameplayStatsRow("Damage Taken:", formatIntGameplayStat(gSaveContext.ship.stats.count[COUNT_DAMAGE_TAKEN]));
+    GameplayStatsRow("Hits Taken:", formatIntGameplayStat(gSaveContext.ship.stats.count[COUNT_HITS_TAKEN]));
     GameplayStatsRow("Sword Swings:", formatIntGameplayStat(gSaveContext.ship.stats.count[COUNT_SWORD_SWINGS]));
     GameplayStatsRow("Steps Taken:", formatIntGameplayStat(gSaveContext.ship.stats.count[COUNT_STEPS]));
     // If using MM Bunny Hood enhancement, show how long it's been equipped (not counting pause time)
@@ -630,6 +631,8 @@ void DrawGameplayStatsOptionsTab() {
                                 .Tooltip("Keep track of the timer as an in-game HUD element. The position of the "
                                          "timer can be changed in the Cosmetics Editor.")
                                 .Color(THEME_COLOR));
+    UIWidgets::CVarCheckbox("Show in-game hits taken", CVAR_GAMEPLAY_STATS("ShowIngameHitsTaken"),
+                            UIWidgets::CheckboxOptions().Color(THEME_COLOR));
     UIWidgets::CVarCheckbox("Show latest timestamps on top", CVAR_GAMEPLAY_STATS("ReverseTimestamps"),
                             UIWidgets::CheckboxOptions().Color(THEME_COLOR));
     UIWidgets::CVarCheckbox("Room Breakdown", CVAR_GAMEPLAY_STATS("RoomBreakdown"),

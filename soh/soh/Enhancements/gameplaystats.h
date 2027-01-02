@@ -236,6 +236,7 @@ typedef enum {
     COUNT_SIDEHOPS,         // z_player.c
     COUNT_BACKFLIPS,        // z_player.c
     COUNT_TIME_BUNNY_HOOD,  // BunnyHood.cpp
+    COUNT_HITS_TAKEN,       // gameplaystats.cpp
 
     COUNT_MAX
 

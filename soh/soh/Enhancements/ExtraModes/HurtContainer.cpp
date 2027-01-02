@@ -1,5 +1,6 @@
 #include <libultraship/bridge/consolevariablebridge.h>
 
+#include "soh/Enhancements/Difficulty/GloomMode.h"
 #include "soh/Enhancements/game-interactor/GameInteractor.h"
 #include "soh/ShipInit.hpp"
 
@@ -28,14 +29,21 @@ static void UpdateHurtContainerModeState() {
 }
 
 static void RegisterHurtContainer() {
-    if (GameInteractor::IsSaveLoaded(false)) {
+    if (GameInteractor::IsSaveLoaded(false) && !GloomMode::IsEnabled()) {
         UpdateHurtContainerModeState();
     }
 
-    COND_HOOK(OnLoadGame, static_cast<int32_t>(hurtEnabled) != CVAR_HURT_CONTAINER_VALUE,
-              [](int32_t) { UpdateHurtContainerModeState(); });
+    COND_HOOK(OnLoadGame, static_cast<int32_t>(hurtEnabled) != CVAR_HURT_CONTAINER_VALUE, [](int32_t) {
+        if (!GloomMode::IsEnabled()) {
+            UpdateHurtContainerModeState();
+        }
+    });
 
     COND_VB_SHOULD(VB_HEARTS_INCREASE_WITH_CONTAINERS, CVAR_HURT_CONTAINER_VALUE, {
+        if (GloomMode::IsEnabled()) {
+            return;
+        }
+
         *should = false;
         gSaveContext.healthCapacity -= FULL_HEART_HEALTH;
         gSaveContext.health -= FULL_HEART_HEALTH;
