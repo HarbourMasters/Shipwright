@@ -381,6 +381,7 @@ add_custom_target(
 # soh.o2r is rebuilt only when its inputs change, and is part of ALL so `install` never ships a stale one.
 file(GLOB_RECURSE SOH_O2R_ASSETS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/soh/assets/custom/*)
 list(FILTER SOH_O2R_ASSETS EXCLUDE REGEX "/soh/assets/custom/shaders/")
+file(GLOB_RECURSE SOH_O2R_YMLS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/soh/assets/yml/*)
 file(GLOB_RECURSE SOH_O2R_SHADERS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/src/fast/shaders/*)
 add_custom_command(
     OUTPUT ${CMAKE_BINARY_DIR}/soh/soh.o2r
@@ -390,11 +391,12 @@ add_custom_command(
 
     COMMAND $<TARGET_FILE:soh-o2r-packer>
             ${CMAKE_CURRENT_SOURCE_DIR}/soh/assets/custom
+            ${CMAKE_CURRENT_SOURCE_DIR}/soh/assets/yml
             ${CMAKE_BINARY_DIR}/soh/soh.o2r
             ${CMAKE_PROJECT_VERSION}
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_BINARY_DIR}/soh/soh.o2r ${CMAKE_CURRENT_SOURCE_DIR}/soh.o2r
     COMMENT "Generating soh.o2r..."
-    DEPENDS soh-o2r-packer ${SOH_O2R_ASSETS} ${SOH_O2R_SHADERS}
+    DEPENDS soh-o2r-packer ${SOH_O2R_ASSETS} ${SOH_O2R_YMLS} ${SOH_O2R_SHADERS}
     BYPRODUCTS ${CMAKE_SOURCE_DIR}/soh.o2r
     VERBATIM
 )
@@ -425,11 +427,6 @@ set_property(TARGET soh PROPERTY APPIMAGE_ICON_FILE "${CMAKE_BINARY_DIR}/sohIcon
 
 if("${CMAKE_SYSTEM_NAME}" STREQUAL "Linux")
 install(FILES "${CMAKE_BINARY_DIR}/soh/soh.o2r" DESTINATION . COMPONENT ship)
-install(DIRECTORY "${CMAKE_SOURCE_DIR}/soh/assets/yml/" DESTINATION assets COMPONENT ship)
-endif()
-
-if ("${CMAKE_SYSTEM_NAME}" STREQUAL "Windows")
-install(DIRECTORY "${CMAKE_SOURCE_DIR}/soh/assets/yml/" DESTINATION assets COMPONENT ship)
 endif()
 
 if(CMAKE_SYSTEM_NAME MATCHES "Linux")
@@ -462,8 +459,6 @@ add_custom_target(CreateOSXIcons
 add_dependencies(soh CreateOSXIcons)
 
 set(PROGRAM_PERMISSIONS_EXECUTE OWNER_EXECUTE OWNER_WRITE OWNER_READ GROUP_EXECUTE GROUP_READ WORLD_EXECUTE WORLD_READ)
-
-install(DIRECTORY "${CMAKE_SOURCE_DIR}/soh/assets/yml/" DESTINATION assets)
 
 # Rename the installed soh binary to drop the macos suffix
 INSTALL(CODE "FILE(RENAME \${CMAKE_INSTALL_PREFIX}/../MacOS/soh-macos \${CMAKE_INSTALL_PREFIX}/../MacOS/soh)")

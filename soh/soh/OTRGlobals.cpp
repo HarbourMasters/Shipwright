@@ -456,12 +456,7 @@ void OTRGlobals::RunExtract(int argc, char* argv[]) {
     OSFatal();
 #endif
 
-    if (!std::filesystem::exists(installPath + "/assets")) {
-        SohGui::RegisterPopup("Extractor assets not found",
-                              "No O2R files found. Missing 'assets/' folder needed to generate OTR file.\nPlease "
-                              "re-extract them from the download or.\n\nExiting...",
-                              "OK", "", [&]() { exit(1); });
-    } else if (shouldRegen) {
+    if (shouldRegen) {
         if (RemoveArchiveAcrossAppDirs("oot.o2r") && RemoveArchiveAcrossAppDirs("oot-mq.o2r")) {
             SohGui::RegisterPopup(
                 "Outdated ROM Archives",
@@ -617,16 +612,16 @@ void OTRGlobals::RunExtract(int argc, char* argv[]) {
                         std::string msg = "Archive for current ROM, " + archive + ", already exists.\nExtract again?";
                         SohGui::RegisterPopup("Confirm Re-extract", msg.c_str(), "Yes", "No", [&]() {
                             extractionTask = threadPool->submit_task([&]() -> void {
-                                extractFailed =
-                                    !extract.CallTorch(installPath, Ship::Context::GetAppDirectoryPath(appShortName),
-                                                       &extractCount, &totalExtract);
+                                extractFailed = !extract.CallTorch(portArchivePath,
+                                                                   Ship::Context::GetAppDirectoryPath(appShortName),
+                                                                   &extractCount, &totalExtract);
                                 extractCount = totalExtract = 0;
                             });
                         });
                     } else {
                         extractionTask = threadPool->submit_task([&]() -> void {
                             extractFailed =
-                                !extract.CallTorch(installPath, Ship::Context::GetAppDirectoryPath(appShortName),
+                                !extract.CallTorch(portArchivePath, Ship::Context::GetAppDirectoryPath(appShortName),
                                                    &extractCount, &totalExtract);
                             extractCount = totalExtract = 0;
                         });
@@ -683,7 +678,7 @@ void OTRGlobals::RunExtract(int argc, char* argv[]) {
                         }
                         extractionTask = threadPool->submit_task([&]() -> void {
                             extractFailed =
-                                !extract.CallTorch(installPath, Ship::Context::GetAppDirectoryPath(appShortName),
+                                !extract.CallTorch(portArchivePath, Ship::Context::GetAppDirectoryPath(appShortName),
                                                    &extractCount, &totalExtract);
                             if (!extractFailed) {
                                 generatedIsMQ = extract.IsMasterQuest();
@@ -709,7 +704,7 @@ void OTRGlobals::RunExtract(int argc, char* argv[]) {
                                 if (extract.ManuallySearchForRomMatchingType(mode)) {
                                     extractionTask = threadPool->submit_task([&]() -> void {
                                         extractFailed = !extract.CallTorch(
-                                            installPath, Ship::Context::GetAppDirectoryPath(appShortName),
+                                            portArchivePath, Ship::Context::GetAppDirectoryPath(appShortName),
                                             &extractCount, &totalExtract);
                                         if (!extractFailed && generatedFirst) {
                                             extractStep = ES_VERIFY;

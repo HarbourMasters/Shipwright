@@ -8,6 +8,7 @@
 #include "TorchExtract.h"
 #include "portable-file-dialogs.h"
 #include "spdlog/spdlog.h"
+#include <ship/resource/archive/O2rArchive.h>
 #include <ship/utils/binarytools/BitConverter.h>
 #include "soh/ShipUtils.h"
 #include "variables.h"
@@ -651,17 +652,45 @@ std::string Extractor::Mkdtemp() {
     return tmppath;
 }
 
-bool Extractor::CallTorch(std::string installPath, std::string exportdir, std::atomic<size_t>* extractCount,
+// Reads config.yml and one version's ymls out of soh.o2r
+static std::unordered_map<std::string, std::string> LoadYmlFiles(const std::string& archivePath,
+                                                                 const std::string& versionDir) {
+    static const std::string ymlDir = "yml/";
+    std::unordered_map<std::string, std::string> ymlFiles;
+    Ship::O2rArchive archive(archivePath);
+    if (!archive.Open()) {
+        return ymlFiles;
+    }
+
+    for (const auto& [hash, name] : *archive.ListFiles()) {
+        if (name != ymlDir + "config.yml" && !name.starts_with(ymlDir + versionDir + "/")) {
+            continue;
+        }
+        auto file = archive.LoadFile(name);
+        if (file != nullptr && file->IsLoaded) {
+            ymlFiles.emplace(name.substr(ymlDir.size()), std::string(file->Buffer->begin(), file->Buffer->end()));
+        }
+    }
+    return ymlFiles;
+}
+
+bool Extractor::CallTorch(std::string portArchive, std::string exportdir, std::atomic<size_t>* extractCount,
                           std::atomic<size_t>* totalExtract) {
     char portVersion[18]; // 5 digits for int16_max (x3) + separators + terminator
     snprintf(portVersion, 18, "%d.%d.%d", gBuildVersionMajor, gBuildVersionMinor, gBuildVersionPatch);
 
-    std::string srcDir = std::filesystem::absolute(installPath).string() + "/assets";
+    auto ymlFiles = LoadYmlFiles(portArchive, GetTorchVersionDir());
+    if (ymlFiles.empty()) {
+        SPDLOG_ERROR("No extraction ymls in {}", portArchive);
+        return false;
+    }
+
     exportdir = std::filesystem::absolute(exportdir).string();
     // Work this out in the temporary folder
     std::string tempdir = Mkdtemp();
 
-    *totalExtract = SohTorch::CountAssetFiles(srcDir + "/" + GetTorchVersionDir());
+    // Torch reports progress once per asset yml, config.yml isn't one
+    *totalExtract = ymlFiles.size() - 1;
     *extractCount = 0;
 
     // MQ debug dumps only hold 54MB of data, the rest is dump-specific padding, and some have
@@ -672,7 +701,8 @@ bool Extractor::CallTorch(std::string installPath, std::string exportdir, std::a
     }
 
     // config.yml decides whether this is oot.o2r or oot-mq.o2r.
-    std::string archiveName = SohTorch::Extract(std::move(mRomData), srcDir, tempdir, portVersion, extractCount);
+    std::string archiveName =
+        SohTorch::Extract(std::move(mRomData), "", tempdir, portVersion, extractCount, std::move(ymlFiles));
     bool success = !archiveName.empty();
 
     std::error_code ec;

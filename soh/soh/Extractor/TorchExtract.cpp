@@ -14,26 +14,9 @@ namespace fs = std::filesystem;
 
 namespace SohTorch {
 
-size_t CountAssetFiles(const std::string& ymlDir) {
-    std::error_code ec;
-    if (!fs::is_directory(ymlDir, ec)) {
-        return 0;
-    }
-
-    size_t count = 0;
-    for (fs::recursive_directory_iterator it(ymlDir, ec), end; it != end; it.increment(ec)) {
-        if (ec) {
-            break;
-        }
-        if (it->is_regular_file(ec) && it->path().extension() == ".yml") {
-            count++;
-        }
-    }
-    return count;
-}
-
 std::string Extract(std::vector<uint8_t> rom, const std::string& srcDir, const std::string& destDir,
-                    const std::string& portVersion, std::atomic<size_t>* progress) {
+                    const std::string& portVersion, std::atomic<size_t>* progress,
+                    std::unordered_map<std::string, std::string> ymlFiles) {
     std::string archiveName;
 
     try {
@@ -41,6 +24,7 @@ std::string Extract(std::vector<uint8_t> rom, const std::string& srcDir, const s
         auto companion = std::make_unique<Companion>(std::move(rom), ArchiveType::O2R, false, srcDir, destDir);
         Companion::Instance = companion.get();
         companion->SetVersion(portVersion);
+        companion->SetYmlFiles(std::move(ymlFiles));
         companion->SetPhaseCallback([progress](int) {
             if (progress != nullptr) {
                 (*progress)++;
