@@ -136,6 +136,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Menu Theme", WIDGET_CVAR_COMBOBOX)
         .CVar(CVAR_SETTING("Menu.Theme"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .Tooltip("Changes the Theme of the Menu Widgets.")
                      .ComboMap(menuThemeOptions)
@@ -144,6 +145,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Menu Controller Navigation", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_IMGUI_CONTROLLER_NAV)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Tooltip(
             "Allows controller navigation of the port menu (Settings, Enhancements,...)\nCAUTION: "
             "This will disable game inputs while the menu is visible.\n\nD-pad to move between "
@@ -151,6 +153,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Allow background inputs", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_ALLOW_BACKGROUND_INPUTS)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS,
                         CVarGetInteger(CVAR_ALLOW_BACKGROUND_INPUTS, 1) ? "1" : "0");
@@ -162,6 +165,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Menu Background Opacity", WIDGET_CVAR_SLIDER_FLOAT)
         .CVar(CVAR_SETTING("Menu.BackgroundOpacity"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(FloatSliderOptions().DefaultValue(0.85f).IsPercentage().Tooltip(
             "Sets the opacity of the background of the port menu."));
 
@@ -169,6 +173,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Cursor Always Visible", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("CursorVisibility"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             Ship::Context::GetRawInstance()->GetWindow()->SetForceCursorVisibility(
                 CVarGetInteger(CVAR_SETTING("CursorVisibility"), 0));
@@ -178,6 +183,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Search In Sidebar", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("Menu.SidebarSearch"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             if (CVarGetInteger(CVAR_SETTING("Menu.SidebarSearch"), 0)) {
                 mSohMenu->InsertSidebarSearch();
@@ -190,6 +196,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Search Input Autofocus", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("Menu.SearchAutofocus"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Tooltip(
             "Search input box gets autofocus when visible. Does not affect using other widgets."));
 #if defined(_WIN32) || defined(__linux__) || defined(__APPLE__)
@@ -205,6 +212,7 @@ void SohMenu::AddMenuSettings() {
         .Options(BtnSelectorOptions().DefaultValue(BTN_CUSTOM_MODIFIER2));
     AddWidget(path, "Open App Files Folder", WIDGET_BUTTON)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             std::string filesPath = Ship::Context::GetRawInstance()->GetAppDirectoryPath();
             SDL_OpenURL(std::string("file:///" + std::filesystem::absolute(filesPath).string()).c_str());
@@ -215,6 +223,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Boot Sequence", WIDGET_CVAR_COMBOBOX)
         .CVar(CVAR_SETTING("BootSequence"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(BOOTSEQUENCE_DEFAULT)
                      .LabelPosition(LabelPositions::Far)
@@ -230,10 +239,12 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Languages", WIDGET_SEPARATOR_TEXT);
     AddWidget(path, "Translate Title Screen", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("TitleScreenTranslation"))
-        .RaceDisable(false);
+        .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS);
     AddWidget(path, "Language", WIDGET_CVAR_COMBOBOX)
         .CVar(CVAR_SETTING("Languages"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .PreFunc([](WidgetInfo& info) {
             auto options = std::static_pointer_cast<UIWidgets::ComboboxOptions>(info.options);
             SohMenu::UpdateLanguageMap(options->comboMap);
@@ -248,10 +259,12 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Text to Speech", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("A11yTTS"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Tooltip("Enables text to speech for in-game dialogue"));
     AddWidget(path, "Speech Rate: %d%%", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("A11yTTSRate"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions()
                      .Min(SPEECH_RATE_MIN)
                      .Max(SPEECH_RATE_MAX)
@@ -263,6 +276,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Speech Volume: %d%%", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("A11yTTSVolume"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(100).ShowButtons(true).Format("").Tooltip(
             "Speech volume. The speech engine plays outside the game's mixer, so this is separate from the "
             "volume sliders above."))
@@ -270,6 +284,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Speech Pitch: %d", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("A11yTTSPitch"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(50).ShowButtons(true).Format("").Tooltip(
             "Base pitch of the speaking voice. 50 is the engine's normal pitch."))
         .Callback([](WidgetInfo& info) { SpeechSynthesizer::Instance->ApplySettings(); });
@@ -277,23 +292,28 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Disable Idle Camera Re-Centering", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("A11yDisableIdleCam"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Tooltip("Disables the automatic re-centering of the camera when idle."));
     AddWidget(path, "Disable Screen Flash for Finishing Blow", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("A11yNoScreenFlashForFinishingBlow"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Tooltip("Disables the white screen flash on enemy kill."));
     AddWidget(path, "Disable Jabu Wobble", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("A11yNoJabuWobble"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .RaceDisable(false)
         .Options(CheckboxOptions().Tooltip("Disable the geometry wobble and camera distortion inside Jabu."));
     AddWidget(path, "Disable Heat Haze", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("A11yNoHeatHaze"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Tooltip("Disable the heat haze distortion effect in Death Mountain / Fire Temple."));
     AddWidget(path, "EXPERIMENTAL", WIDGET_SEPARATOR_TEXT).Options(TextOptions().Color(Colors::Orange));
     AddWidget(path, "ImGui Menu Scaling", WIDGET_CVAR_COMBOBOX)
         .CVar(CVAR_SETTING("ImGuiScale"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .ComboMap(imguiScaleOptions)
                      .Tooltip("Changes the scaling of the ImGui menu elements.")
@@ -325,10 +345,12 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Master Volume: %d%%", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("Volume.Master"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(40).ShowButtons(true).Format(""));
     AddWidget(path, "Main Music Volume: %d%%", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("Volume.MainMusic"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(100).ShowButtons(true).Format(""))
         .Callback([](WidgetInfo& info) {
             Audio_SetGameVolume(SEQ_PLAYER_BGM_MAIN,
@@ -337,6 +359,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Sub Music Volume: %d%%", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("Volume.SubMusic"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(100).ShowButtons(true).Format(""))
         .Callback([](WidgetInfo& info) {
             Audio_SetGameVolume(SEQ_PLAYER_BGM_SUB,
@@ -345,6 +368,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Fanfare Volume: %d%%", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("Volume.Fanfare"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(100).ShowButtons(true).Format(""))
         .Callback([](WidgetInfo& info) {
             Audio_SetGameVolume(SEQ_PLAYER_FANFARE,
@@ -353,11 +377,14 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Sound Effects Volume: %d%%", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("Volume.SFX"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions().Min(0).Max(100).DefaultValue(100).ShowButtons(true).Format(""))
         .Callback([](WidgetInfo& info) {
             Audio_SetGameVolume(SEQ_PLAYER_SFX, ((float)CVarGetInteger(CVAR_SETTING("Volume.SFX"), 100) / 100.0f));
         });
-    AddWidget(path, "Audio API (Needs reload)", WIDGET_AUDIO_BACKEND).RaceDisable(false);
+    AddWidget(path, "Audio API (Needs reload)", WIDGET_AUDIO_BACKEND)
+        .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS);
 
     // Graphics Settings
     static int32_t maxFps = 360;
@@ -370,11 +397,13 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Graphics Options", WIDGET_SEPARATOR_TEXT);
     AddWidget(path, "Toggle Fullscreen", WIDGET_BUTTON)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) { Ship::Context::GetRawInstance()->GetWindow()->ToggleFullscreen(); })
         .Options(ButtonOptions().Tooltip("Toggles Fullscreen On/Off."));
     AddWidget(path, "Internal Resolution", WIDGET_CVAR_SLIDER_FLOAT)
         .CVar(CVAR_INTERNAL_RESOLUTION)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             Ship::Context::GetRawInstance()->GetWindow()->SetResolutionMultiplier(
                 CVarGetFloat(CVAR_INTERNAL_RESOLUTION, 1));
@@ -400,6 +429,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Anti-aliasing (MSAA)", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_MSAA_VALUE)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             Ship::Context::GetRawInstance()->GetWindow()->SetMsaaLevel(CVarGetInteger(CVAR_MSAA_VALUE, 1));
         })
@@ -417,6 +447,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Current FPS", WIDGET_CVAR_SLIDER_INT)
         .CVar(CVAR_SETTING("InterpolationFPS"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             auto options = std::static_pointer_cast<IntSliderOptions>(info.options);
             int32_t defaultValue = options->defaultValue;
@@ -434,11 +465,15 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Match Refresh Rate", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("MatchRefreshRate"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Tooltip("Matches interpolation value to the refresh rate of your display."));
-    AddWidget(path, "Renderer API (Needs reload)", WIDGET_VIDEO_BACKEND).RaceDisable(false);
+    AddWidget(path, "Renderer API (Needs reload)", WIDGET_VIDEO_BACKEND)
+        .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS);
     AddWidget(path, "Enable Vsync", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_VSYNC_ENABLED)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .PreFunc([](WidgetInfo& info) { info.isHidden = mSohMenu->disabledMap.at(DISABLE_FOR_NO_VSYNC).active; })
         .Options(CheckboxOptions()
                      .Tooltip("Removes tearing, but clamps your max FPS to your display's refresh rate.")
@@ -446,6 +481,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Windowed Fullscreen", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SDL_WINDOWED_FULLSCREEN)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .PreFunc([](WidgetInfo& info) {
             info.isHidden = mSohMenu->disabledMap.at(DISABLE_FOR_NO_WINDOWED_FULLSCREEN).active;
         })
@@ -453,6 +489,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Allow multi-windows", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_ENABLE_MULTI_VIEWPORTS)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .PreFunc(
             [](WidgetInfo& info) { info.isHidden = mSohMenu->disabledMap.at(DISABLE_FOR_NO_MULTI_VIEWPORT).active; })
         .Options(CheckboxOptions()
@@ -461,6 +498,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Texture Filter (Needs reload)", WIDGET_CVAR_COMBOBOX)
         .CVar(CVAR_TEXTURE_FILTER)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions().Tooltip("Sets the applied Texture Filtering.").ComboMap(textureFilteringMap));
 
     path.column = SECTION_COLUMN_2;
@@ -489,6 +527,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Popout Bindings Window", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("ControllerConfiguration"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Configure Controller")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Enables the separate Bindings Window."));
@@ -500,6 +539,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Toggle Input Viewer", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("InputViewer"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Input Viewer")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Toggles the Input Viewer.").EmbedWindow(false));
@@ -508,6 +548,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Popout Input Viewer Settings", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("InputViewerSettings"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Input Viewer Settings")
         .HideInSearch(true)
         .Options(WindowButtonOptions().Tooltip("Enables the separate Input Viewer Settings Window."));
@@ -519,6 +560,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Position", WIDGET_CVAR_COMBOBOX)
         .CVar(CVAR_SETTING("Notifications.Position"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .Tooltip("Which corner of the screen notifications appear in.")
                      .ComboMap(notificationPosition)
@@ -526,6 +568,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Duration (seconds):", WIDGET_CVAR_SLIDER_FLOAT)
         .CVar(CVAR_SETTING("Notifications.Duration"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(FloatSliderOptions()
                      .Tooltip("How long notifications are displayed for.")
                      .Format("%.1f")
@@ -536,6 +579,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Background Opacity", WIDGET_CVAR_SLIDER_FLOAT)
         .CVar(CVAR_SETTING("Notifications.BgOpacity"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(FloatSliderOptions()
                      .Tooltip("How opaque the background of notifications is.")
                      .DefaultValue(0.5f)
@@ -543,6 +587,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Size:", WIDGET_CVAR_SLIDER_FLOAT)
         .CVar(CVAR_SETTING("Notifications.Size"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(FloatSliderOptions()
                      .Tooltip("How large notifications are.")
                      .Format("%.1f")
@@ -552,6 +597,7 @@ void SohMenu::AddMenuSettings() {
                      .DefaultValue(1.8f));
     AddWidget(path, "Test Notification", WIDGET_BUTTON)
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Callback([](WidgetInfo& info) {
             Notification::Emit({
                 .itemIcon = "__OTR__textures/icon_item_24_static/gQuestIconGoldSkulltulaTex",
@@ -564,6 +610,7 @@ void SohMenu::AddMenuSettings() {
     AddWidget(path, "Mute Notification Sound", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_SETTING("Notifications.Mute"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Tooltip("Prevent notifications from playing a sound."));
 
     // Mod Menu

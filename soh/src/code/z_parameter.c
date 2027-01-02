@@ -6279,8 +6279,11 @@ void Interface_Draw(PlayState* play) {
                     break;
             }
 
-            if (((gSaveContext.timerState != TIMER_STATE_OFF) && (gSaveContext.timerState != TIMER_STATE_STOP)) ||
-                (gSaveContext.subTimerState != SUBTIMER_STATE_OFF)) {
+            if (GameInteractor_Should(
+                    VB_DRAW_TIMER,
+                    ((gSaveContext.timerState != TIMER_STATE_OFF) && (gSaveContext.timerState != TIMER_STATE_STOP)) ||
+                        (gSaveContext.subTimerState != SUBTIMER_STATE_OFF),
+                    sTimerNextSecondTimer, sSubTimerNextSecondTimer)) {
                 timerDigits[0] = timerDigits[1] = svar2 = timerDigits[3] = 0;
                 timerDigits[2] = 10; // digit 10 is used as ':' (colon)
 

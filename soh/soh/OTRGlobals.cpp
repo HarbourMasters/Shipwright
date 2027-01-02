@@ -114,8 +114,12 @@
 #include "soh/resource/importer/BackgroundFactory.h"
 
 #include "soh/config/ConfigUpdaters.h"
+#include "soh/SettingLocks.h"
 #include "soh/ShipInit.hpp"
 #include "soh/SohGui/SohModals.h"
+#ifdef USE_RETROACHIEVEMENTS
+#include "soh/RetroAchievements/Sounds.h"
+#endif
 
 #ifdef _MSC_VER
 #define strdup _strdup
@@ -1096,6 +1100,11 @@ void OTRAudio_Thread() {
                                            num_audio_samples);
         }
 
+#ifdef USE_RETROACHIEVEMENTS
+        // Unlock sounds mix in before the master volume.
+        RetroAchievements::Sounds::Mix(audio_buffer, num_audio_samples * AUDIO_FRAMES_PER_UPDATE);
+#endif
+
         AudioPlayer_Play((u8*)audio_buffer,
                          num_audio_samples * (sizeof(int16_t) * NUM_AUDIO_CHANNELS * AUDIO_FRAMES_PER_UPDATE));
 
@@ -1557,6 +1566,7 @@ extern "C" void InitOTR(int argc, char* argv[]) {
     SaveManager::Instance = new SaveManager();
 
     std::shared_ptr<Ship::Config> conf = OTRGlobals::Instance->context->GetConfig();
+    SettingLocks::RestoreLeftovers();
     SOH::RegisterVersionUpdaters(conf.get());
     conf->RunVersionUpdates();
 
@@ -1687,6 +1697,8 @@ extern "C" uint64_t GetUnixTimestamp() {
 }
 
 extern "C" void Graph_StartFrame() {
+    SettingLocks::ReloadNow();
+
     auto gui = std::dynamic_pointer_cast<Fast::Fast3dGui>(Ship::Context::GetRawInstance()->GetWindow()->GetGui());
 #ifndef __WIIU__
     using Ship::KbScancode;

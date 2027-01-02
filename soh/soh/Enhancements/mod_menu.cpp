@@ -568,6 +568,7 @@ void RegisterModMenuWidgets() {
     enableModsWidget = { .name = "Enable Mods", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     enableModsWidget.CVar(CVAR_SETTING("AltAssets"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(UIWidgets::CheckboxOptions({ { .disabledTooltip = "Temporarily disabled while editing mods list." } })
                      .Color(THEME_COLOR)
                      .Tooltip("Toggle mods. For graphics mods, this means toggling between default and mod graphics.")
@@ -581,6 +582,7 @@ void RegisterModMenuWidgets() {
     tabHotkeyWidget = { .name = "Mods Tab Hotkey", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     tabHotkeyWidget.CVar(CVAR_SETTING("Mods.AlternateAssetsHotkey"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(UIWidgets::CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Allows pressing the Tab key to toggle mods")

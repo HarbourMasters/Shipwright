@@ -2698,12 +2698,14 @@ void CheckTrackerWindow::UpdateElement() {
 void RegisterCheckTrackerWidgets() {
     backgroundColorWidget = { .name = "Background Color##CheckTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     backgroundColorWidget.CVar(CVAR_TRACKER_CHECK("BgColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(
             ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Bg_Default).UseAlpha().ShowReset().ShowRandom());
     SohGui::GetSohMenu()->AddSearchWidget({ backgroundColorWidget, "Randomizer", "Check Tracker", "General Settings" });
 
     windowTypeWidget = { .name = "Window Type##CheckTracker", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     windowTypeWidget.CVar(CVAR_TRACKER_CHECK("WindowType"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(TRACKER_WINDOW_WINDOW)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -2714,6 +2716,7 @@ void RegisterCheckTrackerWidgets() {
 
     dungeonSpoilerWidget = { .name = "Vanilla/MQ Dungeon Spoilers", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     dungeonSpoilerWidget.CVar(CVAR_TRACKER_CHECK("MQSpoilers"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("If enabled, Vanilla/MQ dungeons will show on the tracker immediately. "
@@ -2722,6 +2725,7 @@ void RegisterCheckTrackerWidgets() {
 
     hideUnshuffledShopWidget = { .name = "Hide Unshuffled Shop Item Checks", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     hideUnshuffledShopWidget.CVar(CVAR_TRACKER_CHECK("HideUnshuffledShopChecks"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(
             CheckboxOptions()
                 .Color(THEME_COLOR)
@@ -2735,6 +2739,7 @@ void RegisterCheckTrackerWidgets() {
 
     showGSWidget = { .name = "Always Show Gold Skulltulas", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     showGSWidget.CVar(CVAR_TRACKER_CHECK("AlwaysShowGSLocs"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("If enabled, will show GS locations in the tracker regardless of tokensanity settings."))
@@ -2746,6 +2751,7 @@ void RegisterCheckTrackerWidgets() {
 
     showLogicWidget = { .name = "Show Logic", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     showLogicWidget.CVar(CVAR_TRACKER_CHECK("ShowLogic"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("If enabled, will show a check's logic when hovering over it."));
@@ -2753,6 +2759,7 @@ void RegisterCheckTrackerWidgets() {
 
     checkAvailabilityWidget = { .name = "Enable Available Checks", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     checkAvailabilityWidget.CVar(CVAR_TRACKER_CHECK("EnableAvailableChecks"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("If enabled, will show the checks that are available to be collected "

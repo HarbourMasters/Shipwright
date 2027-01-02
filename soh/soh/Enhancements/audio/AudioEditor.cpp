@@ -914,16 +914,19 @@ void AudioEditor_UnlockAll() {
 void RegisterAudioWidgets() {
     lowHpAlarm = { .name = "Mute Low HP Alarm", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     lowHpAlarm.CVar(CVAR_AUDIO("LowHpAlarm"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Color(THEME_COLOR).Tooltip("Disable the low HP beeping sound."));
     SohGui::mSohMenu->AddSearchWidget({ lowHpAlarm, "Enhancements", "Audio Editor", "Audio Options" });
 
     naviCall = { .name = "Disable Navi Call Audio", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     naviCall.CVar(CVAR_AUDIO("DisableNaviCallAudio"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Color(THEME_COLOR).Tooltip("Disables the voice audio when Navi calls you."));
     SohGui::mSohMenu->AddSearchWidget({ naviCall, "Enhancements", "Audio Editor", "Audio Options" });
 
     enemyProx = { .name = "Disable Enemy Proximity Music", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     enemyProx.CVar(CVAR_AUDIO("EnemyBGMDisable"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Disables the music change when getting close to enemies. Useful for hearing "
@@ -931,12 +934,14 @@ void RegisterAudioWidgets() {
 
     leeverProx = { .name = "Enable Enemy Proximity Music for Leever", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     leeverProx.CVar(CVAR_AUDIO("LeeverEnemyBGM"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Plays the battle music when getting close to a Leever, like in Majora's Mask."));
 
     leadingMusic = { .name = "Disable Leading Music in Lost Woods", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     leadingMusic.CVar(CVAR_AUDIO("LostWoodsConsistentVolume"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Disables the volume shifting in the Lost Woods. Useful for hearing "
@@ -947,6 +952,7 @@ void RegisterAudioWidgets() {
 
     displaySeqName = { .name = "Display Sequence Name in Notifications", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     displaySeqName.CVar(CVAR_AUDIO("SeqNameNotification"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Emits a notification with the current song name whenever it changes. "
@@ -955,11 +961,13 @@ void RegisterAudioWidgets() {
 
     ovlDuration = { .name = "Sequence Notification Duration: %d seconds", .type = WidgetType::WIDGET_CVAR_SLIDER_INT };
     ovlDuration.CVar(CVAR_AUDIO("SeqNameNotificationDuration"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(IntSliderOptions().Color(THEME_COLOR).Min(1).Max(20).DefaultValue(10).Size(ImVec2(300.0f, 0.0f)));
     SohGui::mSohMenu->AddSearchWidget({ ovlDuration, "Enhancements", "Audio Editor", "Audio Options" });
 
     voicePitch = { .name = "Link's Voice Pitch Multiplier", .type = WidgetType::WIDGET_CVAR_SLIDER_FLOAT };
     voicePitch.CVar(CVAR_AUDIO("LinkVoiceFreqMultiplier"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(FloatSliderOptions()
                      .Color(THEME_COLOR)
                      .IsPercentage()
@@ -972,6 +980,7 @@ void RegisterAudioWidgets() {
     randomAudioGenModes = { .name = "Automatically Randomize All Music and Sound Effects",
                             .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     randomAudioGenModes.CVar(CVAR_AUDIO("RandomizeAudioGenModes"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(
             ComboboxOptions()
                 .DefaultIndex(RANDOMIZE_OFF)
@@ -988,6 +997,7 @@ void RegisterAudioWidgets() {
 
     lowerOctaves = { .name = "Lower Octaves of Unplayable High Notes", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     lowerOctaves.CVar(CVAR_AUDIO("ExperimentalOctaveDrop"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Color(THEME_COLOR)
                      .Tooltip("Some custom sequences may have notes that are too high for the game's audio "

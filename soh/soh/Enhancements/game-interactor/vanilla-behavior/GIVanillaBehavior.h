@@ -3702,6 +3702,41 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // questLabelText != NULL
+    // ```
+    // #### `args`
+    // - `const char**`
+    // - `s16`
+    VB_FILE_SELECT_DRAW_QUEST_LABEL,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `s16`
+    VB_FILE_SELECT_START_GAME,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `s16`
+    VB_SAVE_NEW_FILE,
+
+    // #### `result`
+    // ```c
+    // ((gSaveContext.timerState != TIMER_STATE_OFF) && (gSaveContext.timerState != TIMER_STATE_STOP)) ||
+    //     (gSaveContext.subTimerState != SUBTIMER_STATE_OFF)
+    // ```
+    // #### `args`
+    // - `s16`
+    // - `s16`
+    VB_DRAW_TIMER,
+
+    // #### `result`
+    // ```c
     // true
     // ```
     // #### `args`

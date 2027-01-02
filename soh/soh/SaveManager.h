@@ -35,6 +35,8 @@ typedef struct {
     u8 maxTriforcePieces;
     bool hasFishingRod;
     bool fishingPoleShuffled;
+    u8 retroAchievementsRevoked;
+    char retroAchievementsUser[32];
 } SaveFileMetaInfo;
 
 typedef enum {

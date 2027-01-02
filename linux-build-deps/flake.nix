@@ -41,6 +41,7 @@
             libGL
             libGL.dev
             bzip2
+            curl
 
             # X11 libraries
             libx11

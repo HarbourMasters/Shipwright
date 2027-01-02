@@ -1682,6 +1682,7 @@ static void RegisterMapperWidgets() {
     SohGui::mSohMenu->AddWidget(path, "Open Gamepad Mapper", WIDGET_WINDOW_BUTTON)
         .CVar(CVAR_WINDOW("GamepadMapper"))
         .RaceDisable(false)
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .WindowName("Gamepad Mapper")
         .HideInSearch(true)
         .Options(WindowButtonOptions()

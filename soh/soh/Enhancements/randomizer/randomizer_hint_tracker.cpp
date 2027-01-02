@@ -781,12 +781,14 @@ void HintTrackerSettingsWindow::DrawElement() {
 void RegisterHintTrackerWidgets() {
     backgroundColorWidget = { .name = "Background Color##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     backgroundColorWidget.CVar(CVAR_TRACKER_HINT("BgColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(
             ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Bg_Default).UseAlpha().ShowReset().ShowRandom());
     SohGui::GetSohMenu()->AddSearchWidget({ backgroundColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     windowTypeWidget = { .name = "Window Type##HintTracker", .type = WidgetType::WIDGET_CVAR_COMBOBOX };
     windowTypeWidget.CVar(CVAR_TRACKER_HINT("WindowType"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ComboboxOptions()
                      .DefaultIndex(TRACKER_WINDOW_WINDOW)
                      .ComponentAlignment(ComponentAlignments::Right)
@@ -797,55 +799,68 @@ void RegisterHintTrackerWidgets() {
 
     readTextColorWidget = { .name = "Read Hint Text##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     readTextColorWidget.CVar(CVAR_TRACKER_HINT("ReadTextColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_ReadText_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ readTextColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     unreadColorWidget = { .name = "Unread (?\?\?)##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     unreadColorWidget.CVar(CVAR_TRACKER_HINT("UnreadColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Unread_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ unreadColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     wothColorWidget = { .name = "Way of the Hero##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     wothColorWidget.CVar(CVAR_TRACKER_HINT("WothColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Woth_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ wothColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     foolishColorWidget = { .name = "Foolish##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     foolishColorWidget.CVar(CVAR_TRACKER_HINT("FoolishColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Foolish_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ foolishColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     foundColorWidget = { .name = "Found (collected)##HintTracker", .type = WidgetType::WIDGET_CVAR_COLOR_PICKER };
     foundColorWidget.CVar(CVAR_TRACKER_HINT("FoundColor"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(ColorPickerOptions().Color(THEME_COLOR).DefaultValue(Color_Found_Default).UseAlpha().ShowReset());
     SohGui::GetSohMenu()->AddSearchWidget({ foundColorWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     draggableWidget = { .name = "Enable Dragging##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
-    draggableWidget.CVar(CVAR_TRACKER_HINT("Draggable")).Options(CheckboxOptions().Color(THEME_COLOR));
+    draggableWidget.CVar(CVAR_TRACKER_HINT("Draggable"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
+        .Options(CheckboxOptions().Color(THEME_COLOR));
     SohGui::GetSohMenu()->AddSearchWidget({ draggableWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     showOnlyPausedWidget = { .name = "Only Enable While Paused##HintTracker",
                              .type = WidgetType::WIDGET_CVAR_CHECKBOX };
-    showOnlyPausedWidget.CVar(CVAR_TRACKER_HINT("ShowOnlyPaused")).Options(CheckboxOptions().Color(THEME_COLOR));
+    showOnlyPausedWidget.CVar(CVAR_TRACKER_HINT("ShowOnlyPaused"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
+        .Options(CheckboxOptions().Color(THEME_COLOR));
     SohGui::GetSohMenu()->AddSearchWidget({ showOnlyPausedWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     expandCollapseWidget = { .name = "Expand/Collapse Buttons##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     expandCollapseWidget.CVar(CVAR_TRACKER_HINT("ExpandCollapseButtonsVisible"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Color(THEME_COLOR).DefaultValue(true));
     SohGui::GetSohMenu()->AddSearchWidget({ expandCollapseWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     searchInputWidget = { .name = "Search Input##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     searchInputWidget.CVar(CVAR_TRACKER_HINT("SearchInputVisible"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Color(THEME_COLOR).DefaultValue(true));
     SohGui::GetSohMenu()->AddSearchWidget({ searchInputWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     hintTotalsWidget = { .name = "Hint Totals##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     hintTotalsWidget.CVar(CVAR_TRACKER_HINT("HintTotalsVisible"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions().Color(THEME_COLOR).DefaultValue(true));
     SohGui::GetSohMenu()->AddSearchWidget({ hintTotalsWidget, "Randomizer", "Hint Tracker", "General Settings" });
 
     hideFoundWidget = { .name = "Hide Found Items##HintTracker", .type = WidgetType::WIDGET_CVAR_CHECKBOX };
     hideFoundWidget.CVar(CVAR_TRACKER_HINT("HideFound"))
+        .OverrideFor(SAFE_FOR_RETROACHIEVEMENTS)
         .Options(CheckboxOptions()
                      .Tooltip("Removes hints whose item you have already collected from the Journal, instead of "
                               "dimming them and sorting them to the bottom.")
