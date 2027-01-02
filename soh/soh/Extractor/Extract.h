@@ -64,7 +64,7 @@ class Extractor {
     void GetRoms(std::vector<std::string>& roms);
     bool RunFileStandalone(std::string file);
     bool Run(std::string searchPath, RomSearchMode searchMode = RomSearchMode::Both);
-    bool CallTorch(std::string installPath, std::string exportdir, std::atomic<size_t>* extractCount,
+    bool CallTorch(std::string portArchive, std::string exportdir, std::atomic<size_t>* extractCount,
                    std::atomic<size_t>* totalExtract);
     std::string Mkdtemp();
 };

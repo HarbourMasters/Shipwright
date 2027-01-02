@@ -1,35 +1,52 @@
 // Packs soh/assets/custom into soh.o2r -- the port's own assets, as opposed to anything
-// extracted from a rom.
+// extracted from a rom -- along with the ymls that describe how to extract one, under yml/.
 //
-// usage: soh-o2r-packer <custom assets dir> <out.o2r> <M.m.p>
+// usage: soh-o2r-packer <custom assets dir> <yml dir> <out.o2r> <M.m.p>
 
 #include <algorithm>
 #include <cstdio>
 #include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <string>
+#include <vector>
 
 #include "Companion.h"
 #include "PngTexture.h"
+#include "archive/ZWrapper.h"
 
 namespace fs = std::filesystem;
 
+static void AddDirectory(ZWrapper& archive, const fs::path& dir, const std::string& prefix) {
+    for (const auto& entry : fs::recursive_directory_iterator(dir)) {
+        if (!entry.is_regular_file()) {
+            continue;
+        }
+        std::ifstream file(entry.path(), std::ios::binary);
+        std::vector<char> data((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+        archive.AddFile(prefix + entry.path().lexically_relative(dir).generic_string(), std::move(data));
+    }
+}
+
 int main(int argc, char** argv) {
-    if (argc != 4) {
-        fprintf(stderr, "usage: %s <custom assets dir> <out.o2r> <M.m.p>\n", argv[0]);
+    if (argc != 5) {
+        fprintf(stderr, "usage: %s <custom assets dir> <yml dir> <out.o2r> <M.m.p>\n", argv[0]);
         return 1;
     }
 
     const fs::path assetsDir = argv[1];
-    const fs::path outPath = argv[2];
-    const std::string version = argv[3];
+    const fs::path ymlDir = argv[2];
+    const fs::path outPath = argv[3];
+    const std::string version = argv[4];
 
-    if (!fs::is_directory(assetsDir)) {
-        fprintf(stderr, "not a directory: %s\n", assetsDir.string().c_str());
-        return 1;
+    for (const auto& dir : { assetsDir, ymlDir }) {
+        if (!fs::is_directory(dir)) {
+            fprintf(stderr, "not a directory: %s\n", dir.string().c_str());
+            return 1;
+        }
     }
 
-    // Companion::Pack archives a directory as-is, so stage the assets in the shape the archive
-    // should have and let torch do the rest.
+    // Stage the custom assets in the shape the archive should have
     const fs::path stage = outPath.string() + ".stage";
     std::error_code ec;
     fs::remove_all(stage, ec);
@@ -69,7 +86,13 @@ int main(int argc, char** argv) {
 
     fs::create_directories(outPath.parent_path(), ec);
     fs::remove(outPath, ec);
-    Companion::Pack(stage.string(), outPath.string(), ArchiveType::O2R, version);
+
+    ZWrapper archive(outPath.string());
+    archive.CreateArchive();
+    AddDirectory(archive, stage, "");
+    AddDirectory(archive, ymlDir, "yml/");
+    archive.AddFile("portVersion", Companion::ParseVersionString(version));
+    archive.Close();
     fs::remove_all(stage, ec);
 
     return 0;
